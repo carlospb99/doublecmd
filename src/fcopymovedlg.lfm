@@ -3,6 +3,9 @@ object frmCopyDlg: TfrmCopyDlg
   Height = 263
   Top = 260
   Width = 612
+  ParentFont = False
+  Font.Name = 'Segoe UI'
+  Font.Height = -13
   HorzScrollBar.Page = 349
   HorzScrollBar.Range = 337
   VertScrollBar.Page = 205

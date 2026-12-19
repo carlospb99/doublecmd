@@ -99,6 +99,7 @@ object frmQuickSearch: TfrmQuickSearch
       Hint = 'Match Beginning'
       Top = 2
       Width = 24
+      Flat = True
       AllowAllUp = True
       Caption = '{'
       GroupIndex = 1
@@ -117,6 +118,7 @@ object frmQuickSearch: TfrmQuickSearch
       Hint = 'Match Ending'
       Top = 2
       Width = 24
+      Flat = True
       AllowAllUp = True
       Anchors = [akTop, akLeft, akBottom]
       BorderSpacing.Left = 2
@@ -137,6 +139,7 @@ object frmQuickSearch: TfrmQuickSearch
       Hint = 'Case Sensitive'
       Top = 2
       Width = 24
+      Flat = True
       AllowAllUp = True
       Anchors = [akTop, akLeft, akBottom]
       BorderSpacing.Left = 4
@@ -157,6 +160,7 @@ object frmQuickSearch: TfrmQuickSearch
       Hint = 'Diacritics and ligatures'
       Top = 2
       Width = 24
+      Flat = True
       AllowAllUp = True
       Anchors = [akTop, akLeft, akBottom]
       BorderSpacing.Left = 4
@@ -177,6 +181,7 @@ object frmQuickSearch: TfrmQuickSearch
       Hint = 'Files'
       Top = 2
       Width = 24
+      Flat = True
       AllowAllUp = True
       Anchors = [akTop, akLeft, akBottom]
       BorderSpacing.Left = 4
@@ -197,6 +202,7 @@ object frmQuickSearch: TfrmQuickSearch
       Hint = 'Directories'
       Top = 2
       Width = 24
+      Flat = True
       AllowAllUp = True
       Anchors = [akTop, akLeft, akBottom]
       BorderSpacing.Left = 2

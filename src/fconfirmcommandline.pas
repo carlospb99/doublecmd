@@ -83,6 +83,17 @@ end;
 procedure TTfrmConfirmCommandLine.FormCreate(Sender: TObject);
 begin
   InitPropStorage(Self);
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    lbleCommandLine.Color := gColors.FilePanel^.BackColor;
+    lbleCommandLine.Font.Color := gColors.FilePanel^.ForeColor;
+    lbleParameters.Color := gColors.FilePanel^.BackColor;
+    lbleParameters.Font.Color := gColors.FilePanel^.ForeColor;
+    lbleStartPath.Color := gColors.FilePanel^.BackColor;
+    lbleStartPath.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
 end;
 
 

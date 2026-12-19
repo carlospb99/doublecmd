@@ -377,6 +377,9 @@ end;
 
 procedure TFileViewHeader.UpdateColor;
 begin
+  // Keep the path header synchronized with the active Fluent file-panel palette.
+  ParentColor := False;
+  Color := gColors.Current.FilePanel.BackColor;
   PathLabelSetColor(FPathLabel);
   PathLabelSetColor(FAddressLabel);
 end;

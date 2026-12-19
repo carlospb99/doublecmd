@@ -934,8 +934,7 @@ begin
   inherited DoChange;
   ActivePage.DoActivate;
 {$IF DEFINED(LCLWIN32)}
-  if (Win32MajorVersion >= 10)
-  {$IF DEFINED(DARKWIN)} and (not g_darkModeEnabled){$ENDIF} then
+  if (Win32MajorVersion >= 10) then
     Invalidate;
 {$ENDIF}
 end;

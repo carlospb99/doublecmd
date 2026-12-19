@@ -293,6 +293,21 @@ const
 { TfrmOptionsDirectoryHotlist.Init }
 procedure TfrmOptionsDirectoryHotlist.Init;
 begin
+  Font.Name := 'Segoe UI';
+  Font.Height := -13;
+  gbDirectoryHotlist.Font.Name := 'Segoe UI';
+  gbHotlistOtherOptions.Font.Name := 'Segoe UI';
+  tvDirectoryHotlist.Font.Name := 'Segoe UI';
+  rgWhereToAdd.Font.Name := 'Segoe UI';
+  cbSortHotDirPath.Font.Name := 'Segoe UI';
+  cbSortHotDirTarget.Font.Name := 'Segoe UI';
+  cbAddTarget.Font.Name := 'Segoe UI';
+  cbFullExpandTree.Font.Name := 'Segoe UI';
+  cbShowPathInPopup.Font.Name := 'Segoe UI';
+  cbShowOnlyValidEnv.Font.Name := 'Segoe UI';
+  lbleditHotDirName.Font.Name := 'Segoe UI';
+  lbleditHotDirPath.Font.Name := 'Segoe UI';
+  lbleditHotDirTarget.Font.Name := 'Segoe UI';
   if Assigned(gColors.FilePanel) then
   begin
     Color := gColors.FilePanel^.BackColor;
@@ -312,6 +327,17 @@ begin
     cbSortHotDirPath.Font.Color := gColors.FilePanel^.ForeColor;
     cbSortHotDirTarget.Color := gColors.FilePanel^.BackColor;
     cbSortHotDirTarget.Font.Color := gColors.FilePanel^.ForeColor;
+    cbAddTarget.Font.Color := gColors.FilePanel^.ForeColor;
+    cbFullExpandTree.Font.Color := gColors.FilePanel^.ForeColor;
+    cbShowPathInPopup.Font.Color := gColors.FilePanel^.ForeColor;
+    cbShowOnlyValidEnv.Font.Color := gColors.FilePanel^.ForeColor;
+    rgWhereToAdd.Font.Color := gColors.FilePanel^.ForeColor;
+    lbleditHotDirName.Color := gColors.FilePanel^.BackColor;
+    lbleditHotDirName.Font.Color := gColors.FilePanel^.ForeColor;
+    lbleditHotDirPath.Color := gColors.FilePanel^.BackColor;
+    lbleditHotDirPath.Font.Color := gColors.FilePanel^.ForeColor;
+    lbleditHotDirTarget.Color := gColors.FilePanel^.BackColor;
+    lbleditHotDirTarget.Font.Color := gColors.FilePanel^.ForeColor;
   end;
   pnlBottom.Constraints.MinHeight := pnlBottom.Height;
   ParseLineToList(rsOptAddFromMainPanel, rgWhereToAdd.Items);

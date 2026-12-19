@@ -179,6 +179,7 @@ var
 begin
   // Keep archive controls on the active Fluent surface palette.
   Color := gColors.FilePanel^.BackColor;
+  Font.Color := gColors.FilePanel^.ForeColor;
   pnlContent.ParentColor := False;
   pnlContent.Color := gColors.FilePanel^.BackColor;
   pnlButtons.ParentColor := False;

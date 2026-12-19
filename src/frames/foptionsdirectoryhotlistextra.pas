@@ -77,9 +77,11 @@ begin
   gbDirectoryHotlistOptionsExtra.Font.Name := 'Segoe UI';
   cbDirectoryHotlistFilenameStyle.Font.Name := 'Segoe UI';
   dePathToBeRelativeTo.Font.Name := 'Segoe UI';
+  lblApplySettingsFor.Font.Name := 'Segoe UI';
   lbPathToBeRelativeTo.Font.Name := 'Segoe UI';
-  cbkDirectoryHotlistSource.Font.Name := 'Segoe UI';
-  cbkDirectoryHotlistTarget.Font.Name := 'Segoe UI';
+  lbDirectoryHotlistFilenameStyle.Font.Name := 'Segoe UI';
+  ckbDirectoryHotlistSource.Font.Name := 'Segoe UI';
+  ckbDirectoryHotlistTarget.Font.Name := 'Segoe UI';
   if Assigned(gColors.FilePanel) then
   begin
     Color := gColors.FilePanel^.BackColor;
@@ -90,9 +92,11 @@ begin
     cbDirectoryHotlistFilenameStyle.Font.Color := gColors.FilePanel^.ForeColor;
     dePathToBeRelativeTo.Color := gColors.FilePanel^.BackColor;
     dePathToBeRelativeTo.Font.Color := gColors.FilePanel^.ForeColor;
+    lblApplySettingsFor.Font.Color := gColors.FilePanel^.ForeColor;
     lbPathToBeRelativeTo.Font.Color := gColors.FilePanel^.ForeColor;
-    cbkDirectoryHotlistSource.Font.Color := gColors.FilePanel^.ForeColor;
-    cbkDirectoryHotlistTarget.Font.Color := gColors.FilePanel^.ForeColor;
+    lbDirectoryHotlistFilenameStyle.Font.Color := gColors.FilePanel^.ForeColor;
+    ckbDirectoryHotlistSource.Font.Color := gColors.FilePanel^.ForeColor;
+    ckbDirectoryHotlistTarget.Font.Color := gColors.FilePanel^.ForeColor;
   end;
   ParseLineToList(rsPluginFilenameStyleList, cbDirectoryHotlistFilenameStyle.Items);
 end;

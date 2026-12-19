@@ -3177,6 +3177,7 @@ var
 begin
   mnuMain.Images := nil;
   pmTabMenu.Images := nil;
+  pmContextMenu.Images := nil;
   actionLst.Images := nil;
 
   if not gIconsInMenus then Exit;
@@ -3201,6 +3202,8 @@ begin
 
   mnuMain.Images := imgLstActions;
   pmTabMenu.Images := imgLstActions;
+  // Reuse the same DPI-aware action icons in the file and folder context menu.
+  pmContextMenu.Images := imgLstActions;
   actionLst.Images := imgLstActions;
 
   for I:= 0 to actionLst.ActionCount - 1 do

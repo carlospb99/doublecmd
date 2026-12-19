@@ -27,7 +27,7 @@ interface
 
 uses
   Classes, SysUtils, StdCtrls,
-  fOptionsFrame;
+  fOptionsFrame, uColors;
 
 type
 
@@ -39,6 +39,7 @@ type
     procedure FillLngListBox;
     procedure LanguageListDblClick(Sender:TObject);
   protected
+    procedure Init; override;
     procedure Load; override;
     function Save: TOptionsEditorSaveFlags; override;
   public
@@ -94,6 +95,20 @@ end;
 class function TfrmOptionsLanguage.GetTitle: String;
 begin
   Result := rsOptionsEditorLanguage;
+end;
+
+procedure TfrmOptionsLanguage.Init;
+begin
+  Font.Name := 'Segoe UI';
+  Font.Height := -13;
+  lngList.Font.Name := 'Segoe UI';
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    lngList.Color := gColors.FilePanel^.BackColor;
+    lngList.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
 end;
 
 procedure TfrmOptionsLanguage.Load;

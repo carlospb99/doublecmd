@@ -937,6 +937,7 @@ begin
   begin
     Color := gColors.FilePanel^.BackColor;
     Font.Color := gColors.FilePanel^.ForeColor;
+    Font.Name := 'Segoe UI';
     lbxCategories.Color := gColors.FilePanel^.BackColor;
     lbxCategories.Font.Color := gColors.FilePanel^.ForeColor;
     edtFilter.Color := gColors.FilePanel^.BackColor;
@@ -954,6 +955,21 @@ begin
     lbSCFilesList.Font.Color := gColors.FilePanel^.ForeColor;
     cbCommandSortOrder.Color := gColors.FilePanel^.BackColor;
     cbCommandSortOrder.Font.Color := gColors.FilePanel^.ForeColor;
+    lbxCategories.Font.Name := 'Segoe UI';
+    edtFilter.Font.Name := 'Segoe UI';
+    stgCommands.Font.Name := 'Segoe UI';
+    stgHotkeys.Font.Name := 'Segoe UI';
+    lbSCFilesList.Font.Name := 'Segoe UI';
+    cbCommandSortOrder.Font.Name := 'Segoe UI';
+    lblCommands.Font.Name := 'Segoe UI';
+    lbFilter.Font.Name := 'Segoe UI';
+    lblSCFiles.Font.Name := 'Segoe UI';
+    lblCategories.Font.Name := 'Segoe UI';
+    lblSortOrder.Font.Name := 'Segoe UI';
+    btnAddHotKey.Font.Name := 'Segoe UI';
+    btnEditHotkey.Font.Name := 'Segoe UI';
+    btnDeleteHotKey.Font.Name := 'Segoe UI';
+    pnlHotkeyButtons.Font.Color := gColors.FilePanel^.ForeColor;
   end;
   FModified := False;
   ParseLineToList(rsHotkeySortOrder, cbCommandSortOrder.Items);

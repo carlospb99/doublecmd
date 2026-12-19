@@ -321,6 +321,10 @@ end;
 procedure TColumnsFileView.UpdateColor;
 begin
   inherited UpdateColor;
+  // Keep unused grid space and the panel surface in the active Fluent palette.
+  dgPanel.ParentColor := False;
+  dgPanel.Color := gColors.FilePanel^.BackColor;
+  dgPanel.Font.Color := gColors.FilePanel^.ForeColor;
   // Keep the file grid separators and outer edge aligned with the active palette.
   dgPanel.GridLineColor := gColors.FilePanel^.GridLine;
   dgPanel.BorderColor := gColors.FilePanel^.GridLine;

@@ -2863,6 +2863,15 @@ var
 begin
   Notebook := Sender as TFileViewNotebook;
   Page := Notebook.ActivePage;
+  if gFluentStyleActive then
+  begin
+    // A tab page can create its child HWNDs after the initial panel setup.
+    // Reapply the rounded clipping when the active page changes.
+    if Notebook = nbLeft then
+      ApplyFluentPanelShape(pnlLeft)
+    else if Notebook = nbRight then
+      ApplyFluentPanelShape(pnlRight);
+  end;
   if Assigned(Page) then
   begin
     if gTermWindowMode = twmPerTab then
@@ -5670,6 +5679,15 @@ begin
   if FileView.NotebookPage is TFileViewPage then
     begin
       Page := FileView.NotebookPage as TFileViewPage;
+      // File views may allocate/recreate native child windows after the
+      // notebook is shown. Clip the current panel again once they activate.
+      if gFluentStyleActive then
+      begin
+        if Page.Notebook = nbLeft then
+          ApplyFluentPanelShape(pnlLeft)
+        else if Page.Notebook = nbRight then
+          ApplyFluentPanelShape(pnlRight);
+      end;
       SelectedPanel := Page.Notebook.Side;
       UpdateSelectedDrive(Page.Notebook);
       UpdateFreeSpace(Page.Notebook.Side, False);

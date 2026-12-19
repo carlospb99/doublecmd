@@ -188,6 +188,7 @@ type
     function SaveFile(const aFileName: String): Boolean;
     procedure SetFileName(const AValue: String);
 
+    procedure ApplyFluentColors;
     procedure DoZoom( const inc: Integer );
     function DoZoomIn: Boolean;
     function DoZoomOut: Boolean;
@@ -302,6 +303,7 @@ var
   Options: TTextSearchOptions;
 begin
   InitPropStorage(Self);
+  ApplyFluentColors;
 
   if gIconsInMenus then
     Menu.Images:= dmComData.ilEditorImages;
@@ -658,10 +660,23 @@ begin
   end;
 end;
 
+procedure TfrmEditor.ApplyFluentColors;
+begin
+  if not Assigned(gColors.FilePanel) then Exit;
+
+  Color := gColors.FilePanel^.BackColor;
+  Font.Color := gColors.FilePanel^.ForeColor;
+
+  tbToolBar.Color := gColors.FilePanel^.BackColor;
+  StatusBar.Color := gColors.FilePanel^.BackColor;
+  StatusBar.Font.Color := gColors.FilePanel^.ForeColor;
+end;
+
 procedure TfrmEditor.CMThemeChanged(var Message: TLMessage);
 var
   Highlighter: TSynCustomHighlighter;
 begin
+  ApplyFluentColors;
   Highlighter:= TSynCustomHighlighter(dmHighl.SynHighlighterHashList.Data[StatusBar.Panels[6].Text]);
   if Assigned(Highlighter) then dmHighl.SetHighlighter(Editor, Highlighter);
 end;

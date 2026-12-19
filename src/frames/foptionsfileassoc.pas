@@ -211,6 +211,25 @@ const
 procedure TfrmOptionsFileAssoc.Init;
 begin
   inherited Init;
+  Font.Name := 'Segoe UI';
+  Font.Height := -13;
+  gbActionDescription.Font.Name := 'Segoe UI';
+  gbFileTypes.Font.Name := 'Segoe UI';
+  gbIcon.Font.Name := 'Segoe UI';
+  gbExts.Font.Name := 'Segoe UI';
+  gbActions.Font.Name := 'Segoe UI';
+  lbActions.Font.Name := 'Segoe UI';
+  lbExts.Font.Name := 'Segoe UI';
+  lbFileTypes.Font.Name := 'Segoe UI';
+  lblAction.Font.Name := 'Segoe UI';
+  lblCommand.Font.Name := 'Segoe UI';
+  lblExternalParameters.Font.Name := 'Segoe UI';
+  lblStartPath.Font.Name := 'Segoe UI';
+  edbActionName.Font.Name := 'Segoe UI';
+  edIconFileName.Font.Name := 'Segoe UI';
+  edtParams.Font.Name := 'Segoe UI';
+  fneCommand.Font.Name := 'Segoe UI';
+  deStartPath.Font.Name := 'Segoe UI';
   if Assigned(gColors.FilePanel) then
   begin
     Color := gColors.FilePanel^.BackColor;
@@ -240,6 +259,17 @@ begin
     edIconFileName.Font.Color := gColors.FilePanel^.ForeColor;
     edtParams.Color := gColors.FilePanel^.BackColor;
     edtParams.Font.Color := gColors.FilePanel^.ForeColor;
+    gbActionDescription.Font.Color := gColors.FilePanel^.ForeColor;
+    lblAction.Font.Color := gColors.FilePanel^.ForeColor;
+    lblCommand.Font.Color := gColors.FilePanel^.ForeColor;
+    lblExternalParameters.Font.Color := gColors.FilePanel^.ForeColor;
+    lblStartPath.Font.Color := gColors.FilePanel^.ForeColor;
+    edbActionName.Color := gColors.FilePanel^.BackColor;
+    edbActionName.Font.Color := gColors.FilePanel^.ForeColor;
+    fneCommand.Color := gColors.FilePanel^.BackColor;
+    fneCommand.Font.Color := gColors.FilePanel^.ForeColor;
+    deStartPath.Color := gColors.FilePanel^.BackColor;
+    deStartPath.Font.Color := gColors.FilePanel^.ForeColor;
   end;
   FSelectedIndex:= -1;
   Exts := TExts.Create;

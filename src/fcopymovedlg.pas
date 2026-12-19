@@ -435,6 +435,9 @@ begin
   pnlOptions.Color := gColors.FilePanel^.BackColor;
   grpOptions.ParentColor := False;
   grpOptions.Color := gColors.FilePanel^.BackColor;
+  Font.Color := gColors.FilePanel^.ForeColor;
+  edtDst.Color := gColors.FilePanel^.BackColor;
+  edtDst.Font.Color := gColors.FilePanel^.ForeColor;
 
   Constraints.MinWidth := Width;
   pnlSelector.Visible := gShowCopyTabSelectPanel;

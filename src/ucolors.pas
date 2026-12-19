@@ -358,7 +358,8 @@ begin
   end;
   with FColors[1].Path do
   begin
-    ActiveColor := RGBToColor(0, 103, 192);
+    // Use a brighter accent on dark surfaces to preserve clear visual contrast.
+    ActiveColor := RGBToColor(70, 160, 230);
     ActiveFontColor := RGBToColor(255, 255, 255);
     InactiveColor := RGBToColor(41, 41, 41);
     InactiveFontColor := RGBToColor(220, 220, 220);

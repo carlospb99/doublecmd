@@ -69,6 +69,19 @@ type
     constructor Create(TheOwner: TComponent; aFileSource: IArchiveFileSource; aFile: TFile); reintroduce;
   end; 
 
+function ShowPackInfoDlg(aFileSource: IArchiveFileSource; aFile: TFile): TFileSourceExecuteOperationResult;
+
+implementation
+
+{$R *.lfm}
+
+uses
+  {$IF DEFINED(LCLGTK2)}
+  LCLType,
+  LCLVersion,
+  {$ENDIF}
+  uDCUtils, uFileSourceOperationTypes, uGlobs;
+
 procedure TfrmPackInfoDlg.FormCreate(Sender: TObject);
 begin
   if not Assigned(gColors.FilePanel) then Exit;
@@ -97,19 +110,6 @@ begin
   lblPackedTime.Color := gColors.FilePanel^.BackColor;
   lblPackedTime.Font.Color := gColors.FilePanel^.ForeColor;
 end;
-
-function ShowPackInfoDlg(aFileSource: IArchiveFileSource; aFile: TFile): TFileSourceExecuteOperationResult;
-
-implementation
-
-{$R *.lfm}
-
-uses
-  {$IF DEFINED(LCLGTK2)}
-  LCLType,
-  LCLVersion,
-  {$ENDIF}
-  uDCUtils, uFileSourceOperationTypes, uGlobs;
 
 function ShowPackInfoDlg(aFileSource: IArchiveFileSource; aFile: TFile): TFileSourceExecuteOperationResult;
 begin

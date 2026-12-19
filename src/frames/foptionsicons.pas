@@ -148,6 +148,29 @@ var
   I: Integer;
   AIconSize: String;
 begin
+  Font.Name := 'Segoe UI';
+  Font.Height := -13;
+  cbDiskIconsSize.Font.Name := 'Segoe UI';
+  cbIconsOnButtons.Font.Name := 'Segoe UI';
+  cbIconsShowOverlay.Font.Name := 'Segoe UI';
+  cbIconsExclude.Font.Name := 'Segoe UI';
+  cbIconsInMenusSize.Font.Name := 'Segoe UI';
+  cbIconsInMenus.Font.Name := 'Segoe UI';
+  cbIconsSize.Font.Name := 'Segoe UI';
+  chkShowHiddenDimmed.Font.Name := 'Segoe UI';
+  cmbIconTheme.Font.Name := 'Segoe UI';
+  edtIconsExcludeDirs.Font.Name := 'Segoe UI';
+  gbIconsSize.Font.Name := 'Segoe UI';
+  gbShowIconsMode.Font.Name := 'Segoe UI';
+  gbDisableSpecialIcons.Font.Name := 'Segoe UI';
+  gbShowIcons.Font.Name := 'Segoe UI';
+  gbIconTheme.Font.Name := 'Segoe UI';
+  lblDiskPanel.Font.Name := 'Segoe UI';
+  lblFilePanel.Font.Name := 'Segoe UI';
+  rbIconsShowAll.Font.Name := 'Segoe UI';
+  rbIconsShowAllAndExe.Font.Name := 'Segoe UI';
+  rbIconsShowNone.Font.Name := 'Segoe UI';
+  rbIconsShowStandard.Font.Name := 'Segoe UI';
   if Assigned(gColors.FilePanel) then
   begin
     Color := gColors.FilePanel^.BackColor;
@@ -172,6 +195,25 @@ begin
     cbDiskIconsSize.Font.Color := gColors.FilePanel^.ForeColor;
     cmbIconTheme.Color := gColors.FilePanel^.BackColor;
     cmbIconTheme.Font.Color := gColors.FilePanel^.ForeColor;
+    cbIconsOnButtons.Font.Color := gColors.FilePanel^.ForeColor;
+    cbIconsShowOverlay.Font.Color := gColors.FilePanel^.ForeColor;
+    cbIconsExclude.Font.Color := gColors.FilePanel^.ForeColor;
+    cbIconsInMenus.Font.Color := gColors.FilePanel^.ForeColor;
+    chkShowHiddenDimmed.Font.Color := gColors.FilePanel^.ForeColor;
+    gbIconsSize.Color := gColors.FilePanel^.BackColor;
+    gbShowIconsMode.Color := gColors.FilePanel^.BackColor;
+    gbDisableSpecialIcons.Color := gColors.FilePanel^.BackColor;
+    gbShowIcons.Color := gColors.FilePanel^.BackColor;
+    gbIconTheme.Color := gColors.FilePanel^.BackColor;
+    lblDiskPanel.Font.Color := gColors.FilePanel^.ForeColor;
+    lblFilePanel.Font.Color := gColors.FilePanel^.ForeColor;
+    rbIconsShowAll.Font.Color := gColors.FilePanel^.ForeColor;
+    rbIconsShowAllAndExe.Font.Color := gColors.FilePanel^.ForeColor;
+    rbIconsShowNone.Font.Color := gColors.FilePanel^.ForeColor;
+    rbIconsShowStandard.Font.Color := gColors.FilePanel^.ForeColor;
+    pnlComboBox.Color := gColors.FilePanel^.BackColor;
+    pnlImage.Color := gColors.FilePanel^.BackColor;
+    pnlLabel.Color := gColors.FilePanel^.BackColor;
   end;
   inherited Init;
   // Qt bindings support only 16px icons for menu items

@@ -1,4 +1,7 @@
 inherited frmOptionsToolbarExtra: TfrmOptionsToolbarExtra
+  ParentFont = False
+  Font.Name = 'Segoe UI'
+  Font.Height = -13
   Height = 573
   Width = 850
   HelpKeyword = '/configuration.html#ConfigToolbarEx'

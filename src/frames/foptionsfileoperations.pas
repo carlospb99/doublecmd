@@ -95,6 +95,25 @@ end;
 
 procedure TfrmOptionsFileOperations.Init;
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    gbUserInterface.Color := gColors.FilePanel^.BackColor;
+    gbUserInterface.Font.Color := gColors.FilePanel^.ForeColor;
+    gbExecutingOperations.Color := gColors.FilePanel^.BackColor;
+    gbExecutingOperations.Font.Color := gColors.FilePanel^.ForeColor;
+    edtBufferSize.Color := gColors.FilePanel^.BackColor;
+    edtBufferSize.Font.Color := gColors.FilePanel^.ForeColor;
+    edtHashBufferSize.Color := gColors.FilePanel^.BackColor;
+    edtHashBufferSize.Font.Color := gColors.FilePanel^.ForeColor;
+    cbProgressKind.Color := gColors.FilePanel^.BackColor;
+    cbProgressKind.Font.Color := gColors.FilePanel^.ForeColor;
+    cmbTypeOfDuplicatedRename.Color := gColors.FilePanel^.BackColor;
+    cmbTypeOfDuplicatedRename.Font.Color := gColors.FilePanel^.ForeColor;
+    seWipePassNumber.Color := gColors.FilePanel^.BackColor;
+    seWipePassNumber.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   ParseLineToList(rsOptFileOperationsProgressKind, cbProgressKind.Items);
   ParseLineToList(rsOptTypeOfDuplicatedRename, cmbTypeOfDuplicatedRename.Items);
 end;

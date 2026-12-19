@@ -268,8 +268,14 @@ type
 procedure TfrmOptionsCustomColumns.Load;
 var
   Index: Integer;
+  I: Integer;
   AColumnClass: TPanelColumnsClass;
 begin
+  Font.Name := 'Segoe UI';
+  for I := 0 to ComponentCount - 1 do
+    if Components[I] is TControl then
+      TControl(Components[I]).Font.Name := 'Segoe UI';
+
   //1. Init some flags
   bColumnConfigLoaded := False;
   FUpdating := False;
@@ -836,6 +842,7 @@ begin
   btnDel := TBitBtn.Create(Self);
   with btnDel do
   begin
+    Font.Name := 'Segoe UI';
     //   Glyph.Assign(btnCancel.Glyph);
     Caption := rsConfColDelete;
     OnClick := @BitBtnDeleteFieldClick;
@@ -844,6 +851,7 @@ begin
   cbbAlign := TComboBox.Create(Self);
   with cbbAlign do
   begin
+    Font.Name := 'Segoe UI';
     Style := csDropDownList;
     AddItem('<-', nil);
     AddItem('->', nil);
@@ -855,6 +863,7 @@ begin
   edtField := TEdit.Create(Self);
   with edtField do
   begin
+    Font.Name := 'Segoe UI';
     OnExit := @EditExit;
     OnKeyDown := @EditorKeyDown;
   end;
@@ -869,6 +878,7 @@ begin
   updWidth := TSpinEdit.Create(Self);
   with updWidth do
   begin
+    Font.Name := 'Segoe UI';
     MinValue := 0;
     MaxValue := 1000;
     OnKeyDown := @EditorKeyDown;
@@ -880,6 +890,7 @@ begin
   btnAdd := TButton.Create(Self);
   with btnAdd do
   begin
+    Font.Name := 'Segoe UI';
     Visible := False;
     Parent := stgColumns; // set Parent, because this control is shown manually in stgColumns
     Caption := '+';

@@ -117,6 +117,9 @@ begin
   lblInfo.Parent   := pnlFooter;
   lblInfo.AutoSize := False;
   lblInfo.Align    := alClient;
+  lblInfo.Layout   := tlCenter;
+  lblInfo.BorderSpacing.Left  := 8;
+  lblInfo.BorderSpacing.Right := 8;
 
   {$IF DEFINED(LCLGTK2)}
   // Workaround: "Layout and line"

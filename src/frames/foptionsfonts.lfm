@@ -3,6 +3,9 @@ inherited frmOptionsFonts: TfrmOptionsFonts
   Hint = 'Fonts'
   Width = 601
   HelpKeyword = '/configuration.html#ConfigFonts'
+  ParentFont = False
+  Font.Name = 'Segoe UI'
+  Font.Height = -13
   ChildSizing.LeftRightSpacing = 6
   ChildSizing.TopBottomSpacing = 6
   ChildSizing.HorizontalSpacing = 3

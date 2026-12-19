@@ -274,7 +274,10 @@ begin
 {$IF DEFINED(LCLCOCOA)}
     cocoaNeedMouseEvent(FPanel);
 {$ENDIF}
-    FPanel.Color:= clDefault;
+    // Match the autocomplete popup to the themed path edit control.
+    FPanel.Color:= Color;
+    FListBox.Color:= Color;
+    FListBox.Font.Assign(Font);
     FListBox.Parent:= FPanel;
 
     with Parent.ClientToScreen(CLasses.Point(Left, Top)) do

@@ -3,6 +3,9 @@ object frmSyncDirsDlg: TfrmSyncDirsDlg
   Height = 445
   Top = 163
   Width = 763
+  ParentFont = False
+  Font.Name = 'Segoe UI'
+  Font.Height = -13
   Caption = 'Synchronize directories'
   ClientHeight = 445
   ClientWidth = 763

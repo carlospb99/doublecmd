@@ -1267,8 +1267,10 @@ begin
 
   if gFluentStyleActive then
   begin
-    pnlNotebooks.ParentColor := False;
-    pnlNotebooks.Color := gColors.Fluent^.FieldColor;
+    // Keep the panel gutter transparent to the surrounding window surface.
+    // A solid FieldColor here creates a rectangular slab behind the rounded
+    // cards, making their corners look square even when their HWND region is round.
+    pnlNotebooks.ParentColor := True;
     pnlNotebooks.BorderWidth := ScaleX(12, 96);
     pnlNotebooks.OnPaint := @PaintFilePanelShadows;
 

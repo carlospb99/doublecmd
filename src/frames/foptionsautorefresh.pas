@@ -89,11 +89,26 @@ begin
   if Assigned(gColors.FilePanel) then
   begin
     Color := gColors.FilePanel^.BackColor;
+    Font.Name := 'Segoe UI';
     Font.Color := gColors.FilePanel^.ForeColor;
+
     gbAutoRefreshEnable.Color := gColors.FilePanel^.BackColor;
+    gbAutoRefreshEnable.Font.Name := 'Segoe UI';
     gbAutoRefreshEnable.Font.Color := gColors.FilePanel^.ForeColor;
     gbAutoRefreshDisable.Color := gColors.FilePanel^.BackColor;
+    gbAutoRefreshDisable.Font.Name := 'Segoe UI';
     gbAutoRefreshDisable.Font.Color := gColors.FilePanel^.ForeColor;
+
+    cbWatchFileNameChange.Font.Name := 'Segoe UI';
+    cbWatchFileNameChange.Font.Color := gColors.FilePanel^.ForeColor;
+    cbWatchAttributesChange.Font.Name := 'Segoe UI';
+    cbWatchAttributesChange.Font.Color := gColors.FilePanel^.ForeColor;
+    cbWatchOnlyForeground.Font.Name := 'Segoe UI';
+    cbWatchOnlyForeground.Font.Color := gColors.FilePanel^.ForeColor;
+    cbWatchExcludeDirs.Font.Name := 'Segoe UI';
+    cbWatchExcludeDirs.Font.Color := gColors.FilePanel^.ForeColor;
+
+    edtWatchExcludeDirs.Font.Name := 'Segoe UI';
     edtWatchExcludeDirs.Color := gColors.FilePanel^.BackColor;
     edtWatchExcludeDirs.Font.Color := gColors.FilePanel^.ForeColor;
   end;

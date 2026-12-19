@@ -211,6 +211,36 @@ const
 procedure TfrmOptionsFileAssoc.Init;
 begin
   inherited Init;
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    pnlSettings.Color := gColors.FilePanel^.BackColor;
+    pnlRightSettings.Color := gColors.FilePanel^.BackColor;
+    pnlLeftSettings.Color := gColors.FilePanel^.BackColor;
+    pnlBottomSettings.Color := gColors.FilePanel^.BackColor;
+    pnlActsButtons.Color := gColors.FilePanel^.BackColor;
+    pnlActsEdits.Color := gColors.FilePanel^.BackColor;
+    pnlExtsButtons.Color := gColors.FilePanel^.BackColor;
+    gbActions.Color := gColors.FilePanel^.BackColor;
+    gbActions.Font.Color := gColors.FilePanel^.ForeColor;
+    gbFileTypes.Color := gColors.FilePanel^.BackColor;
+    gbFileTypes.Font.Color := gColors.FilePanel^.ForeColor;
+    gbIcon.Color := gColors.FilePanel^.BackColor;
+    gbIcon.Font.Color := gColors.FilePanel^.ForeColor;
+    gbExts.Color := gColors.FilePanel^.BackColor;
+    gbExts.Font.Color := gColors.FilePanel^.ForeColor;
+    lbActions.Color := gColors.FilePanel^.BackColor;
+    lbActions.Font.Color := gColors.FilePanel^.ForeColor;
+    lbExts.Color := gColors.FilePanel^.BackColor;
+    lbExts.Font.Color := gColors.FilePanel^.ForeColor;
+    lbFileTypes.Color := gColors.FilePanel^.BackColor;
+    lbFileTypes.Font.Color := gColors.FilePanel^.ForeColor;
+    edIconFileName.Color := gColors.FilePanel^.BackColor;
+    edIconFileName.Font.Color := gColors.FilePanel^.ForeColor;
+    edtParams.Color := gColors.FilePanel^.BackColor;
+    edtParams.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   FSelectedIndex:= -1;
   Exts := TExts.Create;
   FUpdatingControls := False;

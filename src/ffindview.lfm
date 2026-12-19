@@ -16,6 +16,7 @@ object frmFindView: TfrmFindView
   ChildSizing.TopBottomSpacing = 6
   ClientHeight = 134
   ClientWidth = 348
+  OnCreate = FormCreate
   OnActivate = FormActivate
   OnShow = FormShow
   Position = poOwnerFormCenter

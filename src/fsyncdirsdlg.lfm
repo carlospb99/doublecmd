@@ -288,7 +288,7 @@ object frmSyncDirsDlg: TfrmSyncDirsDlg
         Caption = '>'
         Down = True
         GroupIndex = 1
-      Flat = True
+        Flat = True
         OnClick = FilterSpeedButtonClick
         ParentFont = False
       end
@@ -305,7 +305,7 @@ object frmSyncDirsDlg: TfrmSyncDirsDlg
         Caption = '='
         Down = True
         GroupIndex = 2
-      Flat = True
+        Flat = True
         OnClick = FilterSpeedButtonClick
         ParentFont = False
       end
@@ -322,7 +322,7 @@ object frmSyncDirsDlg: TfrmSyncDirsDlg
         Caption = '!='
         Down = True
         GroupIndex = 3
-      Flat = True
+        Flat = True
         OnClick = FilterSpeedButtonClick
         ParentFont = False
       end
@@ -339,7 +339,7 @@ object frmSyncDirsDlg: TfrmSyncDirsDlg
         Caption = '?'
         Down = True
         GroupIndex = 4
-      Flat = True
+        Flat = True
         OnClick = FilterSpeedButtonClick
         ParentFont = False
       end
@@ -356,7 +356,7 @@ object frmSyncDirsDlg: TfrmSyncDirsDlg
         Caption = '<'
         Down = True
         GroupIndex = 5
-      Flat = True
+        Flat = True
         OnClick = FilterSpeedButtonClick
         ParentFont = False
       end
@@ -374,7 +374,7 @@ object frmSyncDirsDlg: TfrmSyncDirsDlg
         Caption = 'duplicates'
         Down = True
         GroupIndex = 6
-      Flat = True
+        Flat = True
         OnClick = FilterSpeedButtonClick
         ParentFont = False
       end
@@ -394,7 +394,7 @@ object frmSyncDirsDlg: TfrmSyncDirsDlg
         Caption = 'singles'
         Down = True
         GroupIndex = 7
-      Flat = True
+        Flat = True
         OnClick = FilterSpeedButtonClick
         ParentFont = False
       end

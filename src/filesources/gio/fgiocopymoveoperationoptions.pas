@@ -54,6 +54,17 @@ uses
 constructor TGioCopyMoveOperationOptionsUI.Create(AOwner: TComponent; AFileSource: IInterface);
 begin
   inherited Create(AOwner, AFileSource);
+  if Assigned(gColors.FilePanel) then
+  begin
+    grpOptions.Color := gColors.FilePanel^.BackColor;
+    grpOptions.Font.Color := gColors.FilePanel^.ForeColor;
+    pnlCheckboxes.Color := gColors.FilePanel^.BackColor;
+    pnlComboBoxes.Color := gColors.FilePanel^.BackColor;
+    cmbDirectoryExists.Color := gColors.FilePanel^.BackColor;
+    cmbDirectoryExists.Font.Color := gColors.FilePanel^.ForeColor;
+    cmbFileExists.Color := gColors.FilePanel^.BackColor;
+    cmbFileExists.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
 
   ParseLineToList(rsFileOpFileExistsOptions, cmbFileExists.Items);
   ParseLineToList(rsFileOpDirectoryExistsOptions, cmbDirectoryExists.Items);

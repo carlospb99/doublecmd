@@ -177,6 +177,13 @@ var
  I, J : Integer;
  sExt : String;
 begin
+  // Keep archive controls on the active Fluent surface palette.
+  Color := gColors.FilePanel^.BackColor;
+  pnlContent.ParentColor := False;
+  pnlContent.Color := gColors.FilePanel^.BackColor;
+  pnlButtons.ParentColor := False;
+  pnlButtons.Color := gColors.FilePanel^.BackColor;
+
   FArchiveTypeCount := 0;
   FExistsArchive := (FArchiveType <> 'none');
 

@@ -1208,10 +1208,8 @@ begin
   mnuMain.OwnerDraw := True;
   mnuMain.OnDrawItem := @ContextMenuDrawItem;
   mnuMain.OnMeasureItem := @ContextMenuMeasureItem;
-  // Replace the native Windows menu strip with a Fluent surface. The
-  // original TMainMenu remains available as the authoritative menu model.
-  Menu := nil;
-  BuildFluentMenuBar;
+  // Keep the original TMainMenu attached to the form. Windows places it
+  // between the title bar and the client area, above MainToolbar.
   {$ENDIF}
 
   // Use LCL's method of dropping files from external
@@ -2635,18 +2633,6 @@ end;
 procedure TfrmMain.frmMainAfterShow(Sender: TObject);
 begin
   OnPaint := nil;
-
-  {$IF DEFINED(MSWINDOWS)}
-  // The LCL may attach the form's native main-menu handle while creating the
-  // Windows form handle. Detach it after the handle exists so only the Fluent
-  // menu panel remains visible.
-  if gFluentStyleActive and HandleAllocated then
-  begin
-    Menu := nil;
-    LCLIntf.SetMenu(Handle, 0);
-    FluentDrawMenuBar(PtrUInt(Handle));
-  end;
-  {$ENDIF}
 
   // The file-panel handles may be created or resized after the initial Fluent
   // setup. Apply their rounded Windows regions again once the main form is shown.

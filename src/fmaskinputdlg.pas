@@ -168,6 +168,10 @@ procedure TfrmMaskInputDlg.FormCreate(Sender: TObject);
 var
   I: integer;
 begin
+  Color := gColors.FilePanel^.BackColor;
+  Font.Color := gColors.FilePanel^.ForeColor;
+  lbxSearchTemplate.Color := gColors.FilePanel^.BackColor;
+  lbxSearchTemplate.Font.Color := gColors.FilePanel^.ForeColor;
   InitPropStorage(Self);
   for I := 0 to gSearchTemplateList.Count - 1 do
     lbxSearchTemplate.Items.Add(gSearchTemplateList.Templates[I].TemplateName);

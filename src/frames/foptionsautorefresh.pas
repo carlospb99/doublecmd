@@ -86,6 +86,17 @@ end;
 
 procedure TfrmOptionsAutoRefresh.Init;
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    gbAutoRefreshEnable.Color := gColors.FilePanel^.BackColor;
+    gbAutoRefreshEnable.Font.Color := gColors.FilePanel^.ForeColor;
+    gbAutoRefreshDisable.Color := gColors.FilePanel^.BackColor;
+    gbAutoRefreshDisable.Font.Color := gColors.FilePanel^.ForeColor;
+    edtWatchExcludeDirs.Color := gColors.FilePanel^.BackColor;
+    edtWatchExcludeDirs.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   if not (wfAttributesChange in TFileSystemWatcher.AvailableWatchFilter) then
     cbWatchAttributesChange.Visible := False;
 end;

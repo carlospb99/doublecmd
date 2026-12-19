@@ -109,6 +109,7 @@ uses
 procedure TfrmOptionsTreeViewMenuColor.Init;
 var
   iLonguestName: integer = 150;
+  I: Integer;
   BaseLevelNode, SubLevelNode: TTreeNode;
 
   procedure ProcessLabelLength(ALabel: TLabel);
@@ -117,6 +118,10 @@ var
   end;
 
 begin
+  Font.Name := 'Segoe UI';
+  for I := 0 to ComponentCount - 1 do
+    if Components[I] is TControl then
+      TControl(Components[I]).Font.Name := 'Segoe UI';
   // All the combobox are referenced to "cbBackgroundColor".
   // Let's determine the longuest label and then we'll set the "cbBackgroundColor" to a location far enough on right so all labels will be visible correctly.
   ProcessLabelLength(lblBackgroundColor);

@@ -34,7 +34,34 @@ type
 
   { TfrmOptionsBehavior }
 
-{ TfrmOptionsBehavior.Init }
+  TfrmOptionsBehavior = class(TOptionsEditor)
+    cbAlwaysShowTrayIcon: TCheckBox;
+    cbMinimizeToTray: TCheckBox;
+    cbOnlyOnce: TCheckBox;
+    cbBlacklistUnmountedDevices: TCheckBox;
+    edtDrivesBlackList: TEdit;
+    gbMisc1: TGroupBox;
+    gbMisc2: TGroupBox;
+    lblDrivesBlackList: TLabel;
+    procedure cbAlwaysShowTrayIconChange(Sender: TObject);
+  protected
+    procedure Init; override;
+    procedure Load; override;
+    function Save: TOptionsEditorSaveFlags; override;
+  public
+    class function GetIconIndex: Integer; override;
+    class function GetTitle: String; override;
+  end;
+
+implementation
+
+{$R *.lfm}
+
+uses
+  uGlobs, uLng, uColors;
+
+{ TfrmOptionsBehavior }
+
 procedure TfrmOptionsBehavior.Init;
 begin
   if Assigned(gColors.FilePanel) then
@@ -64,34 +91,6 @@ begin
     edtDrivesBlackList.Font.Color := gColors.FilePanel^.ForeColor;
   end;
 end;
-
-  TfrmOptionsBehavior = class(TOptionsEditor)
-    cbAlwaysShowTrayIcon: TCheckBox;
-    cbMinimizeToTray: TCheckBox;
-    cbOnlyOnce: TCheckBox;
-    cbBlacklistUnmountedDevices: TCheckBox;
-    edtDrivesBlackList: TEdit;
-    gbMisc1: TGroupBox;
-    gbMisc2: TGroupBox;
-    lblDrivesBlackList: TLabel;
-    procedure cbAlwaysShowTrayIconChange(Sender: TObject);
-  protected
-    procedure Init; override;
-    procedure Load; override;
-    function Save: TOptionsEditorSaveFlags; override;
-  public
-    class function GetIconIndex: Integer; override;
-    class function GetTitle: String; override;
-  end;
-
-implementation
-
-{$R *.lfm}
-
-uses
-  uGlobs, uLng, uColors;
-
-{ TfrmOptionsBehavior }
 
 procedure TfrmOptionsBehavior.cbAlwaysShowTrayIconChange(Sender: TObject);
 begin

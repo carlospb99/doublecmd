@@ -1,4 +1,7 @@
 inherited frmOptionsFilePanelsColors: TfrmOptionsFilePanelsColors
+  ParentFont = False
+  Font.Name = 'Segoe UI'
+  Font.Height = -13
   Height = 521
   Width = 880
   HelpKeyword = '/configuration.html#ConfigColorPanels'

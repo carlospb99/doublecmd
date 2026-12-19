@@ -140,6 +140,24 @@ begin
   ParseLineToList(rsCmdKindOfSort, cbCategorySortOrNot.Items);
   ParseLineToList(rsCmdKindOfSort, cbCommandsSortOrNot.Items);
   InitPropStorage(Self); // Initialize property storage
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    gbSelection.Color := gColors.FilePanel^.BackColor;
+    gbSelection.Font.Color := gColors.FilePanel^.ForeColor;
+    pnlImage.Color := gColors.FilePanel^.BackColor;
+    lbCategory.Color := gColors.FilePanel^.BackColor;
+    lbCategory.Font.Color := gColors.FilePanel^.ForeColor;
+    lbCommands.Color := gColors.FilePanel^.BackColor;
+    lbCommands.Font.Color := gColors.FilePanel^.ForeColor;
+    cbCategorySortOrNot.Color := gColors.FilePanel^.BackColor;
+    cbCategorySortOrNot.Font.Color := gColors.FilePanel^.ForeColor;
+    cbCommandsSortOrNot.Color := gColors.FilePanel^.BackColor;
+    cbCommandsSortOrNot.Font.Color := gColors.FilePanel^.ForeColor;
+    lbledtFilter.Color := gColors.FilePanel^.BackColor;
+    lbledtFilter.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   FFormCommands := frmMain as IFormCommands;
   ListCommands := TStringList.Create;
 end;

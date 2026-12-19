@@ -37,6 +37,7 @@ type
     procedure cbBackwardsChange(Sender: TObject);
     procedure cbRegExpChange(Sender: TObject);
     procedure chkHexChange(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
     procedure FormActivate(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure btnFindClick(Sender: TObject);
@@ -54,7 +55,18 @@ implementation
 {$R *.lfm}
 
 uses
-  LCLProc, LCLType, uFindFiles, uDCUtils;
+  LCLProc, LCLType, uFindFiles, uDCUtils, uGlobs;
+
+procedure TfrmFindView.FormCreate(Sender: TObject);
+begin
+  if not Assigned(gColors.FilePanel) then Exit;
+
+  Color := gColors.FilePanel^.BackColor;
+  Font.Color := gColors.FilePanel^.ForeColor;
+  cbDataToFind.Color := gColors.FilePanel^.BackColor;
+  cbDataToFind.Font.Color := gColors.FilePanel^.ForeColor;
+  KASButtonPanel.Color := gColors.FilePanel^.BackColor;
+end;
 
 procedure TfrmFindView.FormShow(Sender: TObject);
 begin

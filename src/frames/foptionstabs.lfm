@@ -1,4 +1,7 @@
 inherited frmOptionsTabs: TfrmOptionsTabs
+  ParentFont = False
+  Font.Name = 'Segoe UI'
+  Font.Height = -13
   Height = 492
   Width = 731
   HelpKeyword = '/configuration.html#ConfigTabs'

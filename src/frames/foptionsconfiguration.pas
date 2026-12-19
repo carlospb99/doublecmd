@@ -144,6 +144,31 @@ end;
 
 procedure TfrmOptionsConfiguration.Init;
 begin
+  Font.Name := 'Segoe UI';
+  Font.Height := -13;
+  gbLocConfigFiles.Font.Name := 'Segoe UI';
+  gbSaveOnExit.Font.Name := 'Segoe UI';
+  gbDirectories.Font.Name := 'Segoe UI';
+  gbSortOrderConfigurationOption.Font.Name := 'Segoe UI';
+  gpConfigurationTreeState.Font.Name := 'Segoe UI';
+  edtThumbCache.Font.Name := 'Segoe UI';
+  edtIconThemes.Font.Name := 'Segoe UI';
+  edtHighlighters.Font.Name := 'Segoe UI';
+  lblIconThemes.Font.Name := 'Segoe UI';
+  lblHighlighters.Font.Name := 'Segoe UI';
+  lblThumbCache.Font.Name := 'Segoe UI';
+  lblCmdLineConfigDir.Font.Name := 'Segoe UI';
+  cbCmdLineHistory.Font.Name := 'Segoe UI';
+  cbDirHistory.Font.Name := 'Segoe UI';
+  cbFileMaskHistory.Font.Name := 'Segoe UI';
+  chkWindowState.Font.Name := 'Segoe UI';
+  chkFolderTabs.Font.Name := 'Segoe UI';
+  chkSaveConfiguration.Font.Name := 'Segoe UI';
+  chkSearchReplaceHistory.Font.Name := 'Segoe UI';
+  rbProgramDir.Font.Name := 'Segoe UI';
+  rbUserHomeDir.Font.Name := 'Segoe UI';
+  btnConfigApply.Font.Name := 'Segoe UI';
+  btnConfigEdit.Font.Name := 'Segoe UI';
   if Assigned(gColors.FilePanel) then
   begin
     Color := gColors.FilePanel^.BackColor;
@@ -164,6 +189,19 @@ begin
     edtIconThemes.Font.Color := gColors.FilePanel^.ForeColor;
     edtHighlighters.Color := gColors.FilePanel^.BackColor;
     edtHighlighters.Font.Color := gColors.FilePanel^.ForeColor;
+    lblIconThemes.Font.Color := gColors.FilePanel^.ForeColor;
+    lblHighlighters.Font.Color := gColors.FilePanel^.ForeColor;
+    lblThumbCache.Font.Color := gColors.FilePanel^.ForeColor;
+    lblCmdLineConfigDir.Font.Color := gColors.FilePanel^.ForeColor;
+    cbCmdLineHistory.Font.Color := gColors.FilePanel^.ForeColor;
+    cbDirHistory.Font.Color := gColors.FilePanel^.ForeColor;
+    cbFileMaskHistory.Font.Color := gColors.FilePanel^.ForeColor;
+    chkWindowState.Font.Color := gColors.FilePanel^.ForeColor;
+    chkFolderTabs.Font.Color := gColors.FilePanel^.ForeColor;
+    chkSaveConfiguration.Font.Color := gColors.FilePanel^.ForeColor;
+    chkSearchReplaceHistory.Font.Color := gColors.FilePanel^.ForeColor;
+    rbProgramDir.Font.Color := gColors.FilePanel^.ForeColor;
+    rbUserHomeDir.Font.Color := gColors.FilePanel^.ForeColor;
   end;
   if gpCmdLineCfgDir = '' then
   begin

@@ -1757,10 +1757,12 @@ var
     // cursor colours remain fully controlled by the existing column scheme.
     if (not AFile.Selected) and (ARow = FHoverRow) then
     begin
+      // Raise light surfaces slightly and deepen dark surfaces slightly so
+      // hover feedback stays subtle and consistent in both Fluent themes.
       if ColorIsLight(BackgroundColor) then
         BackgroundColor := LightColor(BackgroundColor, 8)
       else
-        BackgroundColor := LightColor(BackgroundColor, 8);
+        BackgroundColor := DarkColor(BackgroundColor, 8);
     end;
 
     // Draw background.

@@ -61,12 +61,26 @@ type
     pnlInfoFile: TPanel;
     pnlInfo: TPanel;
     pnlButtons: TPanel;
+    procedure FormCreate(Sender: TObject);
     procedure btnCloseKeyUp(Sender: TObject; var Key: Word; Shift: TShiftState);
   private
     { private declarations }
   public
     constructor Create(TheOwner: TComponent; aFileSource: IArchiveFileSource; aFile: TFile); reintroduce;
   end; 
+
+procedure TfrmPackInfoDlg.FormCreate(Sender: TObject);
+begin
+  if not Assigned(gColors.FilePanel) then Exit;
+  Color := gColors.FilePanel^.BackColor;
+  Font.Color := gColors.FilePanel^.ForeColor;
+  pnlInfo.Color := gColors.FilePanel^.BackColor;
+  pnlInfoFile.Color := gColors.FilePanel^.BackColor;
+  pnlInfoProperties.Color := gColors.FilePanel^.BackColor;
+  pnlButtons.Color := gColors.FilePanel^.BackColor;
+  edtPackedFile.Color := gColors.FilePanel^.BackColor;
+  edtPackedFile.Font.Color := gColors.FilePanel^.ForeColor;
+end;
 
 function ShowPackInfoDlg(aFileSource: IArchiveFileSource; aFile: TFile): TFileSourceExecuteOperationResult;
 
@@ -79,7 +93,7 @@ uses
   LCLType,
   LCLVersion,
   {$ENDIF}
-  uDCUtils, uFileSourceOperationTypes;
+  uDCUtils, uFileSourceOperationTypes, uGlobs;
 
 function ShowPackInfoDlg(aFileSource: IArchiveFileSource; aFile: TFile): TFileSourceExecuteOperationResult;
 begin

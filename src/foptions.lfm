@@ -24,6 +24,9 @@ object frmOptions: TfrmOptions
     Align = alLeft
     AutoExpand = True
     Images = OptionsEditorsImageList
+    ParentFont = False
+    Font.Name = 'Segoe UI'
+    Font.Height = -13
     ReadOnly = True
     RowSelect = True
     ScrollBars = ssAutoBoth
@@ -43,12 +46,14 @@ object frmOptions: TfrmOptions
     TabOrder = 1
     object pnlCaption: TPanel
       Left = 0
-      Height = 23
+      Height = 28
       Top = 0
       Width = 444
       Align = alTop
-      Color = clActiveCaption
-      Font.Color = clCaptionText
+      Color = clBtnFace
+      Font.Name = 'Segoe UI'
+      Font.Height = -13
+      Font.Color = clWindowText
       Font.Style = [fsBold]
       ParentBackground = False
       ParentColor = False
@@ -57,8 +62,8 @@ object frmOptions: TfrmOptions
     end
     object sboxOptionsEditor: TScrollBox
       Left = 0
-      Height = 414
-      Top = 23
+      Height = 409
+      Top = 28
       Width = 444
       HorzScrollBar.Increment = 40
       HorzScrollBar.Page = 401
@@ -70,7 +75,7 @@ object frmOptions: TfrmOptions
       VertScrollBar.Tracking = True
       Align = alClient
       BorderStyle = bsNone
-      ClientHeight = 414
+      ClientHeight = 409
       ClientWidth = 444
       TabOrder = 1
       object lblEmptyEditor: TLabel
@@ -187,6 +192,9 @@ object frmOptions: TfrmOptions
       MaxLength = 0
       TabOrder = 3
       FilteredTreeview = tvTreeView
+      ParentFont = False
+      Font.Name = 'Segoe UI'
+      Font.Height = -13
     end
   end
   object OptionsEditorsImageList: TImageList

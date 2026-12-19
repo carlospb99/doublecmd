@@ -73,7 +73,7 @@ implementation
 
 uses
   //Lazarus, Free-Pascal, etc.
-  Controls, Forms, Dialogs, LCLVersion,
+  Forms, Dialogs, LCLVersion,
 
   //DC
   uShowMsg, fOptionsPluginsBase, uDebug, lua, uWDXModule,

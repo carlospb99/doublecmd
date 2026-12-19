@@ -87,6 +87,25 @@ end;
 
 procedure TfrmOptionsMouse.Init;
 begin
+  Font.Name := 'Segoe UI';
+  Font.Height := -13;
+  gbSelection.Font.Name := 'Segoe UI';
+  gbScrolling.Font.Name := 'Segoe UI';
+  gbZoom.Font.Name := 'Segoe UI';
+  gbOpenWith.Font.Name := 'Segoe UI';
+  cbMouseMode.Font.Name := 'Segoe UI';
+  cbSelectionByMouse.Font.Name := 'Segoe UI';
+  chkCursorNoFollow.Font.Name := 'Segoe UI';
+  chkZoomWithCtrlWheel.Font.Name := 'Segoe UI';
+  chkMouseSelectionIconClick.Font.Name := 'Segoe UI';
+  lblMouseMode.Font.Name := 'Segoe UI';
+  rbDoubleClick.Font.Name := 'Segoe UI';
+  rbSingleClickBoth.Font.Name := 'Segoe UI';
+  rbSingleClickFolders.Font.Name := 'Segoe UI';
+  rbScrollLineByLine.Font.Name := 'Segoe UI';
+  rbScrollLineByLineCursor.Font.Name := 'Segoe UI';
+  rbScrollPageByPage.Font.Name := 'Segoe UI';
+  seWheelScrollLines.Font.Name := 'Segoe UI';
   if Assigned(gColors.FilePanel) then
   begin
     Color := gColors.FilePanel^.BackColor;
@@ -103,6 +122,17 @@ begin
     cbMouseMode.Font.Color := gColors.FilePanel^.ForeColor;
     seWheelScrollLines.Color := gColors.FilePanel^.BackColor;
     seWheelScrollLines.Font.Color := gColors.FilePanel^.ForeColor;
+    cbSelectionByMouse.Font.Color := gColors.FilePanel^.ForeColor;
+    chkCursorNoFollow.Font.Color := gColors.FilePanel^.ForeColor;
+    chkZoomWithCtrlWheel.Font.Color := gColors.FilePanel^.ForeColor;
+    chkMouseSelectionIconClick.Font.Color := gColors.FilePanel^.ForeColor;
+    lblMouseMode.Font.Color := gColors.FilePanel^.ForeColor;
+    rbDoubleClick.Font.Color := gColors.FilePanel^.ForeColor;
+    rbSingleClickBoth.Font.Color := gColors.FilePanel^.ForeColor;
+    rbSingleClickFolders.Font.Color := gColors.FilePanel^.ForeColor;
+    rbScrollLineByLine.Font.Color := gColors.FilePanel^.ForeColor;
+    rbScrollLineByLineCursor.Font.Color := gColors.FilePanel^.ForeColor;
+    rbScrollPageByPage.Font.Color := gColors.FilePanel^.ForeColor;
   end;
   ParseLineToList(rsOptMouseSelectionButton, cbMouseMode.Items);
 end;

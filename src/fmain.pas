@@ -617,7 +617,7 @@ type
     procedure MainToolBarToolButtonMouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
 
     procedure ContextMenuDrawItem(Sender: TObject; ACanvas: TCanvas;
-      ARect: TRect; AState: TOwnerDrawState);
+      ARect: TRect; AState: Menus.TOwnerDrawState);
     procedure ContextMenuMeasureItem(Sender: TObject; ACanvas: TCanvas;
       var AWidth, AHeight: Integer);
     procedure BuildFluentMenuBar;
@@ -668,9 +668,9 @@ type
     procedure MainToolBarDragOver(Sender, Source: TObject; X, Y: Integer;
       State: TDragState; var Accept: Boolean);
     function MainToolBarLoadButtonGlyph(ToolItem: TKASToolItem;
-      iIconSize: Integer; clBackColor: TColor): TBitmap;
+      iIconSize: Integer; clBackColor: TColor): Graphics.TBitmap;
     function MainToolBarLoadButtonOverlay(ToolItem: TKASToolItem;
-      iIconSize: Integer; clBackColor: TColor): TBitmap;
+      iIconSize: Integer; clBackColor: TColor): Graphics.TBitmap;
     procedure MainToolBarMouseUp(Sender: TObject; Button: TMouseButton;
       Shift: TShiftState; X, Y: Integer);
     procedure frmMainClose(Sender: TObject; var CloseAction: TCloseAction);
@@ -1481,7 +1481,7 @@ var
 begin
   if Button = mbRight then
   begin
-    Point := (Sender as TControl).ClientToScreen(Classes.Point(X, Y));
+    Point := (Sender as TControl).ClientToScreen(Classes.Classes.Point(X, Y));
     ShowTrashContextMenu(Self, Point.X, Point.Y, nil);
   end;
 end;
@@ -1564,7 +1564,7 @@ var P:TPoint;
 begin
   if tb_activate_panel_on_click in gDirTabOptions then SetActiveFrame(fpLeft);
   gDirectoryHotlist.PopulateMenuWithHotDir(pmHotList,@HotDirSelected,@miHotAddOrConfigClick,mpHOTDIRSWITHCONFIG,0);
-  p := Classes.Point(btnLeftDirectoryHotlist.Left,btnLeftDirectoryHotlist.Height);
+  p := Classes.Classes.Point(btnLeftDirectoryHotlist.Left,btnLeftDirectoryHotlist.Height);
   p := pnlLeftTools.ClientToScreen(p);
   pmHotList.PopUp(P.x,P.y);
 end;
@@ -1582,7 +1582,7 @@ var P:TPoint;
 begin
   if tb_activate_panel_on_click in gDirTabOptions then SetActiveFrame(fpRight);
   gDirectoryHotlist.PopulateMenuWithHotDir(pmHotList,@HotDirSelected,@miHotAddOrConfigClick,mpHOTDIRSWITHCONFIG,0);
-  p := Classes.Point(btnRightDirectoryHotlist.Left,btnRightDirectoryHotlist.Height);
+  p := Classes.Classes.Point(btnRightDirectoryHotlist.Left,btnRightDirectoryHotlist.Height);
   p := pnlRightTools.ClientToScreen(p);
   pmHotList.PopUp(P.x,P.y);
 end;
@@ -1963,7 +1963,7 @@ begin
     try
       AFiles:= TFiles.Create(AFile.Path);
       AFiles.Add(AFile);
-      APoint := ShellTreeView.ClientToScreen(Classes.Point(X, Y));
+      APoint := ShellTreeView.ClientToScreen(Classes.Classes.Point(X, Y));
       ShowContextMenu(ShellTreeView, AFiles, APoint.X, APoint.Y, False, nil);
     finally
       FreeAndNil(AFiles);
@@ -2906,7 +2906,7 @@ var
   TabNr: Integer;
 begin
   Notebook := TFileViewNotebook(Sender);
-  TabNr := Notebook.IndexOfPageAt(Point(X, Y));
+  TabNr := Notebook.IndexOfPageAt(Classes.Point(X, Y));
   if TabNr <> -1 then Notebook.ActivePageIndex := TabNr;
 {$ENDIF}
   Application.QueueAsyncCall(@nbPageAfterMouseDown, PtrInt(Sender));
@@ -2969,7 +2969,7 @@ begin
 
     mbMiddle:
       begin
-        TabNr := NoteBook.IndexOfPageAt(Point(X, Y));
+        TabNr := NoteBook.IndexOfPageAt(Classes.Point(X, Y));
         if TabNr <> -1 then
         begin
           Commands.DoCloseTab(NoteBook, TabNr);
@@ -2978,10 +2978,10 @@ begin
 
     mbRight:
       begin
-        TabNr := NoteBook.IndexOfPageAt(Point(X, Y));
+        TabNr := NoteBook.IndexOfPageAt(Classes.Point(X, Y));
         if TabNr <> -1 then
         begin
-          PopUpPoint := NoteBook.ClientToScreen(Point(X, Y));
+          PopUpPoint := NoteBook.ClientToScreen(Classes.Point(X, Y));
 
           // Check tab options items.
           case NoteBook.Page[TabNr].LockState of
@@ -3014,7 +3014,7 @@ var
 begin
   if (Source is TWinControl) and (TWinControl(Source).Parent is TFileView) then
   begin
-    ATabIndex := ANotebook.IndexOfPageAt(Classes.Point(X, Y));
+    ATabIndex := ANotebook.IndexOfPageAt(Classes.Classes.Point(X, Y));
     if (ATabIndex > -1) then
     begin
       SourceFiles := ActiveFrame.CloneSelectedOrActiveFiles;
@@ -3046,7 +3046,7 @@ begin
   Accept := False;
   if (Source is TWinControl) and (TWinControl(Source).Parent is TFileView) then
   begin
-    ATabIndex := ANotebook.IndexOfPageAt(Classes.Point(X, Y));
+    ATabIndex := ANotebook.IndexOfPageAt(Classes.Classes.Point(X, Y));
     if (ATabIndex > -1) then
     begin
       APage:= ANotebook.Page[ATabIndex];
@@ -3478,7 +3478,7 @@ begin
   FFluentActivePopup.PopupComponent := MenuButton;
   CopyMenuItems(SourceItem, FFluentActivePopup.Items);
 
-  PopupPoint := MenuButton.ClientToScreen(Point(0, MenuButton.Height));
+  PopupPoint := MenuButton.ClientToScreen(Classes.Point(0, MenuButton.Height));
   FFluentActivePopup.Popup(PopupPoint.X, PopupPoint.Y);
 end;
 
@@ -3663,7 +3663,7 @@ begin
 end;
 
 procedure TfrmMain.ContextMenuDrawItem(Sender: TObject; ACanvas: TCanvas;
-  ARect: TRect; AState: TOwnerDrawState);
+  ARect: TRect; AState: Menus.TOwnerDrawState);
 var
   MenuItem: TMenuItem;
   BackgroundColor, TextColor, GlyphColor: TColor;
@@ -3732,9 +3732,9 @@ begin
     end
     else
     begin
-      CheckPoints[0] := Point(ARect.Left + ScaleX(13, 96), MidY);
-      CheckPoints[1] := Point(ARect.Left + ScaleX(18, 96), MidY + ScaleY(5, 96));
-      CheckPoints[2] := Point(ARect.Left + ScaleX(27, 96), MidY - ScaleY(5, 96));
+      CheckPoints[0] := Classes.Point(ARect.Left + ScaleX(13, 96), MidY);
+      CheckPoints[1] := Classes.Point(ARect.Left + ScaleX(18, 96), MidY + ScaleY(5, 96));
+      CheckPoints[2] := Classes.Point(ARect.Left + ScaleX(27, 96), MidY - ScaleY(5, 96));
       ACanvas.Polyline(CheckPoints);
     end;
     ACanvas.Pen.Width := 1;
@@ -3760,9 +3760,9 @@ begin
   begin
     ACanvas.Pen.Color := GlyphColor;
     ACanvas.Pen.Width := 1;
-    ArrowPoints[0] := Point(ARect.Right - ScaleX(13, 96), MidY - ScaleY(4, 96));
-    ArrowPoints[1] := Point(ARect.Right - ScaleX(9, 96), MidY);
-    ArrowPoints[2] := Point(ARect.Right - ScaleX(13, 96), MidY + ScaleY(4, 96));
+    ArrowPoints[0] := Classes.Point(ARect.Right - ScaleX(13, 96), MidY - ScaleY(4, 96));
+    ArrowPoints[1] := Classes.Point(ARect.Right - ScaleX(9, 96), MidY);
+    ArrowPoints[2] := Classes.Point(ARect.Right - ScaleX(13, 96), MidY + ScaleY(4, 96));
     ACanvas.Polyline(ArrowPoints);
   end;
 end;
@@ -4359,7 +4359,7 @@ var
 begin
   if Sender is TMenuItem then
   begin
-    P:= ActiveFrame.ClientToScreen(Classes.Point(0, 0));
+    P:= ActiveFrame.ClientToScreen(Classes.Classes.Point(0, 0));
     CreatePopUpDirHistory(False, TMenuItem(Sender).Tag);
     pmDirHistory.Popup(P.X, P.Y);
   end;
@@ -5144,12 +5144,12 @@ begin
     APanel := Sender as TPanel;
     if APanel = pnlLeft then
       begin
-        APoint := FrameLeft.ClientToScreen(Classes.Point(0, FrameLeft.Top));
+        APoint := FrameLeft.ClientToScreen(Classes.Classes.Point(0, FrameLeft.Top));
         if Mouse.CursorPos.Y < APoint.Y then Commands.DoNewTab(nbLeft);
       end
     else if APanel = pnlRight then
       begin
-        APoint := FrameRight.ClientToScreen(Classes.Point(0, FrameRight.Top));
+        APoint := FrameRight.ClientToScreen(Classes.Classes.Point(0, FrameRight.Top));
         if Mouse.CursorPos.Y < APoint.Y then Commands.DoNewTab(nbRight);
       end;
   end;
@@ -5245,7 +5245,7 @@ var
         Child := TWinControl(AParent.Controls[I]);
         if Child.HandleAllocated then
         begin
-          ChildOrigin := Panel.ScreenToClient(Child.ClientToScreen(Point(0, 0)));
+          ChildOrigin := Panel.ScreenToClient(Child.ClientToScreen(Classes.Point(0, 0)));
           ChildRegion := LCLIntf.CreateRoundRectRgn(
             -ChildOrigin.X, -ChildOrigin.Y,
             Panel.Width - ChildOrigin.X, Panel.Height - ChildOrigin.Y,
@@ -8667,13 +8667,13 @@ begin
   case APanel of
     fpLeft:
       begin
-        p := Classes.Point(btnLeftDrive.Left, btnLeftDrive.Height);
+        p := Classes.Classes.Point(btnLeftDrive.Left, btnLeftDrive.Height);
         p := pnlLeftTools.ClientToScreen(p);
         ADriveIndex := btnLeftDrive.Tag;
       end;
     fpRight:
       begin
-        p := Classes.Point(btnRightDrive.Left, btnRightDrive.Height);
+        p := Classes.Classes.Point(btnRightDrive.Left, btnRightDrive.Height);
         p := pnlRightTools.ClientToScreen(p);
         ADriveIndex := btnRightDrive.Tag;
       end;

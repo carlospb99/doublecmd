@@ -6,6 +6,7 @@ object frmBenchmark: TfrmBenchmark
   Caption = 'Benchmark'
   ClientHeight = 560
   ClientWidth = 480
+  OnCreate = FormCreate
   OnClose = FormClose
   Position = poOwnerFormCenter
   ShowInTaskBar = stAlways

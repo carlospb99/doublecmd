@@ -194,6 +194,7 @@ begin
   begin
     Color := gColors.FilePanel^.BackColor;
     Font.Color := gColors.FilePanel^.ForeColor;
+    Font.Name := 'Segoe UI';
     pnlArchiverListbox.Color := gColors.FilePanel^.BackColor;
     pnlArchiverCommands.Color := gColors.FilePanel^.BackColor;
     pnlArchiverButtons.Color := gColors.FilePanel^.BackColor;
@@ -213,6 +214,28 @@ begin
     edtArchiverListEnd.Font.Color := gColors.FilePanel^.ForeColor;
     memArchiverListFormat.Color := gColors.FilePanel^.BackColor;
     memArchiverListFormat.Font.Color := gColors.FilePanel^.ForeColor;
+    edtArchiverArchiver.Color := gColors.FilePanel^.BackColor;
+    edtArchiverArchiver.Font.Color := gColors.FilePanel^.ForeColor;
+    edtArchiverExtract.Color := gColors.FilePanel^.BackColor;
+    edtArchiverExtract.Font.Color := gColors.FilePanel^.ForeColor;
+    edtArchiverAdd.Color := gColors.FilePanel^.BackColor;
+    edtArchiverAdd.Font.Color := gColors.FilePanel^.ForeColor;
+    edtArchiverDelete.Color := gColors.FilePanel^.BackColor;
+    edtArchiverDelete.Font.Color := gColors.FilePanel^.ForeColor;
+    edtArchiverTest.Color := gColors.FilePanel^.BackColor;
+    edtArchiverTest.Font.Color := gColors.FilePanel^.ForeColor;
+    edtArchiverExtractWithoutPath.Color := gColors.FilePanel^.BackColor;
+    edtArchiverExtractWithoutPath.Font.Color := gColors.FilePanel^.ForeColor;
+    edtArchiverSelfExtract.Color := gColors.FilePanel^.BackColor;
+    edtArchiverSelfExtract.Font.Color := gColors.FilePanel^.ForeColor;
+    edtArchiverPasswordQuery.Color := gColors.FilePanel^.BackColor;
+    edtArchiverPasswordQuery.Font.Color := gColors.FilePanel^.ForeColor;
+    edtArchiverId.Color := gColors.FilePanel^.BackColor;
+    edtArchiverId.Font.Color := gColors.FilePanel^.ForeColor;
+    edtArchiverIdPosition.Color := gColors.FilePanel^.BackColor;
+    edtArchiverIdPosition.Font.Color := gColors.FilePanel^.ForeColor;
+    edtArchiverIdSeekRange.Color := gColors.FilePanel^.BackColor;
+    edtArchiverIdSeekRange.Font.Color := gColors.FilePanel^.ForeColor;
   end;
   edtArchiverArchiver.ButtonHint := rsOptArchiverArchiver;
   edtArchiverArchiver.DialogTitle := rsOptArchiverArchiver;

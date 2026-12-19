@@ -64,7 +64,7 @@ implementation
 {$R *.lfm}
 
 uses
-  DCStrUtils, uGlobs, uLng, uDCUtils;
+  DCStrUtils, uGlobs, uLng, uDCUtils, uColors;
 
 const
   KeyAction_None        = 0;
@@ -86,6 +86,14 @@ end;
 
 procedure TfrmOptionsKeyboard.Init;
 begin
+  Font.Name := 'Segoe UI';
+  gbTyping.Font.Name := 'Segoe UI';
+  lblNoModifier.Font.Name := 'Segoe UI';
+  lblAlt.Font.Name := 'Segoe UI';
+  lblCtrlAlt.Font.Name := 'Segoe UI';
+  cbNoModifier.Font.Name := 'Segoe UI';
+  cbAlt.Font.Name := 'Segoe UI';
+  cbCtrlAlt.Font.Name := 'Segoe UI';
   if Assigned(gColors.FilePanel) then
   begin
     Color := gColors.FilePanel^.BackColor;

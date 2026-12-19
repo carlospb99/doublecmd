@@ -9,6 +9,7 @@ object frmSetFilePropertiesAdvLoad: TfrmSetFilePropertiesAdvLoad
   Constraints.MaxWidth = 1000
   Constraints.MinWidth = 400
   Position = poOwnerFormCenter
+  OnCreate = FormCreate
   LCLVersion = '5.99.0.0'
   object rgLoadFrom: TRadioGroup
     AnchorSideLeft.Control = Owner

@@ -6,12 +6,12 @@ unit fOptionsiCloud;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, ComCtrls, Graphics,
+  Classes, SysUtils, Forms, Controls, ComCtrls, Graphics, LMessages,
   fOptionsFrame,
   fMain, uFileSource, uFileSystemFileSource, uFileViewNotebook,
   uiCloudDrive, uiCloudDriveConfig, uiCloudDriveUtil,
   uDarwinImage,
-  CocoaAll;
+  CocoaAll, uGlobs;
 
 type
 
@@ -26,9 +26,13 @@ type
   public
     class function GetTitle: String; override;
     class function GetIconIndex: Integer; override;
+  protected
+    procedure ApplyFluentColors;
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
   private
     function isEnabledApp( const appName: String ): Boolean;
   public
+    procedure Init; override;
     procedure Load; override;
     function Save: TOptionsEditorSaveFlags; override;
   end;
@@ -38,6 +42,27 @@ implementation
 {$R *.lfm}
 
 { TfrmOptionsiCloud }
+
+procedure TfrmOptionsiCloud.ApplyFluentColors;
+begin
+  if not Assigned(gColors.FilePanel) then Exit;
+  Color := gColors.FilePanel^.BackColor;
+  Font.Name := 'Segoe UI';
+  Font.Color := gColors.FilePanel^.ForeColor;
+  appsListView.Color := gColors.FilePanel^.BackColor;
+  appsListView.Font.Name := 'Segoe UI';
+  appsListView.Font.Color := gColors.FilePanel^.ForeColor;
+end;
+
+procedure TfrmOptionsiCloud.CMThemeChanged(var Message: TLMessage);
+begin
+  ApplyFluentColors;
+end;
+
+procedure TfrmOptionsiCloud.Init;
+begin
+  ApplyFluentColors;
+end;
 
 procedure TfrmOptionsiCloud.appsListViewDblClick(Sender: TObject);
 var

@@ -1780,7 +1780,7 @@ var
     procedure DrawBackground;
     var
       BackgroundRect: TRect;
-      RadiusX, RadiusY, MarginX: Integer;
+      RadiusX, RadiusY, MarginX, MarginY: Integer;
 
       procedure DrawFocusAccent;
       var
@@ -1790,9 +1790,9 @@ var
         begin
           AccentRect := Rect(
             aRect.Left + MarginX,
-            aRect.Top + RadiusY,
+            BackgroundRect.Top + RadiusY,
             aRect.Left + MarginX + ScaleX(3, 96),
-            aRect.Bottom - RadiusY);
+            BackgroundRect.Bottom - RadiusY);
           Canvas.Brush.Color := gColors.Fluent^.AccentColor;
           Canvas.FillRect(AccentRect);
         end;
@@ -1807,7 +1807,9 @@ var
       RadiusX := Min(ScaleX(6, 96), (aRect.Width - 1) div 2);
       RadiusY := Min(ScaleY(6, 96), (aRect.Height - 1) div 2);
       MarginX := Min(ScaleX(6, 96), (aRect.Width - 1) div 2);
-      if (RadiusX <= 0) or (RadiusY <= 0) then
+      MarginY := ScaleY(1, 96);
+      if (RadiusX <= 0) or (RadiusY <= 0) or
+         (aRect.Height <= 2 * MarginY) then
       begin
         Canvas.FillRect(aRect);
         Exit;
@@ -1820,6 +1822,8 @@ var
       Canvas.Pen.Color := BackgroundColor;
 
       BackgroundRect := aRect;
+      Inc(BackgroundRect.Top, MarginY);
+      Dec(BackgroundRect.Bottom, MarginY);
       if ColCount = 1 then
       begin
         Inc(BackgroundRect.Left, MarginX);
@@ -1831,17 +1835,19 @@ var
       begin
         Inc(BackgroundRect.Left, MarginX);
         Canvas.RoundRect(BackgroundRect, RadiusX * 2, RadiusY * 2);
-        Canvas.FillRect(Rect(aRect.Right - RadiusX, aRect.Top, aRect.Right, aRect.Bottom));
+        Canvas.FillRect(Rect(aRect.Right - RadiusX, BackgroundRect.Top,
+          aRect.Right, BackgroundRect.Bottom));
         DrawFocusAccent;
       end
       else if ACol = ColCount - 1 then
       begin
         Dec(BackgroundRect.Right, MarginX);
         Canvas.RoundRect(BackgroundRect, RadiusX * 2, RadiusY * 2);
-        Canvas.FillRect(Rect(aRect.Left, aRect.Top, aRect.Left + RadiusX, aRect.Bottom));
+        Canvas.FillRect(Rect(aRect.Left, BackgroundRect.Top,
+          aRect.Left + RadiusX, BackgroundRect.Bottom));
       end
       else
-        Canvas.FillRect(aRect);
+        Canvas.FillRect(BackgroundRect);
     end;
   //---------------------
   begin

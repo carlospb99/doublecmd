@@ -779,7 +779,7 @@ begin
       if Assigned(Bitmap) and Assigned(FOnLoadButtonOverlay) and (not (ToolButton.ToolItem is TKASSeparatorItem)) then
       begin
         FreeAndNil(ToolButton.FOverlay);
-        ToolButton.FOverlaySize := FGlyphSize div 2;
+        ToolButton.FOverlaySize := GlyphBitmapSize div 2;
         ToolButton.FOverlay := FOnLoadButtonOverlay(ToolButton.ToolItem, ToolButton.FOverlaySize, clBtnFace);
       end;
 
@@ -1145,8 +1145,8 @@ begin
   Result := inherited DrawGlyph(ACanvas, AClient, AOffset, AState, ATransparent, BiDiFlags);
   if Assigned(FOverlay) then
   begin
-    ARect.Left := (AClient.Left + AOffset.X + ToolBar.FGlyphSize) - FOverlaySize;
-    ARect.Top := (AClient.Top + AOffset.Y + ToolBar.FGlyphSize) - FOverlaySize;
+    ARect.Left := (AClient.Left + AOffset.X + ToolBar.GlyphBitmapSize) - FOverlaySize;
+    ARect.Top := (AClient.Top + AOffset.Y + ToolBar.GlyphBitmapSize) - FOverlaySize;
     ARect.Right := ARect.Left + FOverlaySize;
     ARect.Bottom := ARect.Top + FOverlaySize;
     ACanvas.StretchDraw(ARect, FOverlay);

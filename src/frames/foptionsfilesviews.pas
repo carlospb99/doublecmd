@@ -144,6 +144,44 @@ end;
 
 procedure TfrmOptionsFilesViews.Init;
 begin
+  Font.Name := 'Segoe UI';
+  Font.Height := -13;
+  gbFormatting.Font.Name := 'Segoe UI';
+  gbSorting.Font.Name := 'Segoe UI';
+  gbPersonalizedAbbreviationToUse.Font.Name := 'Segoe UI';
+  cbDateTimeFormat.Font.Name := 'Segoe UI';
+  cbHeaderSizeFormat.Font.Name := 'Segoe UI';
+  cbFooterSizeFormat.Font.Name := 'Segoe UI';
+  cbOperationSizeFormat.Font.Name := 'Segoe UI';
+  cbUpdatedFilesPosition.Font.Name := 'Segoe UI';
+  cbNewFilesPosition.Font.Name := 'Segoe UI';
+  cbSortMethod.Font.Name := 'Segoe UI';
+  cbCaseSensitivity.Font.Name := 'Segoe UI';
+  cbSortFolderMode.Font.Name := 'Segoe UI';
+  cbFileSizeFormat.Font.Name := 'Segoe UI';
+  edByte.Font.Name := 'Segoe UI';
+  edKilo.Font.Name := 'Segoe UI';
+  edMega.Font.Name := 'Segoe UI';
+  edGiga.Font.Name := 'Segoe UI';
+  edTera.Font.Name := 'Segoe UI';
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    gbFormatting.Font.Color := gColors.FilePanel^.ForeColor;
+    gbSorting.Font.Color := gColors.FilePanel^.ForeColor;
+    gbPersonalizedAbbreviationToUse.Font.Color := gColors.FilePanel^.ForeColor;
+    edByte.Color := gColors.FilePanel^.BackColor;
+    edByte.Font.Color := gColors.FilePanel^.ForeColor;
+    edKilo.Color := gColors.FilePanel^.BackColor;
+    edKilo.Font.Color := gColors.FilePanel^.ForeColor;
+    edMega.Color := gColors.FilePanel^.BackColor;
+    edMega.Font.Color := gColors.FilePanel^.ForeColor;
+    edGiga.Color := gColors.FilePanel^.BackColor;
+    edGiga.Font.Color := gColors.FilePanel^.ForeColor;
+    edTera.Color := gColors.FilePanel^.BackColor;
+    edTera.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   ParseLineToList(rsOptSortMethod, cbSortMethod.Items);
   ParseLineToList(rsOptSortCaseSens, cbCaseSensitivity.Items);
   ParseLineToList(rsOptSortFolderMode, cbSortFolderMode.Items);

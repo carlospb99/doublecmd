@@ -945,11 +945,9 @@ begin
     stgCommands.Color := gColors.FilePanel^.BackColor;
     stgCommands.Font.Color := gColors.FilePanel^.ForeColor;
     stgCommands.FixedColor := gColors.FilePanel^.BackColor;
-    stgCommands.GridLineColor := gColors.FilePanel^.GridLineColor;
     stgHotkeys.Color := gColors.FilePanel^.BackColor;
     stgHotkeys.Font.Color := gColors.FilePanel^.ForeColor;
     stgHotkeys.FixedColor := gColors.FilePanel^.BackColor;
-    stgHotkeys.GridLineColor := gColors.FilePanel^.GridLineColor;
     pnlHotkeyButtons.Color := gColors.FilePanel^.BackColor;
     lbSCFilesList.Color := gColors.FilePanel^.BackColor;
     lbSCFilesList.Font.Color := gColors.FilePanel^.ForeColor;

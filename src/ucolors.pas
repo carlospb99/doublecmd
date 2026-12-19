@@ -267,12 +267,14 @@ begin
     ForeColor := RGBToColor(30, 30, 30);
     BackColor := RGBToColor(255, 255, 255);
     BackColor2 := RGBToColor(245, 247, 250);
-    MarkColor := RGBToColor(196, 43, 28);
+    // Marked files use the Fluent accent; the active row remains a soft
+    // blue surface, keeping the two selection states visually distinct.
+    MarkColor := RGBToColor(0, 103, 192);
     CursorColor := RGBToColor(222, 235, 249);
     CursorText := RGBToColor(20, 20, 20);
     GridLine := RGBToColor(229, 231, 235);
     InactiveCursorColor := RGBToColor(238, 241, 245);
-    InactiveMarkColor := RGBToColor(161, 35, 24);
+    InactiveMarkColor := RGBToColor(96, 112, 128);
   end;
   with FColors[0].Path do
   begin
@@ -349,12 +351,13 @@ begin
     ForeColor := RGBToColor(243, 243, 243);
     BackColor := RGBToColor(32, 32, 32);
     BackColor2 := RGBToColor(41, 41, 41);
-    MarkColor := RGBToColor(255, 153, 164);
+    // Use a luminous accent for marked files against dark surfaces.
+    MarkColor := RGBToColor(96, 205, 255);
     CursorColor := RGBToColor(55, 55, 55);
     CursorText := RGBToColor(255, 255, 255);
     GridLine := RGBToColor(58, 58, 58);
     InactiveCursorColor := RGBToColor(48, 48, 48);
-    InactiveMarkColor := RGBToColor(255, 153, 164);
+    InactiveMarkColor := RGBToColor(145, 160, 175);
   end;
   with FColors[1].Path do
   begin

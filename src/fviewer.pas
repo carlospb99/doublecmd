@@ -1657,6 +1657,23 @@ procedure TfrmViewer.CMThemeChanged(var Message: TLMessage);
 var
   Highlighter: TSynCustomHighlighter;
 begin
+  Color := gColors.FilePanel^.BackColor;
+  Font.Color := gColors.FilePanel^.ForeColor;
+  pnlFolder.Color := gColors.FilePanel^.BackColor;
+  pnlText.Color := gColors.FilePanel^.BackColor;
+  pnlCode.Color := gColors.FilePanel^.BackColor;
+  pnlImage.Color := gColors.FilePanel^.BackColor;
+  pnlPreview.Color := gColors.FilePanel^.BackColor;
+  pnlEditFile.Color := gColors.FilePanel^.BackColor;
+  memFolder.Color := gColors.FilePanel^.BackColor;
+  memFolder.Font.Color := gColors.FilePanel^.ForeColor;
+  Status.Color := gColors.FilePanel^.BackColor;
+  Status.Font.Color := gColors.FilePanel^.ForeColor;
+  ToolBar1.Color := gColors.FilePanel^.BackColor;
+  DrawPreview.Color := gColors.FilePanel^.BackColor;
+  DrawPreview.FixedColor := gColors.FilePanel^.BackColor;
+  DrawPreview.Font.Color := gColors.FilePanel^.ForeColor;
+
   if miCode.Checked then
   begin
     Highlighter:= TSynCustomHighlighter(dmHighl.SynHighlighterHashList.Data[SynEdit.Highlighter.LanguageName]);
@@ -2686,6 +2703,13 @@ begin
   DrawPreview.DefaultRowHeight := FThumbSize.cy + DrawPreview.Canvas.TextHeight('Pp') + 6;
 
   MakeTextEncodingsMenu;
+
+  Status.Color := gColors.FilePanel^.BackColor;
+  Status.Font.Color := gColors.FilePanel^.ForeColor;
+  ToolBar1.Color := gColors.FilePanel^.BackColor;
+  DrawPreview.Color := gColors.FilePanel^.BackColor;
+  DrawPreview.FixedColor := gColors.FilePanel^.BackColor;
+  DrawPreview.Font.Color := gColors.FilePanel^.ForeColor;
 
   Status.Panels[sbpFileNr].Alignment := taRightJustify;
   Status.Panels[sbpPosition].Alignment := taRightJustify;

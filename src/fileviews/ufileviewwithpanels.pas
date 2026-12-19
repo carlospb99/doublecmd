@@ -118,8 +118,8 @@ begin
   lblInfo.AutoSize := False;
   lblInfo.Align    := alClient;
   lblInfo.Layout   := tlCenter;
-  lblInfo.BorderSpacing.Left  := 8;
-  lblInfo.BorderSpacing.Right := 8;
+  lblInfo.BorderSpacing.Left  := ScaleX(8, 96);
+  lblInfo.BorderSpacing.Right := ScaleX(8, 96);
 
   {$IF DEFINED(LCLGTK2)}
   // Workaround: "Layout and line"

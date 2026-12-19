@@ -7974,7 +7974,7 @@ begin
       H:= Max(H, AButton.Canvas.TextHeight(AButton.Caption));
     end;
   end;
-  pnlKeys.Height := H + 4;
+  pnlKeys.Height := H + ScaleY(4, 96);
 end;
 
 procedure TfrmMain.ShowDrivesList(APanel: TFilePanelSelect);

@@ -290,6 +290,12 @@ begin
     gbWinAttributes.Color := gColors.FilePanel^.BackColor;
     gbUnixAttributes.Color := gColors.FilePanel^.BackColor;
     gbLoadAttributes.Color := gColors.FilePanel^.BackColor;
+    gbTimeSamp.Font.Color := gColors.FilePanel^.ForeColor;
+    gbWinAttributes.Font.Color := gColors.FilePanel^.ForeColor;
+    gbUnixAttributes.Font.Color := gColors.FilePanel^.ForeColor;
+    gbLoadAttributes.Font.Color := gColors.FilePanel^.ForeColor;
+    edtOctal.Color := gColors.FilePanel^.BackColor;
+    edtOctal.Font.Color := gColors.FilePanel^.ForeColor;
   end;
 
   AGlyphs:= LCLGlyphs;

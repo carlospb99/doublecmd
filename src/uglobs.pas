@@ -320,7 +320,9 @@ var
   gHorizontalFilePanels,
   gUpperCaseDriveLetter,
   gShowColonAfterDrive,
-  gShortFormatDriveInfo: Boolean;
+  gShortFormatDriveInfo,
+  gFluentStyle,
+  gFluentStyleActive: Boolean;
   gDrivesListButtonOptions: TDrivesListButtonOptions;
   gSeparateTree: Boolean;
   // 0 = Detach, 1 = Sync Panel->Terminal, 2 = Sync Terminal->Panel
@@ -817,6 +819,19 @@ var
 
 var
   _g1KBase: UInt64;
+  FluentOriginalIconSize: Integer;
+  FluentOriginalToolBarButtonSize: Integer;
+  FluentOriginalToolBarIconSize: Integer;
+  FluentOriginalMainFont: TDCFontOptions;
+
+function GetFluentFontName: String;
+begin
+  if Assigned(Screen.Fonts) and (Screen.Fonts.IndexOf('Segoe UI Variable') >= 0) then
+    Exit('Segoe UI Variable');
+  if Assigned(Screen.Fonts) and (Screen.Fonts.IndexOf('Segoe UI') >= 0) then
+    Exit('Segoe UI');
+  Result := 'default';
+end;
 
 function LoadConfigCheckErrors(LoadConfigProc: TLoadConfigProc;
                                ConfigFileName: String;
@@ -2028,6 +2043,8 @@ begin
 
   { Layout page }
   gMainMenu := True;
+  gFluentStyle := False;
+  gFluentStyleActive := False;
   gButtonBar := {$IFnDEF DARWIN}True{$ELSE}False{$ENDIF};
   gToolBarFlat := True;
   gMiddleToolBar := False;
@@ -2575,6 +2592,20 @@ begin
   gDiskIconsSize:= AdjustIconSize(gDiskIconsSize, gPixelsPerInch);
   gToolBarIconSize:= AdjustIconSize(gToolBarIconSize, gPixelsPerInch);
   gToolBarButtonSize:= AdjustIconSize(gToolBarButtonSize, gPixelsPerInch);
+  FluentOriginalIconSize := gIconsSize;
+  FluentOriginalToolBarButtonSize := gToolBarButtonSize;
+  FluentOriginalToolBarIconSize := gToolBarIconSize;
+  FluentOriginalMainFont := gFonts[dcfMain];
+  gFluentStyleActive := gFluentStyle;
+  if gFluentStyleActive then
+  begin
+    gIconsSize := AdjustIconSize(20, 96);
+    gToolBarButtonSize := AdjustIconSize(36, 96);
+    gToolBarIconSize := AdjustIconSize(16, 96);
+    gFonts[dcfMain].Name := GetFluentFontName;
+    gFonts[dcfMain].Size := 13;
+    gFonts[dcfMain].Style := [];
+  end;
   // Set secondary variables for options that need restart.
   gShowIconsNew := gShowIcons;
   gIconsSizeNew := gIconsSize;
@@ -2613,6 +2644,7 @@ begin
   gColors.LoadFromXml(gConfig);
   if mbFileExists(gpCfgDir + COLORS_JSON) then
     LoadConfigCheckErrors(@LoadColorsConfig, gpCfgDir + COLORS_JSON, ErrorMessage);
+  gColors.SetFluentStyleEnabled(gFluentStyleActive);
 
   { MultiArc addons }
   if mbFileExists(gpCfgDir + sMULTIARC_FILENAME) then
@@ -2960,6 +2992,7 @@ begin
     if Assigned(Node) then
     begin
       gMainMenu := GetValue(Node, 'MainMenu', gMainMenu);
+      gFluentStyle := GetValue(Node, 'FluentStyle', gFluentStyle);
       SubNode := Node.FindNode('ButtonBar');
       if Assigned(SubNode) then
       begin
@@ -3590,6 +3623,8 @@ var
   Root, Node, SubNode: TXmlNode;
   KeyTypingModifier: TKeyTypingModifier;
   iIndexContextMode: integer;
+  MainFontOptions: TDCFontOptions;
+  IconsSizeForSave, ToolBarButtonSizeForSave, ToolBarIconSizeForSave: Integer;
 begin
   with gConfig do
   begin
@@ -3673,7 +3708,10 @@ begin
     SetValue(SubNode, 'FramePosAfterComp', Integer(gResultingFramePositionAfterCompare));
 
     { Fonts page }
-    SetDCFont(gConfig.FindNode(Root, 'Fonts/Main', True), gFonts[dcfMain]);
+    MainFontOptions := gFonts[dcfMain];
+    if gFluentStyleActive then
+      MainFontOptions := FluentOriginalMainFont;
+    SetDCFont(gConfig.FindNode(Root, 'Fonts/Main', True), MainFontOptions);
     SetDCFont(gConfig.FindNode(Root, 'Fonts/Editor', True), gFonts[dcfEditor]);
     SetDCFont(gConfig.FindNode(Root, 'Fonts/Viewer', True), gFonts[dcfViewer]);
     SetDCFont(gConfig.FindNode(Root, 'Fonts/ViewerBook', True), gFonts[dcfViewerBook]);
@@ -3709,11 +3747,19 @@ begin
     Node := FindNode(Root, 'Layout', True);
     ClearNode(Node);
     SetValue(Node, 'MainMenu', gMainMenu);
+    SetValue(Node, 'FluentStyle', gFluentStyle);
     SubNode := FindNode(Node, 'ButtonBar', True);
     SetAttr(SubNode, 'Enabled', gButtonBar);
     SetValue(SubNode, 'FlatIcons', gToolBarFlat);
-    SetValue(SubNode, 'ButtonHeight', gToolBarButtonSize);
-    SetValue(SubNode, 'IconSize', gToolBarIconSize);
+    ToolBarButtonSizeForSave := gToolBarButtonSize;
+    ToolBarIconSizeForSave := gToolBarIconSize;
+    if gFluentStyleActive then
+    begin
+      ToolBarButtonSizeForSave := FluentOriginalToolBarButtonSize;
+      ToolBarIconSizeForSave := FluentOriginalToolBarIconSize;
+    end;
+    SetValue(SubNode, 'ButtonHeight', ToolBarButtonSizeForSave);
+    SetValue(SubNode, 'IconSize', ToolBarIconSizeForSave);
     SetValue(SubNode, 'ShowCaptions', gToolBarShowCaptions);
     SetValue(SubNode, 'ReportErrorWithCommands', gToolbarReportErrorWithCommands);
     SetValue(SubNode, 'FilenameStyle', ord(gToolbarFilenameStyle));
@@ -3950,7 +3996,10 @@ begin
     SetValue(Node, 'ShowHiddenDimmed', gShowHiddenDimmed);
     SetValue(Node, 'ShowMode', Integer(gShowIconsNew));
     SetValue(Node, 'ShowOverlays', gIconOverlays);
-    SetValue(Node, 'Size', gIconsSizeNew);
+    IconsSizeForSave := gIconsSizeNew;
+    if gFluentStyleActive then
+      IconsSizeForSave := FluentOriginalIconSize;
+    SetValue(Node, 'Size', IconsSizeForSave);
     SetValue(Node, 'DiskSize', gDiskIconsSize);
     SetValue(Node, 'DiskAlpha', gDiskIconsAlpha);
     SetValue(Node, 'ToolSize', gToolIconsSize);

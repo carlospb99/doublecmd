@@ -184,6 +184,9 @@ begin
   FWaitFinish.WaitFor(INFINITE);
 end;
 
+{$if FPC_FULLVERSION = 30202}
+{$optimization off}
+{$endif}
 constructor TNetworkThread.Create(lpLocalName, lpRemoteName: LPWSTR; dwType: DWORD);
 begin
   inherited Create(True);
@@ -199,6 +202,9 @@ begin
   end;
   NetResource.dwType:= dwType;
 end;
+{$if FPC_FULLVERSION = 30202}
+{$optimization on}
+{$endif}
 
 destructor TNetworkThread.Destroy;
 begin

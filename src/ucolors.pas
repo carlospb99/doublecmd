@@ -34,6 +34,36 @@ const
   LIGHT_THEME = 'Light';
   THEME_NAME: array[0..Pred(THEME_COUNT)] of String = (LIGHT_THEME, DARK_THEME);
 
+  FLUENT_LIGHT_PANEL = $00FFFFFF;
+  FLUENT_LIGHT_FIELD = $00FAF8F7;
+  FLUENT_LIGHT_BORDER = $00E8E1DD;
+  FLUENT_LIGHT_TEXT = $001A1A1A;
+  FLUENT_LIGHT_TEXT2 = $00665C57;
+  FLUENT_LIGHT_ACCENT = $00C06700;
+  FLUENT_LIGHT_SELECTED = $00FAEDE1;
+  FLUENT_LIGHT_FOCUS = $00F5E0CB;
+  FLUENT_LIGHT_HOVER = $00F5F0ED;
+  FLUENT_LIGHT_HEADER = $00FAF8F7;
+  FLUENT_LIGHT_TAG_RED = $001823B4;
+  FLUENT_LIGHT_TAG_RED_BG = $00E7E7FD;
+  FLUENT_LIGHT_TAG_BLUE = $00AD5C0B;
+  FLUENT_LIGHT_TAG_BLUE_BG = $00FAEBDD;
+
+  FLUENT_DARK_PANEL = $00362D2A;
+  FLUENT_DARK_FIELD = $00403632;
+  FLUENT_DARK_BORDER = $004D413D;
+  FLUENT_DARK_TEXT = $00F2F2F2;
+  FLUENT_DARK_TEXT2 = $00C8BDB9;
+  FLUENT_DARK_ACCENT = $00FFCD60;
+  FLUENT_DARK_SELECTED = $0058402A;
+  FLUENT_DARK_FOCUS = $006B5135;
+  FLUENT_DARK_HOVER = $00463A36;
+  FLUENT_DARK_HEADER = $003D3330;
+  FLUENT_DARK_TAG_RED = $00ABB4FF;
+  FLUENT_DARK_TAG_RED_BG = $002A2A5A;
+  FLUENT_DARK_TAG_BLUE = $00FFD49E;
+  FLUENT_DARK_TAG_BLUE_BG = $005C3F1F;
+
 type
 
   TFilePanelColors = record
@@ -49,6 +79,24 @@ type
     InactiveMarkColor: TColor;
   end;
   PFilePanelColors = ^TFilePanelColors;
+
+  TFluentColors = record
+    PanelColor,
+    FieldColor,
+    HeaderColor,
+    BorderColor,
+    TextColor,
+    SecondaryTextColor,
+    AccentColor,
+    SelectedColor,
+    FocusColor,
+    HoverColor,
+    TagRedColor,
+    TagRedBackColor,
+    TagBlueColor,
+    TagBlueBackColor: TColor;
+  end;
+  PFluentColors = ^TFluentColors;
 
   TFreeSpaceIndColors = record
     ForeColor,
@@ -133,6 +181,7 @@ type
     Differ: TDifferColors;
     SyncDirs: TSyncDirsColors;
     FilePanel: TFilePanelColors;
+    Fluent: TFluentColors;
     ProgressColors: TProgressColors;
     FreeSpaceInd: TFreeSpaceIndColors;
     TreeViewMenu: TTreeViewMenuColors;
@@ -145,6 +194,8 @@ type
   TColorThemes = class
   private
     FColors: array[0..Pred(THEME_COUNT)] of TColorTheme;
+    FFluentFilePanel: array[0..Pred(THEME_COUNT)] of TFilePanelColors;
+    FFluentStyleEnabled: Boolean;
   private
     procedure CreateDefault;
   public
@@ -154,9 +205,11 @@ type
     function Viewer: PViewerColors;
     function SyncDirs: PSyncDirsColors;
     function FilePanel: PFilePanelColors;
+    function Fluent: PFluentColors;
     function ProgressColors: PProgressColors;
     function FreeSpaceInd: PFreeSpaceIndColors;
     function TreeViewMenu: PTreeViewMenuColors;
+    procedure SetFluentStyleEnabled(AEnabled: Boolean);
   public
     constructor Create;
     destructor Destroy; override;
@@ -183,6 +236,7 @@ begin
   Viewer:= ATheme.Viewer;
   SyncDirs:= ATheme.SyncDirs;
   FilePanel:= ATheme.FilePanel;
+  Fluent:= ATheme.Fluent;
   FreeSpaceInd:= ATheme.FreeSpaceInd;
   TreeViewMenu:= ATheme.TreeViewMenu;
 end;
@@ -216,7 +270,42 @@ end;
 
 function TColorThemes.FilePanel: PFilePanelColors;
 begin
-  Result:= @Current.FilePanel;
+  if FFluentStyleEnabled then
+    Result := @FFluentFilePanel[StyleIndex]
+  else
+    Result:= @Current.FilePanel;
+end;
+
+procedure TColorThemes.SetFluentStyleEnabled(AEnabled: Boolean);
+var
+  I: Integer;
+begin
+  FFluentStyleEnabled := AEnabled;
+  if not AEnabled then
+    Exit;
+
+  for I := 0 to Pred(THEME_COUNT) do
+  begin
+    FFluentFilePanel[I] := FColors[I].FilePanel;
+    with FFluentFilePanel[I] do
+    begin
+      CursorBorderColor := FColors[I].Fluent.AccentColor;
+      ForeColor := FColors[I].Fluent.TextColor;
+      BackColor := FColors[I].Fluent.PanelColor;
+      BackColor2 := FColors[I].Fluent.FieldColor;
+      MarkColor := FColors[I].Fluent.AccentColor;
+      CursorColor := FColors[I].Fluent.FocusColor;
+      CursorText := FColors[I].Fluent.TextColor;
+      GridLine := FColors[I].Fluent.BorderColor;
+      InactiveCursorColor := FColors[I].Fluent.HoverColor;
+      InactiveMarkColor := FColors[I].Fluent.SecondaryTextColor;
+    end;
+  end;
+end;
+
+function TColorThemes.Fluent: PFluentColors;
+begin
+  Result:= @Current.Fluent;
 end;
 
 function TColorThemes.ProgressColors: PProgressColors;
@@ -275,6 +364,23 @@ begin
     GridLine := RGBToColor(229, 231, 235);
     InactiveCursorColor := RGBToColor(238, 241, 245);
     InactiveMarkColor := RGBToColor(96, 112, 128);
+  end;
+  with FColors[0].Fluent do
+  begin
+    PanelColor := FLUENT_LIGHT_PANEL;
+    FieldColor := FLUENT_LIGHT_FIELD;
+    HeaderColor := FLUENT_LIGHT_HEADER;
+    BorderColor := FLUENT_LIGHT_BORDER;
+    TextColor := FLUENT_LIGHT_TEXT;
+    SecondaryTextColor := FLUENT_LIGHT_TEXT2;
+    AccentColor := FLUENT_LIGHT_ACCENT;
+    SelectedColor := FLUENT_LIGHT_SELECTED;
+    FocusColor := FLUENT_LIGHT_FOCUS;
+    HoverColor := FLUENT_LIGHT_HOVER;
+    TagRedColor := FLUENT_LIGHT_TAG_RED;
+    TagRedBackColor := FLUENT_LIGHT_TAG_RED_BG;
+    TagBlueColor := FLUENT_LIGHT_TAG_BLUE;
+    TagBlueBackColor := FLUENT_LIGHT_TAG_BLUE_BG;
   end;
   with FColors[0].Path do
   begin
@@ -358,6 +464,23 @@ begin
     GridLine := RGBToColor(58, 58, 58);
     InactiveCursorColor := RGBToColor(48, 48, 48);
     InactiveMarkColor := RGBToColor(145, 160, 175);
+  end;
+  with FColors[1].Fluent do
+  begin
+    PanelColor := FLUENT_DARK_PANEL;
+    FieldColor := FLUENT_DARK_FIELD;
+    HeaderColor := FLUENT_DARK_HEADER;
+    BorderColor := FLUENT_DARK_BORDER;
+    TextColor := FLUENT_DARK_TEXT;
+    SecondaryTextColor := FLUENT_DARK_TEXT2;
+    AccentColor := FLUENT_DARK_ACCENT;
+    SelectedColor := FLUENT_DARK_SELECTED;
+    FocusColor := FLUENT_DARK_FOCUS;
+    HoverColor := FLUENT_DARK_HOVER;
+    TagRedColor := FLUENT_DARK_TAG_RED;
+    TagRedBackColor := FLUENT_DARK_TAG_RED_BG;
+    TagBlueColor := FLUENT_DARK_TAG_BLUE;
+    TagBlueBackColor := FLUENT_DARK_TAG_BLUE_BG;
   end;
   with FColors[1].Path do
   begin
@@ -570,6 +693,24 @@ begin
     Group.Add('InactiveMarkColor', ColorTheme.FilePanel.InactiveMarkColor);
 
     Group:= TJSONObject.Create;
+    Theme.Add('Fluent', Group);
+
+    Group.Add('PanelColor', ColorTheme.Fluent.PanelColor);
+    Group.Add('FieldColor', ColorTheme.Fluent.FieldColor);
+    Group.Add('HeaderColor', ColorTheme.Fluent.HeaderColor);
+    Group.Add('BorderColor', ColorTheme.Fluent.BorderColor);
+    Group.Add('TextColor', ColorTheme.Fluent.TextColor);
+    Group.Add('SecondaryTextColor', ColorTheme.Fluent.SecondaryTextColor);
+    Group.Add('AccentColor', ColorTheme.Fluent.AccentColor);
+    Group.Add('SelectedColor', ColorTheme.Fluent.SelectedColor);
+    Group.Add('FocusColor', ColorTheme.Fluent.FocusColor);
+    Group.Add('HoverColor', ColorTheme.Fluent.HoverColor);
+    Group.Add('TagRedColor', ColorTheme.Fluent.TagRedColor);
+    Group.Add('TagRedBackColor', ColorTheme.Fluent.TagRedBackColor);
+    Group.Add('TagBlueColor', ColorTheme.Fluent.TagBlueColor);
+    Group.Add('TagBlueBackColor', ColorTheme.Fluent.TagBlueBackColor);
+
+    Group:= TJSONObject.Create;
     Theme.Add('FreeSpaceIndicator', Group);
 
     Group.Add('ForeColor', ColorTheme.FreeSpaceInd.ForeColor);
@@ -683,6 +824,24 @@ begin
         GridLine:= Group.Get('GridLine', GridLine);
         InactiveCursorColor:= Group.Get('InactiveCursorColor', InactiveCursorColor);
         InactiveMarkColor:= Group.Get('InactiveMarkColor', InactiveMarkColor);
+      end;
+      Group:= Theme.Get('Fluent', Empty);
+      with ColorTheme.Fluent do
+      begin
+        PanelColor:= Group.Get('PanelColor', PanelColor);
+        FieldColor:= Group.Get('FieldColor', FieldColor);
+        HeaderColor:= Group.Get('HeaderColor', HeaderColor);
+        BorderColor:= Group.Get('BorderColor', BorderColor);
+        TextColor:= Group.Get('TextColor', TextColor);
+        SecondaryTextColor:= Group.Get('SecondaryTextColor', SecondaryTextColor);
+        AccentColor:= Group.Get('AccentColor', AccentColor);
+        SelectedColor:= Group.Get('SelectedColor', SelectedColor);
+        FocusColor:= Group.Get('FocusColor', FocusColor);
+        HoverColor:= Group.Get('HoverColor', HoverColor);
+        TagRedColor:= Group.Get('TagRedColor', TagRedColor);
+        TagRedBackColor:= Group.Get('TagRedBackColor', TagRedBackColor);
+        TagBlueColor:= Group.Get('TagBlueColor', TagBlueColor);
+        TagBlueBackColor:= Group.Get('TagBlueBackColor', TagBlueBackColor);
       end;
       Group:= Theme.Get('FreeSpaceIndicator', Empty);
       with ColorTheme.FreeSpaceInd do

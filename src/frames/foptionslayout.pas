@@ -49,6 +49,7 @@ type
     cbShowKeysPanel: TCheckBox;
     cbShowMainMenu: TCheckBox;
     cbShowMainToolBar: TCheckBox;
+    cbFluentStyle: TCheckBox;
     cbShowStatusBar: TCheckBox;
     cbShowTabHeader: TCheckBox;
     cbShowTabs: TCheckBox;
@@ -145,6 +146,7 @@ begin
   cbProgInMenuBar.Checked := gProgInMenuBar;
   cbPanelOfOperations.Checked := gPanelOfOp;
   cbShowShortDriveFreeSpace.Checked:= gShortFormatDriveInfo;
+  cbFluentStyle.Checked := gFluentStyle;
 end;
 
 function TfrmOptionsLayout.Save: TOptionsEditorSaveFlags;
@@ -173,6 +175,9 @@ begin
   gProgInMenuBar := cbProgInMenuBar.Checked;
   gPanelOfOp := cbPanelOfOperations.Checked;
   gShortFormatDriveInfo := cbShowShortDriveFreeSpace.Checked;
+  if gFluentStyle <> cbFluentStyle.Checked then
+    Include(Result, oesfNeedsRestart);
+  gFluentStyle := cbFluentStyle.Checked;
 end;
 
 end.

@@ -693,6 +693,8 @@ type
     procedure pnlLeftRightDblClick(Sender: TObject);
     procedure pnlNotebooksResize(Sender: TObject);
     procedure pnlRightResize(Sender: TObject);
+    procedure PaintFilePanel(Sender: TObject);
+    procedure PaintFilePanelShadows(Sender: TObject);
     procedure sboxDrivePaint(Sender: TObject);
     procedure PaintDriveFreeBar(Sender: TObject; const bIndUseGradient: boolean;
       const pIndForeColor, pIndThresholdForeColor, pIndBackColor: TColor);
@@ -1255,6 +1257,24 @@ begin
   InitPropStorage(Self);
 
   PanelSelected:=fpLeft;
+
+  if gFluentStyleActive then
+  begin
+    pnlNotebooks.ParentColor := False;
+    pnlNotebooks.Color := gColors.Fluent^.FieldColor;
+    pnlNotebooks.BorderWidth := ScaleX(12, 96);
+    pnlNotebooks.OnPaint := @PaintFilePanelShadows;
+
+    pnlLeft.ParentColor := False;
+    pnlLeft.Color := gColors.Fluent^.PanelColor;
+    pnlLeft.BorderWidth := ScaleX(1, 96);
+    pnlLeft.OnPaint := @PaintFilePanel;
+
+    pnlRight.ParentColor := False;
+    pnlRight.Color := gColors.Fluent^.PanelColor;
+    pnlRight.BorderWidth := ScaleX(1, 96);
+    pnlRight.OnPaint := @PaintFilePanel;
+  end;
 
   seLogWindow.FixDefaultKeystrokes;
 
@@ -2322,22 +2342,25 @@ procedure TfrmMain.MainSplitterMouseMove(Sender: TObject; Shift: TShiftState;
 var
   Rect: TRect;
   sHint: String;
-  Delta: Integer;
+  Delta, PanelAreaSize, PanelOffset: Integer;
   APoint: TPoint;
   Moved: Boolean = False;
 begin
   if MainSplitterLeftMouseBtnDown then
   begin
+    PanelOffset := pnlNotebooks.BorderWidth;
     if not gHorizontalFilePanels and
-       (MainSplitter.Left + X > MainSplitter.Width) and
-       (MainSplitter.Left + X + MainSplitter.Width < pnlNotebooks.Width) then
+       (MainSplitter.Left + X > PanelOffset + MainSplitter.Width) and
+       (MainSplitter.Left + X + MainSplitter.Width <
+        pnlNotebooks.Width - PanelOffset) then
     begin
       MainSplitter.Left := MainSplitter.Left + X - MainSplitterMouseDownX;
       Moved := True;
     end
     else if gHorizontalFilePanels and
-       (MainSplitter.Top + Y > MainSplitter.Height) and
-       (MainSplitter.Top + Y + MainSplitter.Height < pnlNotebooks.Height) then
+       (MainSplitter.Top + Y > PanelOffset + MainSplitter.Height) and
+       (MainSplitter.Top + Y + MainSplitter.Height <
+        pnlNotebooks.Height - PanelOffset) then
     begin
       MainSplitter.Top := MainSplitter.Top + Y - MainSplitterMouseDownY;
       Moved := True;
@@ -2356,11 +2379,27 @@ begin
       if not gHorizontalFilePanels then
       begin
         Delta:= IfThen(MiddleToolBar.Visible, MiddleToolBar.Width);
-        FMainSplitterPos:= MainSplitter.Left * 100 / (pnlNotebooks.Width-MainSplitter.Width - Delta);
+        if gFluentStyleActive then
+        begin
+          PanelAreaSize := pnlNotebooks.Width - 2 * PanelOffset;
+          FMainSplitterPos := (MainSplitter.Left - PanelOffset) * 100 /
+            (PanelAreaSize - pnlLeft.BorderSpacing.Right - Delta);
+        end
+        else
+          FMainSplitterPos := MainSplitter.Left * 100 /
+            (pnlNotebooks.Width - MainSplitter.Width - Delta);
       end
       else begin
         Delta:= IfThen(MiddleToolBar.Visible, MiddleToolBar.Height);
-        FMainSplitterPos:= MainSplitter.Top * 100 / (pnlNotebooks.Height-MainSplitter.Height - Delta);
+        if gFluentStyleActive then
+        begin
+          PanelAreaSize := pnlNotebooks.Height - 2 * PanelOffset;
+          FMainSplitterPos := (MainSplitter.Top - PanelOffset) * 100 /
+            (PanelAreaSize - pnlLeft.BorderSpacing.Bottom - Delta);
+        end
+        else
+          FMainSplitterPos := MainSplitter.Top * 100 /
+            (pnlNotebooks.Height - MainSplitter.Height - Delta);
       end;
 
       // generate hint text
@@ -4825,14 +4864,14 @@ begin
   // Put splitter after left panel.
   if not gHorizontalFilePanels then
   begin
-    MainSplitter.Left   := pnlLeft.Width;
+    MainSplitter.Left   := pnlLeft.Left + pnlLeft.Width;
     MainSplitter.Top    := pnlLeft.Top;
     MainSplitter.Height := pnlLeft.Height;
     MainSplitter.Width  := 3;
   end
   else
   begin
-    MainSplitter.Top    := pnlLeft.Height;
+    MainSplitter.Top    := pnlLeft.Top + pnlLeft.Height;
     MainSplitter.Left   := pnlLeft.Left;
     MainSplitter.Width  := pnlLeft.Width;
     MainSplitter.Height := 3;
@@ -4893,26 +4932,169 @@ end;
 
 procedure TfrmMain.pnlNotebooksResize(Sender: TObject);
 var
-  Delta: Integer;
+  Delta, PanelAreaSize: Integer;
 begin
   if not FResizingFilePanels then
   begin
     FResizingFilePanels := True;
+    if gFluentStyleActive then
+    begin
+      pnlNotebooks.BorderWidth := ScaleX(12, 96);
+      PanelAreaSize := pnlNotebooks.Width - 2 * pnlNotebooks.BorderWidth;
+    end
+    else
+      PanelAreaSize := pnlNotebooks.Width;
+
     if not gHorizontalFilePanels then
     begin
       pnlLeft.BorderSpacing.Bottom:= 0;
       Delta:= IfThen(MiddleToolBar.Visible, MiddleToolBar.Width);
-      pnlLeft.BorderSpacing.Right:= 4 - (pnlNotebooks.Width - Delta) mod 2;
-      pnlLeft.Width := Round(Double(pnlNotebooks.Width - pnlLeft.BorderSpacing.Right - Delta) * FMainSplitterPos / 100.0);
+      if gFluentStyleActive then
+        pnlLeft.BorderSpacing.Right := ScaleX(12, 96)
+      else
+        pnlLeft.BorderSpacing.Right := 4 - (PanelAreaSize - Delta) mod 2;
+      pnlLeft.Width := Round(Double(PanelAreaSize - pnlLeft.BorderSpacing.Right - Delta) * FMainSplitterPos / 100.0);
     end
     else begin
       pnlLeft.BorderSpacing.Right:= 0;
       Delta:= IfThen(MiddleToolBar.Visible, MiddleToolBar.Height);
-      pnlLeft.BorderSpacing.Bottom:= 4 - (pnlNotebooks.Height - Delta) mod 2;
-      pnlLeft.Height := Round(Double(pnlNotebooks.Height - pnlLeft.BorderSpacing.Bottom - Delta) * FMainSplitterPos / 100.0);
+      if gFluentStyleActive then
+        pnlLeft.BorderSpacing.Bottom := ScaleY(12, 96)
+      else
+        pnlLeft.BorderSpacing.Bottom := 4 - (PanelAreaSize - Delta) mod 2;
+      pnlLeft.Height := Round(Double(PanelAreaSize - pnlLeft.BorderSpacing.Bottom - Delta) * FMainSplitterPos / 100.0);
     end;
     FResizingFilePanels := False;
   end;
+end;
+
+procedure TfrmMain.PaintFilePanel(Sender: TObject);
+var
+  Panel: TPanel;
+  FrameRect: TRect;
+  RadiusX, RadiusY: Integer;
+  SavedPenColor: TColor;
+  SavedPenStyle: TPenStyle;
+  SavedPenWidth: Integer;
+  SavedBrushStyle: TBrushStyle;
+begin
+  if not gFluentStyleActive then Exit;
+
+  Panel := Sender as TPanel;
+  FrameRect := Panel.ClientRect;
+  RadiusX := Min(ScaleX(10, 96), (FrameRect.Width - 1) div 2);
+  RadiusY := Min(ScaleY(10, 96), (FrameRect.Height - 1) div 2);
+  if (RadiusX <= 0) or (RadiusY <= 0) then Exit;
+
+  SavedPenColor := Panel.Canvas.Pen.Color;
+  SavedPenStyle := Panel.Canvas.Pen.Style;
+  SavedPenWidth := Panel.Canvas.Pen.Width;
+  SavedBrushStyle := Panel.Canvas.Brush.Style;
+  Panel.Canvas.Brush.Style := bsClear;
+  Panel.Canvas.Pen.Style := psSolid;
+  Panel.Canvas.Pen.Width := Max(1, ScaleX(1, 96));
+
+  if ((Panel = pnlLeft) and (PanelSelected = fpLeft)) or
+     ((Panel = pnlRight) and (PanelSelected = fpRight)) then
+    Panel.Canvas.Pen.Color := gColors.Fluent^.AccentColor
+  else
+    Panel.Canvas.Pen.Color := gColors.Fluent^.BorderColor;
+  Panel.Canvas.RoundRect(FrameRect, RadiusX * 2, RadiusY * 2);
+
+  Panel.Canvas.Pen.Color := SavedPenColor;
+  Panel.Canvas.Pen.Style := SavedPenStyle;
+  Panel.Canvas.Pen.Width := SavedPenWidth;
+  Panel.Canvas.Brush.Style := SavedBrushStyle;
+end;
+
+procedure TfrmMain.PaintFilePanelShadows(Sender: TObject);
+var
+  Panels: array[0..1] of TPanel;
+  Panel: TPanel;
+  PanelRGB: LongInt;
+  Luminance, I: Integer;
+  ShadowSource, ShadowColor, SavedPenColor, SavedBrushColor: TColor;
+  ShadowOpacity: Byte;
+  SavedPenStyle: TPenStyle;
+  SavedPenWidth: Integer;
+  SavedBrushStyle: TBrushStyle;
+
+  function BlendColor(BaseColor, OverlayColor: TColor; Alpha: Byte): TColor;
+  var
+    BaseRGB, OverlayRGB: LongInt;
+  begin
+    BaseRGB := ColorToRGB(BaseColor);
+    OverlayRGB := ColorToRGB(OverlayColor);
+    Result := RGBToColor(
+      (((BaseRGB and $FF) * (255 - Alpha)) + ((OverlayRGB and $FF) * Alpha)) div 255,
+      ((((BaseRGB shr 8) and $FF) * (255 - Alpha)) +
+       (((OverlayRGB shr 8) and $FF) * Alpha)) div 255,
+      ((((BaseRGB shr 16) and $FF) * (255 - Alpha)) +
+       (((OverlayRGB shr 16) and $FF) * Alpha)) div 255);
+  end;
+
+  procedure PaintShadow(AControl: TPanel);
+  var
+    PanelRect, ShadowRect: TRect;
+    RadiusX, RadiusY, Layer, Opacity: Integer;
+  begin
+    PanelRect := AControl.BoundsRect;
+    for Layer := 10 downto 1 do
+    begin
+      ShadowRect := PanelRect;
+      Types.OffsetRect(ShadowRect, 0, ScaleY(2, 96));
+      InflateRect(ShadowRect, ScaleX(Layer, 96), ScaleY(Layer, 96));
+      Opacity := (ShadowOpacity * (11 - Layer)) div 10;
+      ShadowColor := BlendColor(pnlNotebooks.Color, ShadowSource, Opacity);
+      pnlNotebooks.Canvas.Brush.Color := ShadowColor;
+      pnlNotebooks.Canvas.Pen.Color := ShadowColor;
+      RadiusX := Min(ScaleX(10 + Layer, 96), (ShadowRect.Width - 1) div 2);
+      RadiusY := Min(ScaleY(10 + Layer, 96), (ShadowRect.Height - 1) div 2);
+      pnlNotebooks.Canvas.RoundRect(ShadowRect, RadiusX * 2, RadiusY * 2);
+    end;
+  end;
+
+begin
+  if not gFluentStyleActive then Exit;
+
+  PanelRGB := ColorToRGB(gColors.Fluent^.PanelColor);
+  Luminance := (((PanelRGB and $FF) * 299) +
+    (((PanelRGB shr 8) and $FF) * 587) +
+    (((PanelRGB shr 16) and $FF) * 114)) div 1000;
+  if Luminance < 128 then
+  begin
+    ShadowSource := clBlack;
+    ShadowOpacity := 89;
+  end
+  else
+  begin
+    ShadowSource := RGBToColor(20, 30, 60);
+    ShadowOpacity := 26;
+  end;
+
+  SavedPenColor := pnlNotebooks.Canvas.Pen.Color;
+  SavedPenStyle := pnlNotebooks.Canvas.Pen.Style;
+  SavedPenWidth := pnlNotebooks.Canvas.Pen.Width;
+  SavedBrushColor := pnlNotebooks.Canvas.Brush.Color;
+  SavedBrushStyle := pnlNotebooks.Canvas.Brush.Style;
+  pnlNotebooks.Canvas.Pen.Style := psSolid;
+  pnlNotebooks.Canvas.Pen.Width := 1;
+  pnlNotebooks.Canvas.Brush.Style := bsSolid;
+
+  Panels[0] := pnlLeft;
+  Panels[1] := pnlRight;
+  for I := Low(Panels) to High(Panels) do
+  begin
+    Panel := Panels[I];
+    if Assigned(Panel) then
+      PaintShadow(Panel);
+  end;
+
+  pnlNotebooks.Canvas.Pen.Color := SavedPenColor;
+  pnlNotebooks.Canvas.Pen.Style := SavedPenStyle;
+  pnlNotebooks.Canvas.Pen.Width := SavedPenWidth;
+  pnlNotebooks.Canvas.Brush.Color := SavedBrushColor;
+  pnlNotebooks.Canvas.Brush.Style := SavedBrushStyle;
 end;
 
 procedure TfrmMain.pnlRightResize(Sender: TObject);
@@ -4926,7 +5108,7 @@ begin
       if gDriveBar2 then
         AWidth := pnlRight.Width + 1
       else begin
-        AWidth := pnlNotebooks.Width - 2;
+        AWidth := pnlNotebooks.Width - 2 * pnlNotebooks.BorderWidth - 2;
       end;
       if AWidth < 0 then AWidth := 0;
       pnlDskRight.Constraints.MinWidth := AWidth;
@@ -4934,7 +5116,7 @@ begin
     end
     else if gHorizontalFilePanels and not gDriveBar2 then
     begin
-      AWidth := Max(0, pnlNotebooks.Width - 2);
+      AWidth := Max(0, pnlNotebooks.Width - 2 * pnlNotebooks.BorderWidth - 2);
       pnlDskRight.Constraints.MinWidth := AWidth;
       pnlDskRight.Constraints.MaxWidth := AWidth;
     end;
@@ -7617,6 +7799,11 @@ procedure TfrmMain.SetPanelSelected(AValue: TFilePanelSelect);
 begin
   if PanelSelected = AValue then Exit;
   PanelSelected := AValue;
+  if gFluentStyleActive then
+  begin
+    pnlLeft.Invalidate;
+    pnlRight.Invalidate;
+  end;
   UpdateTreeViewPath;
   UpdateMainTitleBar;
   UpdatePrompt;

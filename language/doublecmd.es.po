@@ -6866,6 +6866,14 @@ msgstr "&Botones planos"
 msgid "Flat i&nterface"
 msgstr "&Interfaz plana"
 
+#: tfrmoptionslayout.cbfluentstyle.caption
+msgid "Fluent style"
+msgstr "Estilo Fluent"
+
+#: tfrmoptionslayout.cbfluentstyle.hint
+msgid "Requires an application restart to take effect."
+msgstr "Requiere reiniciar la aplicación para aplicar los cambios."
+
 #: tfrmoptionslayout.cbfreespaceind.caption
 msgid "Show fr&ee space indicator on drive label"
 msgstr "Mostrar i&ndicador de espacio libre en la etiqueta de unidad"

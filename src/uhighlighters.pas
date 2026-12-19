@@ -173,6 +173,11 @@ uses
 {$endif}
   ;
 
+{ FPC 3.2.2 triggers an internal error in the optimized highlighter methods. }
+{$if FPC_FULLVERSION = 30202}
+{$optimization off}
+{$endif}
+
 const
   SYNS_FilterPo = 'Po Files (*.po,*.pot)|*.po;*.pot';
   SYNS_FilterDIFF = 'Difference Files (*.diff,*.patch)|*.diff;*.patch';
@@ -387,6 +392,10 @@ class function TSynPlainTextHighlighter.GetLanguageName: string;
 begin
   Result:= rsSynLangPlainText;
 end;
+
+{$if FPC_FULLVERSION = 30202}
+{$optimization on}
+{$endif}
 
 { TSynCustomHighlighterHelper }
 

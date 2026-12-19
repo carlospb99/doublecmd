@@ -103,7 +103,10 @@ procedure TBriefDrawGrid.UpdateView;
     Canvas.Font := OldFont;
     FreeAndNil(NewFont);
 
-    Result := MaxFontHeight + gExtraLineSpan;
+    if gFluentStyleActive and (gThumbSize.cy = 0) then
+      Result := ScaleY(35, 96)
+    else
+      Result := MaxFontHeight + gExtraLineSpan;
   end;
 
 var

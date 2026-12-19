@@ -1414,6 +1414,12 @@ procedure TDrawGridEx.UpdateView;
     CurrentHeight: Integer;
     ColumnsSet: TPanelColumnsClass;
   begin
+    if gFluentStyleActive then
+    begin
+      Result := ScaleY(35, 96);
+      Exit;
+    end;
+
     // Start with height of the icons.
     if gShowIcons <> sim_none then
       MaxFontHeight := gIconsSize;
@@ -1533,16 +1539,62 @@ procedure TDrawGridEx.DrawColumnText(aCol, aRow: Integer; aRect: TRect;
 var
   SortingDirection: TSortDirection;
   TextStyle: TTextStyle;
+  ArrowSizeX, ArrowSizeY, ArrowLeft, ArrowTop: Integer;
+  ArrowPoints: array[0..2] of TPoint;
+  SavedBrushColor, SavedPenColor: TColor;
+  SavedBrushStyle: TBrushStyle;
+  SavedPenStyle: TPenStyle;
 begin
   SortingDirection := ColumnsView.FColumnsSortDirections[ACol];
 
   if SortingDirection <> sdNone then
   begin
-    PixMapManager.DrawBitmap(
-        PixMapManager.GetIconBySortingDirection(SortingDirection),
-        Canvas,
-        aRect.Left, aRect.Top + (RowHeights[aRow] - gIconsSize) div 2);
-    aRect.Left += gIconsSize;
+    if gFluentStyleActive then
+    begin
+      ArrowSizeX := ScaleX(8, 96);
+      ArrowSizeY := ScaleY(7, 96);
+      ArrowLeft := aRect.Left + ScaleX(8, 96);
+      ArrowTop := aRect.Top + (aRect.Height - ArrowSizeY) div 2;
+
+      if SortingDirection = sdAscending then
+      begin
+        ArrowPoints[0] := Point(ArrowLeft + ArrowSizeX div 2, ArrowTop);
+        ArrowPoints[1] := Point(ArrowLeft, ArrowTop + ArrowSizeY);
+        ArrowPoints[2] := Point(ArrowLeft + ArrowSizeX, ArrowTop + ArrowSizeY);
+      end
+      else
+      begin
+        ArrowPoints[0] := Point(ArrowLeft, ArrowTop);
+        ArrowPoints[1] := Point(ArrowLeft + ArrowSizeX, ArrowTop);
+        ArrowPoints[2] := Point(ArrowLeft + ArrowSizeX div 2, ArrowTop + ArrowSizeY);
+      end;
+
+      SavedBrushColor := Canvas.Brush.Color;
+      SavedBrushStyle := Canvas.Brush.Style;
+      SavedPenColor := Canvas.Pen.Color;
+      SavedPenStyle := Canvas.Pen.Style;
+      Canvas.Brush.Color := gColors.Fluent^.AccentColor;
+      Canvas.Brush.Style := bsSolid;
+      Canvas.Pen.Color := gColors.Fluent^.AccentColor;
+      Canvas.Pen.Style := psSolid;
+      Canvas.Polygon(ArrowPoints);
+      Canvas.Brush.Color := SavedBrushColor;
+      Canvas.Brush.Style := SavedBrushStyle;
+      Canvas.Pen.Color := SavedPenColor;
+      Canvas.Pen.Style := SavedPenStyle;
+
+      aRect.Left += ScaleX(22, 96);
+      Canvas.Font.Color := gColors.Fluent^.AccentColor;
+      Canvas.Font.Style := Canvas.Font.Style + [fsBold];
+    end
+    else
+    begin
+      PixMapManager.DrawBitmap(
+          PixMapManager.GetIconBySortingDirection(SortingDirection),
+          Canvas,
+          aRect.Left, aRect.Top + (RowHeights[aRow] - gIconsSize) div 2);
+      aRect.Left += gIconsSize;
+    end;
   end;
 
   if gColumnsTitleLikeValues then
@@ -1595,12 +1647,47 @@ var
   procedure DrawIconCell;
   //------------------------------------------------------
   var
-    targetWidth: Integer;
+    targetWidth, FluentOffset, CheckBoxSize: Integer;
+    CheckBoxRect: TRect;
   begin
+    FluentOffset := 0;
+    if gFluentStyleActive then
+    begin
+      FluentOffset := ScaleX(30, 96);
+      if AFile.Selected then
+      begin
+        CheckBoxSize := ScaleX(16, 96);
+        CheckBoxRect := Rect(
+          aRect.Left + ScaleX(8, 96),
+          aRect.Top + (aRect.Height - CheckBoxSize) div 2,
+          aRect.Left + ScaleX(8, 96) + CheckBoxSize,
+          aRect.Top + (aRect.Height + CheckBoxSize) div 2);
+        Canvas.Brush.Style := bsSolid;
+        Canvas.Brush.Color := gColors.Fluent^.AccentColor;
+        Canvas.Pen.Style := psSolid;
+        Canvas.Pen.Width := 1;
+        Canvas.Pen.Color := gColors.Fluent^.AccentColor;
+        Canvas.Rectangle(CheckBoxRect);
+        Canvas.Pen.Width := 2;
+        Canvas.Pen.Color := gColors.Fluent^.PanelColor;
+        Canvas.Line(
+          CheckBoxRect.Left + ScaleX(3, 96),
+          CheckBoxRect.Top + ScaleY(8, 96),
+          CheckBoxRect.Left + ScaleX(6, 96),
+          CheckBoxRect.Top + ScaleY(11, 96));
+        Canvas.Line(
+          CheckBoxRect.Left + ScaleX(6, 96),
+          CheckBoxRect.Top + ScaleY(11, 96),
+          CheckBoxRect.Left + ScaleX(12, 96),
+          CheckBoxRect.Top + ScaleY(4, 96));
+        Canvas.Brush.Style := bsClear;
+      end;
+    end;
+
     if (gShowIcons <> sim_none) then
     begin
       // center icon vertically
-      params.iconRect.Left:= aRect.Left + CELL_PADDING;
+      params.iconRect.Left:= aRect.Left + CELL_PADDING + FluentOffset;
       params.iconRect.Top:= aRect.Top + (aRect.Height - gIconsSize) div 2;
       params.iconRect.Width:= gIconsSize;
       params.iconRect.Height:= gIconsSize;
@@ -1633,15 +1720,15 @@ var
 
     if gCutTextToColWidth then
     begin
-      targetWidth:= (aRect.Width) - 2*CELL_PADDING;
+      targetWidth:= Max(0, aRect.Width - 2*CELL_PADDING - FluentOffset);
       if (gShowIcons <> sim_none) then targetWidth:= targetWidth - gIconsSize - 2;
       s:= FitFileName(s, Canvas, AFile.FSFile, targetWidth);
     end;
 
     if (gShowIcons <> sim_none) then
-      Canvas.TextOut(aRect.Left + CELL_PADDING + gIconsSize + 2, iTextTop, s)
+      Canvas.TextOut(aRect.Left + CELL_PADDING + FluentOffset + gIconsSize + 2, iTextTop, s)
     else
-      Canvas.TextOut(aRect.Left + CELL_PADDING, iTextTop, s);
+      Canvas.TextOut(aRect.Left + CELL_PADDING + FluentOffset, iTextTop, s);
   end; //of DrawIconCell
   //------------------------------------------------------
 
@@ -1688,12 +1775,81 @@ var
     BackgroundColor: TColor;
     IsCursor: Boolean;
     IsCursorInactive: Boolean;
+    IsFocusedRow: Boolean;
+
+    procedure DrawBackground;
+    var
+      BackgroundRect: TRect;
+      RadiusX, RadiusY, MarginX: Integer;
+
+      procedure DrawFocusAccent;
+      var
+        AccentRect: TRect;
+      begin
+        if IsFocusedRow then
+        begin
+          AccentRect := Rect(
+            aRect.Left + MarginX,
+            aRect.Top + RadiusY,
+            aRect.Left + MarginX + ScaleX(3, 96),
+            aRect.Bottom - RadiusY);
+          Canvas.Brush.Color := gColors.Fluent^.AccentColor;
+          Canvas.FillRect(AccentRect);
+        end;
+      end;
+    begin
+      if not gFluentStyleActive then
+      begin
+        Canvas.FillRect(aRect);
+        Exit;
+      end;
+
+      RadiusX := Min(ScaleX(6, 96), (aRect.Width - 1) div 2);
+      RadiusY := Min(ScaleY(6, 96), (aRect.Height - 1) div 2);
+      MarginX := Min(ScaleX(6, 96), (aRect.Width - 1) div 2);
+      if (RadiusX <= 0) or (RadiusY <= 0) then
+      begin
+        Canvas.FillRect(aRect);
+        Exit;
+      end;
+
+      Canvas.Brush.Style := bsSolid;
+      Canvas.Brush.Color := BackgroundColor;
+      Canvas.Pen.Style := psSolid;
+      Canvas.Pen.Width := 1;
+      Canvas.Pen.Color := BackgroundColor;
+
+      BackgroundRect := aRect;
+      if ColCount = 1 then
+      begin
+        Inc(BackgroundRect.Left, MarginX);
+        Dec(BackgroundRect.Right, MarginX);
+        Canvas.RoundRect(BackgroundRect, RadiusX * 2, RadiusY * 2);
+        DrawFocusAccent;
+      end
+      else if ACol = 0 then
+      begin
+        Inc(BackgroundRect.Left, MarginX);
+        Canvas.RoundRect(BackgroundRect, RadiusX * 2, RadiusY * 2);
+        Canvas.FillRect(Rect(aRect.Right - RadiusX, aRect.Top, aRect.Right, aRect.Bottom));
+        DrawFocusAccent;
+      end
+      else if ACol = ColCount - 1 then
+      begin
+        Dec(BackgroundRect.Right, MarginX);
+        Canvas.RoundRect(BackgroundRect, RadiusX * 2, RadiusY * 2);
+        Canvas.FillRect(Rect(aRect.Left, aRect.Top, aRect.Left + RadiusX, aRect.Bottom));
+      end
+      else
+        Canvas.FillRect(aRect);
+    end;
   //---------------------
   begin
     SetCanvasColumnFont(ACol);
 
     IsCursor := (gdSelected in aState) and ColumnsView.Active and (not ColumnsSet.UseFrameCursor);
     IsCursorInactive := (gdSelected in aState) and (not ColumnsView.Active) and (not ColumnsSet.UseFrameCursor);
+    IsFocusedRow := (gdSelected in aState) and ColumnsView.Active;
     // Set up default background color first.
     if IsCursor then
       BackgroundColor := ColumnsSet.GetColumnCursorColor(ACol)
@@ -1701,6 +1857,13 @@ var
       begin
         if IsCursorInactive AND ColumnsSet.GetColumnUseInactiveSelColor(ACol) then
           BackgroundColor := ColumnsSet.GetColumnInactiveCursorColor(ACol)
+        else if gFluentStyleActive then
+        begin
+          if odd(ARow) then
+            BackgroundColor := gColors.Fluent^.PanelColor
+          else
+            BackgroundColor := gColors.Fluent^.FieldColor;
+        end
         else
           // Alternate rows background color.
           if odd(ARow) then
@@ -1774,9 +1937,23 @@ var
         BackgroundColor := DarkColor(BackgroundColor, 8);
     end;
 
+    if gFluentStyleActive then
+    begin
+      if IsFocusedRow then
+      begin
+        BackgroundColor := gColors.Fluent^.FocusColor;
+        TextColor := gColors.Fluent^.TextColor;
+      end
+      else if AFile.Selected then
+      begin
+        BackgroundColor := gColors.Fluent^.SelectedColor;
+        TextColor := gColors.Fluent^.TextColor;
+      end;
+    end;
+
     // Draw background.
     Canvas.Brush.Color := BackgroundColor;
-    Canvas.FillRect(aRect);
+    DrawBackground;
     Canvas.Font.Color := TextColor;
     Canvas.Brush.Style := bsClear;
   end;// of PrepareColors;
@@ -1873,6 +2050,8 @@ var
       CellWidth := Canvas.TextWidth(CellText) + 3*CELL_PADDING;
       if (ACell.Col = 0) and (gShowIcons <> sim_none) then
         CellWidth := CellWidth + gIconsSize + 2;
+      if (ACell.Col = 0) and gFluentStyleActive then
+        CellWidth := CellWidth + ScaleX(30, 96);
 
       ColAlign := ColumnsSet.GetColumnAlign(ACell.Col);
       if (ColAlign = taLeftJustify) or (ACell.Col = 0) then

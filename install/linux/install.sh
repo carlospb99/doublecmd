@@ -147,6 +147,7 @@ if [ -z $CK_PORTABLE ]
       cp -r pixmaps/dctheme $DC_USR_SHARE/pixmaps
       touch -r $DC_USR_SHARE/pixmaps/dctheme $DC_USR_SHARE/pixmaps/dctheme/icon-theme.cache
     fi
+    cp -r pixmaps/FluentSuave $DC_USR_SHARE/pixmaps
     ln -sf ../../share/doublecmd/pixmaps $DC_INSTALL_DIR/pixmaps
     # Copy highlighters
     cp -r highlighters $DC_USR_SHARE

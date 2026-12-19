@@ -816,6 +816,8 @@ begin
     dgPanel.Font.Color := gColors.FilePanel^.ForeColor;
     dgPanel.GridLineColor := gColors.FilePanel^.GridLine;
   end;
+  if Assigned(TabHeader) then
+    TabHeader.UpdateColor;
 end;
 
 procedure TFileViewWithGrid.DoUpdateView;

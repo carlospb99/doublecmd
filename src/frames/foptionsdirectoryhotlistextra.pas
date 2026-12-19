@@ -72,6 +72,14 @@ uses
 
 procedure TfrmOptionsDirectoryHotlistExtra.Init;
 begin
+  Font.Name := 'Segoe UI';
+  Font.Height := -13;
+  gbDirectoryHotlistOptionsExtra.Font.Name := 'Segoe UI';
+  cbDirectoryHotlistFilenameStyle.Font.Name := 'Segoe UI';
+  dePathToBeRelativeTo.Font.Name := 'Segoe UI';
+  lbPathToBeRelativeTo.Font.Name := 'Segoe UI';
+  cbkDirectoryHotlistSource.Font.Name := 'Segoe UI';
+  cbkDirectoryHotlistTarget.Font.Name := 'Segoe UI';
   if Assigned(gColors.FilePanel) then
   begin
     Color := gColors.FilePanel^.BackColor;
@@ -82,6 +90,9 @@ begin
     cbDirectoryHotlistFilenameStyle.Font.Color := gColors.FilePanel^.ForeColor;
     dePathToBeRelativeTo.Color := gColors.FilePanel^.BackColor;
     dePathToBeRelativeTo.Font.Color := gColors.FilePanel^.ForeColor;
+    lbPathToBeRelativeTo.Font.Color := gColors.FilePanel^.ForeColor;
+    cbkDirectoryHotlistSource.Font.Color := gColors.FilePanel^.ForeColor;
+    cbkDirectoryHotlistTarget.Font.Color := gColors.FilePanel^.ForeColor;
   end;
   ParseLineToList(rsPluginFilenameStyleList, cbDirectoryHotlistFilenameStyle.Items);
 end;

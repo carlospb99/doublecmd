@@ -62,7 +62,7 @@ uses
   {$ENDIF}
   , Types, LMessages
   {$IF DEFINED(MSWINDOWS)}
-  , LCLIntf
+  , LCLIntf, Windows
   {$ENDIF};
 
 type
@@ -626,6 +626,13 @@ type
     procedure UpdateFluentMenuBarColors;
     procedure FluentThemeButtonClick(Sender: TObject);
     procedure UpdateFluentThemeButton;
+{$IF DEFINED(MSWINDOWS)}
+    procedure BuildFluentTitleBar;
+    procedure FluentWindowButtonClick(Sender: TObject);
+    procedure FluentTitleBarMouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure UpdateFluentTitleBar;
+{$ENDIF}
     procedure miLogMenuClick(Sender: TObject);
     procedure miTrayIconExitClick(Sender: TObject);
     procedure miTrayIconRestoreClick(Sender: TObject);
@@ -747,6 +754,11 @@ type
     FFluentMenuBar: TPanel;
     FFluentActivePopup: TPopupMenu;
     FFluentThemeButton: TSpeedButton;
+{$IF DEFINED(MSWINDOWS)}
+    FFluentTitleBar: TPanel;
+    FFluentTitleLabel: TLabel;
+    FFluentMinimizeButton, FFluentMaximizeButton, FFluentCloseButton: TSpeedButton;
+{$ENDIF}
     PanelSelected: TFilePanelSelect;
     DrivesList : TDrivesList;
     MainSplitterHintWnd: THintWindow;
@@ -1245,6 +1257,19 @@ begin
 
   if gFluentStyleActive then
   begin
+{$IF DEFINED(MSWINDOWS)}
+    // Fluent uses a client-drawn title bar so the theme control can sit
+    // immediately before the standard window-command buttons.
+    Menu := nil;
+    BuildFluentTitleBar;
+    BuildFluentMenuBar;
+
+    // Keep the native sizing frame and system menu, but remove the caption.
+    SetWindowLong(Handle, GWL_STYLE,
+      GetWindowLong(Handle, GWL_STYLE) and not WS_CAPTION);
+    SetWindowPos(Handle, 0, 0, 0, 0, 0,
+      SWP_NOMOVE or SWP_NOSIZE or SWP_NOZORDER or SWP_NOACTIVATE or SWP_FRAMECHANGED);
+{$ELSE}
     FFluentThemeButton := TSpeedButton.Create(Self);
     FFluentThemeButton.Parent := MainToolbar;
     FFluentThemeButton.Align := alRight;
@@ -1256,6 +1281,7 @@ begin
     FFluentThemeButton.Font.Size := 13;
     FFluentThemeButton.OnClick := @FluentThemeButtonClick;
     FFluentThemeButton.ShowHint := True;
+{$ENDIF}
     UpdateFluentThemeButton;
   end;
 
@@ -3457,6 +3483,126 @@ begin
     if FFluentMenuBar.Controls[I] is TSpeedButton then
       TSpeedButton(FFluentMenuBar.Controls[I]).Font.Color := gColors.FilePanel^.ForeColor;
 end;
+
+{$IF DEFINED(MSWINDOWS)}
+procedure TfrmMain.BuildFluentTitleBar;
+
+  function CreateWindowButton(const ACaption, AHint: String): TSpeedButton;
+  begin
+    Result := TSpeedButton.Create(Self);
+    Result.Parent := FFluentTitleBar;
+    Result.Flat := True;
+    Result.ParentFont := False;
+    Result.Font.Name := 'Segoe UI Symbol';
+    Result.Font.Size := 11;
+    Result.Caption := ACaption;
+    Result.Hint := AHint;
+    Result.ShowHint := True;
+    Result.Width := ScaleX(46, 96);
+    Result.Height := FFluentTitleBar.ClientHeight;
+    Result.Anchors := [akTop, akRight];
+    Result.OnClick := @FluentWindowButtonClick;
+  end;
+
+begin
+  FFluentTitleBar := TPanel.Create(Self);
+  FFluentTitleBar.Name := 'pnlFluentTitleBar';
+  FFluentTitleBar.Parent := Self;
+  FFluentTitleBar.Align := alTop;
+  FFluentTitleBar.Height := ScaleY(36, 96);
+  FFluentTitleBar.BevelOuter := bvNone;
+  FFluentTitleBar.ParentBackground := False;
+  FFluentTitleBar.OnMouseDown := @FluentTitleBarMouseDown;
+
+  FFluentTitleLabel := TLabel.Create(Self);
+  FFluentTitleLabel.Parent := FFluentTitleBar;
+  FFluentTitleLabel.Caption := sStaticTitleBarString;
+  FFluentTitleLabel.Left := ScaleX(12, 96);
+  FFluentTitleLabel.Top := ScaleY(10, 96);
+  FFluentTitleLabel.Transparent := True;
+  FFluentTitleLabel.ParentFont := False;
+  FFluentTitleLabel.Font.Name := 'Segoe UI';
+  FFluentTitleLabel.Font.Size := 10;
+  FFluentTitleLabel.OnMouseDown := @FluentTitleBarMouseDown;
+
+  FFluentCloseButton := CreateWindowButton('×', 'Cerrar');
+  FFluentMaximizeButton := CreateWindowButton('□', 'Maximizar');
+  FFluentMinimizeButton := CreateWindowButton('—', 'Minimizar');
+
+  FFluentThemeButton := TSpeedButton.Create(Self);
+  FFluentThemeButton.Parent := FFluentTitleBar;
+  FFluentThemeButton.Flat := True;
+  FFluentThemeButton.ParentFont := False;
+  FFluentThemeButton.Font.Name := 'Segoe UI Symbol';
+  FFluentThemeButton.Font.Size := 13;
+  FFluentThemeButton.Width := ScaleX(30, 96);
+  FFluentThemeButton.Height := ScaleY(26, 96);
+  FFluentThemeButton.Top := ScaleY(5, 96);
+  FFluentThemeButton.Anchors := [akTop, akRight];
+  FFluentThemeButton.OnClick := @FluentThemeButtonClick;
+  FFluentThemeButton.ShowHint := True;
+
+  SetChildOrder(FFluentTitleBar, 0);
+  UpdateFluentTitleBar;
+end;
+
+procedure TfrmMain.UpdateFluentTitleBar;
+var
+  RightEdge: Integer;
+begin
+  if not Assigned(FFluentTitleBar) then Exit;
+
+  FFluentTitleBar.Color := gColors.Fluent^.HeaderColor;
+  FFluentTitleLabel.Font.Color := gColors.Fluent^.TextColor;
+  FFluentCloseButton.Font.Color := gColors.Fluent^.TextColor;
+  FFluentMaximizeButton.Font.Color := gColors.Fluent^.TextColor;
+  FFluentMinimizeButton.Font.Color := gColors.Fluent^.TextColor;
+  FFluentThemeButton.Font.Color := gColors.Fluent^.TextColor;
+
+  RightEdge := FFluentTitleBar.ClientWidth;
+  FFluentCloseButton.Left := RightEdge - FFluentCloseButton.Width;
+  FFluentMaximizeButton.Left := FFluentCloseButton.Left - FFluentMaximizeButton.Width;
+  FFluentMinimizeButton.Left := FFluentMaximizeButton.Left - FFluentMinimizeButton.Width;
+  FFluentThemeButton.Left := FFluentMinimizeButton.Left - FFluentThemeButton.Width - ScaleX(4, 96);
+
+  if WindowState = wsMaximized then
+  begin
+    FFluentMaximizeButton.Caption := '❐';
+    FFluentMaximizeButton.Hint := 'Restaurar';
+  end
+  else
+  begin
+    FFluentMaximizeButton.Caption := '□';
+    FFluentMaximizeButton.Hint := 'Maximizar';
+  end;
+end;
+
+procedure TfrmMain.FluentWindowButtonClick(Sender: TObject);
+begin
+  if Sender = FFluentMinimizeButton then
+    WindowState := wsMinimized
+  else if Sender = FFluentMaximizeButton then
+  begin
+    if WindowState = wsMaximized then
+      WindowState := wsNormal
+    else
+      WindowState := wsMaximized;
+    UpdateFluentTitleBar;
+  end
+  else if Sender = FFluentCloseButton then
+    Close;
+end;
+
+procedure TfrmMain.FluentTitleBarMouseDown(Sender: TObject;
+  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+  if Button = mbLeft then
+  begin
+    ReleaseCapture;
+    SendMessage(Handle, WM_NCLBUTTONDOWN, HTCAPTION, 0);
+  end;
+end;
+{$ENDIF}
 
 procedure TfrmMain.UpdateFluentThemeButton;
 begin
@@ -9087,6 +9233,9 @@ begin
   UpdateNoteBook(RightTabs);
   UpdateFluentMenuBarColors;
   UpdateFluentThemeButton;
+{$IF DEFINED(MSWINDOWS)}
+  UpdateFluentTitleBar;
+{$ENDIF}
 
   ColSet.UpdateStyle;
   gColorExt.UpdateStyle;

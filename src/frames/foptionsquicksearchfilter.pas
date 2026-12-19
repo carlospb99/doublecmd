@@ -75,6 +75,14 @@ end;
 
 procedure TfrmOptionsQuickSearchFilter.Init;
 begin
+  Font.Name := 'Segoe UI';
+  Font.Height := -13;
+  cbExactBeginning.Font.Name := 'Segoe UI';
+  cbExactEnding.Font.Name := 'Segoe UI';
+  cgpOptions.Font.Name := 'Segoe UI';
+  gbExactNameMatch.Font.Name := 'Segoe UI';
+  rgpSearchCase.Font.Name := 'Segoe UI';
+  rgpSearchItems.Font.Name := 'Segoe UI';
   if Assigned(gColors.FilePanel) then
   begin
     Color := gColors.FilePanel^.BackColor;
@@ -87,6 +95,8 @@ begin
     rgpSearchCase.Font.Color := gColors.FilePanel^.ForeColor;
     cgpOptions.Color := gColors.FilePanel^.BackColor;
     cgpOptions.Font.Color := gColors.FilePanel^.ForeColor;
+    cbExactBeginning.Font.Color := gColors.FilePanel^.ForeColor;
+    cbExactEnding.Font.Color := gColors.FilePanel^.ForeColor;
   end;
   // Copy localized strings to each combo box.
   ParseLineToList(rsOptSearchItems, rgpSearchItems.Items);

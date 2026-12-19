@@ -62,6 +62,7 @@ type
     procedure cbShowDriveFreeSpaceChange(Sender: TObject);
     procedure cbTermWindowChange(Sender: TObject);
   protected
+    procedure Init; override;
     procedure Load; override;
     function Save: TOptionsEditorSaveFlags; override;
   public
@@ -74,9 +75,23 @@ implementation
 {$R *.lfm}
 
 uses
-  uGlobs, uLng;
+  uGlobs, uLng, uColors;
 
 { TfrmOptionsLayout }
+
+procedure TfrmOptionsLayout.Init;
+begin
+  Font.Name := 'Segoe UI';
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    gbScreenLayout.Font.Name := 'Segoe UI';
+    gbScreenLayout.Font.Color := gColors.FilePanel^.ForeColor;
+    rgTermMode.Font.Name := 'Segoe UI';
+    rgTermMode.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
+end;
 
 procedure TfrmOptionsLayout.cbShowDiskPanelChange(Sender: TObject);
 begin

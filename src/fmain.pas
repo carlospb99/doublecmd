@@ -2603,7 +2603,7 @@ begin
 end;
 
 function TfrmMain.MainToolBarLoadButtonGlyph(ToolItem: TKASToolItem;
-  iIconSize: Integer; clBackColor: TColor): TBitmap;
+  iIconSize: Integer; clBackColor: TColor): Graphics.TBitmap;
 begin
   if ToolItem is TKASNormalItem then
     Result := PixMapManager.LoadBitmapEnhanced(TKASNormalItem(ToolItem).Icon, iIconSize, True, clBackColor, nil)
@@ -2612,7 +2612,7 @@ begin
 end;
 
 function TfrmMain.MainToolBarLoadButtonOverlay(ToolItem: TKASToolItem;
-  iIconSize: Integer; clBackColor: TColor): TBitmap;
+  iIconSize: Integer; clBackColor: TColor): Graphics.TBitmap;
 begin
   if ToolItem is TKASMenuItem then
     Result := PixMapManager.LoadBitmapEnhanced('emblem-symbolic-link', iIconSize, True, clBackColor, nil)

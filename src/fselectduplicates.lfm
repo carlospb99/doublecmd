@@ -13,6 +13,7 @@ object frmSelectDuplicates: TfrmSelectDuplicates
   Constraints.MinWidth = 480
   DesignTimePPI = 120
   Position = poOwnerFormCenter
+  OnCreate = FormCreate
   LCLVersion = '2.0.10.0'
   object btnIncludeMask: TSpeedButton
     AnchorSideLeft.Control = cmbIncludeMask

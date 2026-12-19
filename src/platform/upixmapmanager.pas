@@ -1665,6 +1665,7 @@ var
   iPixMap:PtrInt;
   I : Integer;
   iPixmapSize: Integer;
+  DirList: array of string;
 begin
   // This function doesn't need to be synchronized
   // as long as it is called before creating the main form
@@ -1679,7 +1680,20 @@ begin
       LoadLegacyPixmaps;
     end;
   {$ENDIF}
-  FDCIconTheme.Load; // Load DC theme.
+  // Load the configured Double Commander icon theme. If it is unavailable,
+  // switch to the bundled theme so toolbar and command icons remain visible.
+  if not FDCIconTheme.Load then
+  begin
+    DCDebug('Configured icon theme "', gIconTheme,
+            '" could not be loaded; falling back to ', DC_THEME_NAME);
+    FreeAndNil(FDCIconTheme);
+    gIconTheme := DC_THEME_NAME;
+    if not gUseConfigInProgramDir then
+      AddString(DirList, IncludeTrailingBackslash(GetAppDataDir) + 'pixmaps');
+    AddString(DirList, ExcludeTrailingPathDelimiter(gpPixmapPath));
+    FDCIconTheme := TDCIconTheme.Create(gIconTheme, DirList);
+    FDCIconTheme.Load;
+  end;
 
   //  load all drive icons
   FDriveIconList[0].Size := 16;

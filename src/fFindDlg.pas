@@ -751,6 +751,39 @@ begin
   lsFoundedFiles.Font.Color := gColors.FilePanel^.ForeColor;
   lbSearchTemplates.Color := gColors.FilePanel^.BackColor;
   lbSearchTemplates.Font.Color := gColors.FilePanel^.ForeColor;
+  lblSearchContents.Color := gColors.FilePanel^.BackColor;
+
+  // Keep editable controls consistent with the active Fluent panel palette.
+  cmbFindPathStart.Color := gColors.FilePanel^.BackColor;
+  cmbFindPathStart.Font.Color := gColors.FilePanel^.ForeColor;
+  cmbExcludeDirectories.Color := gColors.FilePanel^.BackColor;
+  cmbExcludeDirectories.Font.Color := gColors.FilePanel^.ForeColor;
+  cmbSearchDepth.Color := gColors.FilePanel^.BackColor;
+  cmbSearchDepth.Font.Color := gColors.FilePanel^.ForeColor;
+  cmbFindFileMask.Color := gColors.FilePanel^.BackColor;
+  cmbFindFileMask.Font.Color := gColors.FilePanel^.ForeColor;
+  cmbExcludeFiles.Color := gColors.FilePanel^.BackColor;
+  cmbExcludeFiles.Font.Color := gColors.FilePanel^.ForeColor;
+  cmbEncoding.Color := gColors.FilePanel^.BackColor;
+  cmbEncoding.Font.Color := gColors.FilePanel^.ForeColor;
+  cmbFindText.Color := gColors.FilePanel^.BackColor;
+  cmbFindText.Font.Color := gColors.FilePanel^.ForeColor;
+  cmbReplaceText.Color := gColors.FilePanel^.BackColor;
+  cmbReplaceText.Font.Color := gColors.FilePanel^.ForeColor;
+  cmbNotOlderThanUnit.Color := gColors.FilePanel^.BackColor;
+  cmbNotOlderThanUnit.Font.Color := gColors.FilePanel^.ForeColor;
+  cmbFileSizeUnit.Color := gColors.FilePanel^.BackColor;
+  cmbFileSizeUnit.Font.Color := gColors.FilePanel^.ForeColor;
+  cmbPlugin.Color := gColors.FilePanel^.BackColor;
+  cmbPlugin.Font.Color := gColors.FilePanel^.ForeColor;
+  seNotOlderThan.Color := gColors.FilePanel^.BackColor;
+  seNotOlderThan.Font.Color := gColors.FilePanel^.ForeColor;
+  seFileSizeFrom.Color := gColors.FilePanel^.BackColor;
+  seFileSizeFrom.Font.Color := gColors.FilePanel^.ForeColor;
+  seFileSizeTo.Color := gColors.FilePanel^.BackColor;
+  seFileSizeTo.Font.Color := gColors.FilePanel^.ForeColor;
+  edtAttrib.Color := gColors.FilePanel^.BackColor;
+  edtAttrib.Font.Color := gColors.FilePanel^.ForeColor;
 
   HMFindFiles := HotMan.Register(Self, HotkeysCategory);
   HMFindFiles.RegisterActionList(actList);

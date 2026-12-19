@@ -124,6 +124,18 @@ end;
 procedure TfrmSelectTextRange.FormCreate(Sender: TObject);
 begin
   InitPropStorage(Self);
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    edtSelectText.Color := gColors.FilePanel^.BackColor;
+    edtSelectText.Font.Color := gColors.FilePanel^.ForeColor;
+    gbRangeDescription.Color := gColors.FilePanel^.BackColor;
+    gbCountFirstFrom.Color := gColors.FilePanel^.BackColor;
+    gbCountLastFrom.Color := gColors.FilePanel^.BackColor;
+    ButtonPanel.Color := gColors.FilePanel^.BackColor;
+    lblValueToReturn.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
 
   // TEdit "edtSelectText" does not have Canvas.
   // We will use "FCanvaForAutosize" to determine the required width to hold the whole text.

@@ -211,12 +211,10 @@ begin
   pnlOptions.ParentColor := False;
   pnlOptions.Color := gColors.FilePanel^.BackColor;
 
-  tglFilter.ParentColor := False;
   tglFilter.Color := gColors.FilePanel^.BackColor;
   tglFilter.Font.Name := 'Segoe UI';
   tglFilter.Font.Color := gColors.FilePanel^.ForeColor;
 
-  btnCancel.ParentColor := False;
   btnCancel.Color := gColors.FilePanel^.BackColor;
   btnCancel.Font.Name := 'Segoe UI';
   btnCancel.Font.Color := gColors.FilePanel^.ForeColor;

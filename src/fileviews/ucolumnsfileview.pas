@@ -322,13 +322,19 @@ end;
 procedure TColumnsFileView.UpdateColor;
 begin
   inherited UpdateColor;
-  // Keep unused grid space and the panel surface in the active Fluent palette.
-  dgPanel.ParentColor := False;
-  dgPanel.Color := gColors.FilePanel^.BackColor;
-  dgPanel.Font.Color := gColors.FilePanel^.ForeColor;
-  // Keep the file grid separators and outer edge aligned with the active palette.
-  dgPanel.GridLineColor := gColors.FilePanel^.GridLine;
-  dgPanel.BorderColor := gColors.FilePanel^.GridLine;
+
+  // The ordered-view constructor can request a color update before this
+  // concrete view has created its grid control.
+  if Assigned(dgPanel) and Assigned(gColors.FilePanel) then
+  begin
+    // Keep unused grid space and the panel surface in the active Fluent palette.
+    dgPanel.ParentColor := False;
+    dgPanel.Color := gColors.FilePanel^.BackColor;
+    dgPanel.Font.Color := gColors.FilePanel^.ForeColor;
+    // Keep the file grid separators and outer edge aligned with the active palette.
+    dgPanel.GridLineColor := gColors.FilePanel^.GridLine;
+    dgPanel.BorderColor := gColors.FilePanel^.GridLine;
+  end;
 end;
 
 procedure TColumnsFileView.dgPanelHeaderClick(Sender: TObject;
@@ -975,6 +981,9 @@ begin
   begin
     FOnColumnResized:= @DoColumnResized;
   end;
+
+  // Apply the palette now that the concrete grid control exists.
+  UpdateColor;
 end;
 
 destructor TColumnsFileView.Destroy;

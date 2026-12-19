@@ -83,6 +83,25 @@ uses
 
 procedure TfrmOptionsFileAssocExtra.Init;
 begin
+  Font.Name := 'Segoe UI';
+  Font.Height := -13;
+  gbExtendedContextMenuOptions.Font.Name := 'Segoe UI';
+  gbToolbarOptionsExtra.Font.Name := 'Segoe UI';
+  cbOfferToAddToFileAssociations.Font.Name := 'Segoe UI';
+  cbDefaultContextActions.Font.Name := 'Segoe UI';
+  cbExecuteViaShell.Font.Name := 'Segoe UI';
+  cbExtendedContextMenu.Font.Name := 'Segoe UI';
+  cbOpenSystemWithTerminalClose.Font.Name := 'Segoe UI';
+  cbOpenSystemWithTerminalStayOpen.Font.Name := 'Segoe UI';
+  cbIncludeConfigFileAssoc.Font.Name := 'Segoe UI';
+  cbFileAssocFilenameStyle.Font.Name := 'Segoe UI';
+  ckbFileAssocCommand.Font.Name := 'Segoe UI';
+  ckbFileAssocIcons.Font.Name := 'Segoe UI';
+  ckbFileAssocStartPath.Font.Name := 'Segoe UI';
+  dePathToBeRelativeTo.Font.Name := 'Segoe UI';
+  lblApplySettingsFor.Font.Name := 'Segoe UI';
+  lbPathToBeRelativeTo.Font.Name := 'Segoe UI';
+  lbFileAssocFilenameStyle.Font.Name := 'Segoe UI';
   if Assigned(gColors.FilePanel) then
   begin
     Color := gColors.FilePanel^.BackColor;
@@ -95,6 +114,19 @@ begin
     cbFileAssocFilenameStyle.Font.Color := gColors.FilePanel^.ForeColor;
     dePathToBeRelativeTo.Color := gColors.FilePanel^.BackColor;
     dePathToBeRelativeTo.Font.Color := gColors.FilePanel^.ForeColor;
+    cbOfferToAddToFileAssociations.Font.Color := gColors.FilePanel^.ForeColor;
+    cbDefaultContextActions.Font.Color := gColors.FilePanel^.ForeColor;
+    cbExecuteViaShell.Font.Color := gColors.FilePanel^.ForeColor;
+    cbExtendedContextMenu.Font.Color := gColors.FilePanel^.ForeColor;
+    cbOpenSystemWithTerminalClose.Font.Color := gColors.FilePanel^.ForeColor;
+    cbOpenSystemWithTerminalStayOpen.Font.Color := gColors.FilePanel^.ForeColor;
+    cbIncludeConfigFileAssoc.Font.Color := gColors.FilePanel^.ForeColor;
+    ckbFileAssocCommand.Font.Color := gColors.FilePanel^.ForeColor;
+    ckbFileAssocIcons.Font.Color := gColors.FilePanel^.ForeColor;
+    ckbFileAssocStartPath.Font.Color := gColors.FilePanel^.ForeColor;
+    lblApplySettingsFor.Font.Color := gColors.FilePanel^.ForeColor;
+    lbPathToBeRelativeTo.Font.Color := gColors.FilePanel^.ForeColor;
+    lbFileAssocFilenameStyle.Font.Color := gColors.FilePanel^.ForeColor;
   end;
   ParseLineToList(rsPluginFilenameStyleList, cbFileAssocFilenameStyle.Items);
 end;

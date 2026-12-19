@@ -2,6 +2,9 @@ inherited frmPackDlg: TfrmPackDlg
   Left = 338
   Height = 272
   Width = 540
+  ParentFont = False
+  Font.Name = 'Segoe UI'
+  Font.Height = -13
   HelpContext = 150
   AutoSize = True
   BorderIcons = [biSystemMenu]

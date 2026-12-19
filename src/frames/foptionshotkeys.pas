@@ -933,6 +933,28 @@ end;
 { TfrmOptionsHotkeys.Init }
 procedure TfrmOptionsHotkeys.Init;
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    lbxCategories.Color := gColors.FilePanel^.BackColor;
+    lbxCategories.Font.Color := gColors.FilePanel^.ForeColor;
+    edtFilter.Color := gColors.FilePanel^.BackColor;
+    edtFilter.Font.Color := gColors.FilePanel^.ForeColor;
+    stgCommands.Color := gColors.FilePanel^.BackColor;
+    stgCommands.Font.Color := gColors.FilePanel^.ForeColor;
+    stgCommands.FixedColor := gColors.FilePanel^.BackColor;
+    stgCommands.GridLineColor := gColors.FilePanel^.GridLineColor;
+    stgHotkeys.Color := gColors.FilePanel^.BackColor;
+    stgHotkeys.Font.Color := gColors.FilePanel^.ForeColor;
+    stgHotkeys.FixedColor := gColors.FilePanel^.BackColor;
+    stgHotkeys.GridLineColor := gColors.FilePanel^.GridLineColor;
+    pnlHotkeyButtons.Color := gColors.FilePanel^.BackColor;
+    lbSCFilesList.Color := gColors.FilePanel^.BackColor;
+    lbSCFilesList.Font.Color := gColors.FilePanel^.ForeColor;
+    cbCommandSortOrder.Color := gColors.FilePanel^.BackColor;
+    cbCommandSortOrder.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   FModified := False;
   ParseLineToList(rsHotkeySortOrder, cbCommandSortOrder.Items);
   stgCommands.FocusRectVisible := False;

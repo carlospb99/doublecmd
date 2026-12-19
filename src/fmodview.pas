@@ -98,6 +98,32 @@ end;
 procedure TfrmModView.FormCreate(Sender: TObject);
 begin
   ImageList.GetBitmap(0, btnProportion.Glyph);
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    pnlMain.Color := gColors.FilePanel^.BackColor;
+    pnlQuality.Color := gColors.FilePanel^.BackColor;
+    pnlCopyMoveFile.Color := gColors.FilePanel^.BackColor;
+    pnlSize.Color := gColors.FilePanel^.BackColor;
+    bplButtons.Color := gColors.FilePanel^.BackColor;
+    teWidth.Color := gColors.FilePanel^.BackColor;
+    teWidth.Font.Color := gColors.FilePanel^.ForeColor;
+    teHeight.Color := gColors.FilePanel^.BackColor;
+    teHeight.Font.Color := gColors.FilePanel^.ForeColor;
+    teQuality.Color := gColors.FilePanel^.BackColor;
+    teQuality.Font.Color := gColors.FilePanel^.ForeColor;
+    tePath1.Color := gColors.FilePanel^.BackColor;
+    tePath1.Font.Color := gColors.FilePanel^.ForeColor;
+    tePath2.Color := gColors.FilePanel^.BackColor;
+    tePath2.Font.Color := gColors.FilePanel^.ForeColor;
+    tePath3.Color := gColors.FilePanel^.BackColor;
+    tePath3.Font.Color := gColors.FilePanel^.ForeColor;
+    tePath4.Color := gColors.FilePanel^.BackColor;
+    tePath4.Font.Color := gColors.FilePanel^.ForeColor;
+    tePath5.Color := gColors.FilePanel^.BackColor;
+    tePath5.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
 {$if lcl_fullversion >= 4990000}
   sddCopyMoveFile.OptionsEx:= [ofAllowsFilePackagesContents];
 {$endif}

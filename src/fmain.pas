@@ -62,7 +62,7 @@ uses
   {$ENDIF}
   , Types, LMessages
   {$IF DEFINED(MSWINDOWS)}
-  , LCLIntf
+  , LCLIntf, Windows
   {$ENDIF};
 
 type
@@ -2639,7 +2639,7 @@ begin
   begin
     Menu := nil;
     LCLIntf.SetMenu(Handle, 0);
-    LCLIntf.DrawMenuBar(Handle);
+    Windows.DrawMenuBar(Handle);
   end;
   {$ENDIF}
 

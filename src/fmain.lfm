@@ -3,7 +3,7 @@ object frmMain: TfrmMain
   Height = 370
   Top = 269
   Width = 760
-  Caption = 'Double Commander'
+  Caption = 'Fluent Commander'
   ClientHeight = 370
   ClientWidth = 760
   Constraints.MaxHeight = 32767

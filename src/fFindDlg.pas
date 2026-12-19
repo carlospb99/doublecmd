@@ -730,6 +730,28 @@ begin
 
   InitPropStorage(Self);
 
+  // Fluent surfaces for the search dialog.
+  Color := gColors.FilePanel^.BackColor;
+  Font.Color := gColors.FilePanel^.ForeColor;
+  pnlFindFile.Color := gColors.FilePanel^.BackColor;
+  CheksPanel.Color := gColors.FilePanel^.BackColor;
+  pnlDuplicates.Color := gColors.FilePanel^.BackColor;
+  pnlDirectoriesDepth.Color := gColors.FilePanel^.BackColor;
+  pnlLoadSaveBottomButtons.Color := gColors.FilePanel^.BackColor;
+  pnlLoadSaveBottom.Color := gColors.FilePanel^.BackColor;
+  pnlButtons.Color := gColors.FilePanel^.BackColor;
+  pnlResultsBottomButtons.Color := gColors.FilePanel^.BackColor;
+  pnlResults.Color := gColors.FilePanel^.BackColor;
+  pnlStatus.Color := gColors.FilePanel^.BackColor;
+  pnlResultsBottom.Color := gColors.FilePanel^.BackColor;
+  gbDirectories.Color := gColors.FilePanel^.BackColor;
+  gbFiles.Color := gColors.FilePanel^.BackColor;
+  gbFindData.Color := gColors.FilePanel^.BackColor;
+  lsFoundedFiles.Color := gColors.FilePanel^.BackColor;
+  lsFoundedFiles.Font.Color := gColors.FilePanel^.ForeColor;
+  lbSearchTemplates.Color := gColors.FilePanel^.BackColor;
+  lbSearchTemplates.Font.Color := gColors.FilePanel^.ForeColor;
+
   HMFindFiles := HotMan.Register(Self, HotkeysCategory);
   HMFindFiles.RegisterActionList(actList);
 

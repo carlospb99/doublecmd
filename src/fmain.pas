@@ -631,6 +631,7 @@ type
     procedure FluentWindowButtonClick(Sender: TObject);
     procedure FluentTitleBarMouseDown(Sender: TObject; Button: TMouseButton;
       Shift: TShiftState; X, Y: Integer);
+    procedure FluentTitleBarResize(Sender: TObject);
     procedure UpdateFluentTitleBar;
 {$ENDIF}
     procedure miLogMenuClick(Sender: TObject);
@@ -1263,6 +1264,10 @@ begin
     Menu := nil;
     BuildFluentTitleBar;
     BuildFluentMenuBar;
+    // Keep the title bar, custom menu and toolbar in visual order.
+    SetChildOrder(FFluentTitleBar, 0);
+    SetChildOrder(FFluentMenuBar, 1);
+    SetChildOrder(MainToolbar, 2);
 
     // Keep the native sizing frame and system menu, but remove the caption.
     SetWindowLong(Handle, GWL_STYLE,
@@ -2323,6 +2328,9 @@ end;
 
 procedure TfrmMain.FormWindowStateChange(Sender: TObject);
 begin
+{$IF DEFINED(MSWINDOWS)}
+  UpdateFluentTitleBar;
+{$ENDIF}
   if FUpdateDiskCount and (WindowState <> wsMinimized) then
   begin
     UpdateDiskCount;
@@ -3513,6 +3521,7 @@ begin
   FFluentTitleBar.BevelOuter := bvNone;
   FFluentTitleBar.ParentBackground := False;
   FFluentTitleBar.OnMouseDown := @FluentTitleBarMouseDown;
+  FFluentTitleBar.OnResize := @FluentTitleBarResize;
 
   FFluentTitleLabel := TLabel.Create(Self);
   FFluentTitleLabel.Parent := FFluentTitleBar;
@@ -3543,6 +3552,11 @@ begin
   FFluentThemeButton.ShowHint := True;
 
   SetChildOrder(FFluentTitleBar, 0);
+  UpdateFluentTitleBar;
+end;
+
+procedure TfrmMain.FluentTitleBarResize(Sender: TObject);
+begin
   UpdateFluentTitleBar;
 end;
 

@@ -86,6 +86,17 @@ uses
 { TfrmOptionsPluginsBase.Init }
 procedure TfrmOptionsPluginsBase.Init;
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    pnlPlugIn.Color := gColors.FilePanel^.BackColor;
+    pnlButton.Color := gColors.FilePanel^.BackColor;
+    stgPlugins.Color := gColors.FilePanel^.BackColor;
+    stgPlugins.Font.Color := gColors.FilePanel^.ForeColor;
+    stgPlugins.FixedColor := gColors.FilePanel^.BackColor;
+    stgPlugins.GridLineColor := gColors.FilePanel^.GridLineColor;
+  end;
   // Localize plugins.
   stgPlugins.Columns.Items[0].Title.Caption := rsOptPluginsActive;
   stgPlugins.Columns.Items[1].Title.Caption := rsOptPluginsName;

@@ -422,6 +422,11 @@ end;
 function StretchBitmap(var bmBitmap : Graphics.TBitmap; iIconSize : Integer;
                        clBackColor : TColor; bFreeAtEnd : Boolean = False) : Graphics.TBitmap;
 begin
+  // Theme lookup can fail when a drive icon is missing. Keep bitmap
+  // scaling defensive so a missing optional icon cannot abort startup.
+  if not Assigned(bmBitmap) then
+    Exit(nil);
+
   if (bmBitmap.Height > 0) and (bmBitmap.Width > 0) and
      ((iIconSize <> bmBitmap.Height) or (iIconSize <> bmBitmap.Width)) then
   begin
@@ -2715,6 +2720,16 @@ begin
       ABitmap:= Bitmap[dtHardDisk];
     end;
   end;
+  // A drive icon is optional in a custom theme. Return a transparent
+  // placeholder when neither the requested type nor hard-disk icon exists.
+  if not Assigned(ABitmap) then
+  begin
+    Result := Graphics.TBitmap.Create;
+    Result.SetSize(IconSize, IconSize);
+    Result.Transparent := True;
+    Exit;
+  end;
+
   //  if need stretch icon
   if (IconSize <> 16) and (IconSize <> 24) and (IconSize <> 32) then
     begin

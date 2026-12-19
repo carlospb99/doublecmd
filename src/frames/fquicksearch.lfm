@@ -7,6 +7,9 @@ object frmQuickSearch: TfrmQuickSearch
   ClientHeight = 43
   ClientWidth = 436
   TabOrder = 0
+  ParentFont = False
+  Font.Name = 'Segoe UI'
+  Font.Height = -13
   OnExit = FrameExit
   DesignLeft = 134
   DesignTop = 120

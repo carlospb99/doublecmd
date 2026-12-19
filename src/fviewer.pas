@@ -2038,8 +2038,8 @@ begin
   else begin
     with ViewerControl do
       begin
-        Color:= clWindow;
-        Font.Color:= clWindowText;
+        Color:= gColors.FilePanel^.BackColor;
+        Font.Color:= gColors.FilePanel^.ForeColor;
         ColCount:= 1;
       end;
     FontOptionsToFont(gFonts[dcfViewer], ViewerControl.Font);
@@ -2630,6 +2630,20 @@ begin
 
   ViewerControl.OnFileOpen:= @FileOpenUAC;
   ViewerControl.OnGuessEncoding:= @DetectEncoding;
+
+  // Keep the built-in viewer surfaces consistent with the active Fluent theme.
+  Color := gColors.FilePanel^.BackColor;
+  Font.Color := gColors.FilePanel^.ForeColor;
+  pnlFolder.Color := gColors.FilePanel^.BackColor;
+  pnlText.Color := gColors.FilePanel^.BackColor;
+  pnlCode.Color := gColors.FilePanel^.BackColor;
+  pnlImage.Color := gColors.FilePanel^.BackColor;
+  pnlPreview.Color := gColors.FilePanel^.BackColor;
+  pnlEditFile.Color := gColors.FilePanel^.BackColor;
+  memFolder.Color := gColors.FilePanel^.BackColor;
+  memFolder.Font.Color := gColors.FilePanel^.ForeColor;
+  DrawPreview.Color := gColors.FilePanel^.BackColor;
+  DrawPreview.Font.Color := gColors.FilePanel^.ForeColor;
 
   FontOptionsToFont(gFonts[dcfViewer], ViewerControl.Font);
 

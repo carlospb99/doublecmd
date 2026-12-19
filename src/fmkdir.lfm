@@ -80,6 +80,7 @@ object frmMkDir: TfrmMkDir
       Images = dmComData.ilButtons
       ImageIndex = 2
       GroupIndex = 1
+      Flat = True
       OnClick = btnAutoCompleteClick
     end
   end

@@ -34,6 +34,37 @@ type
 
   { TfrmOptionsBehavior }
 
+{ TfrmOptionsBehavior.Init }
+procedure TfrmOptionsBehavior.Init;
+begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Name := 'Segoe UI';
+    Font.Color := gColors.FilePanel^.ForeColor;
+
+    gbMisc1.Color := gColors.FilePanel^.BackColor;
+    gbMisc1.Font.Color := gColors.FilePanel^.ForeColor;
+    gbMisc2.Color := gColors.FilePanel^.BackColor;
+    gbMisc2.Font.Color := gColors.FilePanel^.ForeColor;
+
+    cbOnlyOnce.Font.Name := 'Segoe UI';
+    cbOnlyOnce.Font.Color := gColors.FilePanel^.ForeColor;
+    cbMinimizeToTray.Font.Name := 'Segoe UI';
+    cbMinimizeToTray.Font.Color := gColors.FilePanel^.ForeColor;
+    cbAlwaysShowTrayIcon.Font.Name := 'Segoe UI';
+    cbAlwaysShowTrayIcon.Font.Color := gColors.FilePanel^.ForeColor;
+    cbBlacklistUnmountedDevices.Font.Name := 'Segoe UI';
+    cbBlacklistUnmountedDevices.Font.Color := gColors.FilePanel^.ForeColor;
+
+    lblDrivesBlackList.Font.Name := 'Segoe UI';
+    lblDrivesBlackList.Font.Color := gColors.FilePanel^.ForeColor;
+    edtDrivesBlackList.Font.Name := 'Segoe UI';
+    edtDrivesBlackList.Color := gColors.FilePanel^.BackColor;
+    edtDrivesBlackList.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
+end;
+
   TfrmOptionsBehavior = class(TOptionsEditor)
     cbAlwaysShowTrayIcon: TCheckBox;
     cbMinimizeToTray: TCheckBox;
@@ -45,6 +76,7 @@ type
     lblDrivesBlackList: TLabel;
     procedure cbAlwaysShowTrayIconChange(Sender: TObject);
   protected
+    procedure Init; override;
     procedure Load; override;
     function Save: TOptionsEditorSaveFlags; override;
   public
@@ -57,7 +89,7 @@ implementation
 {$R *.lfm}
 
 uses
-  uGlobs, uLng;
+  uGlobs, uLng, uColors;
 
 { TfrmOptionsBehavior }
 

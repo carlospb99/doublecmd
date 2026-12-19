@@ -27,7 +27,7 @@ interface
 
 uses
   //Lazarus, Free-Pascal, etc.
-  Classes, SysUtils, ComCtrls, StdCtrls, Grids, Buttons, Controls, ExtCtrls,
+  Classes, SysUtils, ComCtrls, StdCtrls, Grids, Buttons, Controls, ExtCtrls, LMessages,
 
   //DC
   fOptionsFrame, uGlobs;
@@ -57,6 +57,8 @@ type
   private
     FPluginType: TPluginType;
   protected
+    procedure ApplyFluentColors;
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
     property PluginType: TPluginType read FPluginType write FPluginType;
     procedure Init; override;
     procedure ShowPluginsTable; virtual;
@@ -84,12 +86,25 @@ uses
 { TfrmOptionsPluginsBase }
 
 { TfrmOptionsPluginsBase.Init }
-procedure TfrmOptionsPluginsBase.Init;
+procedure TfrmOptionsPluginsBase.ApplyFluentColors;
+var
+  I: Integer;
 begin
+  Font.Name := 'Segoe UI';
   if Assigned(gColors.FilePanel) then
   begin
     Color := gColors.FilePanel^.BackColor;
     Font.Color := gColors.FilePanel^.ForeColor;
+  end;
+  for I := 0 to ComponentCount - 1 do
+    if Components[I] is TControl then
+    begin
+      TControl(Components[I]).Font.Name := 'Segoe UI';
+      if Assigned(gColors.FilePanel) then
+        TControl(Components[I]).Font.Color := gColors.FilePanel^.ForeColor;
+    end;
+  if Assigned(gColors.FilePanel) then
+  begin
     pnlPlugIn.Color := gColors.FilePanel^.BackColor;
     pnlButton.Color := gColors.FilePanel^.BackColor;
     stgPlugins.Color := gColors.FilePanel^.BackColor;
@@ -97,6 +112,16 @@ begin
     stgPlugins.FixedColor := gColors.FilePanel^.BackColor;
     stgPlugins.GridLineColor := gColors.FilePanel^.GridLineColor;
   end;
+end;
+
+procedure TfrmOptionsPluginsBase.CMThemeChanged(var Message: TLMessage);
+begin
+  ApplyFluentColors;
+end;
+
+procedure TfrmOptionsPluginsBase.Init;
+begin
+  ApplyFluentColors;
   // Localize plugins.
   stgPlugins.Columns.Items[0].Title.Caption := rsOptPluginsActive;
   stgPlugins.Columns.Items[1].Title.Caption := rsOptPluginsName;

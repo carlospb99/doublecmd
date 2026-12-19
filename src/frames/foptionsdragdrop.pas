@@ -80,6 +80,17 @@ procedure TfrmOptionsDragDrop.Init;
 var
   iFormat: integer;
 begin
+  Font.Name := 'Segoe UI';
+  Font.Height := -13;
+  gbTextDragAndDropRelatedOptions.Font.Name := 'Segoe UI';
+  cbShowConfirmationDialog.Font.Name := 'Segoe UI';
+  cbDragAndDropAskFormatEachTime.Font.Name := 'Segoe UI';
+  cbDragAndDropSaveUnicodeTextInUFT8.Font.Name := 'Segoe UI';
+  cbDragAndDropTextAutoFilename.Font.Name := 'Segoe UI';
+  lblMostDesiredTextFormat1.Font.Name := 'Segoe UI';
+  lblMostDesiredTextFormat2.Font.Name := 'Segoe UI';
+  lblWarningForAskFormat.Font.Name := 'Segoe UI';
+  lbMostDesiredTextFormat.Font.Name := 'Segoe UI';
   if Assigned(gColors.FilePanel) then
   begin
     Color := gColors.FilePanel^.BackColor;
@@ -88,6 +99,13 @@ begin
     gbTextDragAndDropRelatedOptions.Font.Color := gColors.FilePanel^.ForeColor;
     lbMostDesiredTextFormat.Color := gColors.FilePanel^.BackColor;
     lbMostDesiredTextFormat.Font.Color := gColors.FilePanel^.ForeColor;
+    cbShowConfirmationDialog.Font.Color := gColors.FilePanel^.ForeColor;
+    cbDragAndDropAskFormatEachTime.Font.Color := gColors.FilePanel^.ForeColor;
+    cbDragAndDropSaveUnicodeTextInUFT8.Font.Color := gColors.FilePanel^.ForeColor;
+    cbDragAndDropTextAutoFilename.Font.Color := gColors.FilePanel^.ForeColor;
+    lblMostDesiredTextFormat1.Font.Color := gColors.FilePanel^.ForeColor;
+    lblMostDesiredTextFormat2.Font.Color := gColors.FilePanel^.ForeColor;
+    lblWarningForAskFormat.Font.Color := gColors.FilePanel^.ForeColor;
   end;
   slUserLanguageName := TStringList.Create;
   ParseLineToList(rsDragAndDropTextFormat, slUserLanguageName);

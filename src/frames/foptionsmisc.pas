@@ -117,6 +117,34 @@ procedure TfrmOptionsMisc.Init;
 var
   Index: Integer;
 begin
+  Font.Name := 'Segoe UI';
+  Font.Height := -13;
+  btnThumbCompactCache.Font.Name := 'Segoe UI';
+  chkShowSplashForm.Font.Name := 'Segoe UI';
+  chkDescCreateUnicode.Font.Name := 'Segoe UI';
+  chkGoToRoot.Font.Name := 'Segoe UI';
+  chkShowCurDirTitleBar.Font.Name := 'Segoe UI';
+  chkThumbSave.Font.Name := 'Segoe UI';
+  chkShowWarningMessages.Font.Name := 'Segoe UI';
+  cmbDescDefaultEncoding.Font.Name := 'Segoe UI';
+  cmbDescCreateEncoding.Font.Name := 'Segoe UI';
+  cmbDefaultEncoding.Font.Name := 'Segoe UI';
+  gbExtended.Font.Name := 'Segoe UI';
+  gbFileComments.Font.Name := 'Segoe UI';
+  gbTCExportImport.Font.Name := 'Segoe UI';
+  lblDefaultEncoding.Font.Name := 'Segoe UI';
+  lblDescrDefaultEncoding.Font.Name := 'Segoe UI';
+  lblThumbPixels.Font.Name := 'Segoe UI';
+  lblThumbSize.Font.Name := 'Segoe UI';
+  lblThumbSeparator.Font.Name := 'Segoe UI';
+  speThumbWidth.Font.Name := 'Segoe UI';
+  speThumbHeight.Font.Name := 'Segoe UI';
+  fneTCExecutableFilename.Font.Name := 'Segoe UI';
+  fneTCConfigFilename.Font.Name := 'Segoe UI';
+  edOutputPathForToolbar.Font.Name := 'Segoe UI';
+  lblTCExecutable.Font.Name := 'Segoe UI';
+  lblTCConfig.Font.Name := 'Segoe UI';
+  lblTCPathForTool.Font.Name := 'Segoe UI';
   if Assigned(gColors.FilePanel) then
   begin
     Color := gColors.FilePanel^.BackColor;
@@ -143,6 +171,21 @@ begin
     fneTCConfigFilename.Font.Color := gColors.FilePanel^.ForeColor;
     edOutputPathForToolbar.Color := gColors.FilePanel^.BackColor;
     edOutputPathForToolbar.Font.Color := gColors.FilePanel^.ForeColor;
+    btnThumbCompactCache.Font.Color := gColors.FilePanel^.ForeColor;
+    chkShowSplashForm.Font.Color := gColors.FilePanel^.ForeColor;
+    chkDescCreateUnicode.Font.Color := gColors.FilePanel^.ForeColor;
+    chkGoToRoot.Font.Color := gColors.FilePanel^.ForeColor;
+    chkShowCurDirTitleBar.Font.Color := gColors.FilePanel^.ForeColor;
+    chkThumbSave.Font.Color := gColors.FilePanel^.ForeColor;
+    chkShowWarningMessages.Font.Color := gColors.FilePanel^.ForeColor;
+    lblDefaultEncoding.Font.Color := gColors.FilePanel^.ForeColor;
+    lblDescrDefaultEncoding.Font.Color := gColors.FilePanel^.ForeColor;
+    lblThumbPixels.Font.Color := gColors.FilePanel^.ForeColor;
+    lblThumbSize.Font.Color := gColors.FilePanel^.ForeColor;
+    lblThumbSeparator.Font.Color := gColors.FilePanel^.ForeColor;
+    lblTCExecutable.Font.Color := gColors.FilePanel^.ForeColor;
+    lblTCConfig.Font.Color := gColors.FilePanel^.ForeColor;
+    lblTCPathForTool.Font.Color := gColors.FilePanel^.ForeColor;
   end;
   FSplashForm:= gSplashForm;
 

@@ -144,6 +144,27 @@ end;
 
 procedure TfrmOptionsConfiguration.Init;
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    gbLocConfigFiles.Color := gColors.FilePanel^.BackColor;
+    gbLocConfigFiles.Font.Color := gColors.FilePanel^.ForeColor;
+    gbSaveOnExit.Color := gColors.FilePanel^.BackColor;
+    gbSaveOnExit.Font.Color := gColors.FilePanel^.ForeColor;
+    gbSortOrderConfigurationOption.Color := gColors.FilePanel^.BackColor;
+    gbSortOrderConfigurationOption.Font.Color := gColors.FilePanel^.ForeColor;
+    gbDirectories.Color := gColors.FilePanel^.BackColor;
+    gbDirectories.Font.Color := gColors.FilePanel^.ForeColor;
+    gpConfigurationTreeState.Color := gColors.FilePanel^.BackColor;
+    gpConfigurationTreeState.Font.Color := gColors.FilePanel^.ForeColor;
+    edtThumbCache.Color := gColors.FilePanel^.BackColor;
+    edtThumbCache.Font.Color := gColors.FilePanel^.ForeColor;
+    edtIconThemes.Color := gColors.FilePanel^.BackColor;
+    edtIconThemes.Font.Color := gColors.FilePanel^.ForeColor;
+    edtHighlighters.Color := gColors.FilePanel^.BackColor;
+    edtHighlighters.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   if gpCmdLineCfgDir = '' then
   begin
     rbProgramDir.Caption:= rbProgramDir.Caption + ' - [' + IncludeTrailingPathDelimiter(gpGlobalCfgDir) + ']';

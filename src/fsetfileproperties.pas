@@ -153,7 +153,7 @@ uses
   LCLType, ImgList, EditBtn,
   uFileSource, uFileSystemFileSource, uFileSourceManager,
   DCFileAttributes, DCStrUtils, uDCUtils, uKeyboard, uClipboard,
-  fSetFilePropertiesAdvLoad;
+  fSetFilePropertiesAdvLoad, uGlobs;
 
 function ShowChangeFilePropertiesDialog(
   const aOperation: TFileSourceSetFilePropertyOperation;
@@ -282,6 +282,16 @@ var
   AGlyphs: TLCLGlyphs;
   AIndex: TImageIndex;
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    gbTimeSamp.Color := gColors.FilePanel^.BackColor;
+    gbWinAttributes.Color := gColors.FilePanel^.BackColor;
+    gbUnixAttributes.Color := gColors.FilePanel^.BackColor;
+    gbLoadAttributes.Color := gColors.FilePanel^.BackColor;
+  end;
+
   AGlyphs:= LCLGlyphs;
   AIndex:= AGlyphs.GetImageIndex(ResBtnTime);
 

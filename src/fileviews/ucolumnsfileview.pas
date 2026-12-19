@@ -1429,7 +1429,9 @@ procedure TDrawGridEx.UpdateView;
     Canvas.Font := OldFont;
     FreeAndNil(NewFont);
 
-    Result := MaxFontHeight + gExtraLineSpan;
+    // Add a little vertical breathing room to file rows for the Fluent layout.
+    // Keep the adjustment DPI-aware and preserve the configured extra line span.
+    Result := MaxFontHeight + gExtraLineSpan + ScaleY(4, 96);
   end;
 
   function CalculateTabHeaderHeight: Integer;

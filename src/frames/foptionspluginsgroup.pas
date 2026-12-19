@@ -27,7 +27,7 @@ interface
 
 uses
   //Lazarus, Free-Pascal, etc.
-  Classes, SysUtils, StdCtrls, Buttons, EditBtn, Menus, fOptionsFrame,
+  Classes, SysUtils, StdCtrls, Buttons, EditBtn, Menus, Controls, LMessages, fOptionsFrame,
 
   //DC
   DCStrUtils;
@@ -57,6 +57,8 @@ type
   private
     FResultForWhenWeExit: TOptionsEditorSaveFlags;
   protected
+    procedure ApplyFluentColors;
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
     procedure Init; override;
     procedure Load; override;
     function Save: TOptionsEditorSaveFlags; override;
@@ -82,12 +84,25 @@ uses
 { TOptionsPluginsGroup }
 
 { TfrmOptionsPluginsGroup.Init }
-procedure TfrmOptionsPluginsGroup.Init;
+procedure TfrmOptionsPluginsGroup.ApplyFluentColors;
+var
+  I: Integer;
 begin
+  Font.Name := 'Segoe UI';
   if Assigned(gColors.FilePanel) then
   begin
     Color := gColors.FilePanel^.BackColor;
     Font.Color := gColors.FilePanel^.ForeColor;
+  end;
+  for I := 0 to ComponentCount - 1 do
+    if Components[I] is TControl then
+    begin
+      TControl(Components[I]).Font.Name := 'Segoe UI';
+      if Assigned(gColors.FilePanel) then
+        TControl(Components[I]).Font.Color := gColors.FilePanel^.ForeColor;
+    end;
+  if Assigned(gColors.FilePanel) then
+  begin
     gbConfiguration.Color := gColors.FilePanel^.BackColor;
     gbConfiguration.Font.Color := gColors.FilePanel^.ForeColor;
     dePathToBeRelativeTo.Color := gColors.FilePanel^.BackColor;
@@ -97,6 +112,16 @@ begin
     fneLuaLibraryFilename.Color := gColors.FilePanel^.BackColor;
     fneLuaLibraryFilename.Font.Color := gColors.FilePanel^.ForeColor;
   end;
+end;
+
+procedure TfrmOptionsPluginsGroup.CMThemeChanged(var Message: TLMessage);
+begin
+  ApplyFluentColors;
+end;
+
+procedure TfrmOptionsPluginsGroup.Init;
+begin
+  ApplyFluentColors;
   fneLuaLibraryFilename.DialogTitle := rsOptPluginsSelectLuaLibrary;
 {$if lcl_fullversion >= 4990000}
   fneLuaLibraryFilename.DialogOptionsEx := [ofAllowsFilePackagesContents];

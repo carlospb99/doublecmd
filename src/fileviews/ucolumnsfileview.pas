@@ -1555,6 +1555,8 @@ begin
     begin
       // Match the 12x12 outlined chevron in the approved HTML mockup.
       // Position it after the rendered title instead of before the text.
+      Canvas.Font.Color := gColors.Fluent^.AccentColor;
+      Canvas.Font.Style := Canvas.Font.Style + [fsBold];
       TitleWidth := Canvas.TextWidth(GetColumnTitle(ACol));
       TextAlignment := taLeftJustify;
       if gColumnsTitleLikeValues then
@@ -1596,8 +1598,6 @@ begin
       Canvas.Pen.Style := SavedPenStyle;
       Canvas.Pen.Width := SavedPenWidth;
 
-      Canvas.Font.Color := gColors.Fluent^.AccentColor;
-      Canvas.Font.Style := Canvas.Font.Style + [fsBold];
     end
     else
     begin

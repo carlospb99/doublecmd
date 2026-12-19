@@ -1008,11 +1008,6 @@ var
 
 implementation
 
-{$IF DEFINED(MSWINDOWS)}
-function FluentDrawMenuBar(hWnd: PtrUInt): LongBool; stdcall;
-  external 'user32.dll' name 'DrawMenuBar';
-{$ENDIF}
-
 {$R *.lfm}
 
 uses
@@ -1037,6 +1032,11 @@ uses
   , uCocoaModernFormConfig
 {$ENDIF}
   ;
+
+{$IF DEFINED(MSWINDOWS)}
+function FluentDrawMenuBar(hWnd: PtrUInt): LongBool; stdcall;
+  external 'user32.dll' name 'DrawMenuBar';
+{$ENDIF}
 
 const
   HotkeysCategory = 'Main';

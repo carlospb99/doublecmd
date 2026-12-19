@@ -915,6 +915,23 @@ end;
 
 procedure TfrmTreeViewMenu.UpdateColors;
 begin
+  // Fluent surfaces for the popup chrome. The tree itself keeps its
+  // independently configurable Tree View Menu color scheme below.
+  Color := gColors.Current.FilePanel.BackColor;
+  Font.Color := gColors.Current.FilePanel.ForeColor;
+  pnlAll.ParentColor := False;
+  pnlAll.Color := gColors.Current.FilePanel.BackColor;
+  lblSearchingEntry.Font.Name := 'Segoe UI';
+  lblSearchingEntry.Font.Color := gColors.Current.FilePanel.ForeColor;
+  edSearchingEntry.ParentFont := False;
+  edSearchingEntry.Font.Name := 'Segoe UI';
+  edSearchingEntry.Font.Color := gColors.Current.FilePanel.ForeColor;
+  edSearchingEntry.Color := gColors.Current.FilePanel.BackColor;
+  tbOptions.ParentColor := False;
+  tbOptions.Color := gColors.Current.FilePanel.BackColor;
+  tbClose.ParentColor := False;
+  tbClose.Color := gColors.Current.FilePanel.BackColor;
+
   with gColors.TreeViewMenu^ do
   begin
     TreeViewMenuGenericRoutineAndVarHolder.BackgroundColor := BackgroundColor;

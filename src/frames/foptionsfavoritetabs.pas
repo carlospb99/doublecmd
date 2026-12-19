@@ -165,6 +165,21 @@ uses
 { TfrmOptionsFavoriteTabs.Init }
 procedure TfrmOptionsFavoriteTabs.Init;
 begin
+  Font.Name := 'Segoe UI';
+  Font.Height := -13;
+  gbFavoriteTabs.Font.Name := 'Segoe UI';
+  gbFavoriteTabsOtherOptions.Font.Name := 'Segoe UI';
+  gpSavedTabsRestorationAction.Font.Name := 'Segoe UI';
+  tvFavoriteTabs.Font.Name := 'Segoe UI';
+  cbExistingTabsToKeep.Font.Name := 'Segoe UI';
+  cbTargetPanelRightSavedTabs.Font.Name := 'Segoe UI';
+  cbTargetPanelLeftSavedTabs.Font.Name := 'Segoe UI';
+  cbSaveDirHistory.Font.Name := 'Segoe UI';
+  cbFullExpandTree.Font.Name := 'Segoe UI';
+  lblExistingTabsToKeep.Font.Name := 'Segoe UI';
+  lblSaveDirHistory.Font.Name := 'Segoe UI';
+  lblTargetPanelLeftSavedTabs.Font.Name := 'Segoe UI';
+  lblTargetPanelRightSavedTabs.Font.Name := 'Segoe UI';
   if Assigned(gColors.FilePanel) then
   begin
     Color := gColors.FilePanel^.BackColor;
@@ -187,6 +202,11 @@ begin
     cbTargetPanelLeftSavedTabs.Font.Color := gColors.FilePanel^.ForeColor;
     cbSaveDirHistory.Color := gColors.FilePanel^.BackColor;
     cbSaveDirHistory.Font.Color := gColors.FilePanel^.ForeColor;
+    cbFullExpandTree.Font.Color := gColors.FilePanel^.ForeColor;
+    lblExistingTabsToKeep.Font.Color := gColors.FilePanel^.ForeColor;
+    lblSaveDirHistory.Font.Color := gColors.FilePanel^.ForeColor;
+    lblTargetPanelLeftSavedTabs.Font.Color := gColors.FilePanel^.ForeColor;
+    lblTargetPanelRightSavedTabs.Font.Color := gColors.FilePanel^.ForeColor;
   end;
   ParseLineToList(rsFavTabsPanelSideSelection, cbTargetPanelLeftSavedTabs.Items);
   ParseLineToList(rsFavTabsPanelSideSelection, cbTargetPanelRightSavedTabs.Items);

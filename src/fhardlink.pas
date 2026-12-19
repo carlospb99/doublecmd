@@ -17,6 +17,7 @@ type
     btnOK: TBitBtn;
     btnCancel: TBitBtn;
     procedure btnOKClick(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);
 
   private
@@ -90,6 +91,17 @@ begin
   finally
     PushPop(AElevate);
   end;
+end;
+
+procedure TfrmHardLink.FormCreate(Sender: TObject);
+begin
+  if not Assigned(gColors.FilePanel) then Exit;
+  Color := gColors.FilePanel^.BackColor;
+  Font.Color := gColors.FilePanel^.ForeColor;
+  edtExistingFile.Color := gColors.FilePanel^.BackColor;
+  edtExistingFile.Font.Color := gColors.FilePanel^.ForeColor;
+  edtLinkToCreate.Color := gColors.FilePanel^.BackColor;
+  edtLinkToCreate.Font.Color := gColors.FilePanel^.ForeColor;
 end;
 
 procedure TfrmHardLink.FormShow(Sender: TObject);

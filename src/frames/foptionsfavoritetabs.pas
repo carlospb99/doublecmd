@@ -165,6 +165,29 @@ uses
 { TfrmOptionsFavoriteTabs.Init }
 procedure TfrmOptionsFavoriteTabs.Init;
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    gbFavoriteTabs.Color := gColors.FilePanel^.BackColor;
+    gbFavoriteTabs.Font.Color := gColors.FilePanel^.ForeColor;
+    pnlClient.Color := gColors.FilePanel^.BackColor;
+    pnlButtons.Color := gColors.FilePanel^.BackColor;
+    tvFavoriteTabs.Color := gColors.FilePanel^.BackColor;
+    tvFavoriteTabs.Font.Color := gColors.FilePanel^.ForeColor;
+    gbFavoriteTabsOtherOptions.Color := gColors.FilePanel^.BackColor;
+    gbFavoriteTabsOtherOptions.Font.Color := gColors.FilePanel^.ForeColor;
+    gpSavedTabsRestorationAction.Color := gColors.FilePanel^.BackColor;
+    gpSavedTabsRestorationAction.Font.Color := gColors.FilePanel^.ForeColor;
+    cbExistingTabsToKeep.Color := gColors.FilePanel^.BackColor;
+    cbExistingTabsToKeep.Font.Color := gColors.FilePanel^.ForeColor;
+    cbTargetPanelRightSavedTabs.Color := gColors.FilePanel^.BackColor;
+    cbTargetPanelRightSavedTabs.Font.Color := gColors.FilePanel^.ForeColor;
+    cbTargetPanelLeftSavedTabs.Color := gColors.FilePanel^.BackColor;
+    cbTargetPanelLeftSavedTabs.Font.Color := gColors.FilePanel^.ForeColor;
+    cbSaveDirHistory.Color := gColors.FilePanel^.BackColor;
+    cbSaveDirHistory.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   ParseLineToList(rsFavTabsPanelSideSelection, cbTargetPanelLeftSavedTabs.Items);
   ParseLineToList(rsFavTabsPanelSideSelection, cbTargetPanelRightSavedTabs.Items);
   ParseLineToList(rsFavTabsPanelSideSelection, cbExistingTabsToKeep.Items);

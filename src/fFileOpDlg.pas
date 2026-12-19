@@ -180,7 +180,7 @@ uses
    uFileSourceCalcStatisticsOperation,
    uFileSourceTestArchiveOperation,
    uFileSourceSetFilePropertyOperation,
-   uFileSourceOperationMessageBoxesUI
+   uFileSourceOperationMessageBoxesUI, uGlobs
    ;
 
 type
@@ -280,6 +280,19 @@ end;
 
 procedure TfrmFileOp.FormCreate(Sender: TObject);
 begin
+  // Fluent surfaces for the operation progress window.
+  Color := gColors.FilePanel^.BackColor;
+  pnlClient.ParentColor := False;
+  pnlClient.Color := gColors.FilePanel^.BackColor;
+  pnlQueue.ParentColor := False;
+  pnlQueue.Color := gColors.FilePanel^.BackColor;
+  pnlFrom.ParentColor := False;
+  pnlFrom.Color := gColors.FilePanel^.BackColor;
+  pnlTo.ParentColor := False;
+  pnlTo.Color := gColors.FilePanel^.BackColor;
+  pnlButtons.ParentColor := False;
+  pnlButtons.Color := gColors.FilePanel^.BackColor;
+
   pbCurrent.DoubleBuffered:= True;
   pbTotal.DoubleBuffered:= True;
   Self.DoubleBuffered:= True;

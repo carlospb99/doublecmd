@@ -1,7 +1,7 @@
 [Icon Theme]
 Name=DCTheme
 Comment=Double Commander default theme
-Directories=fluent/actions,fluent/devices,fluent/mimetypes,fluent/places,fluent/emblems,fluent/dirhotlist,8x8/emblems,16x16/actions,16x16/apps,16x16/devices,16x16/dirhotlist,16x16/emblems,16x16/mimetypes,16x16/places,20x20/actions,20x20/devices,20x20/emblems,20x20/mimetypes,24x24/actions,24x24/apps,24x24/devices,24x24/dirhotlist,24x24/emblems,24x24/mimetypes,24x24/places,32x32/actions,32x32/apps,32x32/devices,32x32/dirhotlist,32x32/emblems,32x32/mimetypes,32x32/places,40x40/actions,40x40/devices,40x40/emblems,40x40/mimetypes,48x48/actions,48x48/devices,48x48/emblems,48x48/mimetypes,48x48/places,60x60/actions,60x60/mimetypes,64x64/actions,64x64/devices,64x64/mimetypes,72x72/actions,72x72/mimetypes,96x96/actions,96x96/mimetypes,128x128/actions,128x128/mimetypes,scalable/actions,scalable/devices,scalable/emblems,scalable/mimetypes,scalable/places,fluent/apps
+Directories=fluent/actions,fluent/apps,fluent/devices,fluent/mimetypes,fluent/places,fluent/emblems,fluent/dirhotlist,8x8/emblems,16x16/actions,16x16/apps,16x16/devices,16x16/dirhotlist,16x16/emblems,16x16/mimetypes,16x16/places,20x20/actions,20x20/devices,20x20/emblems,20x20/mimetypes,24x24/actions,24x24/apps,24x24/devices,24x24/dirhotlist,24x24/emblems,24x24/mimetypes,24x24/places,32x32/actions,32x32/apps,32x32/devices,32x32/dirhotlist,32x32/emblems,32x32/mimetypes,32x32/places,40x40/actions,40x40/devices,40x40/emblems,40x40/mimetypes,48x48/actions,48x48/devices,48x48/emblems,48x48/mimetypes,48x48/places,60x60/actions,60x60/mimetypes,64x64/actions,64x64/devices,64x64/mimetypes,72x72/actions,72x72/mimetypes,96x96/actions,96x96/mimetypes,128x128/actions,128x128/mimetypes,scalable/actions,scalable/devices,scalable/emblems,scalable/mimetypes,scalable/places
 
 [8x8/emblems]
 Size=8
@@ -272,42 +272,42 @@ Type=Scalable
 Size=48
 MinSize=16
 MaxSize=512
-Context=actions
+Context=Actions
 Type=Scalable
 
 [fluent/devices]
 Size=48
 MinSize=16
 MaxSize=512
-Context=devices
+Context=Devices
 Type=Scalable
 
 [fluent/mimetypes]
 Size=128
 MinSize=16
 MaxSize=512
-Context=mimetypes
+Context=MimeTypes
 Type=Scalable
 
 [fluent/places]
 Size=128
 MinSize=16
 MaxSize=512
-Context=places
+Context=Places
 Type=Scalable
 
 [fluent/emblems]
 Size=128
 MinSize=16
 MaxSize=512
-Context=emblems
+Context=Emblems
 Type=Scalable
 
 [fluent/dirhotlist]
 Size=48
 MinSize=16
 MaxSize=512
-Context=dirhotlist
+Context=DirHotList
 Type=Scalable
 
 [fluent/apps]

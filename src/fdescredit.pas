@@ -118,6 +118,16 @@ var
 begin
   // Initialize property storage
   InitPropStorage(Self);
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    memDescr.Color := gColors.FilePanel^.BackColor;
+    memDescr.Font.Color := gColors.FilePanel^.ForeColor;
+    cbEncoding.Color := gColors.FilePanel^.BackColor;
+    cbEncoding.Font.Color := gColors.FilePanel^.ForeColor;
+    KASButtonPanel.Color := gColors.FilePanel^.BackColor;
+  end;
 
   HMForm := HotMan.Register(Self, HotkeysCategory);
   Hotkey := HMForm.Hotkeys.FindByCommand('cm_SaveDescription');

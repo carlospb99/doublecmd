@@ -4994,14 +4994,41 @@ procedure TfrmMain.ApplyFluentPanelShape(Panel: TPanel);
 var
   PanelRegion: HRGN;
   CornerWidth, CornerHeight: Integer;
+
+  procedure ApplyChildClip(AParent: TWinControl);
+  var
+    I: Integer;
+    Child: TWinControl;
+    ChildOrigin: TPoint;
+    ChildRegion: HRGN;
+  begin
+    // Child HWNDs paint above their parent and are not clipped by the
+    // parent's rounded region. Intersect each descendant with the same
+    // panel silhouette, expressed in that child's client coordinates.
+    for I := 0 to AParent.ControlCount - 1 do
+      if AParent.Controls[I] is TWinControl then
+      begin
+        Child := TWinControl(AParent.Controls[I]);
+        if Child.HandleAllocated then
+        begin
+          ChildOrigin := Panel.ScreenToClient(Child.ClientToScreen(Point(0, 0)));
+          ChildRegion := LCLIntf.CreateRoundRectRgn(
+            -ChildOrigin.X, -ChildOrigin.Y,
+            Panel.Width - ChildOrigin.X, Panel.Height - ChildOrigin.Y,
+            CornerWidth, CornerHeight);
+          if ChildRegion <> 0 then
+            if LCLIntf.SetWindowRgn(Child.Handle, ChildRegion, True) = 0 then
+              LCLIntf.DeleteObject(ChildRegion);
+        end;
+        ApplyChildClip(Child);
+      end;
+  end;
 {$ENDIF}
 begin
 {$IF DEFINED(MSWINDOWS)}
   if not gFluentStyleActive or not Assigned(Panel) or
      (Panel.Width <= 0) or (Panel.Height <= 0) then Exit;
 
-  // Clip the actual Windows control (including its child controls) to the
-  // rounded rectangle. Painting a RoundRect border alone cannot do this.
   CornerWidth := ScaleX(20, 96);
   CornerHeight := ScaleY(20, 96);
   PanelRegion := LCLIntf.CreateRoundRectRgn(
@@ -5009,6 +5036,9 @@ begin
   if PanelRegion <> 0 then
     if LCLIntf.SetWindowRgn(Panel.Handle, PanelRegion, True) = 0 then
       LCLIntf.DeleteObject(PanelRegion);
+
+  if Panel.HandleAllocated then
+    ApplyChildClip(Panel);
 {$ENDIF}
 end;
 

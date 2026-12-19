@@ -80,6 +80,22 @@ begin
   pnlButtons.Color := gColors.FilePanel^.BackColor;
   edtPackedFile.Color := gColors.FilePanel^.BackColor;
   edtPackedFile.Font.Color := gColors.FilePanel^.ForeColor;
+  lblPackedAttr.Color := gColors.FilePanel^.BackColor;
+  lblPackedAttr.Font.Color := gColors.FilePanel^.ForeColor;
+  lblPackedCompression.Color := gColors.FilePanel^.BackColor;
+  lblPackedCompression.Font.Color := gColors.FilePanel^.ForeColor;
+  lblPackedDate.Color := gColors.FilePanel^.BackColor;
+  lblPackedDate.Font.Color := gColors.FilePanel^.ForeColor;
+  lblPackedMethod.Color := gColors.FilePanel^.BackColor;
+  lblPackedMethod.Font.Color := gColors.FilePanel^.ForeColor;
+  lblPackedOrgSize.Color := gColors.FilePanel^.BackColor;
+  lblPackedOrgSize.Font.Color := gColors.FilePanel^.ForeColor;
+  lblPackedPackedSize.Color := gColors.FilePanel^.BackColor;
+  lblPackedPackedSize.Font.Color := gColors.FilePanel^.ForeColor;
+  lblPackedPacker.Color := gColors.FilePanel^.BackColor;
+  lblPackedPacker.Font.Color := gColors.FilePanel^.ForeColor;
+  lblPackedTime.Color := gColors.FilePanel^.BackColor;
+  lblPackedTime.Font.Color := gColors.FilePanel^.ForeColor;
 end;
 
 function ShowPackInfoDlg(aFileSource: IArchiveFileSource; aFile: TFile): TFileSourceExecuteOperationResult;

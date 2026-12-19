@@ -62,7 +62,7 @@ uses
   {$ENDIF}
   , Types, LMessages
   {$IF DEFINED(MSWINDOWS)}
-  , LCLIntf, Windows
+  , LCLIntf
   {$ENDIF};
 
 type
@@ -1007,6 +1007,11 @@ var
   ConsRight: TCustomPtyDevice = nil;
 
 implementation
+
+{$IF DEFINED(MSWINDOWS)}
+function FluentDrawMenuBar(hWnd: PtrUInt): LongBool; stdcall;
+  external 'user32.dll' name 'DrawMenuBar';
+{$ENDIF}
 
 {$R *.lfm}
 
@@ -2639,7 +2644,7 @@ begin
   begin
     Menu := nil;
     LCLIntf.SetMenu(Handle, 0);
-    Windows.DrawMenuBar(Handle);
+    FluentDrawMenuBar(PtrUInt(Handle));
   end;
   {$ENDIF}
 

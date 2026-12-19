@@ -2,6 +2,9 @@ inherited frmOptionsLayout: TfrmOptionsLayout
   Height = 650
   Width = 784
   HelpKeyword = '/configuration.html#ConfigLayout'
+  ParentFont = False
+  Font.Name = 'Segoe UI'
+  Font.Height = -13
   AutoSize = True
   ClientHeight = 650
   ClientWidth = 784

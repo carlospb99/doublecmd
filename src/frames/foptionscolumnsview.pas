@@ -78,6 +78,19 @@ end;
 
 procedure TfrmOptionsColumnsView.Init;
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    grpAutosizeColumns.Color := gColors.FilePanel^.BackColor;
+    grpAutosizeColumns.Font.Color := gColors.FilePanel^.ForeColor;
+    gbShowGrid.Color := gColors.FilePanel^.BackColor;
+    gbShowGrid.Font.Color := gColors.FilePanel^.ForeColor;
+    grpMisc.Color := gColors.FilePanel^.BackColor;
+    grpMisc.Font.Color := gColors.FilePanel^.ForeColor;
+    cmbAutoSizeColumn.Color := gColors.FilePanel^.BackColor;
+    cmbAutoSizeColumn.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   ParseLineToList(rsOptAutoSizeColumn, cmbAutoSizeColumn.Items);
 end;
 

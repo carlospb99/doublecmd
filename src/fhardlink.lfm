@@ -13,6 +13,7 @@ object frmHardLink: TfrmHardLink
   ClientHeight = 177
   ClientWidth = 512
   KeyPreview = True
+  OnCreate = FormCreate
   OnShow = FormShow
   Position = poOwnerFormCenter
   LCLVersion = '1.8.4.0'

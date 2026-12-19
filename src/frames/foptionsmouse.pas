@@ -87,6 +87,23 @@ end;
 
 procedure TfrmOptionsMouse.Init;
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    gbSelection.Color := gColors.FilePanel^.BackColor;
+    gbSelection.Font.Color := gColors.FilePanel^.ForeColor;
+    gbScrolling.Color := gColors.FilePanel^.BackColor;
+    gbScrolling.Font.Color := gColors.FilePanel^.ForeColor;
+    gbZoom.Color := gColors.FilePanel^.BackColor;
+    gbZoom.Font.Color := gColors.FilePanel^.ForeColor;
+    gbOpenWith.Color := gColors.FilePanel^.BackColor;
+    gbOpenWith.Font.Color := gColors.FilePanel^.ForeColor;
+    cbMouseMode.Color := gColors.FilePanel^.BackColor;
+    cbMouseMode.Font.Color := gColors.FilePanel^.ForeColor;
+    seWheelScrollLines.Color := gColors.FilePanel^.BackColor;
+    seWheelScrollLines.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   ParseLineToList(rsOptMouseSelectionButton, cbMouseMode.Items);
 end;
 

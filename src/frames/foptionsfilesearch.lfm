@@ -1,4 +1,7 @@
 inherited frmOptionsFileSearch: TfrmOptionsFileSearch
+  ParentFont = False
+  Font.Name = 'Segoe UI'
+  Font.Height = -13
   Height = 649
   Width = 734
   HelpKeyword = '/configuration.html#ConfigSearch'

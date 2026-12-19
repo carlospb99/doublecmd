@@ -293,6 +293,26 @@ const
 { TfrmOptionsDirectoryHotlist.Init }
 procedure TfrmOptionsDirectoryHotlist.Init;
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    gbDirectoryHotlist.Color := gColors.FilePanel^.BackColor;
+    gbDirectoryHotlist.Font.Color := gColors.FilePanel^.ForeColor;
+    pnlClient.Color := gColors.FilePanel^.BackColor;
+    pnlButtons.Color := gColors.FilePanel^.BackColor;
+    pnlBottom.Color := gColors.FilePanel^.BackColor;
+    tvDirectoryHotlist.Color := gColors.FilePanel^.BackColor;
+    tvDirectoryHotlist.Font.Color := gColors.FilePanel^.ForeColor;
+    rgWhereToAdd.Color := gColors.FilePanel^.BackColor;
+    rgWhereToAdd.Font.Color := gColors.FilePanel^.ForeColor;
+    gbHotlistOtherOptions.Color := gColors.FilePanel^.BackColor;
+    gbHotlistOtherOptions.Font.Color := gColors.FilePanel^.ForeColor;
+    cbSortHotDirPath.Color := gColors.FilePanel^.BackColor;
+    cbSortHotDirPath.Font.Color := gColors.FilePanel^.ForeColor;
+    cbSortHotDirTarget.Color := gColors.FilePanel^.BackColor;
+    cbSortHotDirTarget.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   pnlBottom.Constraints.MinHeight := pnlBottom.Height;
   ParseLineToList(rsOptAddFromMainPanel, rgWhereToAdd.Items);
   ParseLineToList(rsHotDirForceSortingOrderChoices, cbSortHotDirPath.Items);

@@ -1865,10 +1865,12 @@ var
           BackgroundColor := ColumnsSet.GetColumnInactiveCursorColor(ACol)
         else if gFluentStyleActive then
         begin
+          // The HTML mockup places the column header before the file rows.
+          // Therefore the first file row (grid row 1) uses the field color.
           if odd(ARow) then
-            BackgroundColor := gColors.Fluent^.PanelColor
+            BackgroundColor := gColors.Fluent^.FieldColor
           else
-            BackgroundColor := gColors.Fluent^.FieldColor;
+            BackgroundColor := gColors.Fluent^.PanelColor;
         end
         else
           // Alternate rows background color.

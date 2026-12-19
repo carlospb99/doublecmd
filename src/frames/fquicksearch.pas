@@ -5,7 +5,7 @@ unit fQuickSearch;
 interface
 
 uses
-  Classes, SysUtils, FileUtil, Forms, Controls, StdCtrls, LCLType,
+  Classes, SysUtils, FileUtil, Forms, Controls, StdCtrls, LCLType, LMessages,
   ExtCtrls, Buttons;
 
 type
@@ -66,6 +66,8 @@ type
     procedure btnCancelMouseUp(Sender: TObject; Button: TMouseButton;
       Shift: TShiftState; X, Y: Integer);
   private
+    procedure ApplyFluentColors;
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
     procedure DoOnChangeSearchFilterInMainThread(const AMethod: TOnQuickSearchChanged; const AText: String; const AOptions: TQuickSearchOptions; const InvertSelection: Boolean = False);
     procedure doOnChangeSearch(const ASearchText: String; const ASearchOptions: TQuickSearchOptions; const InvertSelection: Boolean = False); inline;
     procedure doOnChangeFilter(const AFilterText: String; const AFilterOptions: TQuickSearchOptions); inline;
@@ -193,11 +195,51 @@ end;
 
 { TfrmQuickSearch }
 
+procedure TfrmQuickSearch.ApplyFluentColors;
+begin
+  if not Assigned(gColors.FilePanel) then Exit;
+
+  Color := gColors.FilePanel^.BackColor;
+  Font.Name := 'Segoe UI';
+  Font.Color := gColors.FilePanel^.ForeColor;
+
+  edtSearch.ParentColor := False;
+  edtSearch.Color := gColors.FilePanel^.BackColor;
+  edtSearch.Font.Name := 'Segoe UI';
+  edtSearch.Font.Color := gColors.FilePanel^.ForeColor;
+
+  pnlOptions.ParentColor := False;
+  pnlOptions.Color := gColors.FilePanel^.BackColor;
+
+  tglFilter.ParentColor := False;
+  tglFilter.Color := gColors.FilePanel^.BackColor;
+  tglFilter.Font.Name := 'Segoe UI';
+  tglFilter.Font.Color := gColors.FilePanel^.ForeColor;
+
+  btnCancel.ParentColor := False;
+  btnCancel.Color := gColors.FilePanel^.BackColor;
+  btnCancel.Font.Name := 'Segoe UI';
+  btnCancel.Font.Color := gColors.FilePanel^.ForeColor;
+
+  sbMatchBeginning.Font.Name := 'Segoe UI';
+  sbMatchEnding.Font.Name := 'Segoe UI';
+  sbCaseSensitive.Font.Name := 'Segoe UI';
+  sbDiacritics.Font.Name := 'Segoe UI';
+  sbFiles.Font.Name := 'Segoe UI';
+  sbDirectories.Font.Name := 'Segoe UI';
+end;
+
+procedure TfrmQuickSearch.CMThemeChanged(var Message: TLMessage);
+begin
+  ApplyFluentColors;
+end;
+
 constructor TfrmQuickSearch.Create(TheOwner: TWinControl);
 begin
   inherited Create(TheOwner);
 
   Self.Parent := TheOwner;
+  ApplyFluentColors;
 
   // load default options
   Options := gQuickSearchOptions;

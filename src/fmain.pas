@@ -3564,7 +3564,9 @@ procedure TfrmMain.UpdateFluentTitleBar;
 var
   RightEdge: Integer;
 begin
-  if not Assigned(FFluentTitleBar) then Exit;
+  if not Assigned(FFluentTitleBar) or not Assigned(FFluentTitleLabel) or
+     not Assigned(FFluentCloseButton) or not Assigned(FFluentMaximizeButton) or
+     not Assigned(FFluentMinimizeButton) or not Assigned(FFluentThemeButton) then Exit;
 
   FFluentTitleBar.Color := gColors.Fluent^.HeaderColor;
   FFluentTitleLabel.Font.Color := gColors.Fluent^.TextColor;
@@ -8618,6 +8620,10 @@ begin
     begin
         Self.Caption := sStaticTitleBarString;
     end;
+{$IF DEFINED(MSWINDOWS)}
+    if Assigned(FFluentTitleLabel) then
+      FFluentTitleLabel.Caption := Self.Caption;
+{$ENDIF}
 end;
 
 procedure TfrmMain.UpdateGUIFunctionKeys;

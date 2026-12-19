@@ -646,17 +646,25 @@ end;
 procedure TFileViewNotebook.PaintWindow(DC: HDC);
 var
   ARect: TRect;
+  IndicatorBrush: HBRUSH;
 begin
   inherited PaintWindow(DC);
-{$IF DEFINED(DARKWIN)}
-  if g_darkModeEnabled then Exit;
-{$ENDIF}
+
+  // Draw the active-tab accent from the selected Fluent color palette.
+  // Unlike the native themed button, this remains consistent in light and
+  // dark mode and does not depend on the Windows visual-style state.
   if (Win32MajorVersion >= 10) and (PageIndex > -1) then
   begin
-    ARect:= TabRect(PageIndex);
-    IntersectClipRect(DC, ARect.Left, ARect.Top, ARect.Right, ARect.Top + ScaleY(3, 96));
+    ARect := TabRect(PageIndex);
+    ARect.Bottom := ARect.Top + ScaleY(3, 96);
     InflateRect(ARect, ScaleX(8, 96), 0);
-    DrawThemeBackground(TWin32ThemeServices(ThemeServices).Theme[teToolBar], DC, TP_BUTTON, TS_CHECKED, ARect, nil);
+
+    IndicatorBrush := CreateSolidBrush(ColorToRGB(gColors.Current.Path.ActiveColor));
+    if IndicatorBrush <> 0 then
+    begin
+      FillRect(DC, ARect, IndicatorBrush);
+      DeleteObject(IndicatorBrush);
+    end;
   end;
 end;
 

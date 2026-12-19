@@ -54,6 +54,24 @@ end;
 
 procedure TfrmPrintSetup.FormCreate(Sender: TObject);
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    gbMargins.Color := gColors.FilePanel^.BackColor;
+    gbMargins.Font.Color := gColors.FilePanel^.ForeColor;
+    ButtonPanel.Color := gColors.FilePanel^.BackColor;
+
+    seeLeft.Color := gColors.FilePanel^.BackColor;
+    seeLeft.Font.Color := gColors.FilePanel^.ForeColor;
+    seeRight.Color := gColors.FilePanel^.BackColor;
+    seeRight.Font.Color := gColors.FilePanel^.ForeColor;
+    seeTop.Color := gColors.FilePanel^.BackColor;
+    seeTop.Font.Color := gColors.FilePanel^.ForeColor;
+    seeBottom.Color := gColors.FilePanel^.BackColor;
+    seeBottom.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
+
   seeLeft.Value:= gPrintMargins.Left / 10;
   seeTop.Value:= gPrintMargins.Top / 10;
   seeRight.Value:= gPrintMargins.Right / 10;

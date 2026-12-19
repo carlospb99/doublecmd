@@ -28,7 +28,7 @@ function ChooseEncoding(TheOwner: TComponent; AList: TStrings): Boolean;
 implementation
 
 uses
-  uConvEncoding;
+  uConvEncoding, uGlobs;
 
 function ChooseEncoding(TheOwner: TComponent; AList: TStrings): Boolean;
 begin
@@ -71,6 +71,15 @@ var
   Index: Integer;
   CheckBox: TCheckBox;
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    ScrollBox.Color := gColors.FilePanel^.BackColor;
+    ScrollBox.Font.Color := gColors.FilePanel^.ForeColor;
+    ButtonPanel.Color := gColors.FilePanel^.BackColor;
+  end;
+
   for Index:= 0 to FList.Count - 1 do
   begin
     CheckBox:= TCheckBox.Create(Self);

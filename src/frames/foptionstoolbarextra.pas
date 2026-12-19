@@ -28,10 +28,10 @@ interface
 uses
   //Lazarus, Free-Pascal, etc.
   Classes, SysUtils, FileUtil, Forms, Controls, Graphics, Dialogs, StdCtrls,
-  ComCtrls, ExtCtrls, Buttons, Menus, EditBtn, LMessages, Controls,
+  ComCtrls, ExtCtrls, Buttons, Menus, EditBtn, LMessages,
 
   //DC
-  fOptionsFrame, uGlobs;
+  fOptionsFrame;
 
 type
   { TfrmOptionsToolbarExtra }

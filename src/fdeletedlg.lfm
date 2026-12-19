@@ -3,6 +3,9 @@ inherited frmDeleteDlg: TfrmDeleteDlg
   Height = 86
   Top = 169
   Width = 415
+  ParentFont = False
+  Font.Name = 'Segoe UI'
+  Font.Height = -13
   ActiveControl = btnOK
   AutoSize = True
   BorderStyle = bsDialog

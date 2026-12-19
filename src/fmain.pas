@@ -3166,7 +3166,7 @@ var
     iconName: String;
   begin
     TStashFileSource.GetMainIcon(iconName);
-    ABitmap:= PixMapManager.GetThemeIcon(ittInternal, iconName, gIconsInMenusSize);
+    ABitmap:= PixMapManager.GetThemeIcon(ittInternal, iconName, ASize);
     if NOT Assigned(ABitmap) then
       Exit;
     imgIndex := imgLstActions.Add(ABitmap, nil);
@@ -3182,7 +3182,11 @@ begin
   if not gIconsInMenus then Exit;
 
   imgLstActions.Clear;
+  // Keep menu glyphs comfortably legible in the Fluent interface while
+  // preserving larger sizes explicitly selected by the user.
   ASize:= gIconsInMenusSize;
+  if ASize < 20 then
+    ASize:= 20;
   AFactor:= GetCanvasScaleFactor;
 
   if (AFactor > 1.0) then
@@ -3191,8 +3195,8 @@ begin
   end;
 
   imgLstActions.Scaled := (AFactor > 1.0);
-  imgLstActions.Width := gIconsInMenusSize;
-  imgLstActions.Height := gIconsInMenusSize;
+  imgLstActions.Width := ASize;
+  imgLstActions.Height := ASize;
   imgLstActions.RegisterResolutions([ASize]);
 
   mnuMain.Images := imgLstActions;
@@ -3203,7 +3207,7 @@ begin
   begin
     actionName := UTF8LowerCase(actionLst.Actions[I].Name);
     actionName:= 'cm_' + UTF8Copy(actionName, 4, Length(actionName) - 3);
-    ABitmap:= PixMapManager.GetThemeIcon(ittInternal, actionName, gIconsInMenusSize);
+    ABitmap:= PixMapManager.GetThemeIcon(ittInternal, actionName, ASize);
 
     if Assigned(ABitmap) then
     begin

@@ -3401,15 +3401,15 @@ begin
   end;
 
   imgLstDirectoryHotlist.Scaled := (AFactor > 1.0);
-  imgLstDirectoryHotlist.Width := gIconsInMenusSize;
-  imgLstDirectoryHotlist.Height := gIconsInMenusSize;
+  imgLstDirectoryHotlist.Width := ASize;
+  imgLstDirectoryHotlist.Height := ASize;
   imgLstDirectoryHotlist.RegisterResolutions([ASize]);
 
   pmHotList.Images:= imgLstDirectoryHotlist;
 
   for I:= 0 to High(ICONINDEXNAME) do
   begin
-    ABitmap:= PixMapManager.GetThemeIcon(ittInternal, ICONINDEXNAME[I], gIconsInMenusSize);
+    ABitmap:= PixMapManager.GetThemeIcon(ittInternal, ICONINDEXNAME[I], ASize);
 
     if Assigned(ABitmap) then
     begin

@@ -40,6 +40,7 @@ type
     cbShowFreeSpace: TCheckBox;
     gbDrivesList: TGroupBox;
   protected
+    procedure Init; override;
     procedure Load; override;
     function Save: TOptionsEditorSaveFlags; override;
   public
@@ -52,9 +53,29 @@ implementation
 {$R *.lfm}
 
 uses
-  uGlobs, uLng;
+  uGlobs, uLng, uColors;
 
 { TfrmOptionsDrivesListButton }
+
+procedure TfrmOptionsDrivesListButton.Init;
+begin
+  Font.Name := 'Segoe UI';
+  Font.Height := -13;
+  gbDrivesList.Font.Name := 'Segoe UI';
+  cbShowLabel.Font.Name := 'Segoe UI';
+  cbShowFileSystem.Font.Name := 'Segoe UI';
+  cbShowFreeSpace.Font.Name := 'Segoe UI';
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    gbDrivesList.Color := gColors.FilePanel^.BackColor;
+    gbDrivesList.Font.Color := gColors.FilePanel^.ForeColor;
+    cbShowLabel.Font.Color := gColors.FilePanel^.ForeColor;
+    cbShowFileSystem.Font.Color := gColors.FilePanel^.ForeColor;
+    cbShowFreeSpace.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
+end;
 
 procedure TfrmOptionsDrivesListButton.Load;
 begin

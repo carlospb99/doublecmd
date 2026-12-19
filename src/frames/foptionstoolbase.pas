@@ -27,7 +27,7 @@ unit fOptionsToolBase;
 interface
 
 uses
-  Classes, SysUtils, Controls, StdCtrls, EditBtn, Buttons, Menus,
+  Classes, SysUtils, Controls, StdCtrls, EditBtn, Buttons, Menus, LMessages,
   fOptionsFrame, uGlobs;
 
 type
@@ -56,6 +56,8 @@ type
     FExternalToolOptions: TExternalToolOptions;
     FOnUseExternalProgramChange: TNotifyEvent;
   protected
+    procedure ApplyFluentColors;
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
     procedure Init; override;
     procedure Load; override;
     function Save: TOptionsEditorSaveFlags; override;
@@ -129,7 +131,7 @@ begin
   FExternalToolOptions.Path := fneToolsPath.FileName;
 end;
 
-procedure TfrmOptionsToolBase.Init;
+procedure TfrmOptionsToolBase.ApplyFluentColors;
 var
   I: Integer;
 begin
@@ -153,6 +155,16 @@ begin
     edtToolsParameters.Color := gColors.FilePanel^.BackColor;
     edtToolsParameters.Font.Color := gColors.FilePanel^.ForeColor;
   end;
+end;
+
+procedure TfrmOptionsToolBase.CMThemeChanged(var Message: TLMessage);
+begin
+  ApplyFluentColors;
+end;
+
+procedure TfrmOptionsToolBase.Init;
+begin
+  ApplyFluentColors;
   // Enable/disable tools controls.
   cbToolsUseExternalProgramChange(nil);
 end;

@@ -1539,11 +1539,13 @@ procedure TDrawGridEx.DrawColumnText(aCol, aRow: Integer; aRect: TRect;
 var
   SortingDirection: TSortDirection;
   TextStyle: TTextStyle;
-  ArrowSizeX, ArrowSizeY, ArrowLeft, ArrowTop: Integer;
+  TextAlignment: TAlignment;
+  TitleWidth, TitleLeft: Integer;
+  ArrowLeft, ArrowTop: Integer;
   ArrowPoints: array[0..2] of TPoint;
-  SavedBrushColor, SavedPenColor: TColor;
-  SavedBrushStyle: TBrushStyle;
+  SavedPenColor: TColor;
   SavedPenStyle: TPenStyle;
+  SavedPenWidth: Integer;
 begin
   SortingDirection := ColumnsView.FColumnsSortDirections[ACol];
 
@@ -1551,39 +1553,49 @@ begin
   begin
     if gFluentStyleActive then
     begin
-      ArrowSizeX := ScaleX(8, 96);
-      ArrowSizeY := ScaleY(7, 96);
-      ArrowLeft := aRect.Left + ScaleX(8, 96);
-      ArrowTop := aRect.Top + (aRect.Height - ArrowSizeY) div 2;
+      // Match the 12x12 outlined chevron in the approved HTML mockup.
+      // Position it after the rendered title instead of before the text.
+      TitleWidth := Canvas.TextWidth(GetColumnTitle(ACol));
+      TextAlignment := taLeftJustify;
+      if gColumnsTitleLikeValues then
+        TextAlignment := ColumnsView.GetColumnsClass.GetColumnAlign(ACol);
+
+      case TextAlignment of
+        taRightJustify:
+          TitleLeft := aRect.Right - CELL_PADDING - TitleWidth;
+        taCenter:
+          TitleLeft := aRect.Left + (aRect.Width - TitleWidth) div 2;
+        else
+          TitleLeft := aRect.Left + CELL_PADDING;
+      end;
+
+      ArrowLeft := TitleLeft + TitleWidth + ScaleX(4, 96);
+      ArrowTop := aRect.Top + (aRect.Height - ScaleY(12, 96)) div 2;
 
       if SortingDirection = sdAscending then
       begin
-        ArrowPoints[0] := Point(ArrowLeft + ArrowSizeX div 2, ArrowTop);
-        ArrowPoints[1] := Point(ArrowLeft, ArrowTop + ArrowSizeY);
-        ArrowPoints[2] := Point(ArrowLeft + ArrowSizeX, ArrowTop + ArrowSizeY);
+        ArrowPoints[0] := Point(ArrowLeft + ScaleX(3, 96), ArrowTop + ScaleY(8, 96));
+        ArrowPoints[1] := Point(ArrowLeft + ScaleX(6, 96), ArrowTop + ScaleY(5, 96));
+        ArrowPoints[2] := Point(ArrowLeft + ScaleX(9, 96), ArrowTop + ScaleY(8, 96));
       end
       else
       begin
-        ArrowPoints[0] := Point(ArrowLeft, ArrowTop);
-        ArrowPoints[1] := Point(ArrowLeft + ArrowSizeX, ArrowTop);
-        ArrowPoints[2] := Point(ArrowLeft + ArrowSizeX div 2, ArrowTop + ArrowSizeY);
+        ArrowPoints[0] := Point(ArrowLeft + ScaleX(3, 96), ArrowTop + ScaleY(5, 96));
+        ArrowPoints[1] := Point(ArrowLeft + ScaleX(6, 96), ArrowTop + ScaleY(8, 96));
+        ArrowPoints[2] := Point(ArrowLeft + ScaleX(9, 96), ArrowTop + ScaleY(5, 96));
       end;
 
-      SavedBrushColor := Canvas.Brush.Color;
-      SavedBrushStyle := Canvas.Brush.Style;
       SavedPenColor := Canvas.Pen.Color;
       SavedPenStyle := Canvas.Pen.Style;
-      Canvas.Brush.Color := gColors.Fluent^.AccentColor;
-      Canvas.Brush.Style := bsSolid;
+      SavedPenWidth := Canvas.Pen.Width;
       Canvas.Pen.Color := gColors.Fluent^.AccentColor;
       Canvas.Pen.Style := psSolid;
-      Canvas.Polygon(ArrowPoints);
-      Canvas.Brush.Color := SavedBrushColor;
-      Canvas.Brush.Style := SavedBrushStyle;
+      Canvas.Pen.Width := ScaleX(2, 96);
+      Canvas.Polyline(ArrowPoints);
       Canvas.Pen.Color := SavedPenColor;
       Canvas.Pen.Style := SavedPenStyle;
+      Canvas.Pen.Width := SavedPenWidth;
 
-      aRect.Left += ScaleX(22, 96);
       Canvas.Font.Color := gColors.Fluent^.AccentColor;
       Canvas.Font.Style := Canvas.Font.Style + [fsBold];
     end

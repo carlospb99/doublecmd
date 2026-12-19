@@ -172,6 +172,12 @@ end;
 procedure TFileViewWithPanels.UpdateColor;
 begin
   pnlHeader.UpdateColor;
+
+  // Keep the information footer consistent with the active Fluent palette.
+  pnlFooter.ParentColor := False;
+  pnlFooter.Color := gColors.Current.FilePanel.BackColor;
+  pnlFooter.Font.Color := gColors.Current.FilePanel.ForeColor;
+  lblInfo.Font.Color := gColors.Current.FilePanel.ForeColor;
 end;
 
 procedure TFileViewWithPanels.ShowPathEdit;

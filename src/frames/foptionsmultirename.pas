@@ -90,6 +90,21 @@ end;
 { TfrmOptionsMultiRename.Init }
 procedure TfrmOptionsMultiRename.Init;
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    rgLaunchBehavior.Color := gColors.FilePanel^.BackColor;
+    rgLaunchBehavior.Font.Color := gColors.FilePanel^.ForeColor;
+    rgExitModifiedPreset.Color := gColors.FilePanel^.BackColor;
+    rgExitModifiedPreset.Font.Color := gColors.FilePanel^.ForeColor;
+    gbSaveRenamingLog.Color := gColors.FilePanel^.BackColor;
+    gbSaveRenamingLog.Font.Color := gColors.FilePanel^.ForeColor;
+    fneMulRenLogFilename.Color := gColors.FilePanel^.BackColor;
+    fneMulRenLogFilename.Font.Color := gColors.FilePanel^.ForeColor;
+    edInvalidCharReplacement.Color := gColors.FilePanel^.BackColor;
+    edInvalidCharReplacement.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   ParseLineToList(rsMulRenExitModifiedPresetOptions, rgExitModifiedPreset.Items);
   ParseLineToList(rsMulRenLaunchBehaviorOptions, rgLaunchBehavior.Items);
 end;

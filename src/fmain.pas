@@ -3200,29 +3200,34 @@ begin
   end;
 
   ShortcutText := ShortCutToText(MenuItem.ShortCut);
-  ACanvas.Font.Name := 'Segoe UI';
-  ACanvas.Font.Size := 10;
-  AHeight := 32;
-  AWidth := 58 + ACanvas.TextWidth(StringReplace(MenuItem.Caption, '&', '', [rfReplaceAll])) +
-            ACanvas.TextWidth(ShortcutText) + 28;
+  AHeight := 34;
+  // Reserve a fixed command-glyph gutter, shortcut column and submenu arrow.
+  AWidth := 76 + ACanvas.TextWidth(StringReplace(MenuItem.Caption, '&', '', [rfReplaceAll])) +
+            ACanvas.TextWidth(ShortcutText) + 30;
 end;
 
 procedure TfrmMain.ContextMenuDrawItem(Sender: TObject; ACanvas: TCanvas;
   ARect: TRect; AState: TOwnerDrawState);
 var
   MenuItem: TMenuItem;
-  BackgroundColor, TextColor: TColor;
+  BackgroundColor, TextColor, GlyphColor: TColor;
   ShortcutText: String;
-  TextY: Integer;
+  TextY, MidY: Integer;
+  CheckPoints: array[0..2] of TPoint;
+  ArrowPoints: array[0..2] of TPoint;
 begin
   MenuItem := Sender as TMenuItem;
   BackgroundColor := gColors.FilePanel^.BackColor;
   TextColor := gColors.FilePanel^.ForeColor;
+  GlyphColor := gColors.FilePanel^.ForeColor;
 
   if odSelected in AState then
     BackgroundColor := gColors.FilePanel^.CursorColor;
   if odDisabled in AState then
+  begin
     TextColor := gColors.FilePanel^.InactiveCursorColor;
+    GlyphColor := gColors.FilePanel^.InactiveCursorColor;
+  end;
 
   ACanvas.Brush.Style := bsSolid;
   ACanvas.Brush.Color := BackgroundColor;
@@ -3248,10 +3253,31 @@ begin
     Exit;
   end;
 
+  MidY := (ARect.Top + ARect.Bottom) div 2;
+
+  // Draw the command icon when available; otherwise use the check/radio gutter.
   if Assigned(pmContextMenu.Images) and (MenuItem.ImageIndex >= 0) then
     pmContextMenu.Images.Draw(ACanvas, ARect.Left + 10,
       ARect.Top + (ARect.Bottom - ARect.Top - pmContextMenu.Images.Height) div 2,
-      MenuItem.ImageIndex);
+      MenuItem.ImageIndex)
+  else if MenuItem.Checked then
+  begin
+    ACanvas.Pen.Color := GlyphColor;
+    ACanvas.Pen.Width := 2;
+    if MenuItem.RadioItem then
+    begin
+      ACanvas.Brush.Color := GlyphColor;
+      ACanvas.Ellipse(ARect.Left + 16, MidY - 4, ARect.Left + 24, MidY + 4);
+    end
+    else
+    begin
+      CheckPoints[0] := Point(ARect.Left + 13, MidY);
+      CheckPoints[1] := Point(ARect.Left + 18, MidY + 5);
+      CheckPoints[2] := Point(ARect.Left + 27, MidY - 5);
+      ACanvas.Polyline(CheckPoints);
+    end;
+    ACanvas.Pen.Width := 1;
+  end;
 
   ACanvas.Font.Name := 'Segoe UI';
   ACanvas.Font.Size := 10;
@@ -3260,11 +3286,23 @@ begin
   TextY := ARect.Top + (ARect.Bottom - ARect.Top - ACanvas.TextHeight('Ag')) div 2;
   ACanvas.TextOut(ARect.Left + 42, TextY,
     StringReplace(MenuItem.Caption, '&', '', [rfReplaceAll]));
+
   if ShortcutText <> '' then
   begin
     ACanvas.Font.Color := gColors.FilePanel^.InactiveCursorColor;
-    ACanvas.TextOut(ARect.Right - ACanvas.TextWidth(ShortcutText) - 12,
+    ACanvas.TextOut(ARect.Right - ACanvas.TextWidth(ShortcutText) - 25,
       TextY, ShortcutText);
+  end;
+
+  // Fluent chevron for nested commands, kept clear of the shortcut column.
+  if MenuItem.Count > 0 then
+  begin
+    ACanvas.Pen.Color := GlyphColor;
+    ACanvas.Pen.Width := 1;
+    ArrowPoints[0] := Point(ARect.Right - 13, MidY - 4);
+    ArrowPoints[1] := Point(ARect.Right - 9, MidY);
+    ArrowPoints[2] := Point(ARect.Right - 13, MidY + 4);
+    ACanvas.Polyline(ArrowPoints);
   end;
 end;
 

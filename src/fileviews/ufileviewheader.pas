@@ -92,6 +92,7 @@ type
     procedure DblClick; override;
     procedure UpdateHeader;
     procedure UpdateSorting(Sorting: TFileSortings);
+    procedure UpdateColor;
   end;
 
 implementation
@@ -645,6 +646,16 @@ begin
   FSorting[3].SortFunctions[0]:= fsfModificationTime;
   FSorting[4].SortDirection:= sdNone;
   FSorting[4].SortFunctions[0]:= fsfAttr;
+end;
+
+procedure TFileViewFixedHeader.UpdateColor;
+begin
+  ParentColor := False;
+  Color := gColors.Current.FilePanel.BackColor;
+  Font.Name := 'Segoe UI';
+  Font.Height := -13;
+  Font.Color := gColors.Current.FilePanel.ForeColor;
+  Invalidate;
 end;
 
 destructor TFileViewFixedHeader.Destroy;

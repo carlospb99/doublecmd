@@ -3259,7 +3259,7 @@ begin
   if Assigned(pmContextMenu.Images) and (MenuItem.ImageIndex >= 0) then
     pmContextMenu.Images.Draw(ACanvas, ARect.Left + 10,
       ARect.Top + (ARect.Bottom - ARect.Top - pmContextMenu.Images.Height) div 2,
-      MenuItem.ImageIndex)
+      MenuItem.ImageIndex, not (odDisabled in AState))
   else if MenuItem.Checked then
   begin
     ACanvas.Pen.Color := GlyphColor;

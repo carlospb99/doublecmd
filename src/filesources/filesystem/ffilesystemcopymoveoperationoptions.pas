@@ -118,6 +118,22 @@ constructor TFileSystemCopyMoveOperationOptionsUI.Create(AOwner: TComponent; AFi
 begin
   inherited;
 
+  if Assigned(gColors.FilePanel) then
+  begin
+    grpOptions.Color := gColors.FilePanel^.BackColor;
+    grpOptions.Font.Color := gColors.FilePanel^.ForeColor;
+    gbFileTemplate.Color := gColors.FilePanel^.BackColor;
+    gbFileTemplate.Font.Color := gColors.FilePanel^.ForeColor;
+    pnlComboBoxes.Color := gColors.FilePanel^.BackColor;
+    pnlCheckboxes.Color := gColors.FilePanel^.BackColor;
+    cmbDirectoryExists.Color := gColors.FilePanel^.BackColor;
+    cmbDirectoryExists.Font.Color := gColors.FilePanel^.ForeColor;
+    cmbFileExists.Color := gColors.FilePanel^.BackColor;
+    cmbFileExists.Font.Color := gColors.FilePanel^.ForeColor;
+    cmbSetPropertyError.Color := gColors.FilePanel^.BackColor;
+    cmbSetPropertyError.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
+
   {$IFDEF MSWINDOWS}
   cbCopyOwnership.Visible := False;
   cbCopyPermissions.Visible := True;

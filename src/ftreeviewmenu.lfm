@@ -9,7 +9,7 @@ object frmTreeViewMenu: TfrmTreeViewMenu
   ClientWidth = 524
   Font.CharSet = ANSI_CHARSET
   Font.Height = -13
-  Font.Name = 'Arial'
+  Font.Name = 'Segoe UI'
   Font.Pitch = fpVariable
   Font.Quality = fqDraft
   KeyPreview = True

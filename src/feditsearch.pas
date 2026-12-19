@@ -73,6 +73,7 @@ type
     procedure lblReplaceWithChange(Sender: TObject);
     procedure RequestAlign(Data: PtrInt);
   private
+    procedure ApplyFluentColors;
     function GetSearchOptions: TEditSearchOptions;
     procedure SetSearchOptions(AValue: TEditSearchOptions);
     function GetTextSearchOptions: UIntPtr;
@@ -256,9 +257,27 @@ begin
     InsertFirstItem(cbReplaceText.Text, cbReplaceText, GetTextSearchOptions);
 end;
 
+procedure TfrmEditSearchReplace.ApplyFluentColors;
+begin
+  if not Assigned(gColors.FilePanel) then Exit;
+
+  Color := gColors.FilePanel^.BackColor;
+  Font.Color := gColors.FilePanel^.ForeColor;
+
+  gbSearchOptions.Color := gColors.FilePanel^.BackColor;
+  rgSearchDirection.Color := gColors.FilePanel^.BackColor;
+  ButtonPanel.Color := gColors.FilePanel^.BackColor;
+
+  cbSearchText.Color := gColors.FilePanel^.BackColor;
+  cbSearchText.Font.Color := gColors.FilePanel^.ForeColor;
+  cbReplaceText.Color := gColors.FilePanel^.BackColor;
+  cbReplaceText.Font.Color := gColors.FilePanel^.ForeColor;
+end;
+
 procedure TfrmEditSearchReplace.FormCreate(Sender: TObject);
 begin
   InitPropStorage(Self);
+  ApplyFluentColors;
 end;
 
 procedure TfrmEditSearchReplace.FormShow(Sender: TObject);

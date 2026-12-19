@@ -39,11 +39,28 @@ function ShowAuthDlg(const Message: String; var Flags: TGAskPasswordFlags;
 
 implementation
 
+uses
+  uGlobs;
+
 function ShowAuthDlg(const Message: String; var Flags: TGAskPasswordFlags;
   var DefaultUser, DefaultDomain: String; out Password: String): Boolean;
 begin
   with TfrmGioAuthDialog.Create(Application) do
   try
+    if Assigned(gColors.FilePanel) then
+    begin
+      Color := gColors.FilePanel^.BackColor;
+      Font.Color := gColors.FilePanel^.ForeColor;
+      pnlUser.Color := gColors.FilePanel^.BackColor;
+      pnlConnect.Color := gColors.FilePanel^.BackColor;
+      ButtonPanel.Color := gColors.FilePanel^.BackColor;
+      edtDomain.Color := gColors.FilePanel^.BackColor;
+      edtDomain.Font.Color := gColors.FilePanel^.ForeColor;
+      edtPassword.Color := gColors.FilePanel^.BackColor;
+      edtPassword.Font.Color := gColors.FilePanel^.ForeColor;
+      edtUserName.Color := gColors.FilePanel^.BackColor;
+      edtUserName.Font.Color := gColors.FilePanel^.ForeColor;
+    end;
     Caption:= Application.Title;
     lblMessage.Caption:= Message;
     rbAnonymous.Checked:= (Flags and G_ASK_PASSWORD_ANONYMOUS_SUPPORTED <> 0);

@@ -3,6 +3,9 @@ object frmMaskInputDlg: TfrmMaskInputDlg
   Height = 300
   Top = 396
   Width = 331
+  ParentFont = False
+  Font.Name = 'Segoe UI'
+  Font.Height = -13
   BorderIcons = [biSystemMenu]
   ChildSizing.LeftRightSpacing = 10
   ChildSizing.TopBottomSpacing = 10

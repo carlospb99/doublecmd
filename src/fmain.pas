@@ -1185,6 +1185,12 @@ begin
   pmTabMenu.OwnerDraw := True;
   pmTabMenu.OnDrawItem := @ContextMenuDrawItem;
   pmTabMenu.OnMeasureItem := @ContextMenuMeasureItem;
+
+  // The main menu uses the same Fluent palette, with separate geometry
+  // for its horizontal top-level entries and vertical drop-down items.
+  mnuMain.OwnerDraw := True;
+  mnuMain.OnDrawItem := @ContextMenuDrawItem;
+  mnuMain.OnMeasureItem := @ContextMenuMeasureItem;
   {$ENDIF}
 
   // Use LCL's method of dropping files from external
@@ -3176,6 +3182,16 @@ var
   ShortcutText: String;
 begin
   MenuItem := Sender as TMenuItem;
+  ACanvas.Font.Name := 'Segoe UI';
+  ACanvas.Font.Size := 10;
+
+  if MenuItem.Parent = mnuMain.Items then
+  begin
+    AWidth := ACanvas.TextWidth(StringReplace(MenuItem.Caption, '&', '', [rfReplaceAll])) + 24;
+    AHeight := 32;
+    Exit;
+  end;
+
   if MenuItem.Caption = '-' then
   begin
     AHeight := 9;
@@ -3211,6 +3227,18 @@ begin
   ACanvas.Brush.Style := bsSolid;
   ACanvas.Brush.Color := BackgroundColor;
   ACanvas.FillRect(ARect);
+
+  // Top-level entries are laid out horizontally in the main menu bar.
+  if MenuItem.Parent = mnuMain.Items then
+  begin
+    ACanvas.Font.Name := 'Segoe UI';
+    ACanvas.Font.Size := 10;
+    ACanvas.Font.Color := TextColor;
+    TextY := ARect.Top + (ARect.Bottom - ARect.Top - ACanvas.TextHeight('Ag')) div 2;
+    ACanvas.TextOut(ARect.Left + 12, TextY,
+      StringReplace(MenuItem.Caption, '&', '', [rfReplaceAll]));
+    Exit;
+  end;
 
   if MenuItem.Caption = '-' then
   begin

@@ -881,8 +881,14 @@ begin
 end;
 
 procedure TfrmOptionsEditorColors.Init;
+var
+  I: Integer;
 begin
   inherited Init;
+  Font.Name := 'Segoe UI';
+  for I := 0 to ComponentCount - 1 do
+    if Components[I] is TControl then
+      TControl(Components[I]).Font.Name := 'Segoe UI';
   FontOptionsToFont(gFonts[dcfEditor], ColorPreview.Font);
 end;
 

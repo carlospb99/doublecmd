@@ -3230,6 +3230,7 @@ var
     MenuButton := TSpeedButton.Create(Self);
     MenuButton.Parent := FFluentMenuBar;
     MenuButton.Flat := True;
+    MenuButton.Cursor := crHandPoint;
     MenuButton.ParentFont := False;
     MenuButton.Font.Name := 'Segoe UI';
     MenuButton.Font.Size := 10;
@@ -3343,6 +3344,7 @@ begin
   MenuButton := TSpeedButton(Sender);
   if (MenuButton.Tag < 0) or (MenuButton.Tag >= mnuMain.Items.Count) then Exit;
   SourceItem := mnuMain.Items[MenuButton.Tag];
+  SourceItem.InitiateAction;
 
   FreeAndNil(FFluentActivePopup);
   FFluentActivePopup := TPopupMenu.Create(Self);
@@ -3350,6 +3352,7 @@ begin
   FFluentActivePopup.OnDrawItem := @ContextMenuDrawItem;
   FFluentActivePopup.OnMeasureItem := @ContextMenuMeasureItem;
   FFluentActivePopup.Images := pmContextMenu.Images;
+  FFluentActivePopup.PopupComponent := MenuButton;
   CopyMenuItems(SourceItem, FFluentActivePopup.Items);
 
   PopupPoint := MenuButton.ClientToScreen(Point(0, MenuButton.Height));

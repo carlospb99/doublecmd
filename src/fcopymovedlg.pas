@@ -425,6 +425,17 @@ var
   HMForm: THMForm;
   Hotkey: THotkey;
 begin
+  // Keep the dialog surfaces aligned with the active Fluent palette.
+  Color := gColors.FilePanel^.BackColor;
+  pnlSelector.ParentColor := False;
+  pnlSelector.Color := gColors.FilePanel^.BackColor;
+  pnlButtons.ParentColor := False;
+  pnlButtons.Color := gColors.FilePanel^.BackColor;
+  pnlOptions.ParentColor := False;
+  pnlOptions.Color := gColors.FilePanel^.BackColor;
+  grpOptions.ParentColor := False;
+  grpOptions.Color := gColors.FilePanel^.BackColor;
+
   Constraints.MinWidth := Width;
   pnlSelector.Visible := gShowCopyTabSelectPanel;
 

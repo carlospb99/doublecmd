@@ -658,6 +658,16 @@ begin
   InitPropStorage(Self);
   cbAlwaysOnTopChange(nil);
 
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    pnlHeader.Color := gColors.FilePanel^.BackColor;
+    pnlTopHeader.Color := gColors.FilePanel^.BackColor;
+    tvOperations.Color := gColors.FilePanel^.BackColor;
+    tvOperations.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
+
   FMenuOperation := InvalidOperationHandle;
   tvOperations.DoubleBuffered := True;
   DoubleBuffered := True;

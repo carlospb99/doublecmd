@@ -3,6 +3,9 @@ inherited frmExtractDlg: TfrmExtractDlg
   Height = 293
   Top = 174
   Width = 496
+  ParentFont = False
+  Font.Name = 'Segoe UI'
+  Font.Height = -13
   HelpContext = 160
   HorzScrollBar.Page = 446
   HorzScrollBar.Range = 437

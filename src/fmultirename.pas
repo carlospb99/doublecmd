@@ -593,6 +593,19 @@ procedure TfrmMultiRename.FormCreate({%H-}Sender: TObject);
 var
   HMMultiRename: THMForm;
 begin
+  Color := gColors.FilePanel^.BackColor;
+  Font.Color := gColors.FilePanel^.ForeColor;
+  StringGrid.Color := gColors.FilePanel^.BackColor;
+  StringGrid.FixedColor := gColors.FilePanel^.BackColor;
+  StringGrid.Font.Color := gColors.FilePanel^.ForeColor;
+  pnlOptions.Color := gColors.FilePanel^.BackColor;
+  pnlOptionsLeft.Color := gColors.FilePanel^.BackColor;
+  pnlFindReplace.Color := gColors.FilePanel^.BackColor;
+  pnlButtons.Color := gColors.FilePanel^.BackColor;
+  gbMaska.Color := gColors.FilePanel^.BackColor;
+  gbPresets.Color := gColors.FilePanel^.BackColor;
+  gbFindReplace.Color := gColors.FilePanel^.BackColor;
+  gbCounter.Color := gColors.FilePanel^.BackColor;
   // Localize File name style ComboBox
   ParseLineToList(rsMulRenFileNameStyleList, cbNameMaskStyle.Items);
   ParseLineToList(rsMulRenFileNameStyleList, cmbExtensionStyle.Items);

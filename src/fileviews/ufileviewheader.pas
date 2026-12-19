@@ -416,6 +416,8 @@ var
   MaxState: THeaderSectionState;
   P: TPoint;
 begin
+  // Start with no hot section; avoid an undefined index outside the header.
+  Index := -1;
   MaxState := hsNormal;
   if Enabled then
     if FDown then
@@ -598,7 +600,10 @@ begin
   Parent:= AParent;
   Align:= alTop;
   DoubleBuffered:= True;
-  // Use the active Fluent palette for the file-list column header.
+  // Use a consistent Fluent typeface and the active file-panel palette.
+  ParentFont := False;
+  Font.Name := 'Segoe UI';
+  Font.Height := -13;
   ParentColor := False;
   Color := gColors.Current.FilePanel.BackColor;
   Font.Color := gColors.Current.FilePanel.ForeColor;

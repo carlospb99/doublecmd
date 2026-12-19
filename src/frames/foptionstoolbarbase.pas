@@ -353,7 +353,12 @@ end;
 procedure TfrmOptionsToolbarBase.Init;
 var
   ToolBar: TKASToolBar;
+  I: Integer;
 begin
+  Font.Name := 'Segoe UI';
+  for I := 0 to ComponentCount - 1 do
+    if Components[I] is TControl then
+      TControl(Components[I]).Font.Name := 'Segoe UI';
   bFirstTimeDrawn := True;
   FFormCommands := frmMain as IFormCommands;
   FFormCommands.GetCommandsList(cbInternalCommand.Items);

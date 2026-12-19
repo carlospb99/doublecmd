@@ -123,6 +123,7 @@ begin
   if GetShortcutsEditorsCount < MaxShortcutSequenceLength then
   begin
     EditControl := TEdit.Create(Self);
+    EditControl.Font.Name := 'Segoe UI';
     EditControl.Font.Color:=clRed;
     EditControl.Parent := pnlShortcuts;
     EditControl.OnKeyDown  := @edtShortcutKeyDown;
@@ -528,6 +529,7 @@ end;
 
 procedure TfrmEditHotkey.FormCreate(Sender: TObject);
 begin
+  Font.Name := 'Segoe UI';
   if Assigned(gColors.FilePanel) then
   begin
     Color := gColors.FilePanel^.BackColor;
@@ -537,6 +539,18 @@ begin
     cgHKControls.Font.Color := gColors.FilePanel^.ForeColor;
     edtParameters.Color := gColors.FilePanel^.BackColor;
     edtParameters.Font.Color := gColors.FilePanel^.ForeColor;
+    pnlShortcuts.Font.Name := 'Segoe UI';
+    cgHKControls.Font.Name := 'Segoe UI';
+    edtParameters.Font.Name := 'Segoe UI';
+    lblShortcuts.Font.Name := 'Segoe UI';
+    lblHotKeyConflict.Font.Name := 'Segoe UI';
+    lblParameters.Font.Name := 'Segoe UI';
+    btnShowCommandHelp.Font.Name := 'Segoe UI';
+    btnOK.Font.Name := 'Segoe UI';
+    btnCancel.Font.Name := 'Segoe UI';
+    pnlShortcuts.Font.Color := gColors.FilePanel^.ForeColor;
+    lblShortcuts.Font.Color := gColors.FilePanel^.ForeColor;
+    lblParameters.Font.Color := gColors.FilePanel^.ForeColor;
   end;
   FForms := TStringList.Create;
   FFormsTranslated := TStringList.Create;

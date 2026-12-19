@@ -34,7 +34,35 @@ type
 
   { TfrmOptionsBriefView }
 
-{ TfrmOptionsBriefView.Init }
+  TfrmOptionsBriefView = class(TOptionsEditor)
+    gbShowFileExt: TGroupBox;
+    gbColumns: TGroupBox;
+    rbUseFixedWidth: TRadioButton;
+    rbUseFixedCount: TRadioButton;
+    rbUseAutoSize: TRadioButton;
+    rbDirectly: TRadioButton;
+    rbAligned: TRadioButton;
+    speUseFixedWidth: TSpinEdit;
+    speUseFixedCount: TSpinEdit;
+    lblStub: TLabel;
+  protected
+    procedure Init; override;
+    procedure Load; override;
+    function Save: TOptionsEditorSaveFlags; override;
+  public
+    class function GetIconIndex: Integer; override;
+    class function GetTitle: String; override;
+  end;
+
+implementation
+
+{$R *.lfm}
+
+uses
+  uGlobs, uLng, uColors;
+
+{ TfrmOptionsBriefView }
+
 procedure TfrmOptionsBriefView.Init;
 begin
   if Assigned(gColors.FilePanel) then
@@ -72,35 +100,6 @@ begin
     lblStub.Font.Color := gColors.FilePanel^.ForeColor;
   end;
 end;
-
-  TfrmOptionsBriefView = class(TOptionsEditor)
-    gbShowFileExt: TGroupBox;
-    gbColumns: TGroupBox;
-    rbUseFixedWidth: TRadioButton;
-    rbUseFixedCount: TRadioButton;
-    rbUseAutoSize: TRadioButton;
-    rbDirectly: TRadioButton;
-    rbAligned: TRadioButton;
-    speUseFixedWidth: TSpinEdit;
-    speUseFixedCount: TSpinEdit;
-    lblStub: TLabel;
-  protected
-    procedure Init; override;
-    procedure Load; override;
-    function Save: TOptionsEditorSaveFlags; override;
-  public
-    class function GetIconIndex: Integer; override;
-    class function GetTitle: String; override;
-  end;
-
-implementation
-
-{$R *.lfm}
-
-uses
-  uGlobs, uLng, uColors;
-
-{ TfrmOptionsBriefView }
 
 procedure TfrmOptionsBriefView.Load;
 begin

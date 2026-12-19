@@ -190,6 +190,30 @@ var
 { TfrmOptionsArchivers.Init }
 procedure TfrmOptionsArchivers.Init;
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    pnlArchiverListbox.Color := gColors.FilePanel^.BackColor;
+    pnlArchiverCommands.Color := gColors.FilePanel^.BackColor;
+    pnlArchiverButtons.Color := gColors.FilePanel^.BackColor;
+    pnlFileNameOnlyList.Color := gColors.FilePanel^.BackColor;
+    lbxArchiver.Color := gColors.FilePanel^.BackColor;
+    lbxArchiver.Font.Color := gColors.FilePanel^.ForeColor;
+    pcArchiverCommands.Color := gColors.FilePanel^.BackColor;
+    edtArchiverDescription.Color := gColors.FilePanel^.BackColor;
+    edtArchiverDescription.Font.Color := gColors.FilePanel^.ForeColor;
+    edtArchiverExtension.Color := gColors.FilePanel^.BackColor;
+    edtArchiverExtension.Font.Color := gColors.FilePanel^.ForeColor;
+    edtArchiverList.Color := gColors.FilePanel^.BackColor;
+    edtArchiverList.Font.Color := gColors.FilePanel^.ForeColor;
+    edtArchiverListStart.Color := gColors.FilePanel^.BackColor;
+    edtArchiverListStart.Font.Color := gColors.FilePanel^.ForeColor;
+    edtArchiverListEnd.Color := gColors.FilePanel^.BackColor;
+    edtArchiverListEnd.Font.Color := gColors.FilePanel^.ForeColor;
+    memArchiverListFormat.Color := gColors.FilePanel^.BackColor;
+    memArchiverListFormat.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   edtArchiverArchiver.ButtonHint := rsOptArchiverArchiver;
   edtArchiverArchiver.DialogTitle := rsOptArchiverArchiver;
 {$if lcl_fullversion >= 4990000}

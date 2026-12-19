@@ -852,6 +852,24 @@ begin
   end;
   HeaderDG.OnGetColumnPreferedWidth:= @HeaderDGGetColumnPreferedWidth;
 
+  // Match the synchronization dialog surfaces and editors to the active palette.
+  Color := gColors.FilePanel^.BackColor;
+  Font.Color := gColors.FilePanel^.ForeColor;
+  TopPanel.Color := gColors.FilePanel^.BackColor;
+  LeftPanel1.Color := gColors.FilePanel^.BackColor;
+  LeftPanel2.Color := gColors.FilePanel^.BackColor;
+  GroupBox1.Color := gColors.FilePanel^.BackColor;
+  pnlFilter.Color := gColors.FilePanel^.BackColor;
+  pnlProgress.Color := gColors.FilePanel^.BackColor;
+  pnlFileSizeProgress.Color := gColors.FilePanel^.BackColor;
+  pnlFileCountProgress.Color := gColors.FilePanel^.BackColor;
+  edPath1.Color := gColors.FilePanel^.BackColor;
+  edPath1.Font.Color := gColors.FilePanel^.ForeColor;
+  edPath2.Color := gColors.FilePanel^.BackColor;
+  edPath2.Font.Color := gColors.FilePanel^.ForeColor;
+  cbExtFilter.Color := gColors.FilePanel^.BackColor;
+  cbExtFilter.Font.Color := gColors.FilePanel^.ForeColor;
+
   // Match the comparison grids to the active Fluent file-panel palette.
   HeaderDG.Color := gColors.FilePanel^.BackColor;
   HeaderDG.Font.Color := gColors.FilePanel^.ForeColor;

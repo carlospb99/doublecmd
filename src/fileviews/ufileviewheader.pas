@@ -380,8 +380,11 @@ begin
   // Keep the path header synchronized with the active Fluent file-panel palette.
   ParentColor := False;
   Color := gColors.Current.FilePanel.BackColor;
+  Font.Color := gColors.Current.FilePanel.ForeColor;
   PathLabelSetColor(FPathLabel);
   PathLabelSetColor(FAddressLabel);
+  FPathEdit.Color := gColors.Current.FilePanel.BackColor;
+  FPathEdit.Font.Color := gColors.Current.FilePanel.ForeColor;
 end;
 
 procedure TFileViewHeader.UpdateFont;
@@ -389,6 +392,10 @@ begin
   FontOptionsToFont(gFonts[dcfPathEdit], FAddressLabel.Font);
   FontOptionsToFont(gFonts[dcfPathEdit], FPathLabel.Font);
   FontOptionsToFont(gFonts[dcfPathEdit], FPathEdit.Font);
+  Font.Name := 'Segoe UI';
+  FAddressLabel.Font.Name := 'Segoe UI';
+  FPathLabel.Font.Name := 'Segoe UI';
+  FPathEdit.Font.Name := 'Segoe UI';
 end;
 
 procedure TFileViewHeader.ShowPathEdit;

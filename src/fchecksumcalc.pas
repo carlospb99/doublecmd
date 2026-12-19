@@ -296,6 +296,20 @@ var
 begin
   inherited Create(TheOwner);
 
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    pnlContent.Color := gColors.FilePanel^.BackColor;
+    ButtonPanel.Color := gColors.FilePanel^.BackColor;
+    edtSaveTo.Color := gColors.FilePanel^.BackColor;
+    edtSaveTo.Font.Color := gColors.FilePanel^.ForeColor;
+    cmbHashAlgorithm.Color := gColors.FilePanel^.BackColor;
+    cmbHashAlgorithm.Font.Color := gColors.FilePanel^.ForeColor;
+    rgHashAlgorithm.Color := gColors.FilePanel^.BackColor;
+    rgHashAlgorithm.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
+
   FCreate:= ACreateHash;
 
   // Add 12 hash algorithms to RadioGroup

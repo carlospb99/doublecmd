@@ -558,8 +558,14 @@ var
     s:= FitFileName(s, Canvas, AFile.FSFile, aRect.Width - 4);
 
     Canvas.TextOut(aRect.Left + 2, iTextTop - 1, s);
-    Canvas.Pen.Color:= InvertColor(ColorToRGB(gColors.FilePanel^.BackColor));
+
+    // Use the Fluent divider color for the thumbnail preview boundary.
+    // The active item receives the same accent outline as the file-panel cursor.
     Canvas.Pen.Width := 1;
+    if (gdSelected in aState) and FThumbView.Active and (not gUseFrameCursor) then
+      Canvas.Pen.Color := gColors.FilePanel^.CursorBorderColor
+    else
+      Canvas.Pen.Color := gColors.FilePanel^.GridLine;
     Canvas.Frame(aRect.Left + 1, aRect.Top + 1, aRect.Right - 1, aRect.Bottom - Canvas.TextHeight('Pp') - 1);
   end; //of DrawIconCell
 

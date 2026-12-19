@@ -34,6 +34,45 @@ type
 
   { TfrmOptionsBriefView }
 
+{ TfrmOptionsBriefView.Init }
+procedure TfrmOptionsBriefView.Init;
+begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Name := 'Segoe UI';
+    Font.Color := gColors.FilePanel^.ForeColor;
+
+    gbShowFileExt.Color := gColors.FilePanel^.BackColor;
+    gbShowFileExt.Font.Name := 'Segoe UI';
+    gbShowFileExt.Font.Color := gColors.FilePanel^.ForeColor;
+    gbColumns.Color := gColors.FilePanel^.BackColor;
+    gbColumns.Font.Name := 'Segoe UI';
+    gbColumns.Font.Color := gColors.FilePanel^.ForeColor;
+
+    rbDirectly.Font.Name := 'Segoe UI';
+    rbDirectly.Font.Color := gColors.FilePanel^.ForeColor;
+    rbAligned.Font.Name := 'Segoe UI';
+    rbAligned.Font.Color := gColors.FilePanel^.ForeColor;
+    rbUseAutoSize.Font.Name := 'Segoe UI';
+    rbUseAutoSize.Font.Color := gColors.FilePanel^.ForeColor;
+    rbUseFixedWidth.Font.Name := 'Segoe UI';
+    rbUseFixedWidth.Font.Color := gColors.FilePanel^.ForeColor;
+    rbUseFixedCount.Font.Name := 'Segoe UI';
+    rbUseFixedCount.Font.Color := gColors.FilePanel^.ForeColor;
+
+    speUseFixedWidth.Font.Name := 'Segoe UI';
+    speUseFixedWidth.Color := gColors.FilePanel^.BackColor;
+    speUseFixedWidth.Font.Color := gColors.FilePanel^.ForeColor;
+    speUseFixedCount.Font.Name := 'Segoe UI';
+    speUseFixedCount.Color := gColors.FilePanel^.BackColor;
+    speUseFixedCount.Font.Color := gColors.FilePanel^.ForeColor;
+
+    lblStub.Font.Name := 'Segoe UI';
+    lblStub.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
+end;
+
   TfrmOptionsBriefView = class(TOptionsEditor)
     gbShowFileExt: TGroupBox;
     gbColumns: TGroupBox;
@@ -46,6 +85,7 @@ type
     speUseFixedCount: TSpinEdit;
     lblStub: TLabel;
   protected
+    procedure Init; override;
     procedure Load; override;
     function Save: TOptionsEditorSaveFlags; override;
   public
@@ -58,7 +98,7 @@ implementation
 {$R *.lfm}
 
 uses
-  uGlobs, uLng;
+  uGlobs, uLng, uColors;
 
 { TfrmOptionsBriefView }
 

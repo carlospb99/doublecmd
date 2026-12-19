@@ -61,6 +61,7 @@ type
     procedure btnViewLogFileClick(Sender: TObject);
     procedure cbLogFileCountChange(Sender: TObject);
   protected
+    procedure Init; override;
     procedure Load; override;
     function Save: TOptionsEditorSaveFlags; override;
   public
@@ -74,9 +75,29 @@ implementation
 
 uses
   LCLVersion,
-  Dialogs, fMain, uGlobs, uLng, uSpecialDir;
+  Dialogs, fMain, uGlobs, uLng, uSpecialDir, uColors;
 
 { TfrmOptionsLog }
+
+procedure TfrmOptionsLog.Init;
+begin
+  Font.Name := 'Segoe UI';
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    gbLogFile.Font.Name := 'Segoe UI';
+    gbLogFileOp.Font.Name := 'Segoe UI';
+    gbLogFileStatus.Font.Name := 'Segoe UI';
+    gbLogFile.Font.Color := gColors.FilePanel^.ForeColor;
+    gbLogFileOp.Font.Color := gColors.FilePanel^.ForeColor;
+    gbLogFileStatus.Font.Color := gColors.FilePanel^.ForeColor;
+    fneLogFileName.Color := gColors.FilePanel^.BackColor;
+    fneLogFileName.Font.Color := gColors.FilePanel^.ForeColor;
+    seLogFileCount.Color := gColors.FilePanel^.BackColor;
+    seLogFileCount.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
+end;
 
 class function TfrmOptionsLog.GetIconIndex: integer;
 begin

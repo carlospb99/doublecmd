@@ -100,6 +100,9 @@ object frmFindDlg: TfrmFindDlg
             Width = 707
             Anchors = [akTop, akLeft, akRight]
             BorderSpacing.Right = 2
+            ParentFont = False
+            Font.Name = 'Segoe UI'
+            Font.Height = -13
             ItemHeight = 15
             TabOrder = 3
           end
@@ -159,6 +162,9 @@ object frmFindDlg: TfrmFindDlg
             Anchors = [akTop, akLeft, akRight]
             BorderSpacing.Right = 5
             BorderSpacing.Bottom = 5
+            ParentFont = False
+            Font.Name = 'Segoe UI'
+            Font.Height = -13
             ItemHeight = 15
             ParentShowHint = False
             ShowHint = True
@@ -195,7 +201,10 @@ object frmFindDlg: TfrmFindDlg
               Height = 23
               Top = 15
               Width = 200
-              ItemHeight = 15
+              ParentFont = False
+            Font.Name = 'Segoe UI'
+            Font.Height = -13
+            ItemHeight = 15
               Style = csDropDownList
               TabOrder = 0
             end
@@ -274,6 +283,9 @@ object frmFindDlg: TfrmFindDlg
             Top = 19
             Width = 732
             Anchors = [akTop, akLeft, akRight]
+            ParentFont = False
+            Font.Name = 'Segoe UI'
+            Font.Height = -13
             ItemHeight = 15
             ParentShowHint = False
             ShowHint = True
@@ -305,6 +317,9 @@ object frmFindDlg: TfrmFindDlg
             Width = 732
             Anchors = [akTop, akLeft, akRight]
             BorderSpacing.Bottom = 5
+            ParentFont = False
+            Font.Name = 'Segoe UI'
+            Font.Height = -13
             ItemHeight = 15
             ParentShowHint = False
             ShowHint = True
@@ -425,6 +440,9 @@ object frmFindDlg: TfrmFindDlg
             Width = 100
             BorderSpacing.Top = 3
             BorderSpacing.Bottom = 3
+            ParentFont = False
+            Font.Name = 'Segoe UI'
+            Font.Height = -13
             ItemHeight = 15
             OnSelect = cmbEncodingSelect
             Style = csDropDownList
@@ -461,6 +479,9 @@ object frmFindDlg: TfrmFindDlg
             Anchors = [akTop, akLeft, akRight]
             BorderSpacing.Left = 3
             BorderSpacing.Right = 3
+            ParentFont = False
+            Font.Name = 'Segoe UI'
+            Font.Height = -13
             ItemHeight = 15
             TabOrder = 1
           end
@@ -477,6 +498,9 @@ object frmFindDlg: TfrmFindDlg
             Anchors = [akTop, akLeft, akRight]
             BorderSpacing.Top = 3
             BorderSpacing.Right = 3
+            ParentFont = False
+            Font.Name = 'Segoe UI'
+            Font.Height = -13
             ItemHeight = 15
             TabOrder = 2
           end

@@ -72,6 +72,17 @@ uses
 
 procedure TfrmOptionsDirectoryHotlistExtra.Init;
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    gbDirectoryHotlistOptionsExtra.Color := gColors.FilePanel^.BackColor;
+    gbDirectoryHotlistOptionsExtra.Font.Color := gColors.FilePanel^.ForeColor;
+    cbDirectoryHotlistFilenameStyle.Color := gColors.FilePanel^.BackColor;
+    cbDirectoryHotlistFilenameStyle.Font.Color := gColors.FilePanel^.ForeColor;
+    dePathToBeRelativeTo.Color := gColors.FilePanel^.BackColor;
+    dePathToBeRelativeTo.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   ParseLineToList(rsPluginFilenameStyleList, cbDirectoryHotlistFilenameStyle.Items);
 end;
 

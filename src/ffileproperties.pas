@@ -773,6 +773,7 @@ begin
     Color := gColors.FilePanel^.BackColor;
     Font.Color := gColors.FilePanel^.ForeColor;
     pcPageControl.Color := gColors.FilePanel^.BackColor;
+    pcPageControl.Font.Color := gColors.FilePanel^.ForeColor;
     ButtonPanel.Color := gColors.FilePanel^.BackColor;
   end;
 

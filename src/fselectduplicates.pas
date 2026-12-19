@@ -29,6 +29,7 @@ type
     lblSecondMethod: TLabel;
     pnlMethods: TPanel;
     pnlButtons: TKASButtonPanel;
+    procedure FormCreate(Sender: TObject);
     procedure btnApplyClick(Sender: TObject);
     procedure btnIncludeMaskClick(Sender: TObject);
     procedure chkLeaveUnselectedChange(Sender: TObject);
@@ -36,6 +37,24 @@ type
   private
     FFileView: TFileView;
   end;
+
+procedure TfrmSelectDuplicates.FormCreate(Sender: TObject);
+begin
+  if not Assigned(gColors.FilePanel) then Exit;
+  Color := gColors.FilePanel^.BackColor;
+  Font.Color := gColors.FilePanel^.ForeColor;
+  pnlMethods.Color := gColors.FilePanel^.BackColor;
+  pnlButtons.Color := gColors.FilePanel^.BackColor;
+
+  cmbFirstMethod.Color := gColors.FilePanel^.BackColor;
+  cmbFirstMethod.Font.Color := gColors.FilePanel^.ForeColor;
+  cmbSecondMethod.Color := gColors.FilePanel^.BackColor;
+  cmbSecondMethod.Font.Color := gColors.FilePanel^.ForeColor;
+  cmbIncludeMask.Color := gColors.FilePanel^.BackColor;
+  cmbIncludeMask.Font.Color := gColors.FilePanel^.ForeColor;
+  cmbExcludeMask.Color := gColors.FilePanel^.BackColor;
+  cmbExcludeMask.Font.Color := gColors.FilePanel^.ForeColor;
+end;
 
 procedure ShowSelectDuplicates(TheOwner: TCustomForm; AFileView: TFileView);
 

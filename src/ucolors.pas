@@ -196,6 +196,7 @@ type
     FColors: array[0..Pred(THEME_COUNT)] of TColorTheme;
     FFluentFilePanel: array[0..Pred(THEME_COUNT)] of TFilePanelColors;
     FFluentStyleEnabled: Boolean;
+    FFluentThemeIndex: Integer;
   private
     procedure CreateDefault;
   public
@@ -210,6 +211,8 @@ type
     function FreeSpaceInd: PFreeSpaceIndColors;
     function TreeViewMenu: PTreeViewMenuColors;
     procedure SetFluentStyleEnabled(AEnabled: Boolean);
+    procedure SetFluentThemeDark(AIsDark: Boolean);
+    function FluentThemeIsDark: Boolean;
   public
     constructor Create;
     destructor Destroy; override;
@@ -271,7 +274,7 @@ end;
 function TColorThemes.FilePanel: PFilePanelColors;
 begin
   if FFluentStyleEnabled then
-    Result := @FFluentFilePanel[StyleIndex]
+    Result := @FFluentFilePanel[FFluentThemeIndex]
   else
     Result:= @Current.FilePanel;
 end;
@@ -303,6 +306,22 @@ begin
   end;
 end;
 
+procedure TColorThemes.SetFluentThemeDark(AIsDark: Boolean);
+begin
+  if AIsDark then
+    FFluentThemeIndex := 1
+  else
+    FFluentThemeIndex := 0;
+
+  if FFluentStyleEnabled then
+    SetFluentStyleEnabled(True);
+end;
+
+function TColorThemes.FluentThemeIsDark: Boolean;
+begin
+  Result := FFluentThemeIndex = 1;
+end;
+
 function TColorThemes.Fluent: PFluentColors;
 begin
   Result:= @Current.Fluent;
@@ -326,6 +345,7 @@ end;
 constructor TColorThemes.Create;
 begin
   CreateDefault;
+  FFluentThemeIndex := StyleIndex;
 end;
 
 destructor TColorThemes.Destroy;
@@ -614,8 +634,14 @@ var
   Theme: TJSONObject;
   Themes: TJSONArray;
   Group: TJSONObject;
+  ThemeData: TJSONData;
   ColorTheme: TColorTheme;
 begin
+  if AConfig.Find('FluentTheme', ThemeData) then
+    ThemeData.AsString := THEME_NAME[FFluentThemeIndex]
+  else
+    AConfig.Add('FluentTheme', THEME_NAME[FFluentThemeIndex]);
+
   if AConfig.Find('Styles', Themes) then
     Themes.Clear
   else begin
@@ -750,8 +776,18 @@ var
   Themes: TJSONArray;
   Group: TJSONObject;
   Empty: TJSONObject;
+  ThemeData: TJSONData;
   ColorTheme: TColorTheme;
 begin
+  if AConfig.Find('FluentTheme', ThemeData) then
+  begin
+    AName := ThemeData.AsString;
+    if SameText(AName, DARK_THEME) then
+      FFluentThemeIndex := 1
+    else if SameText(AName, LIGHT_THEME) then
+      FFluentThemeIndex := 0;
+  end;
+
   Themes:= AConfig.Get('Styles', TJSONArray(nil));
 
   if Assigned(Themes) then
@@ -889,7 +925,9 @@ end;
 
 function TColorThemes.Current: TColorTheme;
 begin
-  if DarkStyle then
+  if FFluentStyleEnabled then
+    Result := FColors[FFluentThemeIndex]
+  else if DarkStyle then
     Result:= FColors[1]
   else begin
     Result:= FColors[0];

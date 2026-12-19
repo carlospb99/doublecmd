@@ -1180,6 +1180,11 @@ begin
   pmContextMenu.OwnerDraw := True;
   pmContextMenu.OnDrawItem := @ContextMenuDrawItem;
   pmContextMenu.OnMeasureItem := @ContextMenuMeasureItem;
+
+  // Apply the same Fluent surface to directory-tab actions.
+  pmTabMenu.OwnerDraw := True;
+  pmTabMenu.OnDrawItem := @ContextMenuDrawItem;
+  pmTabMenu.OnMeasureItem := @ContextMenuMeasureItem;
   {$ENDIF}
 
   // Use LCL's method of dropping files from external

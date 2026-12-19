@@ -470,6 +470,10 @@ begin
   TabStop := False;
   ShowHint := True;
 
+  // Give directory tabs a little more vertical room for a modern,
+  // less cramped appearance while keeping the native PageControl renderer.
+  TabHeight := ScaleY(30, 96);
+
   FHintPageIndex := -1;
   FNotebookSide := NotebookSide;
   FStartDrag := False;

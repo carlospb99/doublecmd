@@ -90,6 +90,7 @@ type
     procedure DoHandleKeyDown(var Key: Word; Shift: TShiftState); override;
     procedure UpdateFlatFileName; override;
     procedure UpdateInfoPanel; override;
+    procedure UpdateColor; override;
     procedure DoUpdateView; override;
     procedure SetSorting(const NewSortings: TFileSortings); override;
   public
@@ -804,6 +805,17 @@ procedure TFileViewWithGrid.UpdateInfoPanel;
 begin
   inherited UpdateInfoPanel;
   UpdateFooterDetails;
+end;
+
+procedure TFileViewWithGrid.UpdateColor;
+begin
+  inherited UpdateColor;
+  if Assigned(dgPanel) then
+  begin
+    // Keep brief and thumbnail grids consistent with the active Fluent palette.
+    dgPanel.Font.Color := gColors.FilePanel^.ForeColor;
+    dgPanel.GridLineColor := gColors.FilePanel^.GridLine;
+  end;
 end;
 
 procedure TFileViewWithGrid.DoUpdateView;

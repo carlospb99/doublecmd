@@ -3221,6 +3221,11 @@ begin
   TextColor := gColors.FilePanel^.ForeColor;
   GlyphColor := gColors.FilePanel^.ForeColor;
 
+  // Keep the horizontal menu bar on the same Fluent chrome surface as the
+  // surrounding toolbar area; drop-down menus retain the file-panel surface.
+  if MenuItem.Parent = mnuMain.Items then
+    BackgroundColor := gColors.FilePanel^.BackColor2;
+
   if odSelected in AState then
     BackgroundColor := gColors.FilePanel^.CursorColor;
   if odDisabled in AState then

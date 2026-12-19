@@ -51,6 +51,13 @@ constructor TWcxArchiveCopyInOperationOptionsUI.Create(AOwner: TComponent;
 begin
   FFileSource := AFileSource as IWcxArchiveFileSource;
   inherited Create(AOwner, AFileSource);
+  if Assigned(gColors.FilePanel) then
+  begin
+    pnlCheckboxes.Color := gColors.FilePanel^.BackColor;
+    pnlComboBoxes.Color := gColors.FilePanel^.BackColor;
+    cmbFileExists.Color := gColors.FilePanel^.BackColor;
+    cmbFileExists.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   pnlCheckboxes.Visible := True;
   cbEncrypt.Enabled:= ((FFileSource.PluginCapabilities and PK_CAPS_ENCRYPT) <> 0);
   btnConfig.Visible := ((FFileSource.PluginCapabilities and PK_CAPS_OPTIONS) <> 0);

@@ -257,126 +257,171 @@ end;
 
 procedure TColorThemes.CreateDefault;
 begin
-  // Light theme
+  // Fluent Commander - Light palette.
+  // Surfaces: white / soft neutral; accent: Windows Fluent blue.
   FColors[0]:= TColorTheme.Create;
 
   with FColors[0].FilePanel do
   begin
-    CursorBorderColor := clHighlight;
-    ForeColor := clWindowText;
-    BackColor := clWindow;
-    BackColor2 := clWindow;
-    MarkColor := clRed;
-    CursorColor := clHighlight;
-    CursorText := clHighlightText;
-    GridLine := clSilver;
-    InactiveCursorColor := clInactiveCaption;
-    InactiveMarkColor := clMaroon;
+    CursorBorderColor := RGBToColor(0, 103, 192);
+    ForeColor := RGBToColor(30, 30, 30);
+    BackColor := RGBToColor(255, 255, 255);
+    BackColor2 := RGBToColor(245, 247, 250);
+    MarkColor := RGBToColor(196, 43, 28);
+    CursorColor := RGBToColor(222, 235, 249);
+    CursorText := RGBToColor(20, 20, 20);
+    GridLine := RGBToColor(229, 231, 235);
+    InactiveCursorColor := RGBToColor(238, 241, 245);
+    InactiveMarkColor := RGBToColor(161, 35, 24);
   end;
   with FColors[0].Path do
   begin
-    ActiveColor := clHighlight;
-    ActiveFontColor := clHighlightText;
-    InactiveColor := clBtnFace;
-    InactiveFontColor := clBtnText;
+    ActiveColor := RGBToColor(0, 103, 192);
+    ActiveFontColor := RGBToColor(255, 255, 255);
+    InactiveColor := RGBToColor(245, 247, 250);
+    InactiveFontColor := RGBToColor(55, 55, 55);
   end;
   with FColors[0].FreeSpaceInd do
   begin
-    ForeColor := clBlack;
-    BackColor := clWhite;
-    ThresholdForeColor := clRed;
+    ForeColor := RGBToColor(30, 30, 30);
+    BackColor := RGBToColor(245, 247, 250);
+    ThresholdForeColor := RGBToColor(196, 43, 28);
   end;
   with FColors[0].Log do
   begin
-    InfoColor:= clNavy;
-    ErrorColor:= clRed;
-    SuccessColor:= clGreen;
+    InfoColor:= RGBToColor(0, 103, 192);
+    ErrorColor:= RGBToColor(196, 43, 28);
+    SuccessColor:= RGBToColor(16, 124, 16);
   end;
   with FColors[0].SyncDirs do
   begin
-    LeftColor:= clGreen;
-    RightColor:= clBlue;
-    UnknownColor:= clRed;
-    SelectedColor:= clHighlight;
-    DirSelectedColor:= clGreen;
+    LeftColor:= RGBToColor(16, 124, 16);
+    RightColor:= RGBToColor(0, 103, 192);
+    UnknownColor:= RGBToColor(196, 43, 28);
+    SelectedColor:= RGBToColor(222, 235, 249);
+    DirSelectedColor:= RGBToColor(16, 124, 16);
   end;
   with FColors[0].Viewer do
   begin
-    ImageBackColor1 := clWindow;
+    ImageBackColor1 := RGBToColor(255, 255, 255);
     ImageBackColor2 := clDefault;
-    BookBackgroundColor := clBlack;
-    BookFontColor := clWhite;
+    BookBackgroundColor := RGBToColor(255, 255, 255);
+    BookFontColor := RGBToColor(30, 30, 30);
   end;
   with FColors[0].Differ do
   begin
-    AddedColor := clPaleGreen;
-    DeletedColor := clPaleRed;
-    ModifiedColor := clPaleBlue;
-    ModifiedBinaryColor := clRed;
+    AddedColor := RGBToColor(225, 244, 225);
+    DeletedColor := RGBToColor(253, 232, 230);
+    ModifiedColor := RGBToColor(222, 235, 249);
+    ModifiedBinaryColor := RGBToColor(196, 43, 28);
   end;
   with FColors[0].ProgressColors do
   begin
-    RunColor1:= RGBToColor(203, 233, 171);
-    RunColor2:= RGBToColor(146, 208,  80);
-    WaitColor1:= RGBToColor(255, 202, 100);
-    WaitColor2:= RGBToColor(255, 153,   4);
-    StopColor1:= RGBToColor(255, 153, 149);
-    StopColor2:= RGBToColor(255, 110, 103);
+    RunColor1:= RGBToColor(210, 240, 210);
+    RunColor2:= RGBToColor(16, 124, 16);
+    WaitColor1:= RGBToColor(255, 242, 204);
+    WaitColor2:= RGBToColor(202, 145, 0);
+    StopColor1:= RGBToColor(253, 232, 230);
+    StopColor2:= RGBToColor(196, 43, 28);
   end;
   with FColors[0].TreeViewMenu do
   begin
-    BackgroundColor := clForm;
-    ShortcutColor := clRed;
-    NormalTextColor := clWindowText;
-    SecondaryTextColor := clWindowFrame;
-    FoundTextColor := clHighLight;
-    UnselectableTextColor := clGrayText;
-    CursorColor := clHighlight;
-    ShortcutUnderCursor := clHighlightText;
-    NormalTextUnderCursor := clHighlightText;
-    SecondaryTextUnderCursor := clBtnHighlight;
-    FoundTextUnderCursor := clYellow;
-    UnselectableUnderCursor := clGrayText;
+    BackgroundColor := RGBToColor(250, 250, 250);
+    ShortcutColor := RGBToColor(196, 43, 28);
+    NormalTextColor := RGBToColor(30, 30, 30);
+    SecondaryTextColor := RGBToColor(96, 96, 96);
+    FoundTextColor := RGBToColor(0, 103, 192);
+    UnselectableTextColor := RGBToColor(140, 140, 140);
+    CursorColor := RGBToColor(0, 103, 192);
+    ShortcutUnderCursor := RGBToColor(255, 255, 255);
+    NormalTextUnderCursor := RGBToColor(255, 255, 255);
+    SecondaryTextUnderCursor := RGBToColor(235, 245, 255);
+    FoundTextUnderCursor := RGBToColor(255, 242, 204);
+    UnselectableUnderCursor := RGBToColor(220, 220, 220);
   end;
 
-  // Dark theme
+  // Fluent Commander - Dark palette.
   FColors[1]:= TColorTheme.Create;
-  FColors[1].Assign(FColors[0]);
 
   with FColors[1].FilePanel do
   begin
-    GridLine:= $484848;
+    CursorBorderColor := RGBToColor(96, 205, 255);
+    ForeColor := RGBToColor(243, 243, 243);
+    BackColor := RGBToColor(32, 32, 32);
+    BackColor2 := RGBToColor(41, 41, 41);
+    MarkColor := RGBToColor(255, 153, 164);
+    CursorColor := RGBToColor(55, 55, 55);
+    CursorText := RGBToColor(255, 255, 255);
+    GridLine := RGBToColor(58, 58, 58);
+    InactiveCursorColor := RGBToColor(48, 48, 48);
+    InactiveMarkColor := RGBToColor(255, 153, 164);
+  end;
+  with FColors[1].Path do
+  begin
+    ActiveColor := RGBToColor(0, 103, 192);
+    ActiveFontColor := RGBToColor(255, 255, 255);
+    InactiveColor := RGBToColor(41, 41, 41);
+    InactiveFontColor := RGBToColor(220, 220, 220);
+  end;
+  with FColors[1].FreeSpaceInd do
+  begin
+    ForeColor := RGBToColor(243, 243, 243);
+    BackColor := RGBToColor(41, 41, 41);
+    ThresholdForeColor := RGBToColor(255, 153, 164);
   end;
   with FColors[1].Log do
   begin
-    InfoColor:= $C09B61;
-    ErrorColor:= $6166C0;
-    SuccessColor:= $8AD277;
-  end;
-  with FColors[1].Differ do
-  begin
-    AddedColor:= $8AD277;
-    DeletedColor:= $6166C0;
-    ModifiedColor:= $C09B61;
-    ModifiedBinaryColor:= $6166C0;
+    InfoColor:= RGBToColor(96, 205, 255);
+    ErrorColor:= RGBToColor(255, 153, 164);
+    SuccessColor:= RGBToColor(108, 203, 95);
   end;
   with FColors[1].SyncDirs do
   begin
-    LeftColor:= $8AD277;
-    RightColor:= $C09B61;
-    UnknownColor:= $6166C0;
+    LeftColor:= RGBToColor(108, 203, 95);
+    RightColor:= RGBToColor(96, 205, 255);
+    UnknownColor:= RGBToColor(255, 153, 164);
+    SelectedColor:= RGBToColor(55, 55, 55);
+    DirSelectedColor:= RGBToColor(108, 203, 95);
+  end;
+  with FColors[1].Viewer do
+  begin
+    ImageBackColor1 := RGBToColor(32, 32, 32);
+    ImageBackColor2 := clDefault;
+    BookBackgroundColor := RGBToColor(24, 24, 24);
+    BookFontColor := RGBToColor(243, 243, 243);
+  end;
+  with FColors[1].Differ do
+  begin
+    AddedColor := RGBToColor(38, 66, 42);
+    DeletedColor := RGBToColor(78, 42, 45);
+    ModifiedColor := RGBToColor(38, 55, 72);
+    ModifiedBinaryColor := RGBToColor(255, 153, 164);
   end;
   with FColors[1].ProgressColors do
   begin
-    RunColor1:= RGBToColor(55, 125, 34);
-    RunColor2:= RGBToColor(15, 123, 15);
-    WaitColor1:= RGBToColor(189, 86, 30);
-    WaitColor2:= RGBToColor(178, 61, 21);
-    StopColor1:= RGBToColor(192, 102, 97);
-    StopColor2:= RGBToColor(184,  40, 28);
+    RunColor1:= RGBToColor(43, 83, 43);
+    RunColor2:= RGBToColor(108, 203, 95);
+    WaitColor1:= RGBToColor(91, 72, 31);
+    WaitColor2:= RGBToColor(202, 145, 0);
+    StopColor1:= RGBToColor(78, 42, 45);
+    StopColor2:= RGBToColor(255, 153, 164);
+  end;
+  with FColors[1].TreeViewMenu do
+  begin
+    BackgroundColor := RGBToColor(37, 37, 37);
+    ShortcutColor := RGBToColor(255, 153, 164);
+    NormalTextColor := RGBToColor(243, 243, 243);
+    SecondaryTextColor := RGBToColor(170, 170, 170);
+    FoundTextColor := RGBToColor(96, 205, 255);
+    UnselectableTextColor := RGBToColor(125, 125, 125);
+    CursorColor := RGBToColor(0, 103, 192);
+    ShortcutUnderCursor := RGBToColor(255, 255, 255);
+    NormalTextUnderCursor := RGBToColor(255, 255, 255);
+    SecondaryTextUnderCursor := RGBToColor(225, 240, 255);
+    FoundTextUnderCursor := RGBToColor(255, 230, 160);
+    UnselectableUnderCursor := RGBToColor(170, 170, 170);
   end;
 end;
-
 procedure TColorThemes.LoadFromXml(AConfig: TXmlConfig);
 var
   Root, Node: TXmlNode;

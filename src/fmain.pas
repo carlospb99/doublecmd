@@ -3183,11 +3183,11 @@ begin
   if not gIconsInMenus then Exit;
 
   imgLstActions.Clear;
-  // Keep menu glyphs comfortably legible in the Fluent interface while
-  // preserving larger sizes explicitly selected by the user.
+  // Use a slightly roomier Fluent menu glyph size while preserving
+  // larger sizes explicitly selected by the user.
   ASize:= gIconsInMenusSize;
-  if ASize < 20 then
-    ASize:= 20;
+  if ASize < 22 then
+    ASize:= 22;
   AFactor:= GetCanvasScaleFactor;
 
   if (AFactor > 1.0) then

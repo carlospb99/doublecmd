@@ -474,6 +474,10 @@ begin
   // less cramped appearance while keeping the native PageControl renderer.
   TabHeight := ScaleY(30, 96);
 
+  // Let the native tab control provide hover feedback. This preserves the
+  // widgetset's hit testing, accessibility, and theme-aware tab rendering.
+  HotTrack := True;
+
   FHintPageIndex := -1;
   FNotebookSide := NotebookSide;
   FStartDrag := False;

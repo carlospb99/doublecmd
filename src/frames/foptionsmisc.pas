@@ -117,6 +117,33 @@ procedure TfrmOptionsMisc.Init;
 var
   Index: Integer;
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    gbExtended.Color := gColors.FilePanel^.BackColor;
+    gbExtended.Font.Color := gColors.FilePanel^.ForeColor;
+    gbTCExportImport.Color := gColors.FilePanel^.BackColor;
+    gbTCExportImport.Font.Color := gColors.FilePanel^.ForeColor;
+    gbFileComments.Color := gColors.FilePanel^.BackColor;
+    gbFileComments.Font.Color := gColors.FilePanel^.ForeColor;
+    speThumbWidth.Color := gColors.FilePanel^.BackColor;
+    speThumbWidth.Font.Color := gColors.FilePanel^.ForeColor;
+    speThumbHeight.Color := gColors.FilePanel^.BackColor;
+    speThumbHeight.Font.Color := gColors.FilePanel^.ForeColor;
+    cmbDefaultEncoding.Color := gColors.FilePanel^.BackColor;
+    cmbDefaultEncoding.Font.Color := gColors.FilePanel^.ForeColor;
+    cmbDescDefaultEncoding.Color := gColors.FilePanel^.BackColor;
+    cmbDescDefaultEncoding.Font.Color := gColors.FilePanel^.ForeColor;
+    cmbDescCreateEncoding.Color := gColors.FilePanel^.BackColor;
+    cmbDescCreateEncoding.Font.Color := gColors.FilePanel^.ForeColor;
+    fneTCExecutableFilename.Color := gColors.FilePanel^.BackColor;
+    fneTCExecutableFilename.Font.Color := gColors.FilePanel^.ForeColor;
+    fneTCConfigFilename.Color := gColors.FilePanel^.BackColor;
+    fneTCConfigFilename.Font.Color := gColors.FilePanel^.ForeColor;
+    edOutputPathForToolbar.Color := gColors.FilePanel^.BackColor;
+    edOutputPathForToolbar.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   FSplashForm:= gSplashForm;
 
   GetSupportedEncodings(cmbDefaultEncoding.Items);

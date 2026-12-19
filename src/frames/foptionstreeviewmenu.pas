@@ -78,7 +78,13 @@ uses
 
 { TfrmOptionsTreeViewMenu.Init }
 procedure TfrmOptionsTreeViewMenu.Init;
+var
+  I: Integer;
 begin
+  Font.Name := 'Segoe UI';
+  for I := 0 to ComponentCount - 1 do
+    if Components[I] is TControl then
+      TControl(Components[I]).Font.Name := 'Segoe UI';
   //Nothing here for the moment, but let's take the good habit to reserve the place to load eventual TComboBox and stuff like that with a ressource form the language file.
 end;
 

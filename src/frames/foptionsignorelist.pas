@@ -48,6 +48,8 @@ type
     procedure chkIgnoreEnableChange(Sender: TObject);
   private
     procedure FillIgnoreList(bWithFullPath: Boolean);
+  protected
+    procedure Init; override;
   public
     class function GetIconIndex: Integer; override;
     class function GetTitle: String; override;
@@ -61,7 +63,7 @@ implementation
 
 uses
   LCLVersion,
-  Controls, Dialogs, uGlobs, uFile, uLng, fMain, uSpecialDir;
+  Controls, Dialogs, uGlobs, uFile, uLng, fMain, uSpecialDir, uColors;
 
 { TfrmOptionsIgnoreList }
 
@@ -118,6 +120,31 @@ end;
 class function TfrmOptionsIgnoreList.GetTitle: String;
 begin
   Result := rsOptionsEditorIgnoreList;
+end;
+
+procedure TfrmOptionsIgnoreList.Init;
+begin
+  Font.Name := 'Segoe UI';
+  Font.Height := -13;
+  chkIgnoreEnable.Font.Name := 'Segoe UI';
+  btnAddSel.Font.Name := 'Segoe UI';
+  btnAddSelWithPath.Font.Name := 'Segoe UI';
+  lblSaveIn.Font.Name := 'Segoe UI';
+  fneSaveIn.Font.Name := 'Segoe UI';
+  memIgnoreList.Font.Name := 'Segoe UI';
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    chkIgnoreEnable.Font.Color := gColors.FilePanel^.ForeColor;
+    btnAddSel.Font.Color := gColors.FilePanel^.ForeColor;
+    btnAddSelWithPath.Font.Color := gColors.FilePanel^.ForeColor;
+    lblSaveIn.Font.Color := gColors.FilePanel^.ForeColor;
+    fneSaveIn.Color := gColors.FilePanel^.BackColor;
+    fneSaveIn.Font.Color := gColors.FilePanel^.ForeColor;
+    memIgnoreList.Color := gColors.FilePanel^.BackColor;
+    memIgnoreList.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
 end;
 
 procedure TfrmOptionsIgnoreList.Load;

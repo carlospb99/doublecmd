@@ -301,7 +301,7 @@ begin
     Color := gColors.FilePanel^.BackColor;
     Font.Color := gColors.FilePanel^.ForeColor;
     pnlContent.Color := gColors.FilePanel^.BackColor;
-    ButtonPanel.Color := gColors.FilePanel^.BackColor;
+    pnlButtons.Color := gColors.FilePanel^.BackColor;
     edtSaveTo.Color := gColors.FilePanel^.BackColor;
     edtSaveTo.Font.Color := gColors.FilePanel^.ForeColor;
     cmbHashAlgorithm.Color := gColors.FilePanel^.BackColor;

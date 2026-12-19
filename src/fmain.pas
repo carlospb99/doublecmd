@@ -617,6 +617,10 @@ type
       ARect: TRect; AState: TOwnerDrawState);
     procedure ContextMenuMeasureItem(Sender: TObject; ACanvas: TCanvas;
       var AWidth, AHeight: Integer);
+    procedure BuildFluentMenuBar;
+    procedure FluentMenuButtonClick(Sender: TObject);
+    procedure CopyMenuItems(ASource, ADestParent: TMenuItem);
+    procedure UpdateFluentMenuBarColors;
     procedure miLogMenuClick(Sender: TObject);
     procedure miTrayIconExitClick(Sender: TObject);
     procedure miTrayIconRestoreClick(Sender: TObject);
@@ -732,6 +736,8 @@ type
   private
     { Private declarations }
     FMainSplitterPos: Double;
+    FFluentMenuBar: TPanel;
+    FFluentActivePopup: TPopupMenu;
     PanelSelected: TFilePanelSelect;
     DrivesList : TDrivesList;
     MainSplitterHintWnd: THintWindow;
@@ -1191,6 +1197,10 @@ begin
   mnuMain.OwnerDraw := True;
   mnuMain.OnDrawItem := @ContextMenuDrawItem;
   mnuMain.OnMeasureItem := @ContextMenuMeasureItem;
+  // Replace the native Windows menu strip with a Fluent surface. The
+  // original TMainMenu remains available as the authoritative menu model.
+  Menu := nil;
+  BuildFluentMenuBar;
   {$ENDIF}
 
   // Use LCL's method of dropping files from external
@@ -3204,6 +3214,120 @@ begin
   // Reserve DPI-aware command-glyph, shortcut and submenu-arrow gutters.
   AWidth := ScaleX(76, 96) + ACanvas.TextWidth(StringReplace(MenuItem.Caption, '&', '', [rfReplaceAll])) +
             ACanvas.TextWidth(ShortcutText) + ScaleX(30, 96);
+end;
+
+procedure TfrmMain.BuildFluentMenuBar;
+var
+  I, ButtonLeft: Integer;
+  MenuItem: TMenuItem;
+  MenuButton: TSpeedButton;
+begin
+  if not Assigned(mnuMain) or not Assigned(MainToolbar) then Exit;
+
+  FFluentMenuBar := TPanel.Create(Self);
+  FFluentMenuBar.Name := 'pnlFluentMenuBar';
+  FFluentMenuBar.Parent := Self;
+  FFluentMenuBar.Align := alTop;
+  FFluentMenuBar.Height := ScaleY(32, 96);
+  FFluentMenuBar.BevelOuter := bvNone;
+  FFluentMenuBar.ParentBackground := False;
+  FFluentMenuBar.TabStop := False;
+  FFluentMenuBar.ShowHint := True;
+  UpdateFluentMenuBarColors;
+
+  // Stack the existing toolbar directly below the custom menu strip.
+  MainToolbar.Align := alTop;
+  MainToolbar.Height := ScaleY(28, 96);
+  SetChildOrder(FFluentMenuBar, 0);
+  SetChildOrder(MainToolbar, 1);
+
+  ButtonLeft := ScaleX(4, 96);
+  for I := 0 to mnuMain.Items.Count - 1 do
+  begin
+    MenuItem := mnuMain.Items[I];
+    MenuButton := TSpeedButton.Create(Self);
+    MenuButton.Parent := FFluentMenuBar;
+    MenuButton.Flat := True;
+    MenuButton.ParentFont := False;
+    MenuButton.Font.Name := 'Segoe UI';
+    MenuButton.Font.Size := 10;
+    MenuButton.Caption := StringReplace(MenuItem.Caption, '&', '', [rfReplaceAll]);
+    MenuButton.Hint := MenuItem.Hint;
+    MenuButton.ShowHint := True;
+    MenuButton.Tag := I;
+    MenuButton.Left := ButtonLeft;
+    MenuButton.Top := 0;
+    MenuButton.Height := FFluentMenuBar.ClientHeight;
+    MenuButton.Width := FFluentMenuBar.Canvas.TextWidth(MenuButton.Caption) + ScaleX(24, 96);
+    MenuButton.Anchors := [akLeft, akTop, akBottom];
+    MenuButton.OnClick := @FluentMenuButtonClick;
+    Inc(ButtonLeft, MenuButton.Width);
+  end;
+end;
+
+procedure TfrmMain.CopyMenuItems(ASource, ADestParent: TMenuItem);
+var
+  I: Integer;
+  SourceItem, NewItem: TMenuItem;
+begin
+  for I := 0 to ASource.Count - 1 do
+  begin
+    SourceItem := ASource.Items[I];
+    NewItem := TMenuItem.Create(FFluentActivePopup);
+    NewItem.Action := SourceItem.Action;
+    NewItem.Caption := SourceItem.Caption;
+    NewItem.Hint := SourceItem.Hint;
+    NewItem.Enabled := SourceItem.Enabled;
+    NewItem.Visible := SourceItem.Visible;
+    NewItem.Checked := SourceItem.Checked;
+    NewItem.AutoCheck := SourceItem.AutoCheck;
+    NewItem.RadioItem := SourceItem.RadioItem;
+    NewItem.GroupIndex := SourceItem.GroupIndex;
+    NewItem.ShortCut := SourceItem.ShortCut;
+    NewItem.ImageIndex := SourceItem.ImageIndex;
+    NewItem.Default := SourceItem.Default;
+    NewItem.RightJustify := SourceItem.RightJustify;
+    NewItem.Tag := SourceItem.Tag;
+    if SourceItem.HasBitmap then
+      NewItem.Bitmap.Assign(SourceItem.Bitmap);
+    NewItem.OnClick := SourceItem.OnClick;
+    ADestParent.Add(NewItem);
+    CopyMenuItems(SourceItem, NewItem);
+  end;
+end;
+
+procedure TfrmMain.FluentMenuButtonClick(Sender: TObject);
+var
+  MenuButton: TSpeedButton;
+  SourceItem: TMenuItem;
+  PopupPoint: TPoint;
+begin
+  if not (Sender is TSpeedButton) then Exit;
+  MenuButton := TSpeedButton(Sender);
+  if (MenuButton.Tag < 0) or (MenuButton.Tag >= mnuMain.Items.Count) then Exit;
+  SourceItem := mnuMain.Items[MenuButton.Tag];
+
+  FreeAndNil(FFluentActivePopup);
+  FFluentActivePopup := TPopupMenu.Create(Self);
+  FFluentActivePopup.OwnerDraw := True;
+  FFluentActivePopup.OnDrawItem := @ContextMenuDrawItem;
+  FFluentActivePopup.OnMeasureItem := @ContextMenuMeasureItem;
+  FFluentActivePopup.Images := pmContextMenu.Images;
+  CopyMenuItems(SourceItem, FFluentActivePopup.Items);
+
+  PopupPoint := MenuButton.ClientToScreen(Point(0, MenuButton.Height));
+  FFluentActivePopup.Popup(PopupPoint.X, PopupPoint.Y);
+end;
+
+procedure TfrmMain.UpdateFluentMenuBarColors;
+var
+  I: Integer;
+begin
+  if not Assigned(FFluentMenuBar) then Exit;
+  FFluentMenuBar.Color := gColors.FilePanel^.BackColor2;
+  for I := 0 to FFluentMenuBar.ControlCount - 1 do
+    if FFluentMenuBar.Controls[I] is TSpeedButton then
+      TSpeedButton(FFluentMenuBar.Controls[I]).Font.Color := gColors.FilePanel^.ForeColor;
 end;
 
 procedure TfrmMain.ContextMenuDrawItem(Sender: TObject; ACanvas: TCanvas;
@@ -8589,6 +8713,7 @@ begin
 
   UpdateNoteBook(LeftTabs);
   UpdateNoteBook(RightTabs);
+  UpdateFluentMenuBarColors;
 
   ColSet.UpdateStyle;
   gColorExt.UpdateStyle;

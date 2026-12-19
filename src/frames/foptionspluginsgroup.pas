@@ -84,6 +84,19 @@ uses
 { TfrmOptionsPluginsGroup.Init }
 procedure TfrmOptionsPluginsGroup.Init;
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    gbConfiguration.Color := gColors.FilePanel^.BackColor;
+    gbConfiguration.Font.Color := gColors.FilePanel^.ForeColor;
+    dePathToBeRelativeTo.Color := gColors.FilePanel^.BackColor;
+    dePathToBeRelativeTo.Font.Color := gColors.FilePanel^.ForeColor;
+    cbPluginFilenameStyle.Color := gColors.FilePanel^.BackColor;
+    cbPluginFilenameStyle.Font.Color := gColors.FilePanel^.ForeColor;
+    fneLuaLibraryFilename.Color := gColors.FilePanel^.BackColor;
+    fneLuaLibraryFilename.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   fneLuaLibraryFilename.DialogTitle := rsOptPluginsSelectLuaLibrary;
 {$if lcl_fullversion >= 4990000}
   fneLuaLibraryFilename.DialogOptionsEx := [ofAllowsFilePackagesContents];

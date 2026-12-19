@@ -35,6 +35,7 @@ type
   TDrawGridEx = class(TFileViewBaseGrid)
   private
     FMouseDownY: Integer;
+    FHoverRow: Integer;
     FLastMouseMoveTime: QWord;
     FLastMouseScrollTime: QWord;
     ColumnsView: TColumnsFileView;
@@ -1368,6 +1369,7 @@ begin
   inherited Create(AOwner);
 
   ColumnsView := AParent as TColumnsFileView;
+  FHoverRow := -1;
   ColumnsOwnDim := @ColumnsView.DimColor;
 
   // Workaround for Lazarus issue 18832.
@@ -1749,6 +1751,16 @@ var
         TextColor := DarkColor(TextColor, AFile.RecentlyUpdatedPct);
         BackgroundColor := DarkColor(BackgroundColor, AFile.RecentlyUpdatedPct);
       end;
+    end;
+
+    // Apply a restrained hover tint only to unselected rows. Selection and
+    // cursor colours remain fully controlled by the existing column scheme.
+    if (not AFile.Selected) and (ARow = FHoverRow) then
+    begin
+      if ColorIsLight(BackgroundColor) then
+        BackgroundColor := LightColor(BackgroundColor, 8)
+      else
+        BackgroundColor := LightColor(BackgroundColor, 8);
     end;
 
     // Draw background.
@@ -2225,10 +2237,30 @@ begin
 end;
 
 procedure TDrawGridEx.MouseMove(Shift: TShiftState; X, Y: Integer);
+var
+  ACol, ARow: Integer;
+  NewHoverRow: Integer;
 begin
   AllowOutboundEvents := False;
   inherited MouseMove(Shift, X, Y);
   AllowOutboundEvents := True;
+
+  // Track the row under the pointer so the file list can provide subtle
+  // Fluent hover feedback without changing selection or drag behaviour.
+  NewHoverRow := -1;
+  MouseToCellWithoutOutbound(X, Y, ACol, ARow);
+  if (ARow >= FixedRows) and (ARow < RowCount) then
+    NewHoverRow := ARow;
+
+  if NewHoverRow <> FHoverRow then
+  begin
+    if (FHoverRow >= FixedRows) and (FHoverRow < RowCount) then
+      InvalidateRow(FHoverRow);
+    FHoverRow := NewHoverRow;
+    if FHoverRow >= FixedRows then
+      InvalidateRow(FHoverRow);
+  end;
+
   if ColumnsView.IsMouseSelecting then DoMouseMoveScroll(X, Y);
 end;
 

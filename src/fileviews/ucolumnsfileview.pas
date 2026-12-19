@@ -1658,28 +1658,28 @@ var
       begin
         CheckBoxSize := ScaleX(16, 96);
         CheckBoxRect := Rect(
-          aRect.Left + ScaleX(8, 96),
+          aRect.Left + ScaleX(14, 96),
           aRect.Top + (aRect.Height - CheckBoxSize) div 2,
-          aRect.Left + ScaleX(8, 96) + CheckBoxSize,
+          aRect.Left + ScaleX(14, 96) + CheckBoxSize,
           aRect.Top + (aRect.Height + CheckBoxSize) div 2);
         Canvas.Brush.Style := bsSolid;
         Canvas.Brush.Color := gColors.Fluent^.AccentColor;
         Canvas.Pen.Style := psSolid;
         Canvas.Pen.Width := 1;
         Canvas.Pen.Color := gColors.Fluent^.AccentColor;
-        Canvas.Rectangle(CheckBoxRect);
+        Canvas.RoundRect(CheckBoxRect, ScaleX(8, 96), ScaleY(8, 96));
         Canvas.Pen.Width := 2;
-        Canvas.Pen.Color := gColors.Fluent^.PanelColor;
+        Canvas.Pen.Color := clWhite;
         Canvas.Line(
-          CheckBoxRect.Left + ScaleX(3, 96),
+          CheckBoxRect.Left + ScaleX(4, 96),
           CheckBoxRect.Top + ScaleY(8, 96),
           CheckBoxRect.Left + ScaleX(6, 96),
-          CheckBoxRect.Top + ScaleY(11, 96));
+          CheckBoxRect.Top + ScaleY(10, 96));
         Canvas.Line(
           CheckBoxRect.Left + ScaleX(6, 96),
-          CheckBoxRect.Top + ScaleY(11, 96),
+          CheckBoxRect.Top + ScaleY(10, 96),
           CheckBoxRect.Left + ScaleX(12, 96),
-          CheckBoxRect.Top + ScaleY(4, 96));
+          CheckBoxRect.Top + ScaleY(5, 96));
         Canvas.Brush.Style := bsClear;
       end;
     end;

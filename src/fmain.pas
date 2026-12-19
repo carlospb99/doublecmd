@@ -632,6 +632,7 @@ type
     procedure FluentTitleBarMouseDown(Sender: TObject; Button: TMouseButton;
       Shift: TShiftState; X, Y: Integer);
     procedure FluentTitleBarResize(Sender: TObject);
+    procedure FluentTitleBarDblClick(Sender: TObject);
     procedure UpdateFluentTitleBar;
 {$ENDIF}
     procedure miLogMenuClick(Sender: TObject);
@@ -3521,6 +3522,7 @@ begin
   FFluentTitleBar.BevelOuter := bvNone;
   FFluentTitleBar.ParentBackground := False;
   FFluentTitleBar.OnMouseDown := @FluentTitleBarMouseDown;
+  FFluentTitleBar.OnDblClick := @FluentTitleBarDblClick;
   FFluentTitleBar.OnResize := @FluentTitleBarResize;
 
   FFluentTitleLabel := TLabel.Create(Self);
@@ -3533,6 +3535,7 @@ begin
   FFluentTitleLabel.Font.Name := 'Segoe UI';
   FFluentTitleLabel.Font.Size := 10;
   FFluentTitleLabel.OnMouseDown := @FluentTitleBarMouseDown;
+  FFluentTitleLabel.OnDblClick := @FluentTitleBarDblClick;
 
   FFluentCloseButton := CreateWindowButton('×', 'Cerrar');
   FFluentMaximizeButton := CreateWindowButton('□', 'Maximizar');
@@ -3557,6 +3560,15 @@ end;
 
 procedure TfrmMain.FluentTitleBarResize(Sender: TObject);
 begin
+  UpdateFluentTitleBar;
+end;
+
+procedure TfrmMain.FluentTitleBarDblClick(Sender: TObject);
+begin
+  if WindowState = wsMaximized then
+    WindowState := wsNormal
+  else
+    WindowState := wsMaximized;
   UpdateFluentTitleBar;
 end;
 

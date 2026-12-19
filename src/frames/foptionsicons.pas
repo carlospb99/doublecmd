@@ -148,6 +148,31 @@ var
   I: Integer;
   AIconSize: String;
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    gbShowIconsMode.Color := gColors.FilePanel^.BackColor;
+    gbShowIconsMode.Font.Color := gColors.FilePanel^.ForeColor;
+    gbDisableSpecialIcons.Color := gColors.FilePanel^.BackColor;
+    gbDisableSpecialIcons.Font.Color := gColors.FilePanel^.ForeColor;
+    gbShowIcons.Color := gColors.FilePanel^.BackColor;
+    gbShowIcons.Font.Color := gColors.FilePanel^.ForeColor;
+    gbIconsSize.Color := gColors.FilePanel^.BackColor;
+    gbIconsSize.Font.Color := gColors.FilePanel^.ForeColor;
+    gbIconTheme.Color := gColors.FilePanel^.BackColor;
+    gbIconTheme.Font.Color := gColors.FilePanel^.ForeColor;
+    edtIconsExcludeDirs.Color := gColors.FilePanel^.BackColor;
+    edtIconsExcludeDirs.Font.Color := gColors.FilePanel^.ForeColor;
+    cbIconsInMenusSize.Color := gColors.FilePanel^.BackColor;
+    cbIconsInMenusSize.Font.Color := gColors.FilePanel^.ForeColor;
+    cbIconsSize.Color := gColors.FilePanel^.BackColor;
+    cbIconsSize.Font.Color := gColors.FilePanel^.ForeColor;
+    cbDiskIconsSize.Color := gColors.FilePanel^.BackColor;
+    cbDiskIconsSize.Font.Color := gColors.FilePanel^.ForeColor;
+    cmbIconTheme.Color := gColors.FilePanel^.BackColor;
+    cmbIconTheme.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   inherited Init;
   // Qt bindings support only 16px icons for menu items
 {$IF DEFINED(LCLQT5) OR DEFINED(LCLQT6)}

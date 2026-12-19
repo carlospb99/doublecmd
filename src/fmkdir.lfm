@@ -3,6 +3,9 @@ object frmMkDir: TfrmMkDir
   Height = 125
   Top = 429
   Width = 350
+  ParentFont = False
+  Font.Name = 'Segoe UI'
+  Font.Height = -13
   ActiveControl = cbMkDir
   AutoSize = True
   BorderIcons = [biSystemMenu]

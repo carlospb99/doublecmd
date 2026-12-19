@@ -280,10 +280,17 @@ begin
 
   FAddressLabel := TPathLabel.Create(Self, False);
   FAddressLabel.Parent := Self;
-  FAddressLabel.BorderSpacing.Bottom := 1;
+  FAddressLabel.BorderSpacing.Left := 8;
+  FAddressLabel.BorderSpacing.Right := 8;
+  FAddressLabel.BorderSpacing.Top := 2;
+  FAddressLabel.BorderSpacing.Bottom := 2;
 
   FPathLabel := TPathLabel.Create(Self, True);
   FPathLabel.Parent := Self;
+  FPathLabel.BorderSpacing.Left := 8;
+  FPathLabel.BorderSpacing.Right := 8;
+  FPathLabel.BorderSpacing.Top := 2;
+  FPathLabel.BorderSpacing.Bottom := 3;
 
   UpdateColor;
 

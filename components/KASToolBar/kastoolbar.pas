@@ -438,6 +438,7 @@ procedure TKASToolBar.ResizeButtons;
 var
   w, h: LongInt;
   i: Integer;
+  ScaleFactor: Double;
   CurControl: TControl;
 begin
   if FUpdateCount > 0 then
@@ -447,15 +448,16 @@ begin
   end;
 
   InvalidatePreferredChildSizes;
-  FRowWidth := ButtonWidth;
-  FRowHeight := ButtonHeight;  // Row height is at least initial button height
+  ScaleFactor := findScaleFactorByControl(Self);
+  FRowWidth := Round(ButtonWidth * ScaleFactor);
+  FRowHeight := Round(ButtonHeight * ScaleFactor);  // Row height is at least initial button height
 
   // First recalculate RowWidth & RowHeight
   for i := 0 to ButtonList.Count - 1 do
   begin
     CurControl := TControl(ButtonList[i]);
-    w := ButtonWidth;
-    h := ButtonHeight;
+    w := Round(ButtonWidth * ScaleFactor);
+    h := Round(ButtonHeight * ScaleFactor);
     CurControl.GetPreferredSize(w, h);
     if FRowWidth < w then
       FRowWidth := w;
@@ -475,10 +477,10 @@ begin
       if IsVertical then
       begin
         w := FRowWidth;
-        h := ButtonHeight;
+        h := Round(ButtonHeight * ScaleFactor);
       end
       else begin
-        w := ButtonWidth;
+        w := Round(ButtonWidth * ScaleFactor);
         h := FRowHeight;
       end;
       CurControl.GetPreferredSize(w, h);
@@ -1110,17 +1112,19 @@ procedure TKASToolButton.CalculatePreferredSize(var PreferredWidth,
 var
   TextSize: TSize;
   iconWidth: Integer;
+  ScaleFactor: Double;
 begin
   if (Parent = nil) then
     inherited
   else begin
+    ScaleFactor := findScaleFactorByControl(ToolBar);
     if ToolBar.IsVertical then
     begin
       PreferredWidth  := ToolBar.FRowWidth;
-      PreferredHeight := ToolBar.ButtonHeight;
+      PreferredHeight := Round(ToolBar.ButtonHeight * ScaleFactor);
     end
     else begin
-      PreferredWidth  := ToolBar.ButtonWidth;
+      PreferredWidth  := Round(ToolBar.ButtonWidth * ScaleFactor);
       PreferredHeight := ToolBar.FRowHeight;
     end;
     if ShowCaption and (Caption <> EmptyStr) then
@@ -1130,8 +1134,8 @@ begin
       iconWidth := self.ImageWidth;
       if iconWidth = 0 then
         iconWidth := Glyph.Width;
-      PreferredWidth  := Max(TextSize.cx + iconWidth + 16, PreferredWidth);
-      PreferredHeight := Max(TextSize.cy + 4, PreferredHeight);
+      PreferredWidth  := Max(TextSize.cx + iconWidth + Round(16 * ScaleFactor), PreferredWidth);
+      PreferredHeight := Max(TextSize.cy + Round(4 * ScaleFactor), PreferredHeight);
     end;
   end;
 end;

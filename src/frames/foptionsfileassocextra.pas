@@ -83,6 +83,19 @@ uses
 
 procedure TfrmOptionsFileAssocExtra.Init;
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    gbExtendedContextMenuOptions.Color := gColors.FilePanel^.BackColor;
+    gbExtendedContextMenuOptions.Font.Color := gColors.FilePanel^.ForeColor;
+    gbToolbarOptionsExtra.Color := gColors.FilePanel^.BackColor;
+    gbToolbarOptionsExtra.Font.Color := gColors.FilePanel^.ForeColor;
+    cbFileAssocFilenameStyle.Color := gColors.FilePanel^.BackColor;
+    cbFileAssocFilenameStyle.Font.Color := gColors.FilePanel^.ForeColor;
+    dePathToBeRelativeTo.Color := gColors.FilePanel^.BackColor;
+    dePathToBeRelativeTo.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   ParseLineToList(rsPluginFilenameStyleList, cbFileAssocFilenameStyle.Items);
 end;
 

@@ -210,6 +210,15 @@ end;
 
 procedure TfrmExtractDlg.FormCreate(Sender: TObject);
 begin
+  // Keep extraction controls on the active Fluent surface palette.
+  Color := gColors.FilePanel^.BackColor;
+  pnlContent.ParentColor := False;
+  pnlContent.Color := gColors.FilePanel^.BackColor;
+  pnlButtons.ParentColor := False;
+  pnlButtons.Color := gColors.FilePanel^.BackColor;
+  pnlCheckBoxes.ParentColor := False;
+  pnlCheckBoxes.Color := gColors.FilePanel^.BackColor;
+
   InitPropStorage(Self);
   cbOverwrite.Checked := gExtractOverwrite;
 end;

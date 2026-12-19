@@ -282,6 +282,7 @@ procedure TfrmFileOp.FormCreate(Sender: TObject);
 begin
   // Fluent surfaces for the operation progress window.
   Color := gColors.FilePanel^.BackColor;
+  Font.Color := gColors.FilePanel^.ForeColor;
   pnlClient.ParentColor := False;
   pnlClient.Color := gColors.FilePanel^.BackColor;
   pnlQueue.ParentColor := False;

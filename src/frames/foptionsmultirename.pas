@@ -27,7 +27,7 @@ interface
 
 uses
   //Lazarus, Free-Pascal, etc.
-  Classes, SysUtils, StdCtrls, ExtCtrls, EditBtn, Buttons, Menus,
+  Classes, SysUtils, StdCtrls, ExtCtrls, EditBtn, Buttons, Menus, LMessages,
 
   //DC
   fOptionsFrame;
@@ -54,6 +54,8 @@ type
     procedure btnMulRenLogFilenameViewClick(Sender: TObject);
   private
   protected
+    procedure ApplyFluentColors;
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
     procedure Init; override;
     procedure Load; override;
     function Save: TOptionsEditorSaveFlags; override;
@@ -88,12 +90,25 @@ begin
 end;
 
 { TfrmOptionsMultiRename.Init }
-procedure TfrmOptionsMultiRename.Init;
+procedure TfrmOptionsMultiRename.ApplyFluentColors;
+var
+  I: Integer;
 begin
+  Font.Name := 'Segoe UI';
   if Assigned(gColors.FilePanel) then
   begin
     Color := gColors.FilePanel^.BackColor;
     Font.Color := gColors.FilePanel^.ForeColor;
+  end;
+  for I := 0 to ComponentCount - 1 do
+    if Components[I] is TControl then
+    begin
+      TControl(Components[I]).Font.Name := 'Segoe UI';
+      if Assigned(gColors.FilePanel) then
+        TControl(Components[I]).Font.Color := gColors.FilePanel^.ForeColor;
+    end;
+  if Assigned(gColors.FilePanel) then
+  begin
     rgLaunchBehavior.Color := gColors.FilePanel^.BackColor;
     rgLaunchBehavior.Font.Color := gColors.FilePanel^.ForeColor;
     rgExitModifiedPreset.Color := gColors.FilePanel^.BackColor;
@@ -105,6 +120,16 @@ begin
     edInvalidCharReplacement.Color := gColors.FilePanel^.BackColor;
     edInvalidCharReplacement.Font.Color := gColors.FilePanel^.ForeColor;
   end;
+end;
+
+procedure TfrmOptionsMultiRename.CMThemeChanged(var Message: TLMessage);
+begin
+  ApplyFluentColors;
+end;
+
+procedure TfrmOptionsMultiRename.Init;
+begin
+  ApplyFluentColors;
   ParseLineToList(rsMulRenExitModifiedPresetOptions, rgExitModifiedPreset.Items);
   ParseLineToList(rsMulRenLaunchBehaviorOptions, rgLaunchBehavior.Items);
 end;

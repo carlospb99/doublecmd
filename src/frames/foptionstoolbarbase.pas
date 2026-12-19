@@ -356,9 +356,35 @@ var
   I: Integer;
 begin
   Font.Name := 'Segoe UI';
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   for I := 0 to ComponentCount - 1 do
     if Components[I] is TControl then
+    begin
       TControl(Components[I]).Font.Name := 'Segoe UI';
+      if Assigned(gColors.FilePanel) then
+        TControl(Components[I]).Font.Color := gColors.FilePanel^.ForeColor;
+    end;
+  if Assigned(gColors.FilePanel) then
+  begin
+    edtExternalParameters.Color := gColors.FilePanel^.BackColor;
+    edtExternalParameters.Font.Color := gColors.FilePanel^.ForeColor;
+    edtExternalCommand.Color := gColors.FilePanel^.BackColor;
+    edtExternalCommand.Font.Color := gColors.FilePanel^.ForeColor;
+    edtStartPath.Color := gColors.FilePanel^.BackColor;
+    edtStartPath.Font.Color := gColors.FilePanel^.ForeColor;
+    edtToolTip.Color := gColors.FilePanel^.BackColor;
+    edtToolTip.Font.Color := gColors.FilePanel^.ForeColor;
+    edtIconFileName.Color := gColors.FilePanel^.BackColor;
+    edtIconFileName.Font.Color := gColors.FilePanel^.ForeColor;
+    edtInternalParameters.Color := gColors.FilePanel^.BackColor;
+    edtInternalParameters.Font.Color := gColors.FilePanel^.ForeColor;
+    cbInternalCommand.Color := gColors.FilePanel^.BackColor;
+    cbInternalCommand.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   bFirstTimeDrawn := True;
   FFormCommands := frmMain as IFormCommands;
   FFormCommands.GetCommandsList(cbInternalCommand.Items);

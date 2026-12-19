@@ -80,6 +80,15 @@ procedure TfrmOptionsDragDrop.Init;
 var
   iFormat: integer;
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    gbTextDragAndDropRelatedOptions.Color := gColors.FilePanel^.BackColor;
+    gbTextDragAndDropRelatedOptions.Font.Color := gColors.FilePanel^.ForeColor;
+    lbMostDesiredTextFormat.Color := gColors.FilePanel^.BackColor;
+    lbMostDesiredTextFormat.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   slUserLanguageName := TStringList.Create;
   ParseLineToList(rsDragAndDropTextFormat, slUserLanguageName);
 

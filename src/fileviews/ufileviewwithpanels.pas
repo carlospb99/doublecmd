@@ -27,7 +27,7 @@ unit uFileViewWithPanels;
 interface
 
 uses
-  Classes, SysUtils, Controls, ExtCtrls, StdCtrls,
+  Classes, SysUtils, Controls, ExtCtrls, StdCtrls, Graphics,
   uFileView,
   uFileViewHeader,
   uFileSource;

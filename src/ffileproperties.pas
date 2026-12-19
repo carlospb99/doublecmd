@@ -768,6 +768,13 @@ end;
 procedure TfrmFileProperties.FormCreate(Sender: TObject);
 begin
   InitPropStorage(Self);
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    pcPageControl.Color := gColors.FilePanel^.BackColor;
+    ButtonPanel.Color := gColors.FilePanel^.BackColor;
+  end;
 
   if (FFiles.Count = 1) then
     ShowFile(0)

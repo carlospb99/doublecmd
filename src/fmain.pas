@@ -2630,6 +2630,15 @@ end;
 procedure TfrmMain.frmMainAfterShow(Sender: TObject);
 begin
   OnPaint := nil;
+
+  // The file-panel handles may be created or resized after the initial Fluent
+  // setup. Apply their rounded Windows regions again once the main form is shown.
+  if gFluentStyleActive then
+  begin
+    ApplyFluentPanelShape(pnlLeft);
+    ApplyFluentPanelShape(pnlRight);
+  end;
+
   if Assigned(ActiveFrame) then
     ActiveFrame.SetFocus
   else begin

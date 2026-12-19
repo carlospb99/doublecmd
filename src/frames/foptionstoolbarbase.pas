@@ -29,7 +29,7 @@ interface
 uses
   //Lazarus, Free-Pascal, etc.
   Classes, SysUtils, FileUtil, Forms, Controls, Graphics, Dialogs, StdCtrls,
-  ComCtrls, ExtCtrls, Buttons, Menus,
+  ComCtrls, ExtCtrls, Buttons, Menus, LMessages,
   //DC
   uGlobs, fOptionsFrame, KASToolBar, KASToolItems, uFormCommands,
   uHotkeyManager, DCBasicTypes, fOptionsHotkeysEditHotkey, DCXmlConfig;
@@ -256,6 +256,8 @@ type
     procedure DisplayAppropriateControls(EnableNormal, EnableCommand, EnableProgram: boolean);
     class function GetNode: String; virtual;
   protected
+    procedure ApplyFluentColors;
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
     procedure Init; override;
   public
     property TopToolbar: TKASToolBar read GetTopToolbar;
@@ -350,9 +352,8 @@ begin
     Result := nil;
 end;
 
-procedure TfrmOptionsToolbarBase.Init;
+procedure TfrmOptionsToolbarBase.ApplyFluentColors;
 var
-  ToolBar: TKASToolBar;
   I: Integer;
 begin
   Font.Name := 'Segoe UI';
@@ -385,6 +386,18 @@ begin
     cbInternalCommand.Color := gColors.FilePanel^.BackColor;
     cbInternalCommand.Font.Color := gColors.FilePanel^.ForeColor;
   end;
+end;
+
+procedure TfrmOptionsToolbarBase.CMThemeChanged(var Message: TLMessage);
+begin
+  ApplyFluentColors;
+end;
+
+procedure TfrmOptionsToolbarBase.Init;
+var
+  ToolBar: TKASToolBar;
+begin
+  ApplyFluentColors;
   bFirstTimeDrawn := True;
   FFormCommands := frmMain as IFormCommands;
   FFormCommands.GetCommandsList(cbInternalCommand.Items);

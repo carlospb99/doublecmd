@@ -207,6 +207,7 @@ object frmMain: TfrmMain
             Align = alLeft
             Constraints.MinHeight = 24
             OnMouseUp = btnDriveMouseUp
+            Flat = True
           end
           object btnLeftHome: TSpeedButton
             AnchorSideTop.Control = pnlLeftTools
@@ -221,6 +222,7 @@ object frmMain: TfrmMain
             Anchors = [akTop, akRight, akBottom]
             Caption = '~'
             OnClick = btnLeftClick
+            Flat = True
           end
           object btnLeftUp: TSpeedButton
             AnchorSideTop.Control = pnlLeftTools
@@ -235,6 +237,7 @@ object frmMain: TfrmMain
             Anchors = [akTop, akRight, akBottom]
             Caption = '..'
             OnClick = btnLeftClick
+            Flat = True
           end
           object btnLeftRoot: TSpeedButton
             AnchorSideTop.Control = pnlLeftTools
@@ -249,6 +252,7 @@ object frmMain: TfrmMain
             Anchors = [akTop, akRight, akBottom]
             Caption = '/'
             OnClick = btnLeftClick
+            Flat = True
           end
           object btnLeftDirectoryHotlist: TSpeedButton
             AnchorSideTop.Control = pnlLeftTools
@@ -263,6 +267,7 @@ object frmMain: TfrmMain
             Anchors = [akTop, akRight, akBottom]
             Caption = '*'
             OnClick = btnLeftDirectoryHotlistClick
+            Flat = True
           end
           object btnLeftEqualRight: TSpeedButton
             AnchorSideTop.Control = pnlLeftTools
@@ -278,6 +283,7 @@ object frmMain: TfrmMain
             Action = actLeftEqualRight
             Anchors = [akTop, akRight, akBottom]
             Caption = '<'
+            Flat = True
           end
           object pbxLeftDrive: TPaintBox
             AnchorSideLeft.Control = lblLeftDriveInfo
@@ -382,6 +388,7 @@ object frmMain: TfrmMain
             Align = alLeft
             Constraints.MinHeight = 24
             OnMouseUp = btnDriveMouseUp
+            Flat = True
           end
           object btnRightHome: TSpeedButton
             AnchorSideTop.Control = pnlRightTools
@@ -395,6 +402,7 @@ object frmMain: TfrmMain
             Anchors = [akTop, akRight, akBottom]
             Caption = '~'
             OnClick = btnRightClick
+            Flat = True
           end
           object btnRightUp: TSpeedButton
             AnchorSideTop.Control = pnlRightTools
@@ -408,6 +416,7 @@ object frmMain: TfrmMain
             Anchors = [akTop, akRight, akBottom]
             Caption = '..'
             OnClick = btnRightClick
+            Flat = True
           end
           object btnRightRoot: TSpeedButton
             AnchorSideTop.Control = pnlRightTools
@@ -421,6 +430,7 @@ object frmMain: TfrmMain
             Anchors = [akTop, akRight, akBottom]
             Caption = '/'
             OnClick = btnRightClick
+            Flat = True
           end
           object btnRightDirectoryHotlist: TSpeedButton
             AnchorSideTop.Control = pnlRightTools
@@ -435,6 +445,7 @@ object frmMain: TfrmMain
             Anchors = [akTop, akRight, akBottom]
             Caption = '*'
             OnClick = btnRightDirectoryHotlistClick
+            Flat = True
           end
           object btnRightEqualLeft: TSpeedButton
             AnchorSideTop.Control = pnlRightTools
@@ -450,6 +461,7 @@ object frmMain: TfrmMain
             Action = actRightEqualLeft
             Anchors = [akTop, akRight, akBottom]
             Caption = '>'
+            Flat = True
           end
           object pbxRightDrive: TPaintBox
             AnchorSideLeft.Control = lblRightDriveInfo
@@ -578,6 +590,9 @@ object frmMain: TfrmMain
         BorderSpacing.Left = 4
         BorderSpacing.Right = 4
         ItemHeight = 20
+        ParentFont = False
+        Font.Name = 'Segoe UI'
+        Font.Height = -13
         OnExit = edtCommandExit
         OnKeyDown = edtCommandKeyDown
         TabOrder = 0

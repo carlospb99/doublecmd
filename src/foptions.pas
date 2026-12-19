@@ -88,6 +88,7 @@ type
     function CompareTwoNodeOfConfigurationOptionTree(Node1, Node2: TTreeNode): integer;
     function CycleThroughOptionEditors(bForceSaving:boolean):boolean;
     procedure MakeVisible(Data: PtrInt);
+    procedure ApplyFluentColors;
   protected
     procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
   public
@@ -210,6 +211,7 @@ end;
 
 procedure TfrmOptions.FormCreate(Sender: TObject);
 begin
+  ApplyFluentColors;
   // Initialize property storage
   InitPropStorage(Self);
   TreeFilterEdit.Visible:= (OptionsSearchCache.Count > 0);
@@ -585,10 +587,26 @@ begin
   TreeFilterEdit.StoreSelection;
 end;
 
+procedure TfrmOptions.ApplyFluentColors;
+begin
+  if not Assigned(gColors.FilePanel) then Exit;
+  Color := gColors.FilePanel^.BackColor;
+  Font.Color := gColors.FilePanel^.ForeColor;
+  Panel3.Color := gColors.FilePanel^.BackColor;
+  pnlCaption.Color := gColors.FilePanel^.BackColor;
+  pnlButtons.Color := gColors.FilePanel^.BackColor;
+  sboxOptionsEditor.Color := gColors.FilePanel^.BackColor;
+  tvTreeView.Color := gColors.FilePanel^.BackColor;
+  tvTreeView.Font.Color := gColors.FilePanel^.ForeColor;
+  TreeFilterEdit.Color := gColors.FilePanel^.BackColor;
+  TreeFilterEdit.Font.Color := gColors.FilePanel^.ForeColor;
+end;
+
 procedure TfrmOptions.CMThemeChanged(var Message: TLMessage);
 var
   Index: Integer;
 begin
+  ApplyFluentColors;
   for Index:= 0 to FOptionsEditorList.Count - 1 do
   begin
     if Assigned(FOptionsEditorList[Index].Instance) then

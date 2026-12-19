@@ -78,6 +78,19 @@ end;
 
 procedure TfrmOptionsColumnsView.Init;
 begin
+  Font.Name := 'Segoe UI';
+  Font.Height := -13;
+  grpAutosizeColumns.Font.Name := 'Segoe UI';
+  gbShowGrid.Font.Name := 'Segoe UI';
+  grpMisc.Font.Name := 'Segoe UI';
+  cbCutTextToColWidth.Font.Name := 'Segoe UI';
+  cbExtendCellWidth.Font.Name := 'Segoe UI';
+  cbGridHorzLine.Font.Name := 'Segoe UI';
+  cbGridVertLine.Font.Name := 'Segoe UI';
+  cbColumnsTitleLikeValues.Font.Name := 'Segoe UI';
+  chkAutoFillColumns.Font.Name := 'Segoe UI';
+  lblAutoSizeColumn.Font.Name := 'Segoe UI';
+  cmbAutoSizeColumn.Font.Name := 'Segoe UI';
   if Assigned(gColors.FilePanel) then
   begin
     Color := gColors.FilePanel^.BackColor;
@@ -90,6 +103,13 @@ begin
     grpMisc.Font.Color := gColors.FilePanel^.ForeColor;
     cmbAutoSizeColumn.Color := gColors.FilePanel^.BackColor;
     cmbAutoSizeColumn.Font.Color := gColors.FilePanel^.ForeColor;
+    cbCutTextToColWidth.Font.Color := gColors.FilePanel^.ForeColor;
+    cbExtendCellWidth.Font.Color := gColors.FilePanel^.ForeColor;
+    cbGridHorzLine.Font.Color := gColors.FilePanel^.ForeColor;
+    cbGridVertLine.Font.Color := gColors.FilePanel^.ForeColor;
+    cbColumnsTitleLikeValues.Font.Color := gColors.FilePanel^.ForeColor;
+    chkAutoFillColumns.Font.Color := gColors.FilePanel^.ForeColor;
+    lblAutoSizeColumn.Font.Color := gColors.FilePanel^.ForeColor;
   end;
   ParseLineToList(rsOptAutoSizeColumn, cmbAutoSizeColumn.Items);
 end;

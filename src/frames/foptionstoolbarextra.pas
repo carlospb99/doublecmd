@@ -72,7 +72,13 @@ uses
   uGlobs, uLng, DCStrUtils, fOptions, fOptionsToolbar, uSpecialDir;
 
 procedure TfrmOptionsToolbarExtra.Init;
+var
+  I: Integer;
 begin
+  Font.Name := 'Segoe UI';
+  for I := 0 to ComponentCount - 1 do
+    if Components[I] is TControl then
+      TControl(Components[I]).Font.Name := 'Segoe UI';
   ParseLineToList(rsPluginFilenameStyleList, cbToolbarFilenameStyle.Items);
 end;
 

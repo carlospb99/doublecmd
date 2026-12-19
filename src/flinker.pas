@@ -224,6 +224,19 @@ end;
 procedure TfrmLinker.FormCreate(Sender: TObject);
 begin
   InitPropStorage(Self); // Initialize property storage
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    lstFile.Color := gColors.FilePanel^.BackColor;
+    lstFile.Font.Color := gColors.FilePanel^.ForeColor;
+    gbSaveTo.Color := gColors.FilePanel^.BackColor;
+    gbSaveTo.Font.Color := gColors.FilePanel^.ForeColor;
+    edSave.Color := gColors.FilePanel^.BackColor;
+    edSave.Font.Color := gColors.FilePanel^.ForeColor;
+    grbxControl.Color := gColors.FilePanel^.BackColor;
+    grbxControl.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   dlgSaveAll.Filter := ParseLineToFileFilter([rsFilterAnyFiles, AllFilesMask]);
 end;
 

@@ -17,6 +17,7 @@ type
     ButtonPanel: TButtonPanel;
     lblBenchmarkSize: TLabel;
     stgResult: TStringGrid;
+    procedure FormCreate(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
   end;
 
@@ -66,6 +67,18 @@ begin
 end;
 
 { TfrmBenchmark }
+
+procedure TfrmBenchmark.FormCreate(Sender: TObject);
+begin
+  if not Assigned(gColors.FilePanel) then Exit;
+  Color := gColors.FilePanel^.BackColor;
+  Font.Color := gColors.FilePanel^.ForeColor;
+  stgResult.Color := gColors.FilePanel^.BackColor;
+  stgResult.Font.Color := gColors.FilePanel^.ForeColor;
+  stgResult.FixedColor := gColors.FilePanel^.BackColor;
+  stgResult.TitleFont.Color := gColors.FilePanel^.ForeColor;
+  ButtonPanel.Color := gColors.FilePanel^.BackColor;
+end;
 
 procedure TfrmBenchmark.FormClose(Sender: TObject; var CloseAction: TCloseAction);
 begin

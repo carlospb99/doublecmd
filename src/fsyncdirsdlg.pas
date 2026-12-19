@@ -852,6 +852,12 @@ begin
   end;
   HeaderDG.OnGetColumnPreferedWidth:= @HeaderDGGetColumnPreferedWidth;
 
+  // Match the comparison grids to the active Fluent file-panel palette.
+  HeaderDG.Color := gColors.FilePanel^.BackColor;
+  HeaderDG.Font.Color := gColors.FilePanel^.ForeColor;
+  MainDrawGrid.Color := gColors.FilePanel^.BackColor;
+  MainDrawGrid.Font.Color := gColors.FilePanel^.ForeColor;
+
   {$IFDEF LCLCOCOA}
   pnlProgress.Color:=clBtnHighlight;
   {$ENDIF}
@@ -968,12 +974,12 @@ begin
         {$IFDEF DARWIN}
         Brush.Color := clInfoBk;
         {$ELSE}
-        Brush.Color := clBtnFace;
+        Brush.Color := gColors.FilePanel^.BackColor;
         {$ENDIF}
       end;
       FillRect(aRect);
       Font.Bold := True;
-      Font.Color := clWindowText;
+      Font.Color := gColors.FilePanel^.ForeColor;
       with hCols[0] do
         TextRect(Rect(Left, aRect.Top, hCols[3].Left, aRect.Bottom),
           Left + 2, aRect.Top + 2, FFilteredList.path(aRow));
@@ -986,7 +992,7 @@ begin
           srsCopyToRight: Font.Color := LeftColor;
           srsDeleteLeft:  Font.Color := LeftColor;
           srsDeleteRight: Font.Color := RightColor;
-          else Font.Color := clWindowText;
+          else Font.Color := gColors.FilePanel^.ForeColor;
         end;
       end;
       if rec.hasLeftFile then

@@ -75,6 +75,19 @@ end;
 
 procedure TfrmOptionsQuickSearchFilter.Init;
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    gbExactNameMatch.Color := gColors.FilePanel^.BackColor;
+    gbExactNameMatch.Font.Color := gColors.FilePanel^.ForeColor;
+    rgpSearchItems.Color := gColors.FilePanel^.BackColor;
+    rgpSearchItems.Font.Color := gColors.FilePanel^.ForeColor;
+    rgpSearchCase.Color := gColors.FilePanel^.BackColor;
+    rgpSearchCase.Font.Color := gColors.FilePanel^.ForeColor;
+    cgpOptions.Color := gColors.FilePanel^.BackColor;
+    cgpOptions.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   // Copy localized strings to each combo box.
   ParseLineToList(rsOptSearchItems, rgpSearchItems.Items);
   ParseLineToList(rsOptSearchCase, rgpSearchCase.Items);

@@ -65,6 +65,7 @@ type
     procedure InvertActiveFile;
     procedure AfterChangePath; override;
     procedure CreateDefault(AOwner: TWinControl); override;
+    procedure UpdateColor; override;
     procedure DoFileIndexChanged(NewFileIndex, TopRowIndex: PtrInt);
     procedure DoHandleKeyDown(var Key: Word; Shift: TShiftState); override;
     procedure DoHandleKeyDownWhenLoading(var Key: Word; Shift: TShiftState); override;
@@ -256,6 +257,16 @@ begin
     quickSearch.Execute(qsSearch, Params);
 end;
 
+procedure TOrderedFileView.UpdateColor;
+begin
+  inherited UpdateColor;
+  if Assigned(lblFilter) and Assigned(gColors.FilePanel) then
+  begin
+    lblFilter.Font.Name := 'Segoe UI';
+    lblFilter.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
+end;
+
 procedure TOrderedFileView.CreateDefault(AOwner: TWinControl);
 begin
   inherited CreateDefault(AOwner);
@@ -268,6 +279,7 @@ begin
   lblFilter.Align   := alRight;
   lblFilter.Visible := False;
   lblFilter.OnClick := @lblFilterClick;
+  UpdateColor;
 
   quickSearch         := TfrmQuickSearch.Create(Self);
   quickSearch.Parent  := Self;

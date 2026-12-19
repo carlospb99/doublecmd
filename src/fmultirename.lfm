@@ -3,6 +3,9 @@ object frmMultiRename: TfrmMultiRename
   Height = 624
   Top = 132
   Width = 788
+  ParentFont = False
+  Font.Name = 'Segoe UI'
+  Font.Height = -13
   ActiveControl = cbName
   Caption = 'Multi-Rename Tool'
   ClientHeight = 597

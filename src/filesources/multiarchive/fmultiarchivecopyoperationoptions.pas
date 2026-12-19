@@ -39,6 +39,13 @@ uses
 constructor TMultiArchiveCopyOperationOptionsUI.Create(AOwner: TComponent; AFileSource: IInterface);
 begin
   inherited;
+  if Assigned(gColors.FilePanel) then
+  begin
+    grpOptions.Color := gColors.FilePanel^.BackColor;
+    grpOptions.Font.Color := gColors.FilePanel^.ForeColor;
+    cmbFileExists.Color := gColors.FilePanel^.BackColor;
+    cmbFileExists.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   ParseLineToList(rsFileOpCopyMoveFileExistsOptions, cmbFileExists.Items);
 
   // Load default options.

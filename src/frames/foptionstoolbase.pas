@@ -71,7 +71,7 @@ implementation
 
 uses
   LCLVersion,
-  uDCUtils, uSpecialDir, Dialogs;
+  uDCUtils, uSpecialDir, Dialogs, uColors;
 
 { TfrmOptionsToolBase }
 
@@ -134,9 +134,25 @@ var
   I: Integer;
 begin
   Font.Name := 'Segoe UI';
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   for I := 0 to ComponentCount - 1 do
     if Components[I] is TControl then
+    begin
       TControl(Components[I]).Font.Name := 'Segoe UI';
+      if Assigned(gColors.FilePanel) then
+        TControl(Components[I]).Font.Color := gColors.FilePanel^.ForeColor;
+    end;
+  if Assigned(gColors.FilePanel) then
+  begin
+    fneToolsPath.Color := gColors.FilePanel^.BackColor;
+    fneToolsPath.Font.Color := gColors.FilePanel^.ForeColor;
+    edtToolsParameters.Color := gColors.FilePanel^.BackColor;
+    edtToolsParameters.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   // Enable/disable tools controls.
   cbToolsUseExternalProgramChange(nil);
 end;

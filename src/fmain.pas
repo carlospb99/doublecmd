@@ -3187,23 +3187,23 @@ begin
 
   if MenuItem.Parent = mnuMain.Items then
   begin
-    AWidth := ACanvas.TextWidth(StringReplace(MenuItem.Caption, '&', '', [rfReplaceAll])) + 24;
-    AHeight := 32;
+    AWidth := ACanvas.TextWidth(StringReplace(MenuItem.Caption, '&', '', [rfReplaceAll])) + ScaleX(24, 96);
+    AHeight := ScaleY(32, 96);
     Exit;
   end;
 
   if MenuItem.Caption = '-' then
   begin
-    AHeight := 9;
-    AWidth := 180;
+    AHeight := ScaleY(9, 96);
+    AWidth := ScaleX(180, 96);
     Exit;
   end;
 
   ShortcutText := ShortCutToText(MenuItem.ShortCut);
-  AHeight := 34;
-  // Reserve a fixed command-glyph gutter, shortcut column and submenu arrow.
-  AWidth := 76 + ACanvas.TextWidth(StringReplace(MenuItem.Caption, '&', '', [rfReplaceAll])) +
-            ACanvas.TextWidth(ShortcutText) + 30;
+  AHeight := ScaleY(34, 96);
+  // Reserve DPI-aware command-glyph, shortcut and submenu-arrow gutters.
+  AWidth := ScaleX(76, 96) + ACanvas.TextWidth(StringReplace(MenuItem.Caption, '&', '', [rfReplaceAll])) +
+            ACanvas.TextWidth(ShortcutText) + ScaleX(30, 96);
 end;
 
 procedure TfrmMain.ContextMenuDrawItem(Sender: TObject; ACanvas: TCanvas;
@@ -3240,7 +3240,7 @@ begin
     ACanvas.Font.Size := 10;
     ACanvas.Font.Color := TextColor;
     TextY := ARect.Top + (ARect.Bottom - ARect.Top - ACanvas.TextHeight('Ag')) div 2;
-    ACanvas.TextOut(ARect.Left + 12, TextY,
+    ACanvas.TextOut(ARect.Left + ScaleX(12, 96), TextY,
       StringReplace(MenuItem.Caption, '&', '', [rfReplaceAll]));
     Exit;
   end;
@@ -3248,8 +3248,8 @@ begin
   if MenuItem.Caption = '-' then
   begin
     ACanvas.Pen.Color := gColors.FilePanel^.GridLine;
-    ACanvas.MoveTo(ARect.Left + 12, (ARect.Top + ARect.Bottom) div 2);
-    ACanvas.LineTo(ARect.Right - 8, (ARect.Top + ARect.Bottom) div 2);
+    ACanvas.MoveTo(ARect.Left + ScaleX(12, 96), (ARect.Top + ARect.Bottom) div 2);
+    ACanvas.LineTo(ARect.Right - ScaleX(8, 96), (ARect.Top + ARect.Bottom) div 2);
     Exit;
   end;
 
@@ -3257,7 +3257,7 @@ begin
 
   // Draw the command icon when available; otherwise use the check/radio gutter.
   if Assigned(pmContextMenu.Images) and (MenuItem.ImageIndex >= 0) then
-    pmContextMenu.Images.Draw(ACanvas, ARect.Left + 10,
+    pmContextMenu.Images.Draw(ACanvas, ARect.Left + ScaleX(10, 96),
       ARect.Top + (ARect.Bottom - ARect.Top - pmContextMenu.Images.Height) div 2,
       MenuItem.ImageIndex, not (odDisabled in AState))
   else if MenuItem.Checked then
@@ -3267,13 +3267,13 @@ begin
     if MenuItem.RadioItem then
     begin
       ACanvas.Brush.Color := GlyphColor;
-      ACanvas.Ellipse(ARect.Left + 16, MidY - 4, ARect.Left + 24, MidY + 4);
+      ACanvas.Ellipse(ARect.Left + ScaleX(16, 96), MidY - ScaleY(4, 96), ARect.Left + ScaleX(24, 96), MidY + ScaleY(4, 96));
     end
     else
     begin
-      CheckPoints[0] := Point(ARect.Left + 13, MidY);
-      CheckPoints[1] := Point(ARect.Left + 18, MidY + 5);
-      CheckPoints[2] := Point(ARect.Left + 27, MidY - 5);
+      CheckPoints[0] := Point(ARect.Left + ScaleX(13, 96), MidY);
+      CheckPoints[1] := Point(ARect.Left + ScaleX(18, 96), MidY + ScaleY(5, 96));
+      CheckPoints[2] := Point(ARect.Left + ScaleX(27, 96), MidY - ScaleY(5, 96));
       ACanvas.Polyline(CheckPoints);
     end;
     ACanvas.Pen.Width := 1;
@@ -3284,13 +3284,13 @@ begin
   ACanvas.Font.Color := TextColor;
   ShortcutText := ShortCutToText(MenuItem.ShortCut);
   TextY := ARect.Top + (ARect.Bottom - ARect.Top - ACanvas.TextHeight('Ag')) div 2;
-  ACanvas.TextOut(ARect.Left + 42, TextY,
+  ACanvas.TextOut(ARect.Left + ScaleX(42, 96), TextY,
     StringReplace(MenuItem.Caption, '&', '', [rfReplaceAll]));
 
   if ShortcutText <> '' then
   begin
     ACanvas.Font.Color := gColors.FilePanel^.InactiveCursorColor;
-    ACanvas.TextOut(ARect.Right - ACanvas.TextWidth(ShortcutText) - 25,
+    ACanvas.TextOut(ARect.Right - ACanvas.TextWidth(ShortcutText) - ScaleX(25, 96),
       TextY, ShortcutText);
   end;
 
@@ -3299,9 +3299,9 @@ begin
   begin
     ACanvas.Pen.Color := GlyphColor;
     ACanvas.Pen.Width := 1;
-    ArrowPoints[0] := Point(ARect.Right - 13, MidY - 4);
-    ArrowPoints[1] := Point(ARect.Right - 9, MidY);
-    ArrowPoints[2] := Point(ARect.Right - 13, MidY + 4);
+    ArrowPoints[0] := Point(ARect.Right - ScaleX(13, 96), MidY - ScaleY(4, 96));
+    ArrowPoints[1] := Point(ARect.Right - ScaleX(9, 96), MidY);
+    ArrowPoints[2] := Point(ARect.Right - ScaleX(13, 96), MidY + ScaleY(4, 96));
     ACanvas.Polyline(ArrowPoints);
   end;
 end;

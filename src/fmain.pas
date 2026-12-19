@@ -613,6 +613,10 @@ type
       Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
     procedure MainToolBarToolButtonMouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
 
+    procedure ContextMenuDrawItem(Sender: TObject; ACanvas: TCanvas;
+      ARect: TRect; AState: TOwnerDrawState);
+    procedure ContextMenuMeasureItem(Sender: TObject; ACanvas: TCanvas;
+      var AWidth, AHeight: Integer);
     procedure miLogMenuClick(Sender: TObject);
     procedure miTrayIconExitClick(Sender: TObject);
     procedure miTrayIconRestoreClick(Sender: TObject);
@@ -1169,6 +1173,14 @@ begin
   Application.OnQueryEndSession := @AppQueryEndSession;
 
   initStash;
+
+  {$IF DEFINED(MSWINDOWS)}
+  // Use a Fluent owner-drawn surface for the file context menu on Windows.
+  // Other widgetsets retain their native renderer for compatibility.
+  pmContextMenu.OwnerDraw := True;
+  pmContextMenu.OnDrawItem := @ContextMenuDrawItem;
+  pmContextMenu.OnMeasureItem := @ContextMenuMeasureItem;
+  {$ENDIF}
 
   // Use LCL's method of dropping files from external
   // applications if we don't support it ourselves.
@@ -3150,6 +3162,77 @@ begin
   inherited AfterConstruction;
   FResizingFilePanels:= False;
   pnlNotebooksResize(pnlNotebooks);
+end;
+
+procedure TfrmMain.ContextMenuMeasureItem(Sender: TObject; ACanvas: TCanvas;
+  var AWidth, AHeight: Integer);
+var
+  MenuItem: TMenuItem;
+  ShortcutText: String;
+begin
+  MenuItem := Sender as TMenuItem;
+  if MenuItem.Caption = '-' then
+  begin
+    AHeight := 9;
+    AWidth := 180;
+    Exit;
+  end;
+
+  ShortcutText := ShortCutToText(MenuItem.ShortCut);
+  ACanvas.Font.Name := 'Segoe UI';
+  ACanvas.Font.Size := 10;
+  AHeight := 32;
+  AWidth := 58 + ACanvas.TextWidth(StringReplace(MenuItem.Caption, '&', '', [rfReplaceAll])) +
+            ACanvas.TextWidth(ShortcutText) + 28;
+end;
+
+procedure TfrmMain.ContextMenuDrawItem(Sender: TObject; ACanvas: TCanvas;
+  ARect: TRect; AState: TOwnerDrawState);
+var
+  MenuItem: TMenuItem;
+  BackgroundColor, TextColor: TColor;
+  ShortcutText: String;
+  TextY: Integer;
+begin
+  MenuItem := Sender as TMenuItem;
+  BackgroundColor := gColors.FilePanel^.BackColor;
+  TextColor := gColors.FilePanel^.ForeColor;
+
+  if odSelected in AState then
+    BackgroundColor := gColors.FilePanel^.CursorColor;
+  if odDisabled in AState then
+    TextColor := gColors.FilePanel^.InactiveCursorColor;
+
+  ACanvas.Brush.Style := bsSolid;
+  ACanvas.Brush.Color := BackgroundColor;
+  ACanvas.FillRect(ARect);
+
+  if MenuItem.Caption = '-' then
+  begin
+    ACanvas.Pen.Color := gColors.FilePanel^.GridLine;
+    ACanvas.MoveTo(ARect.Left + 12, (ARect.Top + ARect.Bottom) div 2);
+    ACanvas.LineTo(ARect.Right - 8, (ARect.Top + ARect.Bottom) div 2);
+    Exit;
+  end;
+
+  if Assigned(pmContextMenu.Images) and (MenuItem.ImageIndex >= 0) then
+    pmContextMenu.Images.Draw(ACanvas, ARect.Left + 10,
+      ARect.Top + (ARect.Bottom - ARect.Top - pmContextMenu.Images.Height) div 2,
+      MenuItem.ImageIndex);
+
+  ACanvas.Font.Name := 'Segoe UI';
+  ACanvas.Font.Size := 10;
+  ACanvas.Font.Color := TextColor;
+  ShortcutText := ShortCutToText(MenuItem.ShortCut);
+  TextY := ARect.Top + (ARect.Bottom - ARect.Top - ACanvas.TextHeight('Ag')) div 2;
+  ACanvas.TextOut(ARect.Left + 42, TextY,
+    StringReplace(MenuItem.Caption, '&', '', [rfReplaceAll]));
+  if ShortcutText <> '' then
+  begin
+    ACanvas.Font.Color := gColors.FilePanel^.InactiveCursorColor;
+    ACanvas.TextOut(ARect.Right - ACanvas.TextWidth(ShortcutText) - 12,
+      TextY, ShortcutText);
+  end;
 end;
 
 procedure TfrmMain.UpdateActionIcons;

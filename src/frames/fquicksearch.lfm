@@ -21,6 +21,9 @@ object frmQuickSearch: TfrmQuickSearch
     Width = 176
     Anchors = [akTop, akLeft, akRight]
     AutoSelect = False
+    ParentFont = False
+    Font.Name = 'Segoe UI'
+    Font.Height = -13
     BorderSpacing.Around = 2
     ParentShowHint = False
     ShowHint = True

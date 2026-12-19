@@ -539,6 +539,9 @@ begin
   edtRename.Visible := False;
   edtRename.TabStop := False;
   edtRename.AutoSize := False;
+  edtRename.ParentFont := False;
+  edtRename.Font.Name := 'Segoe UI';
+  edtRename.Font.Height := -13;
 {$IFDEF LCL_VER_499}
   edtRename.Edit.Options:= [teoEnableTextLayout];
 {$ENDIF}
@@ -684,6 +687,11 @@ procedure TFileViewWithMainCtrl.UpdateColor;
 begin
   inherited UpdateColor;
   MainControl.Color := DimColor(gColors.FilePanel^.BackColor);
+  if Assigned(edtRename) then
+  begin
+    edtRename.Edit.Color := DimColor(gColors.FilePanel^.BackColor);
+    edtRename.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
 end;
 
 procedure TFileViewWithMainCtrl.FinalizeDragDropEx(AControl: TWinControl);

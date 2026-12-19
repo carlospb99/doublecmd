@@ -31,7 +31,7 @@ object frmMain: TfrmMain
     Top = 0
     Width = 760
     AutoSize = True
-    Constraints.MinHeight = 20
+    Constraints.MinHeight = 24
     EdgeBorders = []
     Flat = True
     TabOrder = 1
@@ -45,7 +45,7 @@ object frmMain: TfrmMain
     OnToolButtonDragDrop = MainToolBarToolButtonDragDrop
     OnToolButtonDragOver = MainToolBarToolButtonDragOver
     OnToolItemShortcutsHint = MainToolBarToolItemShortcutsHint
-    GlyphSize = 16
+    GlyphSize = 20
   end
   object TreePanel: TPanel
     Left = 0
@@ -103,7 +103,7 @@ object frmMain: TfrmMain
           Top = 0
           Width = 170
           AutoSize = True
-          Constraints.MinHeight = 20
+          Constraints.MinHeight = 24
           EdgeBorders = []
           Flat = True
           ShowCaptions = True
@@ -113,7 +113,7 @@ object frmMain: TfrmMain
           OnToolButtonMouseUp = dskToolButtonMouseUp
           OnToolButtonDragDrop = dskLeftRightToolButtonDragDrop
           RadioToolBar = True
-          GlyphSize = 16
+          GlyphSize = 20
         end
       end
       object pnlDskRight: TPanel
@@ -137,7 +137,7 @@ object frmMain: TfrmMain
           Top = 0
           Width = 588
           AutoSize = True
-          Constraints.MinHeight = 20
+          Constraints.MinHeight = 24
           EdgeBorders = []
           Flat = True
           ShowCaptions = True
@@ -147,7 +147,7 @@ object frmMain: TfrmMain
           OnToolButtonMouseUp = dskToolButtonMouseUp
           OnToolButtonDragDrop = dskLeftRightToolButtonDragDrop
           RadioToolBar = True
-          GlyphSize = 16
+          GlyphSize = 20
         end
       end
     end
@@ -320,7 +320,7 @@ object frmMain: TfrmMain
         Width = 20
         Align = alLeft
         AutoSize = True
-        Constraints.MinHeight = 20
+        Constraints.MinHeight = 24
         Constraints.MinWidth = 20
         EdgeBorders = []
         Flat = True
@@ -336,7 +336,7 @@ object frmMain: TfrmMain
         OnToolButtonDragDrop = MainToolBarToolButtonDragDrop
         OnToolButtonDragOver = MainToolBarToolButtonDragOver
         OnToolItemShortcutsHint = MainToolBarToolItemShortcutsHint
-        GlyphSize = 16
+        GlyphSize = 20
       end
       object pnlRight: TPanel
         Left = 511

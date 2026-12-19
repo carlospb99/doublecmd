@@ -71,6 +71,15 @@ uses
 constructor TWfxPluginCopyMoveOperationOptionsUI.Create(AOwner: TComponent; AFileSource: IInterface);
 begin
   inherited Create(AOwner, AFileSource);
+  if Assigned(gColors.FilePanel) then
+  begin
+    grpOptions.Color := gColors.FilePanel^.BackColor;
+    grpOptions.Font.Color := gColors.FilePanel^.ForeColor;
+    pnlCheckboxes.Color := gColors.FilePanel^.BackColor;
+    pnlComboBoxes.Color := gColors.FilePanel^.BackColor;
+    cmbFileExists.Color := gColors.FilePanel^.BackColor;
+    cmbFileExists.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   ParseLineToList(rsFileOpCopyMoveFileExistsOptions, cmbFileExists.Items);
 
   // Load default options.

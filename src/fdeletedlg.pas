@@ -15,6 +15,7 @@ type
   TfrmDeleteDlg = class(TfrmButtonForm)
     lblMessage: TLabel;
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+    procedure FormShow(Sender: TObject);
   private
     { private declarations }
   public
@@ -26,7 +27,7 @@ function ShowDeleteDialog(TheOwner: TComponent; const Message: String; FileSourc
 implementation
 
 uses
-  LCLType;
+  LCLType, uGlobs;
 
 function ShowDeleteDialog(TheOwner: TComponent; const Message: String; FileSource: IFileSource;
   out QueueId: TOperationsManagerQueueIdentifier): Boolean;
@@ -44,6 +45,14 @@ end;
 {$R *.lfm}
 
 { TfrmDeleteDlg }
+
+procedure TfrmDeleteDlg.FormShow(Sender: TObject);
+begin
+  Color := gColors.FilePanel^.BackColor;
+  Font.Color := gColors.FilePanel^.ForeColor;
+  pnlContent.Color := gColors.FilePanel^.BackColor;
+  pnlButtons.Color := gColors.FilePanel^.BackColor;
+end;
 
 procedure TfrmDeleteDlg.FormKeyDown(Sender: TObject; var Key: Word;
   Shift: TShiftState);

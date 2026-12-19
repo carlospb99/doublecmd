@@ -51,6 +51,7 @@ type
     lbRunTermParams: TLabel;
     edRunTermParams: TEdit;
   protected
+    procedure Init; override;
     procedure Load; override;
     function Save: TOptionsEditorSaveFlags; override;
   public
@@ -63,9 +64,59 @@ implementation
 {$R *.lfm}
 
 uses
-  uGlobs, uLng, uDCUtils;
+  uGlobs, uLng, uDCUtils, uColors;
 
 { TfrmOptionsTerminal }
+
+procedure TfrmOptionsTerminal.Init;
+begin
+  Font.Name := 'Segoe UI';
+  Font.Height := -13;
+  gbRunInTerminalStayOpen.Font.Name := 'Segoe UI';
+  gbRunInTerminalClose.Font.Name := 'Segoe UI';
+  gbJustRunTerminal.Font.Name := 'Segoe UI';
+  lbRunInTermStayOpenCmd.Font.Name := 'Segoe UI';
+  lbRunInTermStayOpenParams.Font.Name := 'Segoe UI';
+  lbRunInTermCloseCmd.Font.Name := 'Segoe UI';
+  lbRunInTermCloseParams.Font.Name := 'Segoe UI';
+  lbRunTermCmd.Font.Name := 'Segoe UI';
+  lbRunTermParams.Font.Name := 'Segoe UI';
+  edRunInTermStayOpenCmd.Font.Name := 'Segoe UI';
+  edRunInTermStayOpenParams.Font.Name := 'Segoe UI';
+  edRunInTermCloseCmd.Font.Name := 'Segoe UI';
+  edRunInTermCloseParams.Font.Name := 'Segoe UI';
+  edRunTermCmd.Font.Name := 'Segoe UI';
+  edRunTermParams.Font.Name := 'Segoe UI';
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    gbRunInTerminalStayOpen.Color := gColors.FilePanel^.BackColor;
+    gbRunInTerminalClose.Color := gColors.FilePanel^.BackColor;
+    gbJustRunTerminal.Color := gColors.FilePanel^.BackColor;
+    gbRunInTerminalStayOpen.Font.Color := gColors.FilePanel^.ForeColor;
+    gbRunInTerminalClose.Font.Color := gColors.FilePanel^.ForeColor;
+    gbJustRunTerminal.Font.Color := gColors.FilePanel^.ForeColor;
+    lbRunInTermStayOpenCmd.Font.Color := gColors.FilePanel^.ForeColor;
+    lbRunInTermStayOpenParams.Font.Color := gColors.FilePanel^.ForeColor;
+    lbRunInTermCloseCmd.Font.Color := gColors.FilePanel^.ForeColor;
+    lbRunInTermCloseParams.Font.Color := gColors.FilePanel^.ForeColor;
+    lbRunTermCmd.Font.Color := gColors.FilePanel^.ForeColor;
+    lbRunTermParams.Font.Color := gColors.FilePanel^.ForeColor;
+    edRunInTermStayOpenCmd.Color := gColors.FilePanel^.BackColor;
+    edRunInTermStayOpenParams.Color := gColors.FilePanel^.BackColor;
+    edRunInTermCloseCmd.Color := gColors.FilePanel^.BackColor;
+    edRunInTermCloseParams.Color := gColors.FilePanel^.BackColor;
+    edRunTermCmd.Color := gColors.FilePanel^.BackColor;
+    edRunTermParams.Color := gColors.FilePanel^.BackColor;
+    edRunInTermStayOpenCmd.Font.Color := gColors.FilePanel^.ForeColor;
+    edRunInTermStayOpenParams.Font.Color := gColors.FilePanel^.ForeColor;
+    edRunInTermCloseCmd.Font.Color := gColors.FilePanel^.ForeColor;
+    edRunInTermCloseParams.Font.Color := gColors.FilePanel^.ForeColor;
+    edRunTermCmd.Font.Color := gColors.FilePanel^.ForeColor;
+    edRunTermParams.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
+end;
 
 procedure TfrmOptionsTerminal.Load;
 begin

@@ -77,6 +77,16 @@ uses
 procedure TfrmSelectPathRange.FormCreate(Sender: TObject);
 begin
   InitPropStorage(Self);
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    lbDirectories.Color := gColors.FilePanel^.BackColor;
+    lbDirectories.Font.Color := gColors.FilePanel^.ForeColor;
+    pnlChoices.Color := gColors.FilePanel^.BackColor;
+    ButtonPanel.Color := gColors.FilePanel^.BackColor;
+    lblValueToReturn.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
 end;
 
 { TfrmSelectPathRange.edtSelectTextKeyUp }

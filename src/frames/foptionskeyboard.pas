@@ -86,6 +86,17 @@ end;
 
 procedure TfrmOptionsKeyboard.Init;
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    cbNoModifier.Color := gColors.FilePanel^.BackColor;
+    cbNoModifier.Font.Color := gColors.FilePanel^.ForeColor;
+    cbAlt.Color := gColors.FilePanel^.BackColor;
+    cbAlt.Font.Color := gColors.FilePanel^.ForeColor;
+    cbCtrlAlt.Color := gColors.FilePanel^.BackColor;
+    cbCtrlAlt.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   // Copy localized strings to each combo box.
   ParseLineToList(rsOptLetters, cbNoModifier.Items);
   cbAlt.Items.Assign(cbNoModifier.Items);

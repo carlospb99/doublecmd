@@ -25,6 +25,7 @@ type
     chkVerify: TCheckBox;
     edRightPath: TEdit;
     edLeftPath: TEdit;
+    procedure FormCreate(Sender: TObject);
   private
     { private declarations }
   public
@@ -37,6 +38,21 @@ var
 implementation
 
 {$R *.lfm}
+
+uses
+  uGlobs;
+
+procedure TfrmSyncDirsPerform.FormCreate(Sender: TObject);
+begin
+  if not Assigned(gColors.FilePanel) then Exit;
+  Color := gColors.FilePanel^.BackColor;
+  Font.Color := gColors.FilePanel^.ForeColor;
+  edRightPath.Color := gColors.FilePanel^.BackColor;
+  edRightPath.Font.Color := gColors.FilePanel^.ForeColor;
+  edLeftPath.Color := gColors.FilePanel^.BackColor;
+  edLeftPath.Font.Color := gColors.FilePanel^.ForeColor;
+  ButtonPanel1.Color := gColors.FilePanel^.BackColor;
+end;
 
 end.
 

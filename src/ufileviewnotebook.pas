@@ -646,24 +646,49 @@ end;
 procedure TFileViewNotebook.PaintWindow(DC: HDC);
 var
   ARect: TRect;
+  I: Integer;
   IndicatorBrush: HBRUSH;
+  SeparatorPen: HPEN;
+  PreviousObject: HGDIOBJ;
+  SavedDC: Integer;
 begin
   inherited PaintWindow(DC);
 
-  // Draw the active-tab accent from the selected Fluent color palette.
-  // Unlike the native themed button, this remains consistent in light and
-  // dark mode and does not depend on the Windows visual-style state.
-  if (Win32MajorVersion >= 10) and (PageIndex > -1) then
+  if Win32MajorVersion >= 10 then
   begin
-    ARect := TabRect(PageIndex);
-    ARect.Bottom := ARect.Top + ScaleY(3, 96);
-    InflateRect(ARect, ScaleX(8, 96), 0);
-
-    IndicatorBrush := CreateSolidBrush(ColorToRGB(gColors.Current.Path.ActiveColor));
-    if IndicatorBrush <> 0 then
+    // Subtle separators give adjacent tabs a clearer boundary without
+    // replacing the native tab renderer or changing its hit-test geometry.
+    SavedDC := SaveDC(DC);
+    SeparatorPen := CreatePen(PS_SOLID, 1, ColorToRGB(gColors.Current.FilePanel.GridLine));
+    if (SavedDC <> 0) and (SeparatorPen <> 0) then
     begin
-      FillRect(DC, ARect, IndicatorBrush);
-      DeleteObject(IndicatorBrush);
+      PreviousObject := SelectObject(DC, SeparatorPen);
+      for I := 0 to PageCount - 2 do
+      begin
+        ARect := TabRect(I);
+        MoveToEx(DC, ARect.Right - 1, ARect.Top + ScaleY(7, 96), nil);
+        LineTo(DC, ARect.Right - 1, ARect.Bottom - ScaleY(7, 96));
+      end;
+      SelectObject(DC, PreviousObject);
+      RestoreDC(DC, SavedDC);
+    end;
+    if SeparatorPen <> 0 then
+      DeleteObject(SeparatorPen);
+
+    // Draw the active-tab accent from the selected Fluent color palette.
+    // This remains consistent in light and dark mode.
+    if PageIndex > -1 then
+    begin
+      ARect := TabRect(PageIndex);
+      ARect.Bottom := ARect.Top + ScaleY(3, 96);
+      InflateRect(ARect, ScaleX(8, 96), 0);
+
+      IndicatorBrush := CreateSolidBrush(ColorToRGB(gColors.Current.Path.ActiveColor));
+      if IndicatorBrush <> 0 then
+      begin
+        FillRect(DC, ARect, IndicatorBrush);
+        DeleteObject(IndicatorBrush);
+      end;
     end;
   end;
 end;

@@ -813,8 +813,11 @@ begin
   if Assigned(dgPanel) then
   begin
     // Keep brief and thumbnail grids consistent with the active Fluent palette.
+    dgPanel.ParentColor := False;
+    dgPanel.Color := gColors.FilePanel^.BackColor;
     dgPanel.Font.Color := gColors.FilePanel^.ForeColor;
     dgPanel.GridLineColor := gColors.FilePanel^.GridLine;
+    dgPanel.BorderColor := gColors.FilePanel^.GridLine;
   end;
   if Assigned(TabHeader) then
     TabHeader.UpdateColor;

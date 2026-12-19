@@ -28,10 +28,10 @@ interface
 uses
   //Lazarus, Free-Pascal, etc.
   Classes, SysUtils, FileUtil, Forms, Controls, Graphics, Dialogs, StdCtrls,
-  ComCtrls, ExtCtrls, Buttons, Menus, EditBtn,
+  ComCtrls, ExtCtrls, Buttons, Menus, EditBtn, LMessages, Controls,
 
   //DC
-  fOptionsFrame;
+  fOptionsFrame, uGlobs;
 
 type
   { TfrmOptionsToolbarExtra }
@@ -53,6 +53,8 @@ type
     procedure cbToolbarFilenameStyleChange(Sender: TObject);
   private
   protected
+    procedure ApplyFluentColors;
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
     procedure Init; override;
     procedure Load; override;
     function Save: TOptionsEditorSaveFlags; override;
@@ -71,14 +73,40 @@ uses
   //DC
   uGlobs, uLng, DCStrUtils, fOptions, fOptionsToolbar, uSpecialDir;
 
-procedure TfrmOptionsToolbarExtra.Init;
+procedure TfrmOptionsToolbarExtra.ApplyFluentColors;
 var
   I: Integer;
 begin
   Font.Name := 'Segoe UI';
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   for I := 0 to ComponentCount - 1 do
     if Components[I] is TControl then
+    begin
       TControl(Components[I]).Font.Name := 'Segoe UI';
+      if Assigned(gColors.FilePanel) then
+        TControl(Components[I]).Font.Color := gColors.FilePanel^.ForeColor;
+    end;
+  if Assigned(gColors.FilePanel) then
+  begin
+    cbToolbarFilenameStyle.Color := gColors.FilePanel^.BackColor;
+    cbToolbarFilenameStyle.Font.Color := gColors.FilePanel^.ForeColor;
+    dePathToBeRelativeTo.Color := gColors.FilePanel^.BackColor;
+    dePathToBeRelativeTo.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
+end;
+
+procedure TfrmOptionsToolbarExtra.CMThemeChanged(var Message: TLMessage);
+begin
+  ApplyFluentColors;
+end;
+
+procedure TfrmOptionsToolbarExtra.Init;
+begin
+  ApplyFluentColors;
   ParseLineToList(rsPluginFilenameStyleList, cbToolbarFilenameStyle.Items);
 end;
 

@@ -624,6 +624,8 @@ type
     procedure FluentMenuButtonClick(Sender: TObject);
     procedure CopyMenuItems(ASource, ADestParent: TMenuItem);
     procedure UpdateFluentMenuBarColors;
+    procedure FluentThemeButtonClick(Sender: TObject);
+    procedure UpdateFluentThemeButton;
     procedure miLogMenuClick(Sender: TObject);
     procedure miTrayIconExitClick(Sender: TObject);
     procedure miTrayIconRestoreClick(Sender: TObject);
@@ -744,6 +746,7 @@ type
     FMainSplitterPos: Double;
     FFluentMenuBar: TPanel;
     FFluentActivePopup: TPopupMenu;
+    FFluentThemeButton: TSpeedButton;
     PanelSelected: TFilePanelSelect;
     DrivesList : TDrivesList;
     MainSplitterHintWnd: THintWindow;
@@ -1239,6 +1242,22 @@ begin
   ConvertToolbarBarConfig(gpCfgDir + 'default.bar');
   CreateDefaultToolbar;
   sStaticTitleBarString := GenerateTitle();
+
+  if gFluentStyleActive then
+  begin
+    FFluentThemeButton := TSpeedButton.Create(Self);
+    FFluentThemeButton.Parent := MainToolbar;
+    FFluentThemeButton.Align := alRight;
+    FFluentThemeButton.Width := ScaleX(30, 96);
+    FFluentThemeButton.Height := ScaleY(26, 96);
+    FFluentThemeButton.Flat := True;
+    FFluentThemeButton.ParentFont := False;
+    FFluentThemeButton.Font.Name := 'Segoe UI Symbol';
+    FFluentThemeButton.Font.Size := 13;
+    FFluentThemeButton.OnClick := @FluentThemeButtonClick;
+    FFluentThemeButton.ShowHint := True;
+    UpdateFluentThemeButton;
+  end;
 
   // Remove the initial caption of the button, which is just a text of the associated action.
   // The text would otherwise be briefly shown before the drive button was updated.
@@ -3437,6 +3456,36 @@ begin
   for I := 0 to FFluentMenuBar.ControlCount - 1 do
     if FFluentMenuBar.Controls[I] is TSpeedButton then
       TSpeedButton(FFluentMenuBar.Controls[I]).Font.Color := gColors.FilePanel^.ForeColor;
+end;
+
+procedure TfrmMain.UpdateFluentThemeButton;
+begin
+  if not Assigned(FFluentThemeButton) then Exit;
+
+  FFluentThemeButton.Font.Color := gColors.Fluent^.TextColor;
+  if gColors.FluentThemeIsDark then
+  begin
+    FFluentThemeButton.Caption := '☀';
+    FFluentThemeButton.Hint := 'Cambiar a tema claro';
+  end
+  else
+  begin
+    FFluentThemeButton.Caption := '☾';
+    FFluentThemeButton.Hint := 'Cambiar a tema oscuro';
+  end;
+end;
+
+procedure TfrmMain.FluentThemeButtonClick(Sender: TObject);
+begin
+  gColors.SetFluentThemeDark(not gColors.FluentThemeIsDark);
+
+  pnlLeft.Color := gColors.Fluent^.PanelColor;
+  pnlRight.Color := gColors.Fluent^.PanelColor;
+
+  AppThemeChange(Self);
+  pnlNotebooks.Invalidate;
+  pnlLeft.Invalidate;
+  pnlRight.Invalidate;
 end;
 
 procedure TfrmMain.ContextMenuDrawItem(Sender: TObject; ACanvas: TCanvas;
@@ -9037,6 +9086,7 @@ begin
   UpdateNoteBook(LeftTabs);
   UpdateNoteBook(RightTabs);
   UpdateFluentMenuBarColors;
+  UpdateFluentThemeButton;
 
   ColSet.UpdateStyle;
   gColorExt.UpdateStyle;

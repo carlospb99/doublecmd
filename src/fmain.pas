@@ -5367,6 +5367,9 @@ begin
     ShellTreeView.Parent := TreePanel;
     ShellTreeView.Align := alClient;
     ShellTreeView.ScrollBars := ssAutoBoth;
+    ShellTreeView.BorderStyle := bsNone;
+    ShellTreeView.DoubleBuffered := True;
+    TreePanel.Color := gColors.FilePanel^.BackColor;
 
     with ShellTreeView as TShellTreeView do
     begin
@@ -5396,9 +5399,11 @@ begin
   begin
     with gColors.FilePanel^ do
     begin
+      ShellTreeView.Color := BackColor;
       ShellTreeView.Font.Color := ForeColor;
       ShellTreeView.BackgroundColor := BackColor;
       ShellTreeView.SelectionColor := CursorColor;
+      TreePanel.Color := BackColor;
     end;
     FontOptionsToFont(gFonts[dcfMain], ShellTreeView.Font);
   end;

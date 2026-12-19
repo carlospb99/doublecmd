@@ -686,11 +686,20 @@ end;
 procedure TFileViewWithMainCtrl.UpdateColor;
 begin
   inherited UpdateColor;
-  MainControl.Color := DimColor(gColors.FilePanel^.BackColor);
-  if Assigned(edtRename) then
+
+  // The main file control is created by the concrete view (for example,
+  // TColumnsFileView) after this class hierarchy's CreateDefault methods.
+  // UpdateColor can therefore run while MainControl is still nil.
+  if Assigned(gColors.FilePanel) then
   begin
-    edtRename.Edit.Color := DimColor(gColors.FilePanel^.BackColor);
-    edtRename.Font.Color := gColors.FilePanel^.ForeColor;
+    if Assigned(MainControl) then
+      MainControl.Color := DimColor(gColors.FilePanel^.BackColor);
+
+    if Assigned(edtRename) then
+    begin
+      edtRename.Edit.Color := DimColor(gColors.FilePanel^.BackColor);
+      edtRename.Font.Color := gColors.FilePanel^.ForeColor;
+    end;
   end;
 end;
 

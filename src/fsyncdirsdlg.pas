@@ -879,6 +879,7 @@ begin
   {$IFDEF LCLCOCOA}
   pnlProgress.Color:=clBtnHighlight;
   {$ENDIF}
+  pnlProgress.Color := gColors.FilePanel^.BackColor;
   MainDrawGrid.SelectedColor:= gColors.SyncDirs^.SelectedColor;
   MainDrawGrid.OnGetCellPreferedWidth:= @MainDrawGridGetCellPreferedWidth;
 

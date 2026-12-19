@@ -1,4 +1,5 @@
 object frmSyncDirsPerformDlg: TfrmSyncDirsPerformDlg
+  OnCreate = FormCreate
   Left = 234
   Height = 289
   Top = 137

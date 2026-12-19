@@ -5086,25 +5086,22 @@ var
        (((OverlayRGB shr 16) and $FF) * Alpha)) div 255);
   end;
 
-  procedure PaintShadow(AControl: TPanel);
+  procedure PaintShadowLayer(AControl: TPanel; Layer: Integer);
   var
     PanelRect, ShadowRect: TRect;
-    RadiusX, RadiusY, Layer, Opacity: Integer;
+    RadiusX, RadiusY, Opacity: Integer;
   begin
     PanelRect := AControl.BoundsRect;
-    for Layer := 10 downto 1 do
-    begin
-      ShadowRect := PanelRect;
-      Types.OffsetRect(ShadowRect, 0, ScaleY(2, 96));
-      InflateRect(ShadowRect, ScaleX(Layer, 96), ScaleY(Layer, 96));
-      Opacity := (ShadowOpacity * (11 - Layer)) div 10;
-      ShadowColor := BlendColor(pnlNotebooks.Color, ShadowSource, Opacity);
-      pnlNotebooks.Canvas.Brush.Color := ShadowColor;
-      pnlNotebooks.Canvas.Pen.Color := ShadowColor;
-      RadiusX := Min(ScaleX(10 + Layer, 96), (ShadowRect.Width - 1) div 2);
-      RadiusY := Min(ScaleY(10 + Layer, 96), (ShadowRect.Height - 1) div 2);
-      pnlNotebooks.Canvas.RoundRect(ShadowRect, RadiusX * 2, RadiusY * 2);
-    end;
+    ShadowRect := PanelRect;
+    Types.OffsetRect(ShadowRect, 0, ScaleY(2, 96));
+    InflateRect(ShadowRect, ScaleX(Layer, 96), ScaleY(Layer, 96));
+    Opacity := (ShadowOpacity * (11 - Layer)) div 10;
+    ShadowColor := BlendColor(pnlNotebooks.Color, ShadowSource, Opacity);
+    pnlNotebooks.Canvas.Brush.Color := ShadowColor;
+    pnlNotebooks.Canvas.Pen.Color := ShadowColor;
+    RadiusX := Min(ScaleX(10 + Layer, 96), (ShadowRect.Width - 1) div 2);
+    RadiusY := Min(ScaleY(10 + Layer, 96), (ShadowRect.Height - 1) div 2);
+    pnlNotebooks.Canvas.RoundRect(ShadowRect, RadiusX * 2, RadiusY * 2);
   end;
 
 begin
@@ -5136,12 +5133,15 @@ begin
 
   Panels[0] := pnlLeft;
   Panels[1] := pnlRight;
-  for I := Low(Panels) to High(Panels) do
-  begin
-    Panel := Panels[I];
-    if Assigned(Panel) then
-      PaintShadow(Panel);
-  end;
+
+  // Paint both cards at each shadow depth before moving inward. This keeps
+  // the overlapping parts of their soft shadows at the same depth instead
+  // of letting the second card's outer layers cover the first card's inner
+  // layers.
+  for I := 10 downto 1 do
+    for Panel in Panels do
+      if Assigned(Panel) then
+        PaintShadowLayer(Panel, I);
 
   pnlNotebooks.Canvas.Pen.Color := SavedPenColor;
   pnlNotebooks.Canvas.Pen.Style := SavedPenStyle;

@@ -124,6 +124,17 @@ end;
 
 procedure TfrmOpenWith.FormCreate(Sender: TObject);
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    pnlOpenWith.Color := gColors.FilePanel^.BackColor;
+    pnlFilter.Color := gColors.FilePanel^.BackColor;
+    ButtonPanel.Color := gColors.FilePanel^.BackColor;
+    tvApplications.Color := gColors.FilePanel^.BackColor;
+    tvApplications.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
+
   ImageList.Clear;
   ImageList.Width:= gIconsSize;
   ImageList.Height:= gIconsSize;

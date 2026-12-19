@@ -3218,9 +3218,48 @@ end;
 
 procedure TfrmMain.BuildFluentMenuBar;
 var
-  I, ButtonLeft: Integer;
-  MenuItem: TMenuItem;
-  MenuButton: TSpeedButton;
+  I, ButtonLeft, ButtonRight: Integer;
+
+  procedure AddMenuButton(AMenuItem: TMenuItem; ARightJustified: Boolean);
+  var
+    MenuButton: TSpeedButton;
+    ButtonWidth: Integer;
+  begin
+    if not AMenuItem.Visible then Exit;
+
+    MenuButton := TSpeedButton.Create(Self);
+    MenuButton.Parent := FFluentMenuBar;
+    MenuButton.Flat := True;
+    MenuButton.ParentFont := False;
+    MenuButton.Font.Name := 'Segoe UI';
+    MenuButton.Font.Size := 10;
+    MenuButton.Font.Color := gColors.FilePanel^.ForeColor;
+    MenuButton.Caption := StripHotkey(AMenuItem.Caption);
+    MenuButton.Hint := AMenuItem.Hint;
+    MenuButton.ShowHint := True;
+    MenuButton.Enabled := AMenuItem.Enabled;
+    MenuButton.Tag := AMenuItem.MenuIndex;
+    MenuButton.Top := 0;
+    MenuButton.Height := FFluentMenuBar.ClientHeight;
+    FFluentMenuBar.Canvas.Font.Assign(MenuButton.Font);
+    ButtonWidth := FFluentMenuBar.Canvas.TextWidth(MenuButton.Caption) + ScaleX(24, 96);
+    MenuButton.Width := ButtonWidth;
+    if ARightJustified then
+    begin
+      Dec(ButtonRight, ButtonWidth);
+      MenuButton.Left := ButtonRight;
+      Dec(ButtonRight, ScaleX(2, 96));
+      MenuButton.Anchors := [akTop, akRight, akBottom];
+    end
+    else
+    begin
+      MenuButton.Left := ButtonLeft;
+      Inc(ButtonLeft, ButtonWidth + ScaleX(2, 96));
+      MenuButton.Anchors := [akLeft, akTop, akBottom];
+    end;
+    MenuButton.OnClick := @FluentMenuButtonClick;
+  end;
+
 begin
   if not Assigned(mnuMain) or not Assigned(MainToolbar) then Exit;
 
@@ -3242,27 +3281,16 @@ begin
   SetChildOrder(MainToolbar, 1);
 
   ButtonLeft := ScaleX(4, 96);
+  ButtonRight := FFluentMenuBar.ClientWidth - ScaleX(4, 96);
   for I := 0 to mnuMain.Items.Count - 1 do
-  begin
-    MenuItem := mnuMain.Items[I];
-    MenuButton := TSpeedButton.Create(Self);
-    MenuButton.Parent := FFluentMenuBar;
-    MenuButton.Flat := True;
-    MenuButton.ParentFont := False;
-    MenuButton.Font.Name := 'Segoe UI';
-    MenuButton.Font.Size := 10;
-    MenuButton.Caption := StringReplace(MenuItem.Caption, '&', '', [rfReplaceAll]);
-    MenuButton.Hint := MenuItem.Hint;
-    MenuButton.ShowHint := True;
-    MenuButton.Tag := I;
-    MenuButton.Left := ButtonLeft;
-    MenuButton.Top := 0;
-    MenuButton.Height := FFluentMenuBar.ClientHeight;
-    MenuButton.Width := FFluentMenuBar.Canvas.TextWidth(MenuButton.Caption) + ScaleX(24, 96);
-    MenuButton.Anchors := [akLeft, akTop, akBottom];
-    MenuButton.OnClick := @FluentMenuButtonClick;
-    Inc(ButtonLeft, MenuButton.Width);
-  end;
+    if not mnuMain.Items[I].RightJustify then
+      AddMenuButton(mnuMain.Items[I], False);
+  // Right-justified operation controls retain their native menu ordering.
+  for I := mnuMain.Items.Count - 1 downto 0 do
+    if mnuMain.Items[I].RightJustify then
+      AddMenuButton(mnuMain.Items[I], True);
+
+  UpdateFluentMenuBarColors;
 end;
 
 procedure TfrmMain.CopyMenuItems(ASource, ADestParent: TMenuItem);
@@ -3273,10 +3301,12 @@ begin
   for I := 0 to ASource.Count - 1 do
   begin
     SourceItem := ASource.Items[I];
+    SourceItem.InitiateAction;
     NewItem := TMenuItem.Create(FFluentActivePopup);
     NewItem.Action := SourceItem.Action;
     NewItem.Caption := SourceItem.Caption;
     NewItem.Hint := SourceItem.Hint;
+    NewItem.HelpContext := SourceItem.HelpContext;
     NewItem.Enabled := SourceItem.Enabled;
     NewItem.Visible := SourceItem.Visible;
     NewItem.Checked := SourceItem.Checked;
@@ -3284,13 +3314,20 @@ begin
     NewItem.RadioItem := SourceItem.RadioItem;
     NewItem.GroupIndex := SourceItem.GroupIndex;
     NewItem.ShortCut := SourceItem.ShortCut;
+    NewItem.ShortCutKey2 := SourceItem.ShortCutKey2;
     NewItem.ImageIndex := SourceItem.ImageIndex;
     NewItem.Default := SourceItem.Default;
     NewItem.RightJustify := SourceItem.RightJustify;
+    NewItem.GlyphShowMode := SourceItem.GlyphShowMode;
+    NewItem.ShowAlwaysCheckable := SourceItem.ShowAlwaysCheckable;
+    NewItem.SubMenuImages := SourceItem.SubMenuImages;
+    NewItem.SubMenuImagesWidth := SourceItem.SubMenuImagesWidth;
     NewItem.Tag := SourceItem.Tag;
     if SourceItem.HasBitmap then
       NewItem.Bitmap.Assign(SourceItem.Bitmap);
     NewItem.OnClick := SourceItem.OnClick;
+    NewItem.OnDrawItem := SourceItem.OnDrawItem;
+    NewItem.OnMeasureItem := SourceItem.OnMeasureItem;
     ADestParent.Add(NewItem);
     CopyMenuItems(SourceItem, NewItem);
   end;

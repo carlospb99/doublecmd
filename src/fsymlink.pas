@@ -17,6 +17,7 @@ type
     edtLinkToCreate: TEdit;
     btnOK: TBitBtn;
     btnCancel: TBitBtn;
+    procedure FormCreate(Sender: TObject);
     procedure btnOKClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
 
@@ -49,6 +50,17 @@ begin
       Free;
     end;
   end;
+end;
+
+procedure TfrmSymLink.FormCreate(Sender: TObject);
+begin
+  if not Assigned(gColors.FilePanel) then Exit;
+  Color := gColors.FilePanel^.BackColor;
+  Font.Color := gColors.FilePanel^.ForeColor;
+  edtExistingFile.Color := gColors.FilePanel^.BackColor;
+  edtExistingFile.Font.Color := gColors.FilePanel^.ForeColor;
+  edtLinkToCreate.Color := gColors.FilePanel^.BackColor;
+  edtLinkToCreate.Font.Color := gColors.FilePanel^.ForeColor;
 end;
 
 constructor TfrmSymLink.Create(TheOwner: TComponent;

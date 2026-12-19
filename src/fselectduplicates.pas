@@ -38,6 +38,16 @@ type
     FFileView: TFileView;
   end;
 
+procedure ShowSelectDuplicates(TheOwner: TCustomForm; AFileView: TFileView);
+
+implementation
+
+{$R *.lfm}
+
+uses
+  uFile, uFileSorting, uFileFunctions, uDisplayFile, uFileProperty, uTypes,
+  uGlobs, fMaskInputDlg, uLng, uSearchTemplate, DCStrUtils;
+
 procedure TfrmSelectDuplicates.FormCreate(Sender: TObject);
 begin
   if not Assigned(gColors.FilePanel) then Exit;
@@ -55,16 +65,6 @@ begin
   cmbExcludeMask.Color := gColors.FilePanel^.BackColor;
   cmbExcludeMask.Font.Color := gColors.FilePanel^.ForeColor;
 end;
-
-procedure ShowSelectDuplicates(TheOwner: TCustomForm; AFileView: TFileView);
-
-implementation
-
-{$R *.lfm}
-
-uses
-  uFile, uFileSorting, uFileFunctions, uDisplayFile, uFileProperty, uTypes,
-  uGlobs, fMaskInputDlg, uLng, uSearchTemplate, DCStrUtils;
 
 procedure ShowSelectDuplicates(TheOwner: TCustomForm; AFileView: TFileView);
 begin

@@ -59,6 +59,7 @@ type
   private
     procedure OnAddAttribute(Sender: TObject);
   protected
+    procedure Init; override;
     procedure Load; override;
     function Save: TOptionsEditorSaveFlags; override;
   public
@@ -74,6 +75,37 @@ uses
   HelpIntfs, fAttributesEdit, uGlobs, uLng;
 
 { TfrmOptionsFilesViewsComplement }
+
+procedure TfrmOptionsFilesViewsComplement.Init;
+begin
+  Font.Name := 'Segoe UI';
+  Font.Height := -13;
+  cbDblClickToParent.Font.Name := 'Segoe UI';
+  cbHighlightUpdatedFiles.Font.Name := 'Segoe UI';
+  cbDirBrackets.Font.Name := 'Segoe UI';
+  cbListFilesInThread.Font.Name := 'Segoe UI';
+  cbLoadIconsSeparately.Font.Name := 'Segoe UI';
+  cbDelayLoadingTabs.Font.Name := 'Segoe UI';
+  cbShowSystemFiles.Font.Name := 'Segoe UI';
+  cbSpaceMovesDown.Font.Name := 'Segoe UI';
+  cbInplaceRename.Font.Name := 'Segoe UI';
+  gbMisc.Font.Name := 'Segoe UI';
+  gbMarking.Font.Name := 'Segoe UI';
+  lblExtraLineSpan.Font.Name := 'Segoe UI';
+  lbAttributeMask.Font.Name := 'Segoe UI';
+  edtDefaultAttribute.Font.Name := 'Segoe UI';
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    gbMisc.Font.Color := gColors.FilePanel^.ForeColor;
+    gbMarking.Font.Color := gColors.FilePanel^.ForeColor;
+    lblExtraLineSpan.Font.Color := gColors.FilePanel^.ForeColor;
+    lbAttributeMask.Font.Color := gColors.FilePanel^.ForeColor;
+    edtDefaultAttribute.Color := gColors.FilePanel^.BackColor;
+    edtDefaultAttribute.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
+end;
 
 procedure TfrmOptionsFilesViewsComplement.Load;
 begin

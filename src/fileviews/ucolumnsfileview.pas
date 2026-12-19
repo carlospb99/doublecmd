@@ -321,7 +321,9 @@ end;
 procedure TColumnsFileView.UpdateColor;
 begin
   inherited UpdateColor;
-  dgPanel.GridLineColor:= gColors.FilePanel^.GridLine;
+  // Keep the file grid separators and outer edge aligned with the active palette.
+  dgPanel.GridLineColor := gColors.FilePanel^.GridLine;
+  dgPanel.BorderColor := gColors.FilePanel^.GridLine;
 end;
 
 procedure TColumnsFileView.dgPanelHeaderClick(Sender: TObject;

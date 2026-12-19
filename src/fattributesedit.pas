@@ -103,7 +103,7 @@ implementation
 {$R *.lfm}
 
 uses
-  LCLVersion;
+  LCLVersion, uGlobs;
 
 procedure TfrmAttributesEdit.btnOkClick(Sender: TObject);
 begin
@@ -147,6 +147,20 @@ begin
   FOnOk := nil;
   FUpdatingControls := False;
   inherited Create(TheOwner);
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    pnlTopAttrs.Color := gColors.FilePanel^.BackColor;
+    pnlUnixAttrs.Color := gColors.FilePanel^.BackColor;
+    pnlWinAttrs.Color := gColors.FilePanel^.BackColor;
+    pnlTextAttrs.Color := gColors.FilePanel^.BackColor;
+    pnlButtons.Color := gColors.FilePanel^.BackColor;
+    gbWinGeneral.Font.Color := gColors.FilePanel^.ForeColor;
+    gbNtfsAttributes.Font.Color := gColors.FilePanel^.ForeColor;
+    edtTextAttrs.Color := gColors.FilePanel^.BackColor;
+    edtTextAttrs.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
 {$IF DEFINED(MSWINDOWS)}
   pnlWinAttrs.Visible := True;
 {$ELSEIF DEFINED(UNIX)}

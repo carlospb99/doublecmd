@@ -165,6 +165,13 @@ end;
 
 procedure TfrmCheckSumVerify.CMThemeChanged(var Message: TLMessage);
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    seCheckSumVerify.Color := gColors.FilePanel^.BackColor;
+    seCheckSumVerify.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   seCheckSumVerify.Repaint;
 end;
 

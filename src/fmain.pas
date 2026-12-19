@@ -60,7 +60,10 @@ uses
   , uDarwinApplication
   , uDarwinFileView
   {$ENDIF}
-  , Types, LMessages;
+  , Types, LMessages
+  {$IF DEFINED(MSWINDOWS)}
+  , LCLIntf
+  {$ENDIF};
 
 type
 
@@ -695,6 +698,7 @@ type
     procedure pnlRightResize(Sender: TObject);
     procedure PaintFilePanel(Sender: TObject);
     procedure PaintFilePanelShadows(Sender: TObject);
+    procedure ApplyFluentPanelShape(Panel: TPanel);
     procedure sboxDrivePaint(Sender: TObject);
     procedure PaintDriveFreeBar(Sender: TObject; const bIndUseGradient: boolean;
       const pIndForeColor, pIndThresholdForeColor, pIndBackColor: TColor);
@@ -1274,6 +1278,9 @@ begin
     pnlRight.Color := gColors.Fluent^.PanelColor;
     pnlRight.BorderWidth := ScaleX(1, 96);
     pnlRight.OnPaint := @PaintFilePanel;
+
+    ApplyFluentPanelShape(pnlLeft);
+    ApplyFluentPanelShape(pnlRight);
   end;
 
   seLogWindow.FixDefaultKeystrokes;
@@ -4876,6 +4883,8 @@ begin
     MainSplitter.Width  := pnlLeft.Width;
     MainSplitter.Height := 3;
   end;
+
+  ApplyFluentPanelShape(pnlLeft);
 end;
 
 procedure TfrmMain.pnlLeftRightDblClick(Sender: TObject);
@@ -4966,6 +4975,29 @@ begin
     end;
     FResizingFilePanels := False;
   end;
+end;
+
+procedure TfrmMain.ApplyFluentPanelShape(Panel: TPanel);
+{$IF DEFINED(MSWINDOWS)}
+var
+  PanelRegion: HRGN;
+  CornerWidth, CornerHeight: Integer;
+{$ENDIF}
+begin
+{$IF DEFINED(MSWINDOWS)}
+  if not gFluentStyleActive or not Assigned(Panel) or
+     (Panel.Width <= 0) or (Panel.Height <= 0) then Exit;
+
+  // Clip the actual Windows control (including its child controls) to the
+  // rounded rectangle. Painting a RoundRect border alone cannot do this.
+  CornerWidth := ScaleX(20, 96);
+  CornerHeight := ScaleY(20, 96);
+  PanelRegion := LCLIntf.CreateRoundRectRgn(
+    0, 0, Panel.Width, Panel.Height, CornerWidth, CornerHeight);
+  if PanelRegion <> 0 then
+    if LCLIntf.SetWindowRgn(Panel.Handle, PanelRegion, True) = 0 then
+      LCLIntf.DeleteObject(PanelRegion);
+{$ENDIF}
 end;
 
 procedure TfrmMain.PaintFilePanel(Sender: TObject);
@@ -5121,6 +5153,8 @@ begin
       pnlDskRight.Constraints.MaxWidth := AWidth;
     end;
   end;
+
+  ApplyFluentPanelShape(pnlRight);
 end;
 
 procedure TfrmMain.sboxDrivePaint(Sender: TObject);

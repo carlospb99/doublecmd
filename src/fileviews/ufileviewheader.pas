@@ -293,8 +293,6 @@ begin
   FPathLabel.BorderSpacing.Top := 2;
   FPathLabel.BorderSpacing.Bottom := 3;
 
-  UpdateColor;
-
   // Display path below address.
   // For correct alignment, first put path at the top, then address at the top.
   FPathLabel.Align := alTop;
@@ -302,6 +300,9 @@ begin
 
   FPathEdit:= TKASPathEdit.Create(FPathLabel);
   FPathEdit.Parent:= Self;
+
+  // Apply colors only after all header controls have been created.
+  UpdateColor;
   FPathEdit.Mate:= Self;
   FPathEdit.Align:= alCustom;
   FPathEdit.AutoSize:= False;

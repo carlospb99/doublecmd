@@ -42,7 +42,7 @@ implementation
 uses
   uGlobs;
 
-procedure TfrmSyncDirsPerform.FormCreate(Sender: TObject);
+procedure TfrmSyncDirsPerformDlg.FormCreate(Sender: TObject);
 begin
   if not Assigned(gColors.FilePanel) then Exit;
   Color := gColors.FilePanel^.BackColor;

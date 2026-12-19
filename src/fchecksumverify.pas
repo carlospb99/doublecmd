@@ -106,6 +106,13 @@ procedure TfrmCheckSumVerify.FormCreate(Sender: TObject);
 begin
   seCheckSumVerify.FixDefaultKeystrokes;
   FontOptionsToFont(gFonts[dcfLog], seCheckSumVerify.Font);
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    seCheckSumVerify.Color := gColors.FilePanel^.BackColor;
+    seCheckSumVerify.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
 end;
 
 procedure TfrmCheckSumVerify.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);

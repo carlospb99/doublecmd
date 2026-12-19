@@ -528,6 +528,16 @@ end;
 
 procedure TfrmEditHotkey.FormCreate(Sender: TObject);
 begin
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    pnlShortcuts.Color := gColors.FilePanel^.BackColor;
+    cgHKControls.Color := gColors.FilePanel^.BackColor;
+    cgHKControls.Font.Color := gColors.FilePanel^.ForeColor;
+    edtParameters.Color := gColors.FilePanel^.BackColor;
+    edtParameters.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
   FForms := TStringList.Create;
   FFormsTranslated := TStringList.Create;
   TFormCommands.GetCategoriesList(FForms, FFormsTranslated);

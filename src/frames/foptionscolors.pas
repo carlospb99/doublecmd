@@ -100,7 +100,7 @@ implementation
 {$R *.lfm}
 
 uses
-  uGlobs, uLng, uDCUtils, fMain
+  uGlobs, uLng, uDCUtils, fMain, uColors
 {$IF DEFINED(DARKWIN)}
   , DCStrUtils, uEarlyConfig
   {$IF not DEFINED(darwin)}
@@ -154,6 +154,17 @@ end;
 
 procedure TfrmOptionsColors.Init;
 begin
+  Font.Name := 'Segoe UI';
+  if Assigned(gColors.FilePanel) then
+  begin
+    Color := gColors.FilePanel^.BackColor;
+    Font.Color := gColors.FilePanel^.ForeColor;
+    cmbGroup.Color := gColors.FilePanel^.BackColor;
+    cmbGroup.Font.Color := gColors.FilePanel^.ForeColor;
+    rgDarkMode.Font.Color := gColors.FilePanel^.ForeColor;
+  end;
+  cmbGroup.Font.Name := 'Segoe UI';
+  rgDarkMode.Font.Name := 'Segoe UI';
   cmbGroup.Items.Add(rsToolViewer);
   cmbGroup.Items.Add(rsToolDiffer);
   cmbGroup.Items.Add(rsOptionsEditorLog);

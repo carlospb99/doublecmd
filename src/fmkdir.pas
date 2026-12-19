@@ -91,6 +91,10 @@ end;
 
 procedure TfrmMkDir.FormCreate(Sender: TObject);
 begin
+  Color := gColors.FilePanel^.BackColor;
+  Font.Color := gColors.FilePanel^.ForeColor;
+  pnlMkDir.Color := gColors.FilePanel^.BackColor;
+  ButtonPanel.Color := gColors.FilePanel^.BackColor;
   InitPropStorage(Self).IniSection:= ClassName;
 end;
 

@@ -598,6 +598,11 @@ begin
   Parent:= AParent;
   Align:= alTop;
   DoubleBuffered:= True;
+  // Use the active Fluent palette for the file-list column header.
+  ParentColor := False;
+  Color := gColors.Current.FilePanel.BackColor;
+  Font.Color := gColors.Current.FilePanel.ForeColor;
+  Height := ScaleY(32, 96);
 
   Sections.Add.Text:= rsColName;
   Sections.Add.Text:= rsColExt;

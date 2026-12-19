@@ -110,7 +110,6 @@ begin
     stgPlugins.Color := gColors.FilePanel^.BackColor;
     stgPlugins.Font.Color := gColors.FilePanel^.ForeColor;
     stgPlugins.FixedColor := gColors.FilePanel^.BackColor;
-    stgPlugins.GridLineColor := gColors.FilePanel^.GridLineColor;
   end;
 end;
 

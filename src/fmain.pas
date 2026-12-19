@@ -5128,7 +5128,7 @@ var
     Types.OffsetRect(ShadowRect, 0, ScaleY(2, 96));
     InflateRect(ShadowRect, ScaleX(Layer, 96), ScaleY(Layer, 96));
     Opacity := (ShadowOpacity * (11 - Layer)) div 10;
-    ShadowColor := BlendColor(pnlNotebooks.Color, ShadowSource, Opacity);
+    ShadowColor := BlendColor(gColors.Fluent^.FieldColor, ShadowSource, Opacity);
     pnlNotebooks.Canvas.Brush.Color := ShadowColor;
     pnlNotebooks.Canvas.Pen.Color := ShadowColor;
     RadiusX := Min(ScaleX(10 + Layer, 96), (ShadowRect.Width - 1) div 2);

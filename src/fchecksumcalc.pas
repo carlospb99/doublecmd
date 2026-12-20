@@ -79,7 +79,7 @@ implementation
 {$R *.lfm}
 
 uses
-  uGlobs, uLng;
+  uGlobs, uLng, uFluentTheme, uFluentStyle;
 
 const
   HASH_TYPE = 'Hash_Type';
@@ -312,6 +312,28 @@ begin
     begin
       cmbHashAlgorithm.Items.AddObject(UpperCase(HashName[AHashType]), TObject(UIntPtr(AHashType)));
     end;
+  end;
+
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    pnlButtons.Color := FluentCurrentPalette.Background;
+    cbSeparateFile.Font.Color := FluentCurrentPalette.Text;
+    cbOpenAfterJobIsComplete.Font.Color := FluentCurrentPalette.Text;
+    cbSeparateFolder.Font.Color := FluentCurrentPalette.Text;
+    cbHashAlgorithm.Font.Color := FluentCurrentPalette.Text;
+    cmbHashAlgorithm.ParentColor := False;
+    cmbHashAlgorithm.Color := FluentCurrentPalette.Button;
+    cmbHashAlgorithm.Font.Color := FluentCurrentPalette.Text;
+    edtSaveTo.ParentColor := False;
+    edtSaveTo.Color := FluentCurrentPalette.Button;
+    edtSaveTo.Font.Color := FluentCurrentPalette.Text;
+    lblFileFormat.Font.Color := FluentCurrentPalette.Text;
+    rgHashAlgorithm.Color := FluentCurrentPalette.Background;
+    rgHashAlgorithm.Font.Color := FluentCurrentPalette.Text;
+    rbWindows.Font.Color := FluentCurrentPalette.Text;
+    rbUnix.Font.Color := FluentCurrentPalette.Text;
   end;
 
   if FCreate then

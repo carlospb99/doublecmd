@@ -128,7 +128,8 @@ begin
 
   { First detect whether the current suffix needs overflow navigation. }
   X := FluentScaleX(8);
-  TabsRight := RightEdge - Metrics.TabAddButtonWidth - Metrics.TabAddButtonGap;
+  TabsRight := RightEdge - Metrics.TabAddButtonWidth -
+    Metrics.TabAddButtonGap - FluentScaleX(2);
   OverflowRight := False;
   for I := FFirstVisibleIndex to FTabCaptions.Count - 1 do
   begin
@@ -147,7 +148,7 @@ begin
   begin
     { Reserve room for two compact navigation arrows after the add control. }
     TabsRight := RightEdge - Metrics.TabAddButtonWidth -
-      Metrics.TabAddButtonGap * 2 - FluentScaleX(44) - FluentScaleX(4);
+      Metrics.TabAddButtonGap * 2 - FluentScaleX(44) - FluentScaleX(6);
     X := FluentScaleX(8);
     OverflowRight := False;
     for I := FFirstVisibleIndex to FTabCaptions.Count - 1 do

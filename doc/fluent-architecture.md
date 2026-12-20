@@ -592,3 +592,7 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   typography and palette. This keeps list backgrounds and text consistent
   when frames are created lazily or the application theme changes; list-view
   columns, sorting, selection, and item data are unchanged.
+
+- Radio-group controls in lazily created option frames now receive the Fluent
+  surface and secondary typography explicitly. Their individual radio items,
+  selected index, keyboard interaction, and change notifications remain native.

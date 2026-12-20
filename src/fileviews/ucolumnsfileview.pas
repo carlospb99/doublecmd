@@ -1581,6 +1581,11 @@ var
   // begin subprocedures
   //------------------------------------------------------
 
+  function FluentPx(const AValue: Integer): Integer; inline;
+  begin
+    Result := Round(AValue * GetCanvasScaleFactor);
+  end;
+
   procedure DrawFixed;
   //------------------------------------------------------
   var
@@ -1616,26 +1621,26 @@ var
     if gFluentStyleEnabled then
     begin
       // The mockup reserves a 16 px selection slot before the file icon.
-      IconLeft := aRect.Left + 32;
+      IconLeft := aRect.Left + FluentPx(32);
       TextLeft := IconLeft;
 
       if AFile.Selected then
       begin
-        CheckRect := Rect(aRect.Left + 8,
-                          aRect.Top + (aRect.Height - 16) div 2,
-                          aRect.Left + 24,
-                          aRect.Top + (aRect.Height + 16) div 2);
+        CheckRect := Rect(aRect.Left + FluentPx(8),
+                          aRect.Top + (aRect.Height - FluentPx(16)) div 2,
+                          aRect.Left + FluentPx(24),
+                          aRect.Top + (aRect.Height + FluentPx(16)) div 2);
         Canvas.Brush.Style := bsSolid;
         Canvas.Brush.Color := FluentColors.Accent;
         Canvas.Pen.Color := FluentColors.Accent;
         Canvas.RoundRect(CheckRect.Left, CheckRect.Top,
-                         CheckRect.Right, CheckRect.Bottom, 4, 4);
+                         CheckRect.Right, CheckRect.Bottom, FluentPx(4), FluentPx(4));
         Canvas.Pen.Color := clWhite;
         Canvas.Pen.Width := 2;
-        Canvas.Line(CheckRect.Left + 4, CheckRect.Top + 8,
-                    CheckRect.Left + 7, CheckRect.Top + 11);
-        Canvas.Line(CheckRect.Left + 7, CheckRect.Top + 11,
-                    CheckRect.Left + 12, CheckRect.Top + 5);
+        Canvas.Line(CheckRect.Left + FluentPx(4), CheckRect.Top + FluentPx(8),
+                    CheckRect.Left + FluentPx(7), CheckRect.Top + FluentPx(11));
+        Canvas.Line(CheckRect.Left + FluentPx(7), CheckRect.Top + FluentPx(11),
+                    CheckRect.Left + FluentPx(12), CheckRect.Top + FluentPx(5));
         Canvas.Pen.Width := 1;
         Canvas.Brush.Style := bsClear;
       end;
@@ -1661,10 +1666,10 @@ var
       PixMapManager.DrawBitmapOverlay(AFile, FileSourceDirectAccess, Canvas,
                                       params.iconRect.Left,
                                       params.iconRect.Top);
-      TextLeft := IconLeft + gIconsSize + 8;
+      TextLeft := IconLeft + gIconsSize + FluentPx(8);
     end
     else if gFluentStyleEnabled then
-      TextLeft := IconLeft + 8;
+      TextLeft := IconLeft + FluentPx(8);
 
     s := AFile.DisplayStrings.Strings[ACol];
 
@@ -1748,33 +1753,35 @@ var
       // visual row. Middle columns remain square so the row has no seams.
       if (ColCount = 1) then
       begin
-        Canvas.RoundRect(aRect.Left + 6, aRect.Top + 1,
-                         aRect.Right - 6, aRect.Bottom - 1, 6, 6);
+        Canvas.RoundRect(aRect.Left + FluentPx(6), aRect.Top + FluentPx(1),
+                         aRect.Right - FluentPx(6), aRect.Bottom - FluentPx(1),
+                         FluentPx(6), FluentPx(6));
       end
       else if ACol = 0 then
       begin
-        Canvas.RoundRect(aRect.Left + 6, aRect.Top + 1,
-                         aRect.Right, aRect.Bottom - 1, 6, 6);
-        Canvas.FillRect(Rect(aRect.Left + 12, aRect.Top + 1,
-                             aRect.Right, aRect.Bottom - 1));
+        Canvas.RoundRect(aRect.Left + FluentPx(6), aRect.Top + FluentPx(1),
+                         aRect.Right, aRect.Bottom - FluentPx(1), FluentPx(6), FluentPx(6));
+        Canvas.FillRect(Rect(aRect.Left + FluentPx(12), aRect.Top + FluentPx(1),
+                             aRect.Right, aRect.Bottom - FluentPx(1)));
       end
       else if ACol = ColCount - 1 then
       begin
-        Canvas.RoundRect(aRect.Left, aRect.Top + 1,
-                         aRect.Right - 6, aRect.Bottom - 1, 6, 6);
-        Canvas.FillRect(Rect(aRect.Left, aRect.Top + 1,
-                             aRect.Right - 12, aRect.Bottom - 1));
+        Canvas.RoundRect(aRect.Left, aRect.Top + FluentPx(1),
+                         aRect.Right - FluentPx(6), aRect.Bottom - FluentPx(1),
+                         FluentPx(6), FluentPx(6));
+        Canvas.FillRect(Rect(aRect.Left, aRect.Top + FluentPx(1),
+                             aRect.Right - FluentPx(12), aRect.Bottom - FluentPx(1)));
       end
       else
-        Canvas.FillRect(Rect(aRect.Left, aRect.Top + 1,
-                             aRect.Right, aRect.Bottom - 1));
+        Canvas.FillRect(Rect(aRect.Left, aRect.Top + FluentPx(1),
+                             aRect.Right, aRect.Bottom - FluentPx(1)));
 
       if IsFluentCursor and (ACol = 0) then
       begin
         Canvas.Brush.Color := FluentColors.Accent;
         Canvas.Pen.Color := FluentColors.Accent;
-        Canvas.FillRect(Rect(aRect.Left + 6, aRect.Top + 1,
-                             aRect.Left + 9, aRect.Bottom - 1));
+        Canvas.FillRect(Rect(aRect.Left + FluentPx(6), aRect.Top + FluentPx(1),
+                             aRect.Left + FluentPx(9), aRect.Bottom - FluentPx(1)));
       end;
 
       Canvas.Font.Color := TextColor;

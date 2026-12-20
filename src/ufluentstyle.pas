@@ -87,8 +87,10 @@ type
     FunctionButtonHeight: Integer;
     FunctionButtonRadius: Integer;
     FunctionButtonHorizontalPadding: Integer;
+    FunctionButtonIconLabelGap: Integer;
+    FunctionKeyLabelWidth: Integer;
+    FunctionKeyLabelCaptionGap: Integer;
     FunctionButtonGap: Integer;
-    PanelFooterHeight: Integer;
     PanelFooterHorizontalPadding: Integer;
     StatusBarHeight: Integer;
     StatusBarHorizontalPadding: Integer;

@@ -7257,11 +7257,13 @@ end;
 procedure TfrmMain.UpdateFluentFunctionKeyLayout(Sender: TObject);
 var
   Metrics: TFluentMetrics;
+  Palette: TFluentPalette;
   Buttons: array[0..5] of TSpeedButton;
   I, TotalWidth, StartX, GlyphWidth, LabelLeft: Integer;
 begin
   if (not gFluentStyleEnabled) or (not Assigned(FFunctionKeyLabels[0])) then Exit;
   Metrics := FluentMetrics;
+  Palette := FluentCurrentPalette;
   Buttons[0] := btnF3; Buttons[1] := btnF4; Buttons[2] := btnF5;
   Buttons[3] := btnF6; Buttons[4] := btnF7; Buttons[5] := btnF8;
   TotalWidth := 0;
@@ -7281,6 +7283,11 @@ begin
       Metrics.FunctionButtonIconLabelGap;
     FFunctionKeyLabels[I].SetBounds(LabelLeft, Buttons[I].Top,
       Metrics.FunctionKeyLabelWidth, Metrics.FunctionButtonHeight);
+    if Buttons[I].Enabled then
+      FFunctionKeyLabels[I].Font.Color := Palette.Accent
+    else
+      FFunctionKeyLabels[I].Font.Color := Palette.SecondaryText;
+    FFunctionKeyLabels[I].Enabled := Buttons[I].Enabled;
     FFunctionKeyLabels[I].BringToFront;
     Inc(StartX, Buttons[I].Width + Metrics.FunctionButtonGap);
   end;

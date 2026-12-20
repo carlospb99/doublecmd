@@ -1431,7 +1431,10 @@ procedure TDrawGridEx.UpdateView;
     Canvas.Font := OldFont;
     FreeAndNil(NewFont);
 
-    Result := MaxFontHeight + gExtraLineSpan;
+    if gFluentStyleEnabled then
+      Result := Round(35 * Font.PixelsPerInch / 96)
+    else
+      Result := MaxFontHeight + gExtraLineSpan;
   end;
 
   function CalculateTabHeaderHeight: Integer;
@@ -1442,6 +1445,8 @@ procedure TDrawGridEx.UpdateView;
     Canvas.Font := Font;
     SetCanvasFont(GetColumnFont(0, True));
     Result      := self.calcTextHeight;
+    if gFluentStyleEnabled then
+      Result := Round(28 * Font.PixelsPerInch / 96);
     Canvas.Font := OldFont;
   end;
 
@@ -2094,7 +2099,7 @@ begin
 
     iTextTop := aRect.Top + (aRect.Height - self.calcTextHeight) div 2;
 
-    if gExtendCellWidth then
+    if gExtendCellWidth and (not gFluentStyleEnabled) then
       DrawExtendedCells
     else
     begin

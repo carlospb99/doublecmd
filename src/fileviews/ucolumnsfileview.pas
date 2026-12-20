@@ -22,7 +22,8 @@ uses
   uDarwinFileView,
 {$ENDIF}
   uFileViewBaseGrid,
-  uFileViewWithGrid;
+  uFileViewWithGrid,
+  uFluentStyle;
 
 type
   TFunctionDime = function (AColor: TColor): TColor of Object;
@@ -37,6 +38,7 @@ type
     FMouseDownY: Integer;
     FLastMouseMoveTime: QWord;
     FLastMouseScrollTime: QWord;
+    FFluentMetrics: TFluentMetrics;
     ColumnsView: TColumnsFileView;
 
     function GetGridHorzLine: Boolean;
@@ -234,7 +236,6 @@ uses
   uFileFunctions,
   uFileViewNotebook,
   uFluentTheme,
-  uFluentStyle,
   uOSForms,
   fOptionsCustomColumns;
 
@@ -1455,6 +1456,7 @@ var
   TabHeaderHeight: Integer;
   TempRowHeight: Integer;
 begin
+  FFluentMetrics := FluentMetrics;
   Flat := gInterfaceFlat;
   AutoFillColumns:= gAutoFillColumns;
   GridVertLine:= gGridVertLine;
@@ -1535,7 +1537,7 @@ begin
   if gFluentStyleEnabled then
   begin
     FluentColors := FluentCurrentPalette;
-    FluentSizes := FluentMetrics;
+    FluentSizes := FFluentMetrics
     Inc(aRect.Left, FluentSizes.ColumnHeaderHorizontalPadding);
     Dec(aRect.Right, FluentSizes.ColumnHeaderHorizontalPadding);
     FluentApplyFont(Canvas.Font, ffrSecondary);

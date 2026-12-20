@@ -71,7 +71,8 @@ type
 implementation
 
 uses
-  DCStrUtils, uFile, uGlobs, uLng, uFileProperty, uFileViewWorker, uDCUtils;
+  DCStrUtils, uFile, uGlobs, uLng, uFileProperty, uFileViewWorker, uDCUtils,
+  uFluentStyle, uFluentTheme;
 
 { TFileViewWithPanels }
 
@@ -84,7 +85,16 @@ end;
 
 procedure TFileViewWithPanels.UpdateStatusBarFont;
 begin
-  FontOptionsToFont(gFonts[dcfStatusBar], lblInfo.Font);
+  if gFluentStyleEnabled then
+  begin
+    FluentApplyFont(lblInfo.Font, ffrSecondary);
+    lblInfo.Font.Color := FluentCurrentPalette.SecondaryText;
+  end
+  else
+  begin
+    lblInfo.ParentFont := True;
+    FontOptionsToFont(gFonts[dcfStatusBar], lblInfo.Font);
+  end;
   lblInfo.Height := lblInfo.Canvas.TextHeight('Wg');
 end;
 
@@ -172,14 +182,44 @@ begin
 end;
 
 procedure TFileViewWithPanels.UpdateFluentPresentation;
+var
+  Metrics: TFluentMetrics;
+  Palette: TFluentPalette;
 begin
   pnlHeader.UpdateFluentPresentation;
+  if gFluentStyleEnabled then
+  begin
+    Metrics := FluentMetrics;
+    Palette := FluentCurrentPalette;
+    pnlFooter.AutoSize := False;
+    pnlFooter.Height := Metrics.StatusBarHeight;
+    pnlFooter.ParentColor := False;
+    pnlFooter.Color := Palette.Background;
+    lblInfo.ParentFont := False;
+    lblInfo.BorderSpacing.Left := Metrics.PanelOuterPadding;
+    lblInfo.BorderSpacing.Right := Metrics.PanelOuterPadding;
+    UpdateStatusBarFont;
+  end
+  else
+  begin
+    pnlFooter.AutoSize := True;
+    pnlFooter.ParentColor := True;
+    lblInfo.ParentFont := True;
+    lblInfo.BorderSpacing.Left := 0;
+    lblInfo.BorderSpacing.Right := 0;
+    UpdateStatusBarFont;
+  end;
+  pnlFooter.Invalidate;
+  lblInfo.Invalidate;
   Invalidate;
 end;
 
 procedure TFileViewWithPanels.UpdateColor;
 begin
   pnlHeader.UpdateColor;
+  if gFluentStyleEnabled then
+    pnlFooter.Color := FluentCurrentPalette.Background;
+  pnlFooter.Invalidate;
 end;
 
 procedure TFileViewWithPanels.ShowPathEdit;

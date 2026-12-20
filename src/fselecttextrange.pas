@@ -56,13 +56,13 @@ type
     procedure FormCreate(Sender: TObject);
     procedure SomethingChange(Sender: TObject);
   private
-    procedure ApplyFluentRangeDialogTheme(AControl: TControl);
-  protected
-    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
     FCanvaForAutosize: TControlCanvas;
     FSelStart, FSelFinish, FWholeLength: integer;
     FPrefix: string;
     procedure ResfreshHint;
+    procedure ApplyFluentRangeDialogTheme(AControl: TControl);
+  protected
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
   public
     property Prefix: string read FPrefix write FPrefix;
   end;

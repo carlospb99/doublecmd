@@ -2080,10 +2080,7 @@ begin
 
   if gFluentStyleEnabled then
   begin
-    if DarkStyle then
-      FluentColors := FluentPalette(ftmDark)
-    else
-      FluentColors := FluentPalette(ftmLight);
+    FluentColors := FluentCurrentPalette;
   end;
 
   if gdFixed in aState then

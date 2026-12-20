@@ -176,7 +176,7 @@ begin
   Result.TabRadiusX := FluentScaleX(8);
   Result.TabRadiusY := FluentScaleY(8);
   Result.TabHorizontalPadding := FluentScaleX(14);
-  Result.TabGap := FluentScaleX(6);
+  Result.TabGap := FluentScaleX(2);
   Result.TabTextRightPadding := FluentScaleX(14);
   Result.TabAccentHeight := FluentScaleY(2);
   Result.TabAddButtonWidth := FluentScaleX(28);

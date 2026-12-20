@@ -28,6 +28,7 @@ type
     procedure onKeyRETURN(Sender: TObject);
     procedure PathLabelClick(Sender: TObject);
     procedure FluentBreadcrumbSegmentClick(Sender: TObject; const APath: String);
+    procedure FluentBreadcrumbBlankClick(Sender: TObject);
     procedure FluentBreadcrumbRefreshClick(Sender: TObject);
     procedure PathLabelMouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
     procedure AddressLabelClick(Sender: TObject);
@@ -165,6 +166,11 @@ begin
     walkPath := FFileView.FileSource.GetParentDir(walkPath);
   end;
   FFileView.SetCurrentPathInNewThread(APath, dirNameToSelect);
+end;
+
+procedure TFileViewHeader.FluentBreadcrumbBlankClick(Sender: TObject);
+begin
+  tmViewHistoryMenu.Enabled := True;
 end;
 
 procedure TFileViewHeader.FluentBreadcrumbRefreshClick(Sender: TObject);
@@ -327,7 +333,7 @@ begin
   FFluentBreadcrumb.BorderSpacing.Top := FluentMetrics.PathMarginVertical;
   FFluentBreadcrumb.OnSegmentClick := @FluentBreadcrumbSegmentClick;
   FFluentBreadcrumb.OnRefreshClick := @FluentBreadcrumbRefreshClick;
-  FFluentBreadcrumb.OnBlankClick := @PathLabelClick;
+  FFluentBreadcrumb.OnBlankClick := @FluentBreadcrumbBlankClick;
   FFluentBreadcrumb.OnDblClick := @PathLabelDblClick;
   FFluentBreadcrumb.OnMouseUp := @PathLabelMouseUp;
   FFluentBreadcrumb.OnMouseWheelDown := @PathLabelMouseWheelDown;

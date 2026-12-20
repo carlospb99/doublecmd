@@ -787,7 +787,8 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   de archivos (grupo, selector de tamaño, unidades, campos y opciones) y
   vuelve a aplicar su estilo después de un cambio de tema. Se mantienen intactos
   el cálculo de volúmenes, las rutas, la validación y la ejecución de la operación.
-- El splash de inicio conserva su presentación compacta independiente, y
-  `TfrmConnectionManager` no se incorpora a la migración porque su constructor
+- El splash de inicio conserva su geometría compacta y el logotipo original,
+  pero ahora aplica la paleta Fluent a su superficie y etiquetas. `TfrmConnectionManager`
+  no se incorpora a la migración porque su constructor
   y la carga de conexiones están actualmente comentados. El formulario
   `TfrmHackForm` es un contenedor vacío sin interfaz funcional.

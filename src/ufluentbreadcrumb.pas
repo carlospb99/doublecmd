@@ -26,8 +26,11 @@ type
     FSegmentRects: array of TRect;
     FHotIndex: Integer;
     FPressedIndex: Integer;
+    FRefreshRect: TRect;
+    FPressedRefresh: Boolean;
     FActive: Boolean;
     FOnSegmentClick: TFluentBreadcrumbSegmentClick;
+    FOnRefreshClick: TNotifyEvent;
     procedure SetPath(const AValue: String);
     procedure SetActive(AValue: Boolean);
     procedure RebuildSegments;
@@ -48,6 +51,8 @@ type
   published
     property OnSegmentClick: TFluentBreadcrumbSegmentClick
       read FOnSegmentClick write FOnSegmentClick;
+    property OnRefreshClick: TNotifyEvent
+      read FOnRefreshClick write FOnRefreshClick;
     property OnClick;
     property OnDblClick;
     property OnMouseDown;
@@ -85,6 +90,7 @@ begin
   FSegmentPaths := TStringList.Create;
   FHotIndex := -1;
   FPressedIndex := -1;
+  FPressedRefresh := False;
   FActive := True;
   FluentApplyFont(Font, ffrPrimary);
 end;
@@ -214,7 +220,9 @@ begin
   TextHeight := Canvas.TextHeight('Ag');
   Y := (ClientHeight - TextHeight) div 2;
   X := Metrics.PathPaddingLeft;
-  AvailableWidth := Max(0, ClientWidth - X - FluentScaleX(8));
+  FRefreshRect := Rect(Max(0, ClientWidth - FluentScaleX(34)), 0,
+    Max(0, ClientWidth - FluentScaleX(4)), ClientHeight);
+  AvailableWidth := Max(0, FRefreshRect.Left - X - FluentScaleX(4));
   ChevronWidth := Metrics.PathChevronSize + Metrics.PathSegmentGap * 2;
 
   FirstVisible := 0;
@@ -233,7 +241,7 @@ begin
   begin
     Canvas.Font.Color := Palette.SecondaryText;
     EllipsisWidth := Canvas.TextWidth('…');
-    TextRect := Rect(X, Y, Min(ClientWidth, X + EllipsisWidth), Y + TextHeight);
+    TextRect := Rect(X, Y, Min(FRefreshRect.Left - FluentScaleX(4), X + EllipsisWidth), Y + TextHeight);
     Canvas.TextRect(TextRect, TextRect.Left, TextRect.Top, '…');
     Inc(X, EllipsisWidth + Metrics.PathSegmentGap);
     Canvas.Font.Color := Palette.Text;
@@ -243,7 +251,7 @@ begin
   for I := FirstVisible to FSegmentTexts.Count - 1 do
   begin
     TextWidth := Canvas.TextWidth(FSegmentTexts[I]);
-    SegmentWidth := Min(TextWidth, Max(0, ClientWidth - X - FluentScaleX(8)));
+    SegmentWidth := Min(TextWidth, Max(0, FRefreshRect.Left - X - FluentScaleX(4)));
     TextRect := Rect(X, Y, X + SegmentWidth, Y + TextHeight);
     FSegmentRects[I] := TextRect;
 
@@ -279,6 +287,11 @@ begin
     end;
   end;
   Canvas.Font.Style := OldFontStyle;
+  Canvas.Font.Color := Palette.Accent;
+  Canvas.Font.Size := Metrics.SecondaryFontSize;
+  Canvas.TextOut(FRefreshRect.Left +
+    (FRefreshRect.Width - Canvas.TextWidth('↻')) div 2,
+    FRefreshRect.Top + (FRefreshRect.Height - Canvas.TextHeight('↻')) div 2, '↻');
 end;
 
 function TFluentBreadcrumb.IndexOfSegmentAt(const APoint: TPoint): Integer;
@@ -321,6 +334,7 @@ end;
 procedure TFluentBreadcrumb.MouseDown(Button: TMouseButton;
   Shift: TShiftState; X, Y: Integer);
 begin
+  FPressedRefresh := PtInRect(FRefreshRect, Point(X, Y));
   FPressedIndex := IndexOfSegmentAt(Point(X, Y));
   inherited MouseDown(Button, Shift, X, Y);
 end;
@@ -332,7 +346,11 @@ var
 begin
   ReleasedIndex := IndexOfSegmentAt(Point(X, Y));
   inherited MouseUp(Button, Shift, X, Y);
-  if (Button = mbLeft) and (ReleasedIndex >= 0) and
+  if (Button = mbLeft) and FPressedRefresh and PtInRect(FRefreshRect, Point(X, Y)) then
+  begin
+    if Assigned(FOnRefreshClick) then FOnRefreshClick(Self);
+  end
+  else if (Button = mbLeft) and (ReleasedIndex >= 0) and
      (ReleasedIndex = FPressedIndex) then
   begin
     if Assigned(FOnSegmentClick) then
@@ -341,6 +359,7 @@ begin
   else if (Button = mbLeft) and (ReleasedIndex < 0) then
     Click;
   FPressedIndex := -1;
+  FPressedRefresh := False;
 end;
 
 end.

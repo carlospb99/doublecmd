@@ -89,7 +89,9 @@ type
     FunctionButtonHorizontalPadding: Integer;
     FunctionButtonGap: Integer;
     PanelFooterHeight: Integer;
+    PanelFooterHorizontalPadding: Integer;
     StatusBarHeight: Integer;
+    StatusBarHorizontalPadding: Integer;
     SearchFieldWidth: Integer;
     SearchFieldHeight: Integer;
     SearchFieldRadius: Integer;
@@ -270,7 +272,9 @@ begin
   Result.FunctionButtonHorizontalPadding := FluentScaleX(14);
   Result.FunctionButtonGap := FluentScaleX(8);
   Result.PanelFooterHeight := FluentScaleY(26);
+  Result.PanelFooterHorizontalPadding := FluentScaleX(14);
   Result.StatusBarHeight := FluentScaleY(28);
+  Result.StatusBarHorizontalPadding := FluentScaleX(14);
   Result.SearchFieldWidth := FluentScaleX(260);
   Result.SearchFieldHeight := FluentScaleY(32);
   Result.SearchFieldRadius := FluentScaleY(16);

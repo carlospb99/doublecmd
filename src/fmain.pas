@@ -6592,7 +6592,7 @@ begin
     lblFluentStatusLeft.Width := FluentScaleX(220);
     lblFluentStatusLeft.Layout := tlCenter;
     lblFluentStatusLeft.Transparent := True;
-    lblFluentStatusLeft.BorderSpacing.Left := FluentScaleX(14);
+    lblFluentStatusLeft.BorderSpacing.Left := Metrics.StatusBarHorizontalPadding;
 
     lblFluentStatusRight := TLabel.Create(pnlFluentStatus);
     lblFluentStatusRight.Parent := pnlFluentStatus;
@@ -6602,7 +6602,7 @@ begin
     lblFluentStatusRight.Alignment := taRightJustify;
     lblFluentStatusRight.Layout := tlCenter;
     lblFluentStatusRight.Transparent := True;
-    lblFluentStatusRight.BorderSpacing.Right := FluentScaleX(14);
+    lblFluentStatusRight.BorderSpacing.Right := Metrics.StatusBarHorizontalPadding;
   end;
 
   pnlFluentStatus.Visible := gFluentStyleEnabled;

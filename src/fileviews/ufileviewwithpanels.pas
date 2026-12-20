@@ -206,8 +206,8 @@ begin
     FStatusBorder.Brush.Color := Palette.Border;
     FStatusBorder.Visible := True;
     lblInfo.ParentFont := False;
-    lblInfo.BorderSpacing.Left := Metrics.PanelOuterPadding;
-    lblInfo.BorderSpacing.Right := Metrics.PanelOuterPadding;
+    lblInfo.BorderSpacing.Left := Metrics.PanelFooterHorizontalPadding;
+    lblInfo.BorderSpacing.Right := Metrics.PanelFooterHorizontalPadding;
     UpdateStatusBarFont;
   end
   else

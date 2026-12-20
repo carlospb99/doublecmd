@@ -5121,6 +5121,15 @@ begin
     begin
       Page := FileView.NotebookPage as TFileViewPage;
       SelectedPanel := Page.Notebook.Side;
+
+      // FileViewActivate is also reached when focus changes directly through
+      // mouse interaction or notebook-page activation. Keep the Fluent panel
+      // accent synchronized with the actual active file view.
+      pnlLeft.FluentActive := (Page.Notebook = nbLeft);
+      pnlRight.FluentActive := (Page.Notebook = nbRight);
+      pnlLeft.Invalidate;
+      pnlRight.Invalidate;
+
       UpdateSelectedDrive(Page.Notebook);
       UpdateFreeSpace(Page.Notebook.Side, False);
     end;

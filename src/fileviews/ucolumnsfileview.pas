@@ -1628,15 +1628,15 @@ var
         CheckRect := Rect(aRect.Left + FluentPx(8),
                           aRect.Top + (aRect.Height - FluentSizes.FileSelectionBoxSize) div 2,
                           aRect.Left + FluentPx(24),
-                          aRect.Top + (aRect.Height + FluentPx(16)) div 2);
+                          aRect.Top + (aRect.Height + FluentSizes.FileSelectionBoxSize) div 2);
         Canvas.Brush.Style := bsSolid;
         Canvas.Brush.Color := FluentColors.Accent;
         Canvas.Pen.Color := FluentColors.Accent;
         Canvas.RoundRect(CheckRect.Left, CheckRect.Top,
-                         CheckRect.Right, CheckRect.Bottom, FluentSizes.FileSelectionBoxRadius, FluentPx(4));
+                         CheckRect.Right, CheckRect.Bottom, FluentSizes.FileSelectionBoxRadius, FluentSizes.FileSelectionBoxRadius);
         Canvas.Pen.Color := clWhite;
         Canvas.Pen.Width := 2;
-        Canvas.Line(CheckRect.Left + FluentPx(4), CheckRect.Top + FluentPx(8),
+        Canvas.Line(CheckRect.Left + FluentSizes.FileSelectionBoxRadius, CheckRect.Top + FluentPx(8),
                     CheckRect.Left + FluentPx(7), CheckRect.Top + FluentPx(11));
         Canvas.Line(CheckRect.Left + FluentPx(7), CheckRect.Top + FluentPx(11),
                     CheckRect.Left + FluentPx(12), CheckRect.Top + FluentPx(5));
@@ -1750,34 +1750,34 @@ var
       if (ColCount = 1) then
       begin
         Canvas.RoundRect(aRect.Left + FluentSizes.FileRowHorizontalMargin, aRect.Top + FluentSizes.FileRowVerticalMargin,
-                         aRect.Right - FluentPx(6), aRect.Bottom - FluentPx(1),
-                         FluentPx(6), FluentPx(6));
+                         aRect.Right - FluentSizes.FileRowHorizontalMargin, aRect.Bottom - FluentSizes.FileRowVerticalMargin,
+                         FluentSizes.FileRowRadiusX, FluentSizes.FileRowRadiusY);
       end
       else if ACol = 0 then
       begin
-        Canvas.RoundRect(aRect.Left + FluentPx(6), aRect.Top + FluentPx(1),
-                         aRect.Right, aRect.Bottom - FluentPx(1), FluentPx(6), FluentPx(6));
-        Canvas.FillRect(Rect(aRect.Left + FluentPx(12), aRect.Top + FluentPx(1),
-                             aRect.Right, aRect.Bottom - FluentPx(1)));
+        Canvas.RoundRect(aRect.Left + FluentSizes.FileRowHorizontalMargin, aRect.Top + FluentSizes.FileRowVerticalMargin,
+                         aRect.Right, aRect.Bottom - FluentSizes.FileRowVerticalMargin, FluentSizes.FileRowRadiusX, FluentSizes.FileRowRadiusY);
+        Canvas.FillRect(Rect(aRect.Left + FluentPx(12), aRect.Top + FluentSizes.FileRowVerticalMargin,
+                             aRect.Right, aRect.Bottom - FluentSizes.FileRowVerticalMargin));
       end
       else if ACol = ColCount - 1 then
       begin
-        Canvas.RoundRect(aRect.Left, aRect.Top + FluentPx(1),
-                         aRect.Right - FluentPx(6), aRect.Bottom - FluentPx(1),
-                         FluentPx(6), FluentPx(6));
-        Canvas.FillRect(Rect(aRect.Left, aRect.Top + FluentPx(1),
-                             aRect.Right - FluentPx(12), aRect.Bottom - FluentPx(1)));
+        Canvas.RoundRect(aRect.Left, aRect.Top + FluentSizes.FileRowVerticalMargin,
+                         aRect.Right - FluentSizes.FileRowHorizontalMargin, aRect.Bottom - FluentSizes.FileRowVerticalMargin,
+                         FluentSizes.FileRowRadiusX, FluentSizes.FileRowRadiusY);
+        Canvas.FillRect(Rect(aRect.Left, aRect.Top + FluentSizes.FileRowVerticalMargin,
+                             aRect.Right - FluentPx(12), aRect.Bottom - FluentSizes.FileRowVerticalMargin));
       end
       else
-        Canvas.FillRect(Rect(aRect.Left, aRect.Top + FluentPx(1),
-                             aRect.Right, aRect.Bottom - FluentPx(1)));
+        Canvas.FillRect(Rect(aRect.Left, aRect.Top + FluentSizes.FileRowVerticalMargin,
+                             aRect.Right, aRect.Bottom - FluentSizes.FileRowVerticalMargin));
 
       if IsFluentCursor and (ACol = 0) then
       begin
         Canvas.Brush.Color := FluentColors.Accent;
         Canvas.Pen.Color := FluentColors.Accent;
-        Canvas.FillRect(Rect(aRect.Left + FluentPx(6), aRect.Top + FluentPx(1),
-                             aRect.Left + FluentPx(9), aRect.Bottom - FluentPx(1)));
+        Canvas.FillRect(Rect(aRect.Left + FluentSizes.FileRowHorizontalMargin, aRect.Top + FluentSizes.FileRowVerticalMargin,
+                             aRect.Left + (FluentSizes.FileRowHorizontalMargin + FluentSizes.FileRowFocusIndicatorWidth), aRect.Bottom - FluentSizes.FileRowVerticalMargin));
       end;
 
       Canvas.Font.Color := TextColor;

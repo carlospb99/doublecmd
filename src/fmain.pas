@@ -2490,7 +2490,8 @@ procedure TfrmMain.MainToolBarDrawFluentSurface(Sender: TObject;
   ACanvas: TCanvas; const ARect: TRect; AState: TButtonState);
 var
   Palette: TFluentPalette;
-  SurfaceColor: TColor;
+  SurfaceColor, OldBrushColor: TColor;
+  OldBrushStyle: TBrushStyle;
   SurfaceRect: TRect;
   Metrics: TFluentMetrics;
 begin
@@ -2505,13 +2506,22 @@ begin
     SurfaceColor := Palette.Hover;
   end;
 
+  // Clear the native flat-button hot fill first; otherwise its square
+  // corners can remain visible outside the Fluent rounded surface.
+  OldBrushColor := ACanvas.Brush.Color;
+  OldBrushStyle := ACanvas.Brush.Style;
+  try
+    ACanvas.Brush.Style := bsSolid;
+    ACanvas.Brush.Color := Palette.Background;
+    ACanvas.FillRect(ARect);
+  finally
+    ACanvas.Brush.Color := OldBrushColor;
+    ACanvas.Brush.Style := OldBrushStyle;
+  end;
+
   SurfaceRect := ARect;
-  Inc(SurfaceRect.Left, FluentScaleX(2));
-  Inc(SurfaceRect.Top, FluentScaleY(2));
-  Dec(SurfaceRect.Right, FluentScaleX(2));
-  Dec(SurfaceRect.Bottom, FluentScaleY(2));
   FluentDrawRoundedSurface(ACanvas, SurfaceRect, SurfaceColor, SurfaceColor,
-    Metrics.ToolbarButtonRadius, Metrics.ToolbarButtonRadius, Metrics.BorderWidth);
+    Metrics.ToolbarButtonRadius, Metrics.ToolbarButtonRadius, 0);
 end;
 
 function TfrmMain.MainToolBarLoadButtonGlyph(ToolItem: TKASToolItem;

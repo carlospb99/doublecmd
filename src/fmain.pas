@@ -60,7 +60,7 @@ uses
   , uDarwinApplication
   , uDarwinFileView
   {$ENDIF}
-  , Types, LMessages;
+  , Types, LMessages, uFluentPanel, uFluentTheme;
 
 type
 
@@ -5097,12 +5097,12 @@ begin
       SelectedPanel := Page.Notebook.Side;
       UpdateSelectedDrive(Page.Notebook);
       UpdateFreeSpace(Page.Notebook.Side, False);
+
+      // Keep the Fluent active-panel accent synchronized with the real notebook.
+      pnlLeft.Active := Page.Notebook = nbLeft;
+      pnlRight.Active := Page.Notebook = nbRight;
     end;
   UpdateFileView;
-
-  // Keep the Fluent active-panel accent synchronized with the real notebook.
-  pnlLeft.Active := Page.Notebook = nbLeft;
-  pnlRight.Active := Page.Notebook = nbRight;
 
   // Sync terminal on tab change when in Panel→Terminal mode
   if gTermWindow and (gTermWindowMode >= twmPerPanel) and

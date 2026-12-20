@@ -111,4 +111,10 @@ begin
   Canvas.Pen.Width := SavedPenWidth;
 end;
 
+initialization
+  RegisterClass(TFluentPanel);
+
+finalization
+  UnRegisterClass(TFluentPanel);
+
 end.

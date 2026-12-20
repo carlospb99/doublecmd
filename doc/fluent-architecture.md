@@ -749,3 +749,8 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - The external-file execution wait window now reapplies its Fluent palette
   on runtime theme changes. Its wait-data completion and temporary file-source
   lifetime remain unchanged.
+
+- The viewer's find dialog, hard-link creation dialog, hotlist import/export dialog,
+  and editor search/replace dialog now reapply their Fluent window and control
+  styling when the application theme changes. Their existing search history,
+  tree selection, path handling, and dialog actions remain unchanged.

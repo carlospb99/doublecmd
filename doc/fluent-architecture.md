@@ -365,3 +365,7 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   edit, combo-box, and standard-button colors at creation time. Their button
   actions, keyboard navigation, sizing, and clipboard-copy behavior are
   unchanged; classic dialogs retain inherited widget colors.
+- File-operation progress dialogs receive Fluent window, panel, label, and
+  button typography/surfaces at creation. The custom KAS progress bars retain
+  their existing state-specific rendering and color preferences, and operation
+  controls, pause/cancel behavior, and queue handling are not modified.

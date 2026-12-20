@@ -6560,31 +6560,50 @@ begin
     mnuConfigFluentTheme.Caption := 'Fluent theme: System';
   end;
 
-  if not Assigned(shpFluentToolbarBorder) then
-  begin
-    shpFluentToolbarBorder := TShape.Create(MainToolbar);
-    shpFluentToolbarBorder.Parent := MainToolbar;
-    shpFluentToolbarBorder.Align := alBottom;
-    shpFluentToolbarBorder.Height := 1;
-    shpFluentToolbarBorder.Pen.Style := psClear;
-  end;
-  shpFluentToolbarBorder.Visible := gFluentStyleEnabled;
-  shpFluentToolbarBorder.Brush.Color := Palette.Border;
-
-  if not Assigned(FFluentSearchBox) then
-  begin
-    FFluentSearchBox := TFluentSearchBox.Create(MainToolbar);
-    FFluentSearchBox.Parent := MainToolbar;
-    FFluentSearchBox.Align := alRight;
-    FFluentSearchBox.OnSearch := @FluentSearchBoxSearch;
-  end;
-  FFluentSearchBox.Visible := gFluentStyleEnabled;
   if gFluentStyleEnabled then
   begin
+    if not Assigned(pnlFluentToolbarHost) then
+    begin
+      pnlFluentToolbarHost := TPanel.Create(Self);
+      pnlFluentToolbarHost.Parent := Self;
+      pnlFluentToolbarHost.Align := alTop;
+      pnlFluentToolbarHost.BevelOuter := bvNone;
+      pnlFluentToolbarHost.AutoSize := False;
+
+      MainToolbar.Parent := pnlFluentToolbarHost;
+      MainToolbar.Align := alClient;
+
+      shpFluentToolbarBorder := TShape.Create(pnlFluentToolbarHost);
+      shpFluentToolbarBorder.Parent := pnlFluentToolbarHost;
+      shpFluentToolbarBorder.Align := alBottom;
+      shpFluentToolbarBorder.Height := 1;
+      shpFluentToolbarBorder.Pen.Style := psClear;
+
+      FFluentSearchBox := TFluentSearchBox.Create(pnlFluentToolbarHost);
+      FFluentSearchBox.Parent := pnlFluentToolbarHost;
+      FFluentSearchBox.Align := alRight;
+      FFluentSearchBox.OnSearch := @FluentSearchBoxSearch;
+    end;
+
+    pnlFluentToolbarHost.Visible := True;
+    pnlFluentToolbarHost.Height := Metrics.ToolbarHeight;
+    pnlFluentToolbarHost.ParentColor := False;
+    pnlFluentToolbarHost.Color := Palette.Background;
+    shpFluentToolbarBorder.Visible := True;
+    shpFluentToolbarBorder.Brush.Color := Palette.Border;
+    FFluentSearchBox.Visible := True;
     FFluentSearchBox.Width := Metrics.SearchFieldWidth;
     FFluentSearchBox.Height := Metrics.ToolbarHeight;
     FFluentSearchBox.BorderSpacing.Right := Metrics.PanelOuterPadding;
     FFluentSearchBox.UpdateTheme;
+  end
+  else if Assigned(pnlFluentToolbarHost) then
+  begin
+    MainToolbar.Parent := Self;
+    MainToolbar.Align := alNone;
+    MainToolbar.Top := 0;
+    FFluentSearchBox.Visible := False;
+    pnlFluentToolbarHost.Visible := False;
   end;
 
   if not Assigned(pnlFluentStatus) then
@@ -6711,7 +6730,7 @@ begin
   end
   else
   begin
-    MainToolbar.Align := alTop;
+    MainToolbar.Align := alClient;
     MainToolbar.AutoSize := False;
     MainToolbar.Height := Metrics.ToolbarHeight;
     MainToolbar.ButtonWidth := Metrics.ToolbarButtonSize;

@@ -16,9 +16,12 @@ type
     FEdit: TEdit;
     FPlaceholder: TLabel;
     FOnSearch: TFluentSearchEvent;
+    FFocused: Boolean;
     function GetText: String;
     procedure SetText(const AValue: String);
     procedure EditChange(Sender: TObject);
+    procedure EditEnter(Sender: TObject);
+    procedure EditExit(Sender: TObject);
     procedure EditKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure PlaceholderClick(Sender: TObject);
     procedure LayoutChildren;
@@ -61,6 +64,8 @@ begin
   FEdit.ParentFont := False;
   FEdit.TabOrder := 0;
   FEdit.OnChange := @EditChange;
+  FEdit.OnEnter := @EditEnter;
+  FEdit.OnExit := @EditExit;
   FEdit.OnKeyDown := @EditKeyDown;
 
   FPlaceholder := TLabel.Create(Self);
@@ -90,6 +95,18 @@ end;
 procedure TFluentSearchBox.EditChange(Sender: TObject);
 begin
   FPlaceholder.Visible := FEdit.Text = '';
+end;
+
+procedure TFluentSearchBox.EditEnter(Sender: TObject);
+begin
+  FFocused := True;
+  Invalidate;
+end;
+
+procedure TFluentSearchBox.EditExit(Sender: TObject);
+begin
+  FFocused := False;
+  Invalidate;
 end;
 
 procedure TFluentSearchBox.EditKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
@@ -158,6 +175,7 @@ var
   OldPenWidth: Integer;
   OldBrushStyle: TBrushStyle;
   OldBrushColor: TColor;
+  FieldBorderColor: TColor;
 begin
   Metrics := FluentMetrics;
   Palette := FluentCurrentPalette;
@@ -168,7 +186,10 @@ begin
   Canvas.FillRect(ClientRect);
   FieldRect := Rect(0, (ClientHeight - Metrics.SearchFieldHeight) div 2,
     ClientWidth, (ClientHeight + Metrics.SearchFieldHeight) div 2);
-  FluentDrawRoundedSurface(Canvas, FieldRect, Palette.Button, Palette.Border,
+  FieldBorderColor := Palette.Border;
+  if FFocused then
+    FieldBorderColor := Palette.Accent;
+  FluentDrawRoundedSurface(Canvas, FieldRect, Palette.Button, FieldBorderColor,
     Metrics.SearchFieldRadius, Metrics.SearchFieldRadius, FluentScaleX(1));
 
   OldPenColor := Canvas.Pen.Color;

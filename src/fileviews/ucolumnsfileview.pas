@@ -1660,7 +1660,7 @@ var
         FluentDrawRoundedSurface(Canvas, CheckRect, FluentColors.Accent,
           FluentColors.Accent, FluentSizes.FileSelectionBoxRadius,
           FluentSizes.FileSelectionBoxRadius, 1);
-        FluentDrawCheckMark(Canvas, CheckRect, clWhite, FluentPx(1));
+        FluentDrawCheckMark(Canvas, CheckRect, clWhite, FluentPx(2));
       end;
     end;
 

@@ -76,6 +76,7 @@ var
   CaptionText: String;
   GlyphWidth, TextTop, GlyphTop, CaptionLeft: Integer;
   ButtonRect: TRect;
+  OldBrushStyle: TBrushStyle;
 begin
   if not FFluentActive then
   begin
@@ -114,6 +115,7 @@ begin
     Metrics.BorderWidth);
 
   CaptionText := StringReplace(Caption, '&', '', [rfReplaceAll]);
+  OldBrushStyle := Canvas.Brush.Style;
   Canvas.Font.Assign(Font);
   Canvas.Font.Color := TextColor;
   GlyphWidth := 0;
@@ -134,7 +136,8 @@ begin
   TextTop := (ClientHeight - Canvas.TextHeight(CaptionText)) div 2;
   Canvas.Brush.Style := bsClear;
   Canvas.TextOut(CaptionLeft, TextTop, CaptionText);
-  Canvas.Brush.Style := bsSolid;
+  Canvas.Brush.Style := OldBrushStyle;
+  Canvas.Font.Assign(Font);
 end;
 
 initialization

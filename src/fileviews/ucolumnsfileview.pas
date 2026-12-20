@@ -1624,15 +1624,22 @@ var
       Canvas.Brush.Color := FluentColors.Header;
       Canvas.Font.Color := FluentColors.SecondaryText;
       Canvas.FillRect(aRect);
+      Canvas.Pen.Color := FluentColors.Border;
+      Canvas.Pen.Width := FluentSizes.BorderWidth;
+      Canvas.Line(aRect.Left, aRect.Bottom - 1, aRect.Right, aRect.Bottom - 1);
+      TextStyle := Canvas.TextStyle;
+      TextStyle.Layout := tlCenter;
+      Canvas.TextStyle := TextStyle;
+      DrawColumnText(aCol, aRow, aRect, aState);
     end
     else
+    begin
       Canvas.Brush.Color := GetColumnColor(ACol, True);
-
-    TextStyle := Canvas.TextStyle;
-    TextStyle.Layout := tlCenter;
-    Canvas.TextStyle := TextStyle;
-
-    DefaultDrawCell(aCol, aRow, aRect, aState);
+      TextStyle := Canvas.TextStyle;
+      TextStyle.Layout := tlCenter;
+      Canvas.TextStyle := TextStyle;
+      DefaultDrawCell(aCol, aRow, aRect, aState);
+    end;
   end; // of DrawHeader
   //------------------------------------------------------
 

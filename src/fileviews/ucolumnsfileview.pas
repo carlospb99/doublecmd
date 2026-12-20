@@ -214,6 +214,7 @@ type
     procedure SaveConfiguration(AConfig: TXmlConfig; ANode: TXmlNode; ASaveHistory:boolean); override;
 
     procedure UpdateColor; override;
+    procedure UpdateFluentPresentation; override;
 
     procedure UpdateColumnsView;
     procedure SetColumnSet(const AName: String);
@@ -320,6 +321,13 @@ begin
     if (FileSystem = EmptyStr) or (FileSystem = FS_GENERAL) then
       AConfig.SetValue(ANode, 'ColumnsSet', ActiveColm);
   end;
+end;
+
+procedure TColumnsFileView.UpdateFluentPresentation;
+begin
+  inherited UpdateFluentPresentation;
+  if Assigned(dgPanel) then
+    dgPanel.Invalidate;
 end;
 
 procedure TColumnsFileView.UpdateColor;

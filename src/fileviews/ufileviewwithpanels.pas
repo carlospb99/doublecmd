@@ -57,6 +57,7 @@ type
 
   public
     property Header:TFileViewHeader read pnlHeader;
+    procedure UpdateFluentPresentation; virtual;
 
     function AddFileSource(aFileSource: IFileSource; aPath: String): Boolean; override;
     function RemoveCurrentFileSource: Boolean; override;
@@ -168,6 +169,12 @@ begin
   Result:= inherited RemoveCurrentFileSource;
   if Result and (FileSourcesCount > 0) then
     pnlHeader.UpdateAddressLabel;
+end;
+
+procedure TFileViewWithPanels.UpdateFluentPresentation;
+begin
+  pnlHeader.UpdateFluentPresentation;
+  Invalidate;
 end;
 
 procedure TFileViewWithPanels.UpdateColor;

@@ -6690,6 +6690,11 @@ begin
 
   if Assigned(nbLeft) then nbLeft.UpdateFluentPresentation;
   if Assigned(nbRight) then nbRight.UpdateFluentPresentation;
+  pnlLeft.Invalidate;
+  pnlRight.Invalidate;
+  pnlKeys.Invalidate;
+  pnlCmdLine.Invalidate;
+  MainToolbar.Invalidate;
   pnlNotebooksResize(pnlNotebooks);
 end;
 

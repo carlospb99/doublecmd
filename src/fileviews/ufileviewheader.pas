@@ -448,6 +448,7 @@ begin
     FFluentBreadcrumb.BorderSpacing.Bottom := Metrics.PathMarginVertical;
   end;
   UpdatePathLabel;
+  FFluentBreadcrumb.Invalidate;
 end;
 
 procedure TFileViewHeader.UpdateColor;

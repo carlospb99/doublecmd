@@ -1119,7 +1119,7 @@ begin
   UpdateFluentTabHeight;
   for I := 0 to PageCount - 1 do
     if View[I] is TFileViewWithPanels then
-      TFileViewWithPanels(View[I]).Header.UpdateFluentPresentation;
+      TFileViewWithPanels(View[I]).UpdateFluentPresentation;
 end;
 
 procedure TFileViewNotebook.UpdateFluentTabStrip;

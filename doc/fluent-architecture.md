@@ -730,3 +730,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - The operations progress panel now restores the incoming canvas font, pen,
   and brush colors and styles after painting. Progress-state colors, gradients,
   paused/stopped patterns, and queue interaction remain unchanged.
+
+- File-operation progress dialogs now reapply their Fluent window, panel, label,
+  and button surfaces when the application theme changes while an operation is
+  running. The progress bars retain their operation-state colors and native
+  rendering, and the operation timer, pause/resume, cancellation, and queue
+  behavior are not reinitialized by the theme notification.

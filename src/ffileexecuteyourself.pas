@@ -61,7 +61,7 @@ implementation
 
 uses
   DCOSUtils, DCStrUtils, uTempFileSystemFileSource, uFileSourceOperation,
-  uFileSourceCopyOperation, uShellExecute;
+  uFileSourceCopyOperation, uShellExecute, uGlobs, uFluentTheme, uFluentStyle;
 
 procedure ShowFileEditExternal(const FileName, FromPath: string; aWaitData: TWaitData; Modal: Boolean = False);
 begin

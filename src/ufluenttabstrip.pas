@@ -415,12 +415,16 @@ begin
   if PtInRect(FScrollLeftRect, APoint) and (FFirstVisibleIndex > 0) then
   begin
     Dec(FFirstVisibleIndex);
+    if Focused then
+      FKeyboardIndex := FFirstVisibleIndex;
     Invalidate;
     Exit(True);
   end;
   if PtInRect(FScrollRightRect, APoint) and FHasMoreTabs then
   begin
     Inc(FFirstVisibleIndex);
+    if Focused then
+      FKeyboardIndex := FFirstVisibleIndex;
     Invalidate;
     Exit(True);
   end;

@@ -91,7 +91,8 @@ implementation
 {$R *.lfm}
 
 uses
-  Math, Graphics, uGlobs, uLng, uDCUtils, uFindFiles, uShowMsg;
+  Math, Graphics, uGlobs, uLng, uDCUtils, uFindFiles, uShowMsg,
+  uFluentTheme, uFluentStyle;
 
 function GetSimpleSearchAndReplaceString(AOwner:TComponent; OptionAllowed:TEditSearchDialogOption; var sSearchText:string; var sReplaceText:string; var OptionsToReturn:TEditSearchDialogOption; PastSearchList:TStringListEx; PastReplaceList:TStringListEx):boolean;
 var

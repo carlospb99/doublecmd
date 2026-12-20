@@ -474,3 +474,17 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   spin-edit, radio-button, checkbox, and button styling. Image dimensions,
   aspect-ratio locking, JPEG quality, remembered destination paths, and
   copy/move destination selection retain their existing behavior.
+
+
+- The command-line confirmation dialog applies Fluent surfaces and typography
+  to its command, parameter, and working-directory fields without changing
+  command confirmation or value propagation.
+- The file-comment editor applies Fluent window and memo surfaces plus
+  typography to its labels and buttons. Encoding display, comment editing,
+  hotkey registration, and save behavior are unchanged.
+- The hotlist import/export dialog applies Fluent window and tree-view surfaces,
+  typography, and button styling. Directory-tree selection and import/export
+  behavior remain unchanged.
+- The external-file execution dialog applies Fluent window and label/button
+  typography while retaining its size workaround, temporary file-source
+  lifecycle, and wait/close behavior.

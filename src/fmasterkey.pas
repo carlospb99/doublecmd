@@ -45,7 +45,6 @@ type
     procedure ApplyFluentMasterKeyTheme(AControl: TControl);
   protected
     procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
-
   end;
 
 function CreateMasterKey(Short: Boolean; out Password: String; out ArgonType: Targon2_type; out M: UInt32; out T, P: UInt16): Boolean;
@@ -150,7 +149,40 @@ procedure TfrmMasterKey.ApplyFluentMasterKeyTheme(AControl: TControl);
   end;
 
 procedure TfrmMasterKey.FormCreate(Sender: TObject);
-procedure TfrmMasterKey.FormCreate(Sender: TObject);
+begin
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentMasterKeyTheme(Self);
+  end;
+end;
+
+procedure TfrmMasterKey.CMThemeChanged(var Message: TLMessage);
+begin
+  inherited;
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentMasterKeyTheme(Self);
+  end;
+end;
+
+
+function TfrmMasterKey.Test(Finish: Boolean): Boolean;
+const
+  HASH_LEN = 88;
+  SALT = 'a5abbcdd86a5d7f9c8a76ea7d0197ed1';
+  Buttons: array[Boolean] of TMsgDlgButtons = ([mbOK], [mbOK, mbCancel]);
+var
+  Ret: Integer;
+  Delay: Double;
+  StartTime: QWord;
+  Res: TModalResult;
+  ArgonType: Targon2_type;
+  t_cost, m_cost, parallelism: UInt32;
+  Hash: array[0..Pred(HASH_LEN)] of Byte;
 begin
   t_cost:= seIterations.Value;
   m_cost:= seMemory.Value * 1024;
@@ -178,18 +210,6 @@ begin
 
   Result:= FTest;
 end;
-
-procedure TfrmMasterKey.CMThemeChanged(var Message: TLMessage);
-begin
-  inherited;
-  if gFluentStyleEnabled then
-  begin
-    ParentColor := False;
-    Color := FluentCurrentPalette.Background;
-    ApplyFluentMasterKeyTheme(Self);
-  end;
-end;
-
 
 procedure TfrmMasterKey.btnTestClick(Sender: TObject);
 begin

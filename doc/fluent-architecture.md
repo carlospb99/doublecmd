@@ -573,3 +573,8 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   sorting, command-specific hotkey emphasis, and custom-column preview
   behavior remain owned by the original controls. Both grids refresh their
   Fluent palette when the application theme changes.
+
+
+- File-association option lists retain their owner-drawn icons and text layout,
+  but selected rows now use the Fluent selection surface and foreground.
+  Classic selection colors remain unchanged when Fluent mode is disabled.

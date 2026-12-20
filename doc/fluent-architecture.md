@@ -642,7 +642,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - The toolbar options page also applies the current Fluent palette at the point
   each preview toolbar is created. This covers toolbars added after the options
   dialog has already been themed, rather than relying only on the initial
-  recursive theme pass.
+  recursive theme pass. Preview toolbar buttons also use the shared Fluent
+  renderer for hover and pressed surfaces; their KAS actions, glyph loading,
+  drag-and-drop, and customization behavior remain unchanged.
 
 - Owner-drawn frame-style and frame-edge previews in the editor color options
   now use Fluent surfaces and foreground colors, including the selected-row

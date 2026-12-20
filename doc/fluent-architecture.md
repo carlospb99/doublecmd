@@ -596,3 +596,7 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - Radio-group controls in lazily created option frames now receive the Fluent
   surface and secondary typography explicitly. Their individual radio items,
   selected index, keyboard interaction, and change notifications remain native.
+
+- Option-frame check groups and track bars now receive the Fluent surface
+  background. Check-group typography follows the secondary UI font; slider
+  values, event handlers, and native interaction remain unchanged.

@@ -395,7 +395,7 @@ type
     mnuFileAssoc: TMenuItem;
     nbConsole: TPageControl;
     pgConsole: TTabSheet;
-    pnlCmdLine: TPanel;
+    pnlCmdLine: TFluentSurfacePanel;
     MainSplitter: TPanel;
     MainToolBar: TKASToolBar;
     MiddleToolBar: TKASToolBar;

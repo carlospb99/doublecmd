@@ -6557,10 +6557,10 @@ begin
   Metrics := FluentMetrics;
   Palette := FluentCurrentPalette;
   case gFluentThemePreference of
-    1: mnuConfigFluentTheme.Caption := 'Fluent theme: Light';
-    2: mnuConfigFluentTheme.Caption := 'Fluent theme: Dark';
+    1: mnuConfigFluentTheme.Caption := 'Tema Fluent: Claro';
+    2: mnuConfigFluentTheme.Caption := 'Tema Fluent: Oscuro';
   else
-    mnuConfigFluentTheme.Caption := 'Fluent theme: System';
+    mnuConfigFluentTheme.Caption := 'Tema Fluent: Sistema';
   end;
 
   if gFluentStyleEnabled then
@@ -8894,6 +8894,9 @@ begin
 {$ENDIF}
     Screen.CustomForms[Index].Perform(CM_THEMECHANGED, 0, 0);
   end;
+
+  { Refresh Fluent surfaces and the theme button when the system theme changes. }
+  UpdateFluentPresentation;
 end;
 
 procedure TfrmMain.AppQueryEndSession(var Cancel: Boolean);

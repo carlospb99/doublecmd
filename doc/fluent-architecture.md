@@ -24,11 +24,11 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 1. **Tema:** resuelve modo Light/Dark y proporciona una paleta semántica
    inmutable para cada repintado. Los controles no consultan directamente
    APIs del sistema operativo.
-2. **Métricas:** centraliza todas las medidas de la maqueta y el escalado DPI.
-   Los controles no deben volver a codificar radios, márgenes, alturas ni gaps.
-3. **Renderer:** contiene primitivas sin estado para superficies, bordes,
-   esquinas, indicadores, selección y texto. Cada rutina restaura el estado
-   del canvas que modifica.
+2. **Métricas:** `uFluentStyle.pas` centraliza las medidas de la maqueta y el
+   escalado DPI. Los controles no codifican radios, márgenes, alturas ni gaps.
+3. **Renderer:** `uFluentRenderer.pas` contiene primitivas sin estado para
+   superficies, bordes, esquinas, indicadores, selección, casillas y chevrons.
+   Cada rutina restaura los atributos del canvas que modifica.
 4. **Controles:** separan modelo/estado, hit-testing, eventos y pintura.
 5. **Composición:** organiza paneles, cabeceras, barras y zonas de trabajo.
 6. **Adaptadores:** conectan controles nuevos con los contratos funcionales
@@ -44,8 +44,8 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   futura opción de usuario no requiera cambios en los controles. La preferencia
   System/Light/Dark ya se guarda en la configuración y se puede ciclar desde
   Configuration > Fluent theme; el cambio invalida las superficies y vistas.
-- `uFluentStyle.pas` es propietario de la tipografía, las métricas DPI y las
-  primitivas de dibujo. Las métricas incluyen dimensiones de ventana, barras,
+- `uFluentStyle.pas` es propietario de la tipografía y las métricas DPI.
+  `uFluentRenderer.pas` es propietario de las primitivas de dibujo. Las métricas incluyen dimensiones de ventana, barras,
   paneles, pestañas, rutas, cabeceras, filas, selección, etiquetas, campos y
   botones de función. Las primitivas restauran los atributos de canvas que
   modifican.
@@ -109,8 +109,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 
 1. Consolidar tema, paleta, tipografía y métricas DPI. (Base implementada;
    falta persistir y exponer la preferencia manual de tema.)
-2. Completar el renderer: clipping, superficies, bordes, estados y sombras
-   compatibles con los widgetsets soportados.
+2. Renderer: las superficies, bordes, esquinas, indicadores, casillas y
+   chevrons están centralizados. Siguen pendientes el clipping real de hijos,
+   sombras compatibles con los widgetsets y su validación visual.
 3. Extraer controles autónomos: pestañas, breadcrumb, búsqueda y botón de tema
    implementados; faltan botones F3–F8 con etiqueta de tecla separada, campos
    redondeados y cabeceras autónomas.
@@ -127,3 +128,18 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - No ejecutar CI automáticamente para esta rama.
 - No declarar compilación, pruebas o compatibilidad multiplataforma sin
   resultados reales de compilación y ejecución.
+
+
+## Auditoría estática — 2026-12-20
+
+- Se corrigió el contrato de `TFluentMetrics`: las tres métricas utilizadas
+  por los botones de función ya están declaradas y se eliminó la declaración
+  duplicada de `PanelFooterHeight`.
+- Las primitivas de dibujo se separaron de `uFluentStyle.pas` y se
+  centralizaron en `uFluentRenderer.pas`.
+- La casilla de selección de las filas utiliza ahora la misma primitiva de
+  checkmark que el resto de los controles.
+- El cambio de tema del sistema vuelve a aplicar la presentación Fluent, y las
+  etiquetas del menú de tema se muestran en español.
+- Esta auditoría es estática. No se ha ejecutado `lazbuild` ni se han
+  realizado pruebas visuales o multiplataforma.

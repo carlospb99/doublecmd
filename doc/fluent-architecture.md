@@ -626,3 +626,8 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   colors while focused, and the Fluent hover surface while unfocused. Its
   original system highlight colors are retained in classic mode; tree editing,
   multiselection, and drag-and-drop remain unchanged.
+
+- The shared options theme helper now styles the LCL `TCustomEditButton`
+  base class, covering both file-name and directory edit controls (including
+  the toolbar's directory path field). Their embedded browse buttons and
+  dialog behavior remain native.

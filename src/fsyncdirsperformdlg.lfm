@@ -12,6 +12,7 @@ object frmSyncDirsPerformDlg: TfrmSyncDirsPerformDlg
   Constraints.MinWidth = 450
   Position = poOwnerFormCenter
   LCLVersion = '5.99.0.0'
+  OnCreate = FormCreate
   object chkLeftToRight: TCheckBox
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Owner

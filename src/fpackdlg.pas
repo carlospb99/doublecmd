@@ -101,7 +101,7 @@ uses
   uOperationsManager, uArchiveFileSourceUtil, uMultiArchiveFileSource,
   uWcxArchiveCopyInOperation, uMultiArchiveCopyInOperation, uMasks,
   DCStrUtils, uMultiArc, uWcxModule, uTempFileSystemFileSource,
-  uFileSourceCopyOperation, uShowForm, uShowMsg, uGlobsPaths, uGlobs,
+  uFileSourceCopyOperation, uShowForm, uShowMsg, uGlobsPaths,
   uFluentTheme, uFluentStyle;
 
 procedure ShowPackDlg(const TheOwner: TComponent;

@@ -57,6 +57,40 @@ uses
   LCLProc, LCLType, uFindFiles, uDCUtils;
 
 procedure TfrmFindView.FormShow(Sender: TObject);
+  procedure ApplyFluentFindViewTheme(AControl: TControl);
+  var
+    ChildIndex: Integer;
+  begin
+    if AControl is TLabel then
+    begin
+      TLabel(AControl).ParentFont := False;
+      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+      TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TComboBox then
+    begin
+      TComboBox(AControl).ParentColor := False;
+      TComboBox(AControl).Color := FluentCurrentPalette.Button;
+      TComboBox(AControl).ParentFont := False;
+      FluentApplyFont(TComboBox(AControl).Font, ffrSecondary);
+      TComboBox(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TCheckBox then
+    begin
+      TCheckBox(AControl).ParentFont := False;
+      FluentApplyFont(TCheckBox(AControl).Font, ffrSecondary);
+      TCheckBox(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TBitBtn then
+    begin
+      TBitBtn(AControl).ParentFont := False;
+      FluentApplyFont(TBitBtn(AControl).Font, ffrSecondary);
+      TBitBtn(AControl).Font.Color := FluentCurrentPalette.Text;
+    end;
+    if AControl is TWinControl then
+      for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentFindViewTheme(TWinControl(AControl).Controls[ChildIndex]);
+  end;
 begin
   if cbDataToFind.Text = EmptyStr then
     begin
@@ -64,6 +98,12 @@ begin
         cbDataToFind.Text:= cbDataToFind.Items[0];
     end;
   cbDataToFind.SelectAll;
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentFindViewTheme(Self);
+  end;
 end;
 
 procedure TfrmFindView.chkHexChange(Sender: TObject);

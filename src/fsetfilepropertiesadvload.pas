@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls,
-  ButtonPanel, fSelectFileProperties;
+  ButtonPanel, Buttons, fSelectFileProperties;
 
 type
 
@@ -28,7 +28,7 @@ implementation
 {$R *.lfm}
 
 uses
-  uFluentTheme, uFluentStyle;
+  uFluentTheme, uFluentStyle, uGlobs;
 
 procedure TfrmSetFilePropertiesAdvLoad.FormCreate(Sender: TObject);
   procedure ApplyFluentLoadTheme(AControl: TControl);

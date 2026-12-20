@@ -6553,15 +6553,18 @@ begin
     MainToolbar.ButtonWidth := 23;
     MainToolbar.ButtonHeight := 22;
     MainToolbar.GlyphSize := 16;
+    MainToolbar.ParentColor := True;
     MiddleToolbar.AutoSize := True;
     MiddleToolbar.ButtonWidth := 23;
     MiddleToolbar.ButtonHeight := 22;
     MiddleToolbar.GlyphSize := 16;
+    MiddleToolbar.ParentColor := True;
 
     pnlCmdLine.AutoSize := True;
     pnlCmdLine.Height := 27;
     pnlCmdLine.BorderSpacing.Left := 0;
     pnlCmdLine.BorderSpacing.Right := 0;
+    pnlCmdLine.ParentColor := True;
     pnlCmdLine.ChildSizing.TopBottomSpacing := 2;
     edtCommand.Height := 23;
     edtCommand.Top := 2;
@@ -6582,6 +6585,17 @@ begin
     pnlKeys.ChildSizing.LeftRightSpacing := 0;
     pnlKeys.ChildSizing.TopBottomSpacing := 0;
     pnlKeys.ParentColor := True;
+
+    btnF3.ParentFont := True; btnF4.ParentFont := True;
+    btnF5.ParentFont := True; btnF6.ParentFont := True;
+    btnF7.ParentFont := True; btnF8.ParentFont := True;
+    btnF9.ParentFont := True; btnF10.ParentFont := True;
+    btnF3.Margin := -1; btnF4.Margin := -1; btnF5.Margin := -1;
+    btnF6.Margin := -1; btnF7.Margin := -1; btnF8.Margin := -1;
+    btnF9.Margin := -1; btnF10.Margin := -1;
+    btnF3.Spacing := 4; btnF4.Spacing := 4; btnF5.Spacing := 4;
+    btnF6.Spacing := 4; btnF7.Spacing := 4; btnF8.Spacing := 4;
+    btnF9.Spacing := 4; btnF10.Spacing := 4;
 
     btnF3.Width := 89; btnF4.Width := 84; btnF5.Width := 92;
     btnF6.Width := 94; btnF7.Width := 112; btnF8.Width := 97;

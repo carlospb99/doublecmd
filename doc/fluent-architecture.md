@@ -59,6 +59,11 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   redondeada no implica clipping automático de los controles hijos. La
   composición principal aplica 12 px de margen exterior y separación entre
   paneles en Fluent; al desactivarlo, restaura el espaciado clásico.
+- `TfrmMain.UpdateFluentPresentation` centraliza la geometría de las barras
+  principales: toolbar superior de 48 px con botones de 36 px, zona de comando
+  de 44 px con campo de 32 px y barra inferior de funciones de 42 px. En Fluent
+  se presentan F3–F8 y se ocultan F9–F10; el modo clásico restaura las
+  dimensiones, visibilidad y distribución originales.
 - `TFluentTabStrip` es una banda visual independiente. No posee páginas ni
   vistas. `TFileViewNotebook` mantiene páginas, clonación, activación, cierre,
   persistencia y drag-and-drop; en Fluent solo oculta su banda nativa.

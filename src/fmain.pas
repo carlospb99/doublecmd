@@ -6666,6 +6666,16 @@ var
       FluentApplyFont(TEdit(AControl).Font, ffrSecondary);
       TEdit(AControl).Font.Color := Palette.Text;
     end
+    else if AControl is TCustomTreeView then
+    begin
+      // ShellTreeView is created dynamically. Reapply its palette whenever
+      // Fluent presentation changes, without replacing its native tree logic.
+      TCustomTreeView(AControl).ParentColor := False;
+      TCustomTreeView(AControl).Color := Palette.Panel;
+      TCustomTreeView(AControl).ParentFont := False;
+      FluentApplyFont(TCustomTreeView(AControl).Font, ffrSecondary);
+      TCustomTreeView(AControl).Font.Color := Palette.Text;
+    end
     else if AControl is TLabel then
     begin
       TLabel(AControl).ParentFont := False;

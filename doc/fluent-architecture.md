@@ -209,3 +209,8 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - Se ajustaron los diámetros de las esquinas de las filas: `TCanvas.RoundRect`
   recibe diámetros, mientras que `TFluentMetrics` almacena radios. Las filas
   usan ahora el doble de cada radio, coincidiendo con la maqueta.
+
+- Una comparación métrica directa con el CSS aprobado corrigió también la
+  separación entre pestañas (2 px, no 6 px) y el padding derecho del buscador
+  (12 px). Las medidas de referencia siguen centralizadas en
+  `TFluentMetrics`.

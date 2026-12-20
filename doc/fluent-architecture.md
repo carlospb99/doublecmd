@@ -271,3 +271,10 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 
 
 - The command-line area host in fmain.lfm is now TFluentSurfacePanel, replacing the legacy TPanel while retaining the original TComboBoxWithDelItems child. The combo remains the authoritative command editor so its history, keyboard navigation, deletion support, and existing event handlers are preserved. Its native combo frame is intentionally not faked or replaced until a cross-widgetset Fluent combo implementation can preserve those semantics.
+
+
+- File-row outer corners now use `FluentDrawRoundedSurface`, the shared
+  stateless renderer, rather than calling `Canvas.RoundRect` directly. This
+  keeps row geometry on the common renderer path and ensures brush/pen state
+  is restored around the rounded surface; the adjacent cell fills still join
+  the rounded ends into one continuous multi-column row.

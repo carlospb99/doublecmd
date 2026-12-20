@@ -27,7 +27,7 @@ unit fAttributesEdit;
 interface
 
 uses
-  Classes, SysUtils, Forms, ExtCtrls, StdCtrls, Buttons;
+  Classes, SysUtils, Forms, Controls, ExtCtrls, StdCtrls, Buttons;
 
 type
 
@@ -143,7 +143,6 @@ begin
 end;
 
 constructor TfrmAttributesEdit.Create(TheOwner: TComponent);
-var
   procedure ApplyFluentAttributesTheme(AControl: TControl);
   var
     I: Integer;

@@ -340,3 +340,6 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   not `TPanel`; it therefore has an explicit Fluent background and typography
   branch in recursive theme propagation. Its streamed parent-color/font
   inheritance is restored when Fluent mode is disabled.
+- The native `TSynEdit` log window keeps its editor behavior and receives
+  Fluent text-area, gutter, and typography colors. Returning to classic mode
+  restores the standard editor surface, gutter color, and configured log font.

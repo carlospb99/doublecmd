@@ -754,3 +754,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   and editor search/replace dialog now reapply their Fluent window and control
   styling when the application theme changes. Their existing search history,
   tree selection, path handling, and dialog actions remain unchanged.
+
+- The file-properties, open-with, viewer find, hard-link, hotlist import/export,
+  and editor search/replace dialogs now refresh their Fluent control palette on
+  runtime theme notifications. The refresh reuses each dialog's existing control
+  styling and does not reload file metadata, application lists, search history,
+  hotlist selections, or user-entered paths.

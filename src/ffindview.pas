@@ -54,7 +54,7 @@ implementation
 {$R *.lfm}
 
 uses
-  LCLProc, LCLType, uFindFiles, uDCUtils;
+  LCLProc, LCLType, uFindFiles, uDCUtils, uGlobs, uFluentTheme, uFluentStyle;
 
 procedure TfrmFindView.FormShow(Sender: TObject);
   procedure ApplyFluentFindViewTheme(AControl: TControl);

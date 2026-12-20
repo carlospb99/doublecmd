@@ -93,6 +93,8 @@ procedure TFluentTabStrip.CaptionsChanged(Sender: TObject);
 begin
   if FFirstVisibleIndex >= FTabCaptions.Count then
     FFirstVisibleIndex := Max(0, FTabCaptions.Count - 1);
+  if FKeyboardIndex >= FTabCaptions.Count then
+    FKeyboardIndex := FTabCaptions.Count;
   Invalidate;
 end;
 
@@ -325,6 +327,7 @@ begin
       begin
         if FKeyboardIndex < 0 then FKeyboardIndex := FActiveIndex;
         if FKeyboardIndex > 0 then Dec(FKeyboardIndex);
+        FFirstVisibleIndex := FKeyboardIndex;
         Invalidate;
         Key := 0;
       end;
@@ -332,18 +335,21 @@ begin
       begin
         if FKeyboardIndex < 0 then FKeyboardIndex := FActiveIndex;
         if FKeyboardIndex < LastIndex then Inc(FKeyboardIndex);
+        if FKeyboardIndex < LastIndex then FFirstVisibleIndex := FKeyboardIndex;
         Invalidate;
         Key := 0;
       end;
     VK_HOME:
       begin
         FKeyboardIndex := 0;
+        FFirstVisibleIndex := 0;
         Invalidate;
         Key := 0;
       end;
     VK_END:
       begin
         FKeyboardIndex := LastIndex;
+        FFirstVisibleIndex := Max(0, LastIndex - 1);
         Invalidate;
         Key := 0;
       end;

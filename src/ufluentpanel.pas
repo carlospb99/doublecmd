@@ -20,6 +20,8 @@ type
     property FluentActive: Boolean read FFluentActive write SetFluentActive;
   published
     property Align;
+    property ClientHeight;
+    property ClientWidth;
   end;
 
 implementation

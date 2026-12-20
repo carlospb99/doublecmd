@@ -52,6 +52,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - `TFluentPanel`, `TFluentTabStrip`, la cuadrícula de archivos y el breadcrumb
   consumen el mismo resolver de paleta; no duplican comprobaciones de
   plataforma para elegir Light/Dark.
+- La pintura de `TFluentTabStrip` restaura fuente, pincel y lápiz en un
+  bloque `try..finally`, de modo que un error durante el dibujo no contamina
+  el estado gráfico del siguiente control que comparta el canvas.
 
 ### Controles existentes y migración requerida
 

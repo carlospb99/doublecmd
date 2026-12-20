@@ -166,7 +166,7 @@ uses
   uDefaultFilePropertyFormatter, uMyUnix, DCFileAttributes, uGlobs, uWdxModule,
   uFileSourceOperationTypes, uFileSystemFileSource, uOperationsManager, WdxPlugin,
   uFileSourceOperationOptions, uKeyboard, DCStrUtils, uPixMapManager,
-  uFileSourceProperty, DCDateTimeUtils, uTypes
+  uFileSourceProperty, DCDateTimeUtils, uTypes, uFluentTheme, uFluentStyle
   {$IFDEF DARWIN}
   , uDarwinFile
   {$ENDIF}

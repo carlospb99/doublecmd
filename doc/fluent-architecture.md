@@ -949,3 +949,26 @@ No se habilitó PerMonitorV2, no se modificó la política DPI del proyecto y no
 se aplicó escalado manual a los diálogos. La comprobación de cambios reales
 entre monitores y de los distintos widgetsets sigue requiriendo pruebas en
 ejecución.
+### Auditoría de tipografía y textos de la maqueta
+
+Se compararon los roles tipográficos de Fluent con las reglas CSS de la maqueta:
+
+- El texto principal de la maqueta usa 13 px; Fluent usa 10 pt mediante
+  TFont.Size, equivalentes a aproximadamente 13,33 px a 96 DPI.
+- El texto secundario de cabeceras, rutas, búsqueda, pies y botones usa 12 px
+  en la maqueta; Fluent usa 9 pt, equivalentes a 12 px a 96 DPI.
+- Las etiquetas de fila usan 11 px en la maqueta; el rol de etiqueta Fluent
+  usa 8 pt, equivalentes a aproximadamente 10,67 px a 96 DPI.
+- La familia configurada es Segoe UI Variable, coincidente con la primera
+  familia de la pila tipográfica de la maqueta.
+
+Se encontró y corrigió una diferencia textual en el buscador: el placeholder
+decía «Buscar en archivos», mientras que la maqueta aprobada especifica
+«Buscar en esta carpeta». El control ahora utiliza el texto de referencia.
+
+El botón de tema dibuja su superficie de 30 × 26 px centrada dentro del host
+de toolbar de 48 px; por tanto, el alto del control anfitrión no cambia el
+tamaño visible del botón. Su ubicación continúa en el host de toolbar, no en
+el área no cliente de la barra de título nativa de Windows. No se alteró esa
+integración en esta revisión para evitar introducir una barra de título
+personalizada o interferir con los controles de ventana del sistema.

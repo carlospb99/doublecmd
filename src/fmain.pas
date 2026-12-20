@@ -5139,12 +5139,19 @@ end;
 procedure TfrmMain.SetActiveFrame(panel: TFilePanelSelect);
 begin
   SelectedPanel:= panel;
+  pnlLeft.FluentActive := (panel = fpLeft);
+  pnlRight.FluentActive := (panel = fpRight);
   SetActiveFrame(ActiveFrame);
 end;
 
 procedure TfrmMain.SetActiveFrame(FileView: TFileView);
 begin
   FileView.SetFocus;
+  if FileView.NotebookPage is TFileViewPage then
+  begin
+    pnlLeft.FluentActive := (TFileViewPage(FileView.NotebookPage).Notebook = nbLeft);
+    pnlRight.FluentActive := (TFileViewPage(FileView.NotebookPage).Notebook = nbRight);
+  end;
   if (fspDirectAccess in FileView.FileSource.GetProperties) then
   begin
     if gTermWindow and (gTermWindowMode >= twmPerPanel) then

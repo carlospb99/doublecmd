@@ -161,6 +161,7 @@ begin
   Metrics := FluentMetrics;
   Palette := FluentCurrentPalette;
   OldBrushColor := Canvas.Brush.Color;
+  OldBrushStyle := Canvas.Brush.Style;
   Canvas.Brush.Style := bsSolid;
   Canvas.Brush.Color := Palette.Background;
   Canvas.FillRect(ClientRect);
@@ -171,7 +172,6 @@ begin
 
   OldPenColor := Canvas.Pen.Color;
   OldPenWidth := Canvas.Pen.Width;
-  OldBrushStyle := Canvas.Brush.Style;
   Canvas.Pen.Color := Palette.SecondaryText;
   Canvas.Pen.Width := FluentScaleX(1);
   Canvas.Brush.Style := bsClear;

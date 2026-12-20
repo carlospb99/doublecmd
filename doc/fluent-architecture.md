@@ -343,3 +343,10 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - The native `TSynEdit` log window keeps its editor behavior and receives
   Fluent text-area, gutter, and typography colors. Returning to classic mode
   restores the standard editor surface, gutter color, and configured log font.
+- Dynamically created virtual terminals receive the Fluent surface and
+  foreground colors after their configured console font is applied. Per-tab
+  terminals are themed at creation as well, without changing PTY ownership,
+  terminal emulation, or synchronization behavior.
+- The operations panel exposes a palette setter for its background, text, and
+  borders. Its operation-state progress gradients remain sourced from the
+  existing progress-color preferences; classic mode restores legacy surfaces.

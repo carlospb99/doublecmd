@@ -34,7 +34,7 @@ implementation
 {$R *.lfm}
 
 uses
-  uGlobs;
+  uGlobs, uFluentTheme, uFluentStyle;
 
 { Tfrmhotdirexportimport }
 

@@ -62,7 +62,7 @@ uses
   {$ENDIF}
   , Types, LMessages
   {$IF DEFINED(MSWINDOWS)}
-  , LCLIntf, Windows
+  , LCLIntf
   {$ENDIF};
 
 type
@@ -617,7 +617,7 @@ type
     procedure MainToolBarToolButtonMouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
 
     procedure ContextMenuDrawItem(Sender: TObject; ACanvas: TCanvas;
-      ARect: TRect; AState: LCLType.TOwnerDrawState);
+      ARect: TRect; AState: TOwnerDrawState);
     procedure ContextMenuMeasureItem(Sender: TObject; ACanvas: TCanvas;
       var AWidth, AHeight: Integer);
     procedure BuildFluentMenuBar;
@@ -626,15 +626,6 @@ type
     procedure UpdateFluentMenuBarColors;
     procedure FluentThemeButtonClick(Sender: TObject);
     procedure UpdateFluentThemeButton;
-{$IF DEFINED(MSWINDOWS)}
-    procedure BuildFluentTitleBar;
-    procedure FluentWindowButtonClick(Sender: TObject);
-    procedure FluentTitleBarMouseDown(Sender: TObject; Button: TMouseButton;
-      Shift: TShiftState; X, Y: Integer);
-    procedure FluentTitleBarResize(Sender: TObject);
-    procedure FluentTitleBarDblClick(Sender: TObject);
-    procedure UpdateFluentTitleBar;
-{$ENDIF}
     procedure miLogMenuClick(Sender: TObject);
     procedure miTrayIconExitClick(Sender: TObject);
     procedure miTrayIconRestoreClick(Sender: TObject);
@@ -668,9 +659,9 @@ type
     procedure MainToolBarDragOver(Sender, Source: TObject; X, Y: Integer;
       State: TDragState; var Accept: Boolean);
     function MainToolBarLoadButtonGlyph(ToolItem: TKASToolItem;
-      iIconSize: Integer; clBackColor: TColor): Graphics.TBitmap;
+      iIconSize: Integer; clBackColor: TColor): TBitmap;
     function MainToolBarLoadButtonOverlay(ToolItem: TKASToolItem;
-      iIconSize: Integer; clBackColor: TColor): Graphics.TBitmap;
+      iIconSize: Integer; clBackColor: TColor): TBitmap;
     procedure MainToolBarMouseUp(Sender: TObject; Button: TMouseButton;
       Shift: TShiftState; X, Y: Integer);
     procedure frmMainClose(Sender: TObject; var CloseAction: TCloseAction);
@@ -755,12 +746,7 @@ type
     FMainSplitterPos: Double;
     FFluentMenuBar: TPanel;
     FFluentActivePopup: TPopupMenu;
-    FFluentThemeButton: TSpeedButton;
-{$IF DEFINED(MSWINDOWS)}
-    FFluentTitleBar: TPanel;
-    FFluentTitleLabel: TLabel;
-    FFluentMinimizeButton, FFluentMaximizeButton, FFluentCloseButton: TSpeedButton;
-{$ENDIF}
+    FFluentThemeButton: TMenuItem;
     PanelSelected: TFilePanelSelect;
     DrivesList : TDrivesList;
     MainSplitterHintWnd: THintWindow;
@@ -1259,35 +1245,11 @@ begin
 
   if gFluentStyleActive then
   begin
-{$IF DEFINED(MSWINDOWS)}
-    // Fluent uses a client-drawn title bar so the theme control can sit
-    // immediately before the standard window-command buttons.
-    Menu := nil;
-    BuildFluentTitleBar;
-    BuildFluentMenuBar;
-    // Keep the title bar, custom menu and toolbar in visual order.
-    SetChildOrder(FFluentTitleBar, 0);
-    SetChildOrder(FFluentMenuBar, 1);
-    SetChildOrder(MainToolbar, 2);
-
-    // Keep the native sizing frame and system menu, but remove the caption.
-    SetWindowLong(Handle, GWL_STYLE,
-      GetWindowLong(Handle, GWL_STYLE) and not WS_CAPTION);
-    SetWindowPos(Handle, 0, 0, 0, 0, 0,
-      SWP_NOMOVE or SWP_NOSIZE or SWP_NOZORDER or SWP_NOACTIVATE or SWP_FRAMECHANGED);
-{$ELSE}
-    FFluentThemeButton := TSpeedButton.Create(Self);
-    FFluentThemeButton.Parent := MainToolbar;
-    FFluentThemeButton.Align := alRight;
-    FFluentThemeButton.Width := ScaleX(30, 96);
-    FFluentThemeButton.Height := ScaleY(26, 96);
-    FFluentThemeButton.Flat := True;
-    FFluentThemeButton.ParentFont := False;
-    FFluentThemeButton.Font.Name := 'Segoe UI Symbol';
-    FFluentThemeButton.Font.Size := 13;
+    // Keep the theme switch in the native menu row, away from the window title bar.
+    FFluentThemeButton := TMenuItem.Create(mnuMain);
+    FFluentThemeButton.RightJustify := True;
     FFluentThemeButton.OnClick := @FluentThemeButtonClick;
-    FFluentThemeButton.ShowHint := True;
-{$ENDIF}
+    mnuMain.Items.Add(FFluentThemeButton);
     UpdateFluentThemeButton;
   end;
 
@@ -1481,7 +1443,7 @@ var
 begin
   if Button = mbRight then
   begin
-    Point := (Sender as TControl).ClientToScreen(Types.Point(X, Y));
+    Point := (Sender as TControl).ClientToScreen(Classes.Point(X, Y));
     ShowTrashContextMenu(Self, Point.X, Point.Y, nil);
   end;
 end;
@@ -1564,7 +1526,7 @@ var P:TPoint;
 begin
   if tb_activate_panel_on_click in gDirTabOptions then SetActiveFrame(fpLeft);
   gDirectoryHotlist.PopulateMenuWithHotDir(pmHotList,@HotDirSelected,@miHotAddOrConfigClick,mpHOTDIRSWITHCONFIG,0);
-  p := Types.Point(btnLeftDirectoryHotlist.Left,btnLeftDirectoryHotlist.Height);
+  p := Classes.Point(btnLeftDirectoryHotlist.Left,btnLeftDirectoryHotlist.Height);
   p := pnlLeftTools.ClientToScreen(p);
   pmHotList.PopUp(P.x,P.y);
 end;
@@ -1582,7 +1544,7 @@ var P:TPoint;
 begin
   if tb_activate_panel_on_click in gDirTabOptions then SetActiveFrame(fpRight);
   gDirectoryHotlist.PopulateMenuWithHotDir(pmHotList,@HotDirSelected,@miHotAddOrConfigClick,mpHOTDIRSWITHCONFIG,0);
-  p := Types.Point(btnRightDirectoryHotlist.Left,btnRightDirectoryHotlist.Height);
+  p := Classes.Point(btnRightDirectoryHotlist.Left,btnRightDirectoryHotlist.Height);
   p := pnlRightTools.ClientToScreen(p);
   pmHotList.PopUp(P.x,P.y);
 end;
@@ -1963,7 +1925,7 @@ begin
     try
       AFiles:= TFiles.Create(AFile.Path);
       AFiles.Add(AFile);
-      APoint := ShellTreeView.ClientToScreen(Types.Point(X, Y));
+      APoint := ShellTreeView.ClientToScreen(Classes.Point(X, Y));
       ShowContextMenu(ShellTreeView, AFiles, APoint.X, APoint.Y, False, nil);
     finally
       FreeAndNil(AFiles);
@@ -2329,9 +2291,6 @@ end;
 
 procedure TfrmMain.FormWindowStateChange(Sender: TObject);
 begin
-{$IF DEFINED(MSWINDOWS)}
-  UpdateFluentTitleBar;
-{$ENDIF}
   if FUpdateDiskCount and (WindowState <> wsMinimized) then
   begin
     UpdateDiskCount;
@@ -2603,7 +2562,7 @@ begin
 end;
 
 function TfrmMain.MainToolBarLoadButtonGlyph(ToolItem: TKASToolItem;
-  iIconSize: Integer; clBackColor: TColor): Graphics.TBitmap;
+  iIconSize: Integer; clBackColor: TColor): TBitmap;
 begin
   if ToolItem is TKASNormalItem then
     Result := PixMapManager.LoadBitmapEnhanced(TKASNormalItem(ToolItem).Icon, iIconSize, True, clBackColor, nil)
@@ -2612,7 +2571,7 @@ begin
 end;
 
 function TfrmMain.MainToolBarLoadButtonOverlay(ToolItem: TKASToolItem;
-  iIconSize: Integer; clBackColor: TColor): Graphics.TBitmap;
+  iIconSize: Integer; clBackColor: TColor): TBitmap;
 begin
   if ToolItem is TKASMenuItem then
     Result := PixMapManager.LoadBitmapEnhanced('emblem-symbolic-link', iIconSize, True, clBackColor, nil)
@@ -2906,7 +2865,7 @@ var
   TabNr: Integer;
 begin
   Notebook := TFileViewNotebook(Sender);
-  TabNr := Notebook.IndexOfPageAt(Classes.Point(X, Y));
+  TabNr := Notebook.IndexOfPageAt(Point(X, Y));
   if TabNr <> -1 then Notebook.ActivePageIndex := TabNr;
 {$ENDIF}
   Application.QueueAsyncCall(@nbPageAfterMouseDown, PtrInt(Sender));
@@ -2969,7 +2928,7 @@ begin
 
     mbMiddle:
       begin
-        TabNr := NoteBook.IndexOfPageAt(Classes.Point(X, Y));
+        TabNr := NoteBook.IndexOfPageAt(Point(X, Y));
         if TabNr <> -1 then
         begin
           Commands.DoCloseTab(NoteBook, TabNr);
@@ -2978,10 +2937,10 @@ begin
 
     mbRight:
       begin
-        TabNr := NoteBook.IndexOfPageAt(Classes.Point(X, Y));
+        TabNr := NoteBook.IndexOfPageAt(Point(X, Y));
         if TabNr <> -1 then
         begin
-          PopUpPoint := NoteBook.ClientToScreen(Classes.Point(X, Y));
+          PopUpPoint := NoteBook.ClientToScreen(Point(X, Y));
 
           // Check tab options items.
           case NoteBook.Page[TabNr].LockState of
@@ -3014,7 +2973,7 @@ var
 begin
   if (Source is TWinControl) and (TWinControl(Source).Parent is TFileView) then
   begin
-    ATabIndex := ANotebook.IndexOfPageAt(Types.Point(X, Y));
+    ATabIndex := ANotebook.IndexOfPageAt(Classes.Point(X, Y));
     if (ATabIndex > -1) then
     begin
       SourceFiles := ActiveFrame.CloneSelectedOrActiveFiles;
@@ -3046,7 +3005,7 @@ begin
   Accept := False;
   if (Source is TWinControl) and (TWinControl(Source).Parent is TFileView) then
   begin
-    ATabIndex := ANotebook.IndexOfPageAt(Types.Point(X, Y));
+    ATabIndex := ANotebook.IndexOfPageAt(Classes.Point(X, Y));
     if (ATabIndex > -1) then
     begin
       APage:= ANotebook.Page[ATabIndex];
@@ -3478,7 +3437,7 @@ begin
   FFluentActivePopup.PopupComponent := MenuButton;
   CopyMenuItems(SourceItem, FFluentActivePopup.Items);
 
-  PopupPoint := MenuButton.ClientToScreen(Classes.Point(0, MenuButton.Height));
+  PopupPoint := MenuButton.ClientToScreen(Point(0, MenuButton.Height));
   FFluentActivePopup.Popup(PopupPoint.X, PopupPoint.Y);
 end;
 
@@ -3493,150 +3452,10 @@ begin
       TSpeedButton(FFluentMenuBar.Controls[I]).Font.Color := gColors.FilePanel^.ForeColor;
 end;
 
-{$IF DEFINED(MSWINDOWS)}
-procedure TfrmMain.BuildFluentTitleBar;
-
-  function CreateWindowButton(const ACaption, AHint: String): TSpeedButton;
-  begin
-    Result := TSpeedButton.Create(Self);
-    Result.Parent := FFluentTitleBar;
-    Result.Flat := True;
-    Result.ParentFont := False;
-    Result.Font.Name := 'Segoe UI Symbol';
-    Result.Font.Size := 11;
-    Result.Caption := ACaption;
-    Result.Hint := AHint;
-    Result.ShowHint := True;
-    Result.Width := ScaleX(46, 96);
-    Result.Height := FFluentTitleBar.ClientHeight;
-    Result.Anchors := [akTop, akRight];
-    Result.OnClick := @FluentWindowButtonClick;
-  end;
-
-begin
-  FFluentTitleBar := TPanel.Create(Self);
-  FFluentTitleBar.Name := 'pnlFluentTitleBar';
-  FFluentTitleBar.Parent := Self;
-  FFluentTitleBar.Align := alTop;
-  FFluentTitleBar.Height := ScaleY(36, 96);
-  FFluentTitleBar.BevelOuter := bvNone;
-  FFluentTitleBar.ParentBackground := False;
-  FFluentTitleBar.OnMouseDown := @FluentTitleBarMouseDown;
-  FFluentTitleBar.OnDblClick := @FluentTitleBarDblClick;
-  FFluentTitleBar.OnResize := @FluentTitleBarResize;
-
-  FFluentTitleLabel := TLabel.Create(Self);
-  FFluentTitleLabel.Parent := FFluentTitleBar;
-  FFluentTitleLabel.Caption := sStaticTitleBarString;
-  FFluentTitleLabel.Left := ScaleX(12, 96);
-  FFluentTitleLabel.Top := ScaleY(10, 96);
-  FFluentTitleLabel.Transparent := True;
-  FFluentTitleLabel.ParentFont := False;
-  FFluentTitleLabel.Font.Name := 'Segoe UI';
-  FFluentTitleLabel.Font.Size := 10;
-  FFluentTitleLabel.OnMouseDown := @FluentTitleBarMouseDown;
-  FFluentTitleLabel.OnDblClick := @FluentTitleBarDblClick;
-
-  FFluentCloseButton := CreateWindowButton('×', 'Cerrar');
-  FFluentMaximizeButton := CreateWindowButton('□', 'Maximizar');
-  FFluentMinimizeButton := CreateWindowButton('—', 'Minimizar');
-
-  FFluentThemeButton := TSpeedButton.Create(Self);
-  FFluentThemeButton.Parent := FFluentTitleBar;
-  FFluentThemeButton.Flat := True;
-  FFluentThemeButton.ParentFont := False;
-  FFluentThemeButton.Font.Name := 'Segoe UI Symbol';
-  FFluentThemeButton.Font.Size := 13;
-  FFluentThemeButton.Width := ScaleX(30, 96);
-  FFluentThemeButton.Height := ScaleY(26, 96);
-  FFluentThemeButton.Top := ScaleY(5, 96);
-  FFluentThemeButton.Anchors := [akTop, akRight];
-  FFluentThemeButton.OnClick := @FluentThemeButtonClick;
-  FFluentThemeButton.ShowHint := True;
-
-  SetChildOrder(FFluentTitleBar, 0);
-  UpdateFluentTitleBar;
-end;
-
-procedure TfrmMain.FluentTitleBarResize(Sender: TObject);
-begin
-  UpdateFluentTitleBar;
-end;
-
-procedure TfrmMain.FluentTitleBarDblClick(Sender: TObject);
-begin
-  if WindowState = wsMaximized then
-    WindowState := wsNormal
-  else
-    WindowState := wsMaximized;
-  UpdateFluentTitleBar;
-end;
-
-procedure TfrmMain.UpdateFluentTitleBar;
-var
-  RightEdge: Integer;
-begin
-  if not Assigned(FFluentTitleBar) or not Assigned(FFluentTitleLabel) or
-     not Assigned(FFluentCloseButton) or not Assigned(FFluentMaximizeButton) or
-     not Assigned(FFluentMinimizeButton) or not Assigned(FFluentThemeButton) then Exit;
-
-  FFluentTitleBar.Color := gColors.Fluent^.HeaderColor;
-  FFluentTitleLabel.Font.Color := gColors.Fluent^.TextColor;
-  FFluentCloseButton.Font.Color := gColors.Fluent^.TextColor;
-  FFluentMaximizeButton.Font.Color := gColors.Fluent^.TextColor;
-  FFluentMinimizeButton.Font.Color := gColors.Fluent^.TextColor;
-  FFluentThemeButton.Font.Color := gColors.Fluent^.TextColor;
-
-  RightEdge := FFluentTitleBar.ClientWidth;
-  FFluentCloseButton.Left := RightEdge - FFluentCloseButton.Width;
-  FFluentMaximizeButton.Left := FFluentCloseButton.Left - FFluentMaximizeButton.Width;
-  FFluentMinimizeButton.Left := FFluentMaximizeButton.Left - FFluentMinimizeButton.Width;
-  FFluentThemeButton.Left := FFluentMinimizeButton.Left - FFluentThemeButton.Width - ScaleX(4, 96);
-
-  if WindowState = wsMaximized then
-  begin
-    FFluentMaximizeButton.Caption := '❐';
-    FFluentMaximizeButton.Hint := 'Restaurar';
-  end
-  else
-  begin
-    FFluentMaximizeButton.Caption := '□';
-    FFluentMaximizeButton.Hint := 'Maximizar';
-  end;
-end;
-
-procedure TfrmMain.FluentWindowButtonClick(Sender: TObject);
-begin
-  if Sender = FFluentMinimizeButton then
-    WindowState := wsMinimized
-  else if Sender = FFluentMaximizeButton then
-  begin
-    if WindowState = wsMaximized then
-      WindowState := wsNormal
-    else
-      WindowState := wsMaximized;
-    UpdateFluentTitleBar;
-  end
-  else if Sender = FFluentCloseButton then
-    Close;
-end;
-
-procedure TfrmMain.FluentTitleBarMouseDown(Sender: TObject;
-  Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
-begin
-  if Button = mbLeft then
-  begin
-    ReleaseCapture;
-    SendMessage(Handle, WM_NCLBUTTONDOWN, HTCAPTION, 0);
-  end;
-end;
-{$ENDIF}
-
 procedure TfrmMain.UpdateFluentThemeButton;
 begin
   if not Assigned(FFluentThemeButton) then Exit;
 
-  FFluentThemeButton.Font.Color := gColors.Fluent^.TextColor;
   if gColors.FluentThemeIsDark then
   begin
     FFluentThemeButton.Caption := '☀';
@@ -3663,7 +3482,7 @@ begin
 end;
 
 procedure TfrmMain.ContextMenuDrawItem(Sender: TObject; ACanvas: TCanvas;
-  ARect: TRect; AState: LCLType.TOwnerDrawState);
+  ARect: TRect; AState: TOwnerDrawState);
 var
   MenuItem: TMenuItem;
   BackgroundColor, TextColor, GlyphColor: TColor;
@@ -3682,9 +3501,9 @@ begin
   if MenuItem.Parent = mnuMain.Items then
     BackgroundColor := gColors.FilePanel^.BackColor2;
 
-  if LCLType.odSelected in AState then
+  if odSelected in AState then
     BackgroundColor := gColors.FilePanel^.CursorColor;
-  if LCLType.odDisabled in AState then
+  if odDisabled in AState then
   begin
     TextColor := gColors.FilePanel^.InactiveCursorColor;
     GlyphColor := gColors.FilePanel^.InactiveCursorColor;
@@ -3720,7 +3539,7 @@ begin
   if Assigned(pmContextMenu.Images) and (MenuItem.ImageIndex >= 0) then
     pmContextMenu.Images.Draw(ACanvas, ARect.Left + ScaleX(10, 96),
       ARect.Top + (ARect.Bottom - ARect.Top - pmContextMenu.Images.Height) div 2,
-      MenuItem.ImageIndex, not (LCLType.odDisabled in AState))
+      MenuItem.ImageIndex, not (odDisabled in AState))
   else if MenuItem.Checked then
   begin
     ACanvas.Pen.Color := GlyphColor;
@@ -3732,9 +3551,9 @@ begin
     end
     else
     begin
-      CheckPoints[0] := Classes.Point(ARect.Left + ScaleX(13, 96), MidY);
-      CheckPoints[1] := Classes.Point(ARect.Left + ScaleX(18, 96), MidY + ScaleY(5, 96));
-      CheckPoints[2] := Classes.Point(ARect.Left + ScaleX(27, 96), MidY - ScaleY(5, 96));
+      CheckPoints[0] := Point(ARect.Left + ScaleX(13, 96), MidY);
+      CheckPoints[1] := Point(ARect.Left + ScaleX(18, 96), MidY + ScaleY(5, 96));
+      CheckPoints[2] := Point(ARect.Left + ScaleX(27, 96), MidY - ScaleY(5, 96));
       ACanvas.Polyline(CheckPoints);
     end;
     ACanvas.Pen.Width := 1;
@@ -3760,9 +3579,9 @@ begin
   begin
     ACanvas.Pen.Color := GlyphColor;
     ACanvas.Pen.Width := 1;
-    ArrowPoints[0] := Classes.Point(ARect.Right - ScaleX(13, 96), MidY - ScaleY(4, 96));
-    ArrowPoints[1] := Classes.Point(ARect.Right - ScaleX(9, 96), MidY);
-    ArrowPoints[2] := Classes.Point(ARect.Right - ScaleX(13, 96), MidY + ScaleY(4, 96));
+    ArrowPoints[0] := Point(ARect.Right - ScaleX(13, 96), MidY - ScaleY(4, 96));
+    ArrowPoints[1] := Point(ARect.Right - ScaleX(9, 96), MidY);
+    ArrowPoints[2] := Point(ARect.Right - ScaleX(13, 96), MidY + ScaleY(4, 96));
     ACanvas.Polyline(ArrowPoints);
   end;
 end;
@@ -4359,7 +4178,7 @@ var
 begin
   if Sender is TMenuItem then
   begin
-    P:= ActiveFrame.ClientToScreen(Types.Point(0, 0));
+    P:= ActiveFrame.ClientToScreen(Classes.Point(0, 0));
     CreatePopUpDirHistory(False, TMenuItem(Sender).Tag);
     pmDirHistory.Popup(P.X, P.Y);
   end;
@@ -5144,12 +4963,12 @@ begin
     APanel := Sender as TPanel;
     if APanel = pnlLeft then
       begin
-        APoint := FrameLeft.ClientToScreen(Types.Point(0, FrameLeft.Top));
+        APoint := FrameLeft.ClientToScreen(Classes.Point(0, FrameLeft.Top));
         if Mouse.CursorPos.Y < APoint.Y then Commands.DoNewTab(nbLeft);
       end
     else if APanel = pnlRight then
       begin
-        APoint := FrameRight.ClientToScreen(Types.Point(0, FrameRight.Top));
+        APoint := FrameRight.ClientToScreen(Classes.Point(0, FrameRight.Top));
         if Mouse.CursorPos.Y < APoint.Y then Commands.DoNewTab(nbRight);
       end;
   end;
@@ -5245,7 +5064,7 @@ var
         Child := TWinControl(AParent.Controls[I]);
         if Child.HandleAllocated then
         begin
-          ChildOrigin := Panel.ScreenToClient(Child.ClientToScreen(Classes.Point(0, 0)));
+          ChildOrigin := Panel.ScreenToClient(Child.ClientToScreen(Point(0, 0)));
           ChildRegion := LCLIntf.CreateRoundRectRgn(
             -ChildOrigin.X, -ChildOrigin.Y,
             Panel.Width - ChildOrigin.X, Panel.Height - ChildOrigin.Y,
@@ -5447,7 +5266,7 @@ var
   I: Integer;
   ARect: TRect;
   AFactor: Double;
-  ABitmap: Graphics.TBitmap;
+  ABitmap: TBitmap;
   FillPercentage: PtrInt;
   AColor, AColor2: TColor;
   pbxDrive: TPaintBox absolute Sender;
@@ -5455,7 +5274,7 @@ begin
   FillPercentage:= pbxDrive.Tag;
   if FillPercentage < 0 then Exit;
 
-  ABitmap:= Graphics.TBitmap.Create;
+  ABitmap:= TBitmap.Create;
   try
     ARect:= pbxDrive.ClientRect;
     AFactor:= pbxDrive.GetCanvasScaleFactor;
@@ -8632,10 +8451,6 @@ begin
     begin
         Self.Caption := sStaticTitleBarString;
     end;
-{$IF DEFINED(MSWINDOWS)}
-    if Assigned(FFluentTitleLabel) then
-      FFluentTitleLabel.Caption := Self.Caption;
-{$ENDIF}
 end;
 
 procedure TfrmMain.UpdateGUIFunctionKeys;
@@ -8667,13 +8482,13 @@ begin
   case APanel of
     fpLeft:
       begin
-        p := Types.Point(btnLeftDrive.Left, btnLeftDrive.Height);
+        p := Classes.Point(btnLeftDrive.Left, btnLeftDrive.Height);
         p := pnlLeftTools.ClientToScreen(p);
         ADriveIndex := btnLeftDrive.Tag;
       end;
     fpRight:
       begin
-        p := Types.Point(btnRightDrive.Left, btnRightDrive.Height);
+        p := Classes.Point(btnRightDrive.Left, btnRightDrive.Height);
         p := pnlRightTools.ClientToScreen(p);
         ADriveIndex := btnRightDrive.Tag;
       end;
@@ -9265,9 +9080,6 @@ begin
   UpdateNoteBook(RightTabs);
   UpdateFluentMenuBarColors;
   UpdateFluentThemeButton;
-{$IF DEFINED(MSWINDOWS)}
-  UpdateFluentTitleBar;
-{$ENDIF}
 
   ColSet.UpdateStyle;
   gColorExt.UpdateStyle;

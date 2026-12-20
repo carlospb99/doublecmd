@@ -2245,7 +2245,17 @@ end;
 procedure TDrawGridEx.DoAutoAdjustLayout(const AMode: TLayoutAdjustmentPolicy;
   const AXProportion, AYProportion: Double);
 begin
-  // Don't auto adjust layout
+  // Keep the grid's existing column sizing policy, but refresh Fluent's
+  // DPI-dependent row and header metrics when the control moves to a
+  // monitor with a different scale factor.
+  if (AMode = lapAutoAdjustForDPI) and gFluentStyleEnabled then
+  begin
+    FFluentMetrics := FluentMetrics;
+    DefaultRowHeight := FFluentMetrics.FileRowHeight;
+    if gTabHeader and (FixedRows > 0) and (RowCount > 0) then
+      RowHeights[0] := FFluentMetrics.ColumnHeaderHeight;
+    Invalidate;
+  end;
 end;
 
 procedure TDrawGridEx.MouseUp(Button: TMouseButton; Shift: TShiftState; X,

@@ -138,15 +138,15 @@ begin
 
   Canvas.Font.Assign(Font);
   TextHeight := Canvas.TextHeight('Ag');
-  MaxTabWidth := FluentScaleX(240);
+  MaxTabWidth := Metrics.TabMaxWidth;
   TabTop := Max(0, ClientHeight - FluentScaleY(30));
   TextY := TabTop + (ClientHeight - TabTop - TextHeight) div 2;
-  RightEdge := ClientWidth - FluentScaleX(8);
+  RightEdge := ClientWidth - Metrics.TabStripHorizontalInset;
 
   { First detect whether the current suffix needs overflow navigation. }
-  X := FluentScaleX(8);
+  X := Metrics.TabStripHorizontalInset;
   TabsRight := RightEdge - Metrics.TabAddButtonWidth -
-    Metrics.TabAddButtonGap - FluentScaleX(2);
+    Metrics.TabAddButtonGap - Metrics.TabScrollButtonGap;
   OverflowRight := False;
   for I := FFirstVisibleIndex to FTabCaptions.Count - 1 do
   begin
@@ -165,8 +165,8 @@ begin
   begin
     { Reserve room for two compact navigation arrows after the add control. }
     TabsRight := RightEdge - Metrics.TabAddButtonWidth -
-      Metrics.TabAddButtonGap * 2 - FluentScaleX(44) - FluentScaleX(6);
-    X := FluentScaleX(8);
+      Metrics.TabAddButtonGap * 2 - Metrics.TabScrollReservedWidth - Metrics.TabScrollAddGap;
+    X := Metrics.TabStripHorizontalInset;
     OverflowRight := False;
     for I := FFirstVisibleIndex to FTabCaptions.Count - 1 do
     begin
@@ -182,7 +182,7 @@ begin
   end;
 
   FHasMoreTabs := OverflowRight;
-  X := FluentScaleX(8);
+  X := Metrics.TabStripHorizontalInset;
   for I := FFirstVisibleIndex to FTabCaptions.Count - 1 do
   begin
     TabWidth := Min(Canvas.TextWidth(FTabCaptions[I]) +
@@ -256,17 +256,21 @@ begin
 
   if HasOverflow then
   begin
-    FScrollLeftRect := Rect(RightEdge - FluentScaleX(44), FluentScaleY(4),
-      RightEdge - FluentScaleX(24), FluentScaleY(30));
-    FScrollRightRect := Rect(RightEdge - FluentScaleX(22), FluentScaleY(4),
-      RightEdge - FluentScaleX(2), FluentScaleY(30));
+    FScrollLeftRect := Rect(RightEdge - Metrics.TabScrollReservedWidth,
+      Metrics.TabScrollVerticalInset,
+      RightEdge - Metrics.TabScrollReservedWidth + Metrics.TabScrollButtonWidth,
+      ClientHeight - Metrics.TabScrollVerticalInset);
+    FScrollRightRect := Rect(RightEdge - Metrics.TabScrollRightInset - Metrics.TabScrollButtonWidth,
+      Metrics.TabScrollVerticalInset,
+      RightEdge - Metrics.TabScrollRightInset,
+      ClientHeight - Metrics.TabScrollVerticalInset);
     Canvas.Font.Color := Palette.SecondaryText;
     if FFirstVisibleIndex > 0 then
-      Canvas.TextOut(FScrollLeftRect.Left + FluentScaleX(6),
-        FScrollLeftRect.Top + FluentScaleY(4), '<');
+      Canvas.TextOut(FScrollLeftRect.Left + Metrics.TabScrollGlyphInset,
+        FScrollLeftRect.Top + Metrics.TabScrollGlyphVerticalInset, '<');
     if FHasMoreTabs then
-      Canvas.TextOut(FScrollRightRect.Left + FluentScaleX(6),
-        FScrollRightRect.Top + FluentScaleY(4), '>');
+      Canvas.TextOut(FScrollRightRect.Left + Metrics.TabScrollGlyphInset,
+        FScrollRightRect.Top + Metrics.TabScrollGlyphVerticalInset, '>');
   end;
 
   Canvas.Font.Assign(OldFont);

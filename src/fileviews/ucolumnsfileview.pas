@@ -1563,7 +1563,10 @@ begin
         PixMapManager.GetIconBySortingDirection(SortingDirection),
         Canvas,
         aRect.Left, aRect.Top + (RowHeights[aRow] - gIconsSize) div 2);
-    aRect.Left += gIconsSize;
+    if gFluentStyleEnabled then
+      Inc(aRect.Left, gIconsSize + FluentSizes.ColumnHeaderSortIconGap)
+    else
+      Inc(aRect.Left, gIconsSize);
   end;
 
   if gColumnsTitleLikeValues then

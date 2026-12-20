@@ -664,7 +664,10 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   dialog has already been themed, rather than relying only on the initial
   recursive theme pass. Preview toolbar buttons also use the shared Fluent
   renderer for hover and pressed surfaces; their KAS actions, glyph loading,
-  drag-and-drop, and customization behavior remain unchanged.
+  drag-and-drop, and customization behavior remain unchanged. The preview
+  renderer clears the native square hot fill to the toolbar background and
+  restores the canvas brush state before painting rounded hover or pressed
+  surfaces, matching the main toolbar.
 
 - Owner-drawn frame-style and frame-edge previews in the editor color options
   now use Fluent surfaces and foreground colors, including the selected-row

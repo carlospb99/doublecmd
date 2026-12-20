@@ -108,6 +108,10 @@ var
   Metrics: TFluentMetrics;
   I, X, TabsRight, RightEdge, TabWidth, TabTop, TextY, TextHeight, MaxTabWidth: Integer;
   TabRect, TextRect: TRect;
+  AccentPoints: array[0..10] of TPoint;
+  AccentRadiusX, AccentRadiusY: Integer;
+  J: Integer;
+  Angle: Double;
   OverflowRight, HasOverflow: Boolean;
 begin
   Palette := GetPalette;
@@ -185,10 +189,33 @@ begin
     begin
       FluentDrawTopRoundedSurface(Canvas, TabRect, Palette.Panel,
         Palette.Panel, Metrics.TabRadiusX, Metrics.TabRadiusY, 0);
+      { Draw the accent as one continuous rounded path. Its two ends
+        follow the same upper-corner radii as the tab surface. }
+      AccentRadiusX := Min(Metrics.TabRadiusX,
+        (TabRect.Right - TabRect.Left) div 2);
+      AccentRadiusY := Min(Metrics.TabRadiusY,
+        (TabRect.Bottom - TabRect.Top) div 2);
+      for J := 0 to 4 do
+      begin
+        Angle := (180 + J * 22.5) * Pi / 180;
+        AccentPoints[J] := Point(
+          TabRect.Left + AccentRadiusX + Round(Cos(Angle) * AccentRadiusX),
+          TabRect.Top + AccentRadiusY + 1 +
+            Round(Sin(Angle) * AccentRadiusY));
+      end;
+      for J := 0 to 5 do
+      begin
+        Angle := (270 + J * 18) * Pi / 180;
+        AccentPoints[5 + J] := Point(
+          TabRect.Right - AccentRadiusX +
+            Round(Cos(Angle) * AccentRadiusX),
+          TabRect.Top + AccentRadiusY + 1 +
+            Round(Sin(Angle) * AccentRadiusY));
+      end;
       Canvas.Pen.Color := Palette.Accent;
       Canvas.Pen.Width := Metrics.TabAccentHeight;
-      Canvas.Line(TabRect.Left + Metrics.TabRadiusX, TabRect.Top + 1,
-        TabRect.Right - Metrics.TabRadiusX, TabRect.Top + 1);
+      Canvas.Pen.Style := psSolid;
+      Canvas.Polyline(AccentPoints);
       Canvas.Font.Color := Palette.Text;
     end
     else

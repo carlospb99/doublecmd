@@ -268,6 +268,7 @@ type
     procedure SynDiffEditLeftStatusChange(Sender: TObject; Changes: TSynStatusChanges);
     procedure SynDiffEditRightStatusChange(Sender: TObject; Changes: TSynStatusChanges);
     procedure DoOnUpdate;
+    procedure ApplyFluentTheme;
 
     property Commands: TFormCommands read FCommands implements IFormCommands;
   protected
@@ -850,18 +851,7 @@ begin
   FillEncodingMenu(pmEncodingRight.Items, @SetEncodingRight, 2);
   EncodingList.Free;
 
-  if gFluentStyleEnabled then
-  begin
-    Color:= FluentCurrentPalette.Background;
-    pnlLeft.Color:= FluentCurrentPalette.Background;
-    pnlRight.Color:= FluentCurrentPalette.Background;
-    SynDiffEditLeft.Color:= FluentCurrentPalette.BackgroundSecondary;
-    SynDiffEditRight.Color:= FluentCurrentPalette.BackgroundSecondary;
-    SynDiffEditLeft.Font.Color:= FluentCurrentPalette.Text;
-    SynDiffEditRight.Font.Color:= FluentCurrentPalette.Text;
-    StatusBar.Color:= FluentCurrentPalette.Background;
-    StatusBar.Font.Color:= FluentCurrentPalette.SecondaryText;
-  end;
+  ApplyFluentTheme;
 
 {$IFDEF DARWIN}
   self.BorderIcons:= self.BorderIcons - [biMinimize];
@@ -1776,8 +1766,25 @@ begin
     FOnUpdate(self);
 end;
 
+procedure TfrmDiffer.ApplyFluentTheme;
+begin
+  if not gFluentStyleEnabled then
+    Exit;
+
+  Color:= FluentCurrentPalette.Background;
+  pnlLeft.Color:= FluentCurrentPalette.Background;
+  pnlRight.Color:= FluentCurrentPalette.Background;
+  SynDiffEditLeft.Color:= FluentCurrentPalette.BackgroundSecondary;
+  SynDiffEditRight.Color:= FluentCurrentPalette.BackgroundSecondary;
+  SynDiffEditLeft.Font.Color:= FluentCurrentPalette.Text;
+  SynDiffEditRight.Font.Color:= FluentCurrentPalette.Text;
+  StatusBar.Color:= FluentCurrentPalette.Background;
+  StatusBar.Font.Color:= FluentCurrentPalette.SecondaryText;
+end;
+
 procedure TfrmDiffer.CMThemeChanged(var Message: TLMessage);
 begin
+  ApplyFluentTheme;
   with gColors.Differ^ do
   begin
     BinaryViewerLeft.Modified:= ModifiedBinaryColor;

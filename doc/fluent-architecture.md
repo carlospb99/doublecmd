@@ -301,3 +301,6 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   arrow glyph offsets are now centralized in DPI-scaled `TFluentMetrics`.
   This removes duplicated geometry literals while preserving the existing
   tab overflow layout and hit rectangles.
+
+- The tab baseline now uses the shared vertical inset metric instead of
+  deriving the same four-pixel offset from a hard-coded 30-pixel height.

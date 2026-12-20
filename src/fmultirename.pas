@@ -590,6 +590,8 @@ end;
 
 { TfrmMultiRename.FormCreate }
 procedure TfrmMultiRename.FormCreate({%H-}Sender: TObject);
+var
+  HMMultiRename: THMForm;
 
   procedure ApplyFluentRenameDialogTheme(AControl: TControl);
   var
@@ -641,8 +643,6 @@ procedure TfrmMultiRename.FormCreate({%H-}Sender: TObject);
         ApplyFluentRenameDialogTheme(TWinControl(AControl).Controls[ChildIndex]);
   end;
 
-var
-  HMMultiRename: THMForm;
 begin
   // Localize File name style ComboBox
   ParseLineToList(rsMulRenFileNameStyleList, cbNameMaskStyle.Items);

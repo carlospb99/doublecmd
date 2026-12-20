@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ButtonPanel,
-  SpinEx, uOSForms;
+  SpinEx, uOSForms, uFluentTheme, uFluentStyle, uGlobs;
 
 type
 
@@ -53,11 +53,46 @@ begin
 end;
 
 procedure TfrmPrintSetup.FormCreate(Sender: TObject);
+  procedure ApplyFluentPrintTheme(AControl: TControl);
+  var
+    I: Integer;
+  begin
+    if AControl is TGroupBox then
+    begin
+      TGroupBox(AControl).ParentColor:= False;
+      TGroupBox(AControl).Color:= FluentCurrentPalette.Background;
+      TGroupBox(AControl).ParentFont:= False;
+      FluentApplyFont(TGroupBox(AControl).Font, ffrSecondary);
+      TGroupBox(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TLabel then
+    begin
+      TLabel(AControl).ParentFont:= False;
+      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+      TLabel(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TButton then
+    begin
+      TButton(AControl).ParentFont:= False;
+      FluentApplyFont(TButton(AControl).Font, ffrSecondary);
+      TButton(AControl).Font.Color:= FluentCurrentPalette.Text;
+      TButton(AControl).Color:= FluentCurrentPalette.Button;
+    end;
+    if AControl is TWinControl then
+      for I:= 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentPrintTheme(TWinControl(AControl).Controls[I]);
+  end;
 begin
   seeLeft.Value:= gPrintMargins.Left / 10;
   seeTop.Value:= gPrintMargins.Top / 10;
   seeRight.Value:= gPrintMargins.Right / 10;
   seeBottom.Value:= gPrintMargins.Bottom / 10;
+  if gFluentStyleEnabled then
+  begin
+    ParentColor:= False;
+    Color:= FluentCurrentPalette.Background;
+    ApplyFluentPrintTheme(Self);
+  end;
 end;
 
 procedure TfrmPrintSetup.FormKeyDown(Sender: TObject; var Key: Word;

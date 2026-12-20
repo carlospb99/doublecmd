@@ -1222,6 +1222,8 @@ begin
   InitPropStorage(Self);
 
   PanelSelected:=fpLeft;
+  pnlLeft.FluentActive := True;
+  pnlRight.FluentActive := False;
 
   seLogWindow.FixDefaultKeystrokes;
 

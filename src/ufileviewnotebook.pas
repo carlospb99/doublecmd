@@ -220,7 +220,7 @@ uses
   , Glib2, Gtk2
   {$ELSEIF DEFINED(LCLWIN32)}
   , Win32Proc, Win32Themes, UxTheme, Graphics
-  , Themes {$IF DEFINED(DARKWIN)}, uDarkStyle {$ENDIF}
+  , Themes, uFluentTheme {$IF DEFINED(DARKWIN)}, uDarkStyle {$ENDIF}
   {$ENDIF}
   {$IF DEFINED(MSWINDOWS)}
   , Windows, Messages
@@ -642,8 +642,30 @@ end;
 procedure TFileViewNotebook.PaintWindow(DC: HDC);
 var
   ARect: TRect;
+  TabCanvas: TCanvas;
+  FluentColors: TFluentPalette;
 begin
   inherited PaintWindow(DC);
+  if gFluentStyleEnabled and (PageIndex > -1) then
+  begin
+    if DarkStyle then
+      FluentColors := FluentPalette(ftmDark)
+    else
+      FluentColors := FluentPalette(ftmLight);
+
+    ARect := TabRect(PageIndex);
+    ARect.Bottom := ARect.Top + ScaleY(2, 96);
+    TabCanvas := TCanvas.Create;
+    try
+      TabCanvas.Handle := DC;
+      TabCanvas.Brush.Color := FluentColors.Accent;
+      TabCanvas.FillRect(ARect);
+    finally
+      TabCanvas.Handle := 0;
+      TabCanvas.Free;
+    end;
+    Exit;
+  end;
 {$IF DEFINED(DARKWIN)}
   if g_darkModeEnabled then Exit;
 {$ENDIF}

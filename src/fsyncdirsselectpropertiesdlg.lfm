@@ -9,6 +9,7 @@ object frmSyncDirsSelectPropertiesDlg: TfrmSyncDirsSelectPropertiesDlg
   Constraints.MinWidth = 320
   Position = poScreenCenter
   LCLVersion = '5.99.0.0'
+  OnCreate = FormCreate
   object lblLabel: TLabel
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Owner

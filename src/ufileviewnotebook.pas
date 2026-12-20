@@ -151,8 +151,6 @@ type
     procedure UpdateFluentTabHeight;
     procedure FluentTabActivate(Sender: TObject; AIndex: Integer);
     procedure FluentTabAdd(Sender: TObject);
-    procedure FluentTabActivate(Sender: TObject; AIndex: Integer);
-    procedure FluentTabAdd(Sender: TObject);
     procedure FluentTabMouseDown(Sender: TObject; Button: TMouseButton;
       Shift: TShiftState; X, Y: Integer);
     procedure FluentTabMouseMove(Sender: TObject; Shift: TShiftState; X, Y: Integer);

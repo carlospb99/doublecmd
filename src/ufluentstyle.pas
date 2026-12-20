@@ -83,11 +83,11 @@ begin
   Result.TabRadiusX := FluentScaleX(8);
   Result.TabRadiusY := FluentScaleY(8);
   Result.TabHorizontalPadding := FluentScaleX(14);
-  Result.TabTextRightPadding := FluentScaleX(8);
+  Result.TabTextRightPadding := FluentScaleX(14);
   Result.TabAccentHeight := FluentScaleY(2);
-  Result.TabAddButtonWidth := FluentScaleX(26);
-  Result.TabAddButtonHeight := FluentScaleY(26);
-  Result.TabAddButtonGap := FluentScaleX(4);
+  Result.TabAddButtonWidth := FluentScaleX(28);
+  Result.TabAddButtonHeight := FluentScaleY(30);
+  Result.TabAddButtonGap := FluentScaleX(2);
   Result.TabAddButtonInset := FluentScaleY(4);
   Result.PathHeight := FluentScaleY(32);
   Result.PathRadiusX := FluentScaleX(8);

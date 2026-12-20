@@ -62,8 +62,8 @@ begin
   FFirstVisibleIndex := 0;
   FTabCaptions := TStringList.Create;
   FTabCaptions.OnChange := @CaptionsChanged;
-  Font.Name := 'Segoe UI';
-  Font.Size := 9;
+  Font.Name := 'Segoe UI Variable';
+  Font.Size := 10;
   Font.Style := [];
 end;
 
@@ -209,7 +209,7 @@ begin
     X + Metrics.TabAddButtonGap + Metrics.TabAddButtonWidth,
     Metrics.TabAddButtonInset + Metrics.TabAddButtonHeight);
   Canvas.Font.Color := Palette.SecondaryText;
-  Canvas.Font.Size := 14;
+  Canvas.Font.Size := 10;
   Canvas.TextOut(FAddButtonRect.Left +
     (Metrics.TabAddButtonWidth - Canvas.TextWidth('+')) div 2,
     FAddButtonRect.Top +

@@ -732,7 +732,6 @@ type
   private
     { Private declarations }
     { Runtime-created Fluent toolbar and status controls. }
-    FFunctionKeyLabels: array[0..5] of TLabel;
     pnlFluentToolbarHost: TFluentSurfacePanel;
     shpFluentToolbarBorder: TShape;
     FFluentThemeButton: TFluentThemeButton;
@@ -970,7 +969,6 @@ type
     procedure FluentSearchBoxSearch(Sender: TObject; const AText: String);
     procedure FluentThemeButtonClick(Sender: TObject);
     procedure UpdateFluentFunctionKeyLayout(Sender: TObject);
-    procedure FluentFunctionKeyLabelClick(Sender: TObject);
     procedure ToggleFullscreenConsole;
     procedure GetOrCreateTabTerminal(Page: TFileViewPage; AParent: TWinControl);
     procedure SwitchTabTerminal(Notebook: TFileViewNotebook);
@@ -7084,9 +7082,6 @@ begin
     pnlKeys.BorderSpacing.Right := 0;
     pnlKeys.BorderSpacing.Bottom := 0;
     pnlKeys.OnResize := nil;
-    for i := 0 to High(FFunctionKeyLabels) do
-      if Assigned(FFunctionKeyLabels[i]) then
-        FFunctionKeyLabels[i].Visible := False;
     pnlKeys.ChildSizing.Layout := cclTopToBottomThenLeftToRight;
     pnlKeys.ChildSizing.EnlargeHorizontal := crsHomogenousChildResize;
     pnlKeys.ChildSizing.ShrinkHorizontal := crsHomogenousChildResize;
@@ -7205,38 +7200,12 @@ begin
       ConfigureFunctionButton(btnF9, False);
       ConfigureFunctionButton(btnF10, False);
 
-      if not Assigned(FFunctionKeyLabels[0]) then
-      begin
-        FFunctionKeyLabels[0] := TLabel.Create(pnlKeys);
-        FFunctionKeyLabels[1] := TLabel.Create(pnlKeys);
-        FFunctionKeyLabels[2] := TLabel.Create(pnlKeys);
-        FFunctionKeyLabels[3] := TLabel.Create(pnlKeys);
-        FFunctionKeyLabels[4] := TLabel.Create(pnlKeys);
-        FFunctionKeyLabels[5] := TLabel.Create(pnlKeys);
-        FFunctionKeyLabels[0].Caption := 'F3';
-        FFunctionKeyLabels[1].Caption := 'F4';
-        FFunctionKeyLabels[2].Caption := 'F5';
-        FFunctionKeyLabels[3].Caption := 'F6';
-        FFunctionKeyLabels[4].Caption := 'F7';
-        FFunctionKeyLabels[5].Caption := 'F8';
-        for i := 0 to High(FFunctionKeyLabels) do
-        begin
-          FFunctionKeyLabels[i].Parent := pnlKeys;
-          FFunctionKeyLabels[i].AutoSize := False;
-          FFunctionKeyLabels[i].Transparent := True;
-          FFunctionKeyLabels[i].Alignment := taCenter;
-          FFunctionKeyLabels[i].Layout := tlCenter;
-          FFunctionKeyLabels[i].ParentFont := False;
-          FFunctionKeyLabels[i].Cursor := crHandPoint;
-          FFunctionKeyLabels[i].OnClick := @FluentFunctionKeyLabelClick;
-        end;
-      end;
-      for i := 0 to High(FFunctionKeyLabels) do
-      begin
-        FFunctionKeyLabels[i].Visible := True;
-        FluentApplyFont(FFunctionKeyLabels[i].Font, ffrSecondary);
-        FFunctionKeyLabels[i].Font.Color := Palette.Accent;
-      end;
+      TFluentSpeedButton(btnF3).FunctionKeyText := 'F3';
+      TFluentSpeedButton(btnF4).FunctionKeyText := 'F4';
+      TFluentSpeedButton(btnF5).FunctionKeyText := 'F5';
+      TFluentSpeedButton(btnF6).FunctionKeyText := 'F6';
+      TFluentSpeedButton(btnF7).FunctionKeyText := 'F7';
+      TFluentSpeedButton(btnF8).FunctionKeyText := 'F8';
       pnlKeys.OnResize := @UpdateFluentFunctionKeyLayout;
       UpdateFluentFunctionKeyLayout(pnlKeys);
     finally
@@ -7257,19 +7226,17 @@ end;
 procedure TfrmMain.UpdateFluentFunctionKeyLayout(Sender: TObject);
 var
   Metrics: TFluentMetrics;
-  Palette: TFluentPalette;
   Buttons: array[0..5] of TSpeedButton;
-  I, TotalWidth, StartX, GlyphWidth, LabelLeft: Integer;
+  I, TotalWidth, StartX: Integer;
 begin
-  if (not gFluentStyleEnabled) or (not Assigned(FFunctionKeyLabels[0])) then Exit;
+  if not gFluentStyleEnabled then Exit;
   Metrics := FluentMetrics;
-  Palette := FluentCurrentPalette;
   Buttons[0] := btnF3; Buttons[1] := btnF4; Buttons[2] := btnF5;
   Buttons[3] := btnF6; Buttons[4] := btnF7; Buttons[5] := btnF8;
   TotalWidth := 0;
   for I := 0 to High(Buttons) do
     Inc(TotalWidth, Buttons[I].Width);
-  Inc(TotalWidth, (High(Buttons)) * Metrics.FunctionButtonGap);
+  Inc(TotalWidth, High(Buttons) * Metrics.FunctionButtonGap);
   StartX := Max(0, (pnlKeys.ClientWidth - TotalWidth) div 2);
 
   for I := 0 to High(Buttons) do
@@ -7277,37 +7244,7 @@ begin
     Buttons[I].SetBounds(StartX,
       (pnlKeys.ClientHeight - Metrics.FunctionButtonHeight) div 2,
       Buttons[I].Width, Metrics.FunctionButtonHeight);
-    if Buttons[I].Glyph.Empty then GlyphWidth := 0
-    else GlyphWidth := Buttons[I].Glyph.Width;
-    LabelLeft := StartX + Metrics.FunctionButtonHorizontalPadding + GlyphWidth +
-      Metrics.FunctionButtonIconLabelGap;
-    FFunctionKeyLabels[I].SetBounds(LabelLeft, Buttons[I].Top,
-      Metrics.FunctionKeyLabelWidth, Metrics.FunctionButtonHeight);
-    if Buttons[I].Enabled then
-      FFunctionKeyLabels[I].Font.Color := Palette.Accent
-    else
-      FFunctionKeyLabels[I].Font.Color := Palette.SecondaryText;
-    FFunctionKeyLabels[I].Enabled := Buttons[I].Enabled;
-    FFunctionKeyLabels[I].BringToFront;
     Inc(StartX, Buttons[I].Width + Metrics.FunctionButtonGap);
-  end;
-end;
-
-procedure TfrmMain.FluentFunctionKeyLabelClick(Sender: TObject);
-begin
-  if Sender = FFunctionKeyLabels[0] then
-  begin if btnF3.Enabled and Assigned(btnF3.Action) then btnF3.Action.Execute; end
-  else if Sender = FFunctionKeyLabels[1] then
-  begin if btnF4.Enabled and Assigned(btnF4.Action) then btnF4.Action.Execute; end
-  else if Sender = FFunctionKeyLabels[2] then
-  begin if btnF5.Enabled and Assigned(btnF5.Action) then btnF5.Action.Execute; end
-  else if Sender = FFunctionKeyLabels[3] then
-  begin if btnF6.Enabled and Assigned(btnF6.Action) then btnF6.Action.Execute; end
-  else if Sender = FFunctionKeyLabels[4] then
-  begin if btnF7.Enabled and Assigned(btnF7.Action) then btnF7.Action.Execute; end
-  else if Sender = FFunctionKeyLabels[5] then
-  begin
-    if btnF8.Enabled then btnF8Click(btnF8);
   end;
 end;
 

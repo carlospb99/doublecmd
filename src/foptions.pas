@@ -224,6 +224,14 @@ begin
     TScrollBox(AControl).ParentColor := False;
     TScrollBox(AControl).Color := FluentCurrentPalette.Background;
   end
+  else if AControl is TRadioGroup then
+  begin
+    TRadioGroup(AControl).ParentColor := False;
+    TRadioGroup(AControl).Color := FluentCurrentPalette.Background;
+    TRadioGroup(AControl).ParentFont := False;
+    FluentApplyFont(TRadioGroup(AControl).Font, ffrSecondary);
+    TRadioGroup(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
   else if AControl is TGroupBox then
   begin
     TGroupBox(AControl).ParentColor := False;

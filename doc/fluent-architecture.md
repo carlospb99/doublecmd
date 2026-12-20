@@ -1022,16 +1022,22 @@ Resultados confirmados:
   recorrido de tabulación. Las acciones originales y los atajos F3-F8
   permanecen en la ventana principal.
 
-Limitación pendiente:
-`TFluentBreadcrumb` publica `TabStop`, pero no implementa un modelo de foco
-de teclado, selección de segmentos con flechas ni activación con Enter.
-Actualmente la navegación por segmentos y la actualización se realizan
-mediante ratón. No se añadió un comportamiento de teclado improvisado:
-antes de hacerlo hay que definir cómo convivirá con el manejo global de
-teclas y comandos de `TfrmMain`, y cómo se anunciará visualmente el segmento
-en foco sin confundirlo con el hover del ratón.
+Implementación de navegación por teclado:
+- `TFluentBreadcrumb` participa ahora en la tabulación (`TabStop=True`) solo
+  cuando está visible y habilitado; el modo clásico conserva el control de
+  ruta anterior y el breadcrumb permanece oculto.
+- Al recibir foco, el control establece el primer segmento como elemento
+  activo y dibuja un indicador Accent independiente del hover.
+- Flecha izquierda/derecha recorre los segmentos y el botón de actualización;
+  Inicio selecciona el primer segmento y Fin selecciona actualización.
+- Enter y Espacio activan el segmento enfocado mediante `OnSegmentClick` o
+  ejecutan `OnRefreshClick` cuando el foco está en actualización.
+- La actualización es el último elemento de la secuencia: no se asignó F5 ni
+  otra tecla global a esa acción.
+- Al salir del control se limpia el índice de foco. No se intercepta Tab,
+  Escape ni los atajos de archivo de `TfrmMain`; el manejo global sigue
+  perteneciendo al formulario y a los controles que reciben el foco.
 
-Por tanto, esta revisión confirma la cobertura de teclado del buscador y
-las rutas de acceso existentes para acciones principales, pero no declara
-la interfaz Fluent completamente accesible por teclado. El breadcrumb
-permanece como trabajo pendiente explícito.
+La navegación real sigue delegada a `TFileViewHeader`, que devuelve el foco a
+la vista de archivos al activar una ruta. La auditoría es estática; no se
+ejecutaron compilación, CI ni pruebas visuales.

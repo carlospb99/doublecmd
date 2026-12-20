@@ -207,10 +207,16 @@ var
   TextRect, ChevronRect: TRect;
   OldFontStyle: TFontStyles;
   OldBrushStyle: TBrushStyle;
+  OldBrushColor: TColor;
   EllipsisWidth: Integer;
 begin
   Palette := FluentCurrentPalette;
   Metrics := FluentMetrics;
+  OldBrushStyle := Canvas.Brush.Style;
+  OldBrushColor := Canvas.Brush.Color;
+  Canvas.Brush.Style := bsSolid;
+  Canvas.Brush.Color := Palette.Background;
+  Canvas.FillRect(ClientRect);
   FluentDrawRoundedSurface(Canvas, ClientRect, Palette.Button,
     Palette.Border, Metrics.PathRadiusX, Metrics.PathRadiusY,
     Metrics.BorderWidth);
@@ -219,7 +225,6 @@ begin
   for I := 0 to High(FSegmentRects) do
     FSegmentRects[I] := Rect(0, 0, 0, 0);
 
-  OldBrushStyle := Canvas.Brush.Style;
   Canvas.Brush.Style := bsClear;
   Canvas.Font.Assign(Font);
   Canvas.Font.Color := Palette.Text;
@@ -301,6 +306,9 @@ begin
   Canvas.TextOut(FRefreshRect.Left +
     (FRefreshRect.Width - Canvas.TextWidth('↻')) div 2,
     FRefreshRect.Top + (FRefreshRect.Height - Canvas.TextHeight('↻')) div 2, '↻');
+  Canvas.Font.Assign(Font);
+  Canvas.Brush.Color := OldBrushColor;
+  Canvas.Brush.Style := OldBrushStyle;
 end;
 
 function TFluentBreadcrumb.IndexOfSegmentAt(const APoint: TPoint): Integer;

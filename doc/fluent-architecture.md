@@ -631,3 +631,8 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   base class, covering both file-name and directory edit controls (including
   the toolbar's directory path field). Their embedded browse buttons and
   dialog behavior remain native.
+
+- The shared options chrome helper now explicitly applies the Fluent background
+  and secondary typography to LCL toolbars. Dynamically-created toolbar
+  previews in the toolbar options page therefore follow theme changes without
+  replacing their KAS toolbar buttons, glyphs, actions, or customization logic.

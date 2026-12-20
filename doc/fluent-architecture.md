@@ -336,3 +336,7 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   now receive the active Fluent panel surface, secondary typography, and text
   color during recursive presentation updates. The native tree control and
   its navigation, selection, and sorting behavior remain unchanged.
+- The disk-toolbar host `TKASToolPanel` derives from `TToolWindow`,
+  not `TPanel`; it therefore has an explicit Fluent background and typography
+  branch in recursive theme propagation. Its streamed parent-color/font
+  inheritance is restored when Fluent mode is disabled.

@@ -6638,6 +6638,16 @@ var
       TPanel(AControl).ParentColor := False;
       TPanel(AControl).Color := Palette.Background;
     end
+    else if AControl is TComboBox then
+    begin
+      // Preserve the native combo-box interaction/history while aligning
+      // its editable surface and text with the active Fluent palette.
+      TComboBox(AControl).ParentColor := False;
+      TComboBox(AControl).Color := Palette.Button;
+      TComboBox(AControl).ParentFont := False;
+      FluentApplyFont(TComboBox(AControl).Font, ffrSecondary);
+      TComboBox(AControl).Font.Color := Palette.Text;
+    end
     else if AControl is TEdit then
     begin
       TEdit(AControl).ParentColor := False;
@@ -6925,6 +6935,7 @@ begin
     edtCommand.BorderSpacing.Right := FluentScaleX(8);
     edtCommand.ParentFont := False;
     FluentApplyFont(edtCommand.Font, ffrSecondary);
+    edtCommand.Font.Color := Palette.Text;
     edtCommand.ParentColor := False;
     edtCommand.Color := Palette.Button;
     lblCommandPath.ParentFont := False;

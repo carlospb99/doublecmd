@@ -27,7 +27,7 @@ unit fOptionsIcons;
 interface
 
 uses
-  Classes, SysUtils, Controls, StdCtrls, ExtCtrls, fOptionsFrame;
+  Classes, SysUtils, Controls, StdCtrls, ExtCtrls, LMessages, fOptionsFrame;
 
 type
 
@@ -64,6 +64,7 @@ type
     procedure cbIconsExcludeChange(Sender: TObject);
     procedure cbIconsSizeChange(Sender: TObject);
     procedure rbIconsShowNoneChange(Sender: TObject);
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
   private
     procedure FillIconThemes(const Path: String);
   public
@@ -80,9 +81,17 @@ implementation
 
 uses
   Forms, Graphics, FileUtil, DCOSUtils, uPixMapManager, uGlobs, uLng, uOSUtils,
-  uGlobsPaths, uSysFolders;
+  uGlobsPaths, uSysFolders, uFluentTheme;
 
 { TfrmOptionsIcons }
+
+procedure TfrmOptionsIcons.CMThemeChanged(var Message: TLMessage);
+begin
+  if gFluentStyleEnabled then
+    pnlImage.Color := FluentCurrentPalette.Background;
+  cbIconsSizeChange(nil);
+  cbDiskIconsSizeChange(nil);
+end;
 
 procedure TfrmOptionsIcons.cbIconsSizeChange(Sender: TObject);
 var

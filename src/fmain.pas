@@ -964,9 +964,9 @@ type
     procedure ReLoadTabs(ANoteBook: TFileViewNotebook);
     procedure ShowOptionsLayout(Data: PtrInt);
     procedure UpdateFluentPresentation;
-    procedure ToggleFluentTheme(Sender: TObject);
     procedure FluentSearchBoxSearch(Sender: TObject; const AText: String);
     procedure FluentThemeButtonClick(Sender: TObject);
+    procedure ToggleFluentTheme(Sender: TObject);
     procedure UpdateFluentFunctionKeyLayout(Sender: TObject);
     procedure FluentFunctionKeyLabelClick(Sender: TObject);
     procedure ToggleFullscreenConsole;

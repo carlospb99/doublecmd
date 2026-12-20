@@ -6755,6 +6755,11 @@ var
       FluentApplyFont(TEdit(AControl).Font, ffrSecondary);
       TEdit(AControl).Font.Color := Palette.Text;
     end
+    else if AControl is TOperationsPanel then
+    begin
+      TOperationsPanel(AControl).SetFluentTheme(True, Palette.Background,
+        Palette.Text, Palette.Border);
+    end
     else if AControl is TCustomTreeView then
     begin
       // ShellTreeView is created dynamically. Reapply its palette whenever
@@ -6938,6 +6943,8 @@ begin
   if not gFluentStyleEnabled then
   begin
     pnlFluentStatus.ParentColor := True;
+    if Assigned(FOperationsPanel) then
+      FOperationsPanel.SetFluentTheme(False, clBtnFace, clWindowText, cl3DDkShadow);
     // Restore the native log editor colors when returning to the classic UI.
     seLogWindow.ParentColor := False;
     seLogWindow.Color := clWindow;
@@ -7520,6 +7527,9 @@ begin
       FOperationsPanel := TOperationsPanel.Create(Self);
       FOperationsPanel.Parent := PanelAllProgress;
       FOperationsPanel.DoubleBuffered := True;
+      if gFluentStyleEnabled then
+        FOperationsPanel.SetFluentTheme(True, FluentCurrentPalette.Background,
+          FluentCurrentPalette.Text, FluentCurrentPalette.Border);
       PanelAllProgress.OnResize := @FOperationsPanel.ParentResized;
     end;
 

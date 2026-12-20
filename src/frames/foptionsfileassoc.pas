@@ -545,34 +545,58 @@ begin
 end;
 
 procedure TfrmOptionsFileAssoc.lbGenericListDrawItem(Control: TWinControl; Index: integer; ARect: TRect; State: TOwnerDrawState);
+var
+  ListBox: TListBox;
+  OldBrushColor: TColor;
+  OldBrushStyle: TBrushStyle;
+  OldFontColor: TColor;
+  OldPenColor: TColor;
+  OldPenStyle: TPenStyle;
+  OldPenWidth: Integer;
 begin
-  with (Control as TListBox) do
-  begin
-    if (odSelected in State) then
+  ListBox := Control as TListBox;
+  OldBrushColor := ListBox.Canvas.Brush.Color;
+  OldBrushStyle := ListBox.Canvas.Brush.Style;
+  OldFontColor := ListBox.Canvas.Font.Color;
+  OldPenColor := ListBox.Canvas.Pen.Color;
+  OldPenStyle := ListBox.Canvas.Pen.Style;
+  OldPenWidth := ListBox.Canvas.Pen.Width;
+  try
+    if odSelected in State then
     begin
       if gFluentStyleEnabled then
       begin
-        Canvas.Font.Color := FluentCurrentPalette.Text;
-        Canvas.Brush.Color := FluentCurrentPalette.Selection;
+        ListBox.Canvas.Font.Color := FluentCurrentPalette.Text;
+        ListBox.Canvas.Brush.Color := FluentCurrentPalette.Selection;
       end
-      else if focused then
+      else if ListBox.Focused then
       begin
-        Canvas.Font.Color := clHighlightText;
-        Canvas.Brush.Color := clHighlight;
+        ListBox.Canvas.Font.Color := clHighlightText;
+        ListBox.Canvas.Brush.Color := clHighlight;
       end
       else
       begin
-        Canvas.Font.Color := clWindowText;
-        Canvas.Brush.Color := clGradientActiveCaption;
+        ListBox.Canvas.Font.Color := clWindowText;
+        ListBox.Canvas.Brush.Color := clGradientActiveCaption;
       end;
     end
     else
     begin
-      Canvas.Font.Color := Font.Color;
-      Canvas.Brush.Color := Color;
+      ListBox.Canvas.Font.Color := ListBox.Font.Color;
+      ListBox.Canvas.Brush.Color := ListBox.Color;
     end;
-    Canvas.FillRect(ARect);
-    Canvas.TextOut(ARect.Left, ARect.Top, Items[Index]);
+    ListBox.Canvas.Brush.Style := bsSolid;
+    ListBox.Canvas.FillRect(ARect);
+    ListBox.Canvas.TextOut(ARect.Left, ARect.Top, ListBox.Items[Index]);
+    if gFluentStyleEnabled and (odSelected in State) and (odFocused in State) then
+      ListBox.Canvas.DrawFocusRect(ARect);
+  finally
+    ListBox.Canvas.Brush.Color := OldBrushColor;
+    ListBox.Canvas.Brush.Style := OldBrushStyle;
+    ListBox.Canvas.Font.Color := OldFontColor;
+    ListBox.Canvas.Pen.Color := OldPenColor;
+    ListBox.Canvas.Pen.Style := OldPenStyle;
+    ListBox.Canvas.Pen.Width := OldPenWidth;
   end;
 end;
 
@@ -631,47 +655,71 @@ end;
 { TfrmOptionsFileAssoc.lbFileTypesDrawItem }
 procedure TfrmOptionsFileAssoc.lbFileTypesDrawItem(Control: TWinControl; Index: integer; ARect: TRect; State: TOwnerDrawState);
 var
+  ListBox: TListBox;
   iDrawTop: Integer;
   AStyle: TTextStyle;
+  OldBrushColor: TColor;
+  OldBrushStyle: TBrushStyle;
+  OldFontColor: TColor;
+  OldPenColor: TColor;
+  OldPenStyle: TPenStyle;
+  OldPenWidth: Integer;
+  ItemRect: TRect;
 begin
-  with (Control as TListBox) do
-  begin
+  ListBox := Control as TListBox;
+  OldBrushColor := ListBox.Canvas.Brush.Color;
+  OldBrushStyle := ListBox.Canvas.Brush.Style;
+  OldFontColor := ListBox.Canvas.Font.Color;
+  OldPenColor := ListBox.Canvas.Pen.Color;
+  OldPenStyle := ListBox.Canvas.Pen.Style;
+  OldPenWidth := ListBox.Canvas.Pen.Width;
+  try
     if odSelected in State then
     begin
       if gFluentStyleEnabled then
       begin
-        Canvas.Font.Color := FluentCurrentPalette.Text;
-        Canvas.Brush.Color := FluentCurrentPalette.Selection;
+        ListBox.Canvas.Font.Color := FluentCurrentPalette.Text;
+        ListBox.Canvas.Brush.Color := FluentCurrentPalette.Selection;
       end
-      else if focused then
+      else if ListBox.Focused then
       begin
-        Canvas.Font.Color := clHighlightText;
-        Canvas.Brush.Color := clHighlight;
+        ListBox.Canvas.Font.Color := clHighlightText;
+        ListBox.Canvas.Brush.Color := clHighlight;
       end
       else
       begin
-        Canvas.Font.Color := clWindowText;
-        Canvas.Brush.Color := clGradientActiveCaption;
+        ListBox.Canvas.Font.Color := clWindowText;
+        ListBox.Canvas.Brush.Color := clGradientActiveCaption;
       end;
-      Canvas.FillRect(ARect);
     end
     else
     begin
-      Canvas.Font.Color := Font.Color;
-      Canvas.Brush.Color := Color;
-      Canvas.FillRect(ARect);
+      ListBox.Canvas.Font.Color := ListBox.Font.Color;
+      ListBox.Canvas.Brush.Color := ListBox.Color;
     end;
+    ListBox.Canvas.Brush.Style := bsSolid;
+    ListBox.Canvas.FillRect(ARect);
 
-    AStyle:= Canvas.TextStyle;
-    AStyle.Layout:= tlCenter;
-    Canvas.TextRect(ARect, gIconsSize + 6, 0, Items[Index], AStyle);
+    AStyle := ListBox.Canvas.TextStyle;
+    AStyle.Layout := tlCenter;
+    ListBox.Canvas.TextRect(ARect, gIconsSize + 6, 0, ListBox.Items[Index], AStyle);
 
-    if (Canvas.Locked = False) and (Assigned(Items.Objects[Index])) then
+    if (ListBox.Canvas.Locked = False) and Assigned(ListBox.Items.Objects[Index]) then
     begin
       iDrawTop := ARect.Top + ((ARect.Height - gIconsSize) div 2);
-      ARect:= Classes.Bounds(ARect.Left + 2, iDrawTop, gIconsSize, gIconsSize);
-      Canvas.StretchDraw(ARect, TBitmap(Items.Objects[Index]));
+      ItemRect := Classes.Bounds(ARect.Left + 2, iDrawTop, gIconsSize, gIconsSize);
+      ListBox.Canvas.StretchDraw(ItemRect, TBitmap(ListBox.Items.Objects[Index]));
     end;
+
+    if gFluentStyleEnabled and (odSelected in State) and (odFocused in State) then
+      ListBox.Canvas.DrawFocusRect(ARect);
+  finally
+    ListBox.Canvas.Brush.Color := OldBrushColor;
+    ListBox.Canvas.Brush.Style := OldBrushStyle;
+    ListBox.Canvas.Font.Color := OldFontColor;
+    ListBox.Canvas.Pen.Color := OldPenColor;
+    ListBox.Canvas.Pen.Style := OldPenStyle;
+    ListBox.Canvas.Pen.Width := OldPenWidth;
   end;
 end;
 

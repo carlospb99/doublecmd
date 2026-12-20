@@ -196,3 +196,8 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - La línea de comandos conserva el combo de historial original y ahora recibe
   explícitamente los colores y la tipografía de la paleta Fluent.
 - Cambios revisados estáticamente; no se ejecutó compilación ni CI.
+
+
+- El botón de tema distingue estados normal, hover, pulsado y deshabilitado.
+  El estado pulsado usa Selection; los demás colores proceden de la paleta
+  semántica.

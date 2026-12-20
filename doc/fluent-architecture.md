@@ -226,3 +226,7 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   tanto en Fluent como en modo clásico.
 - `TFluentTabStrip.Paint` restaura fuente, pincel y pluma después de dibujar
   pestañas, acento y controles de desbordamiento.
+
+- En filas Fluent, la primera columna conserva el color principal y las
+  columnas de metadatos usan SecondaryText. Las filas seleccionadas o con
+  foco elevan todas sus columnas al color principal, como en la maqueta.

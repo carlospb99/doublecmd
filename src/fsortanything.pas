@@ -68,8 +68,42 @@ uses
 
 { TfrmSortAnything.FormCreate }
 procedure TfrmSortAnything.FormCreate(Sender: TObject);
+  procedure ApplyFluentSortTheme(AControl: TControl);
+  var
+    ChildIndex: Integer;
+  begin
+    if AControl is TListBox then
+    begin
+      TListBox(AControl).ParentColor := False;
+      TListBox(AControl).Color := FluentCurrentPalette.BackgroundSecondary;
+      TListBox(AControl).ParentFont := False;
+      FluentApplyFont(TListBox(AControl).Font, ffrSecondary);
+      TListBox(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TLabel then
+    begin
+      TLabel(AControl).ParentFont := False;
+      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+      TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TBitBtn then
+    begin
+      TBitBtn(AControl).ParentFont := False;
+      FluentApplyFont(TBitBtn(AControl).Font, ffrSecondary);
+      TBitBtn(AControl).Font.Color := FluentCurrentPalette.Text;
+    end;
+    if AControl is TWinControl then
+      for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentSortTheme(TWinControl(AControl).Controls[ChildIndex]);
+  end;
 begin
   IniPropStorage := InitPropStorage(Self);
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentSortTheme(Self);
+  end;
 end;
 
 { TfrmSortAnything.btnSortClick }

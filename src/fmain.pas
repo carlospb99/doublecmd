@@ -60,7 +60,7 @@ uses
   , uDarwinApplication
   , uDarwinFileView
   {$ENDIF}
-  , Types, LMessages, uFluentPanel, uFluentTheme, uFluentStyle, uFluentSearchBox;
+  , Types, LMessages, uFluentPanel, uFluentTheme, uFluentStyle, uFluentSearchBox, uFluentThemeButton;
 
 type
 
@@ -6804,8 +6804,8 @@ begin
       pnlKeys.BorderSpacing.Left := Metrics.PanelOuterPadding;
       pnlKeys.BorderSpacing.Right := Metrics.PanelOuterPadding;
       pnlKeys.BorderSpacing.Bottom := Metrics.FunctionBarBottomPadding;
-      pnlKeys.ChildSizing.Layout := cclLeftToRightThenTopToBottom;
-      pnlKeys.ChildSizing.EnlargeHorizontal := crsHomogenousSpaceResize;
+      pnlKeys.ChildSizing.Layout := cclNone;
+      pnlKeys.ChildSizing.EnlargeHorizontal := crsAnchorAligning;
       pnlKeys.ChildSizing.ShrinkHorizontal := crsScaleChilds;
       pnlKeys.ChildSizing.HorizontalSpacing := Metrics.FunctionButtonGap;
       pnlKeys.ChildSizing.LeftRightSpacing := 0;

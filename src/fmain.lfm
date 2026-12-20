@@ -163,7 +163,7 @@ object frmMain: TfrmMain
       FullRepaint = False
       TabOrder = 1
       OnResize = pnlNotebooksResize
-      object pnlLeft: TPanel
+      object pnlLeft: TFluentPanel
         Left = 0
         Height = 167
         Top = 0
@@ -338,7 +338,7 @@ object frmMain: TfrmMain
         OnToolItemShortcutsHint = MainToolBarToolItemShortcutsHint
         GlyphSize = 16
       end
-      object pnlRight: TPanel
+      object pnlRight: TFluentPanel
         Left = 511
         Height = 167
         Top = 0

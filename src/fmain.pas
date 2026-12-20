@@ -2511,7 +2511,7 @@ begin
   Dec(SurfaceRect.Right, FluentScaleX(2));
   Dec(SurfaceRect.Bottom, FluentScaleY(2));
   FluentDrawRoundedSurface(ACanvas, SurfaceRect, SurfaceColor, SurfaceColor,
-    Metrics.ThemeButtonRadius, Metrics.ThemeButtonRadius, Metrics.BorderWidth);
+    Metrics.ToolbarButtonRadius, Metrics.ToolbarButtonRadius, Metrics.BorderWidth);
 end;
 
 function TfrmMain.MainToolBarLoadButtonGlyph(ToolItem: TKASToolItem;

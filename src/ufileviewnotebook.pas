@@ -800,6 +800,9 @@ var
   ANewPage: TFileViewPage;
 begin
   NotebookPoint := FluentTabPointToNotebook(Classes.Point(X, Y));
+  if (Button = mbLeft) and FFluentTabStrip.ScrollAt(Classes.Point(X, Y)) then
+    Exit;
+
   if (Button = mbLeft) and FFluentTabStrip.IsAddButtonAt(Classes.Point(X, Y)) then
   begin
     if Assigned(ActivePage) then
@@ -892,20 +895,56 @@ begin
     OnDragDrop(Self, Source, NotebookPoint.X, NotebookPoint.Y);
 end;
 
-procedure TFileViewNotebook.MouseDown(Button: TMouseButton; Shift: TShiftState;
-  X, Y: Integer);
+procedure TFileViewNotebook.MouseDown(Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+var
+  {$IF DEFINED(LCLGTK2)}
+  ArrowWidth: Integer;
+  arrow_spacing: gint = 0;
+  scroll_arrow_hlength: gint = 16;
+  {$ENDIF}
 begin
-  inherited MouseDown(Button, Shift, X, Y);
+  inherited;
+
   if Button = mbLeft then
   begin
     FDraggedPageIndex := IndexOfPageAt(Classes.Point(X, Y));
-    FStartDrag := FDraggedPageIndex <> -1;
+    FStartDrag := (FDraggedPageIndex <> -1);
+  end;
+
+  { Keep the original native-tab double-click behavior in classic mode. }
+  if (Button = mbLeft) and Assigned(OnDblClick) then
+  begin
+    if ((Now - FLastMouseDownTime) > ((1 / 86400) * (GetDoubleClickTime / 1000))) then
+    begin
+      FLastMouseDownTime := Now;
+      FLastMouseDownPageIndex := FDraggedPageIndex;
+    end
+    else if (FDraggedPageIndex = FLastMouseDownPageIndex) then
+    begin
+      {$IF DEFINED(LCLGTK2)}
+      gtk_widget_style_get(PGtkWidget(Self.Handle),
+        'arrow-spacing', @arrow_spacing,
+        'scroll-arrow-hlength', @scroll_arrow_hlength, nil);
+      ArrowWidth := arrow_spacing + scroll_arrow_hlength;
+      if (X > ArrowWidth) and (X < ClientWidth - ArrowWidth) then
+      {$ENDIF}
+      {$IFNDEF LCLCOCOA}
+        OnDblClick(Self);
+        FStartDrag := False;
+        FLastMouseDownTime := 0;
+        FLastMouseDownPageIndex := -1;
+      {$ELSE}
+        FStartDrag := False;
+        FLastMouseDownTime := 0;
+        FTabDblClicked := True;
+      {$ENDIF}
+    end;
   end;
 end;
 
 procedure TFileViewNotebook.MouseMove(Shift: TShiftState; X, Y: Integer);
 begin
-  inherited MouseMove(Shift, X, Y);
+  inherited;
   if FStartDrag then
   begin
     FStartDrag := False;
@@ -913,10 +952,17 @@ begin
   end;
 end;
 
-procedure TFileViewNotebook.MouseUp(Button: TMouseButton; Shift: TShiftState;
-  X, Y: Integer);
+procedure TFileViewNotebook.MouseUp(Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
 begin
-  inherited MouseUp(Button, Shift, X, Y);
+{$IFDEF LCLCOCOA}
+  if FTabDblClicked then
+  begin
+    OnDblClick(Self);
+    FLastMouseDownPageIndex := -1;
+    FTabDblClicked := False;
+  end;
+{$ENDIF}
+  inherited;
   FStartDrag := False;
 end;
 

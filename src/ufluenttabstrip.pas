@@ -23,6 +23,7 @@ type
     FScrollLeftRect: TRect;
     FScrollRightRect: TRect;
     FFirstVisibleIndex: Integer;
+    FHasMoreTabs: Boolean;
     procedure SetActiveIndex(AValue: Integer);
     procedure CaptionsChanged(Sender: TObject);
     function GetPalette: TFluentPalette;
@@ -33,6 +34,7 @@ type
     destructor Destroy; override;
     function IndexOfTabAt(const APoint: TPoint): Integer;
     function IsAddButtonAt(const APoint: TPoint): Boolean;
+    function ScrollAt(const APoint: TPoint): Boolean;
     property TabCaptions: TStringList read FTabCaptions;
     property ActiveIndex: Integer read FActiveIndex write SetActiveIndex;
   end;
@@ -97,7 +99,7 @@ var
   Metrics: TFluentMetrics;
   I, X, AvailableRight, TabWidth, TextY, TextHeight, MaxTabWidth: Integer;
   TabRect, TextRect: TRect;
-  Overflow: Boolean;
+  OverflowRight, HasOverflow: Boolean;
 begin
   Palette := GetPalette;
   Metrics := FluentMetrics;
@@ -119,31 +121,51 @@ begin
   TextHeight := Canvas.TextHeight('Ag');
   TextY := (ClientHeight - TextHeight) div 2;
   MaxTabWidth := FluentScaleX(240);
-  X := FluentScaleX(8);
-  AvailableRight := ClientWidth - FluentScaleX(8);
 
-  Overflow := False;
+  { First detect whether the current suffix needs overflow navigation. }
+  X := FluentScaleX(8);
+  AvailableRight := ClientWidth - FluentScaleX(8) -
+    Metrics.TabAddButtonWidth - Metrics.TabAddButtonGap;
+  OverflowRight := False;
   for I := FFirstVisibleIndex to FTabCaptions.Count - 1 do
   begin
     TabWidth := Min(Canvas.TextWidth(FTabCaptions[I]) +
       Metrics.TabHorizontalPadding * 2, MaxTabWidth);
-    if X + TabWidth + Metrics.TabAddButtonGap +
-       Metrics.TabAddButtonWidth > AvailableRight then
+    if X + TabWidth > AvailableRight then
     begin
-      Overflow := True;
+      OverflowRight := True;
       Break;
     end;
     Inc(X, TabWidth + FluentScaleX(2));
   end;
 
-  X := FluentScaleX(8);
-  if Overflow then
+  HasOverflow := OverflowRight or (FFirstVisibleIndex > 0);
+  if HasOverflow then
+  begin
     AvailableRight := ClientWidth - FluentScaleX(8) -
-      Metrics.TabAddButtonWidth - Metrics.TabAddButtonGap * 2 - FluentScaleX(44)
+      Metrics.TabAddButtonWidth - Metrics.TabAddButtonGap * 2 -
+      FluentScaleX(44);
+    { Re-evaluate with the navigation buttons reserved. }
+    X := FluentScaleX(8);
+    OverflowRight := False;
+    for I := FFirstVisibleIndex to FTabCaptions.Count - 1 do
+    begin
+      TabWidth := Min(Canvas.TextWidth(FTabCaptions[I]) +
+        Metrics.TabHorizontalPadding * 2, MaxTabWidth);
+      if X + TabWidth > AvailableRight then
+      begin
+        OverflowRight := True;
+        Break;
+      end;
+      Inc(X, TabWidth + FluentScaleX(2));
+    end;
+  end
   else
     AvailableRight := ClientWidth - FluentScaleX(8) -
       Metrics.TabAddButtonWidth - Metrics.TabAddButtonGap;
 
+  FHasMoreTabs := OverflowRight;
+  X := FluentScaleX(8);
   for I := FFirstVisibleIndex to FTabCaptions.Count - 1 do
   begin
     TabWidth := Min(Canvas.TextWidth(FTabCaptions[I]) +
@@ -177,17 +199,19 @@ begin
     Inc(X, TabWidth + FluentScaleX(2));
   end;
 
-  if Overflow then
+  if HasOverflow then
   begin
     FScrollLeftRect := Rect(AvailableRight + FluentScaleX(2), FluentScaleY(4),
       AvailableRight + FluentScaleX(22), FluentScaleY(30));
     FScrollRightRect := Rect(AvailableRight + FluentScaleX(22), FluentScaleY(4),
       AvailableRight + FluentScaleX(42), FluentScaleY(30));
     Canvas.Font.Color := Palette.SecondaryText;
-    Canvas.TextOut(FScrollLeftRect.Left + FluentScaleX(6),
-      FScrollLeftRect.Top + FluentScaleY(4), '<');
-    Canvas.TextOut(FScrollRightRect.Left + FluentScaleX(6),
-      FScrollRightRect.Top + FluentScaleY(4), '>');
+    if FFirstVisibleIndex > 0 then
+      Canvas.TextOut(FScrollLeftRect.Left + FluentScaleX(6),
+        FScrollLeftRect.Top + FluentScaleY(4), '<');
+    if FHasMoreTabs then
+      Canvas.TextOut(FScrollRightRect.Left + FluentScaleX(6),
+        FScrollRightRect.Top + FluentScaleY(4), '>');
   end;
 
   FAddButtonRect := Rect(ClientWidth - FluentScaleX(8) -
@@ -211,22 +235,28 @@ begin
     if (FTabRects[I].Right > FTabRects[I].Left) and
        PtInRect(FTabRects[I], APoint) then
       Exit(I);
-
-  if PtInRect(FScrollLeftRect, APoint) then
-  begin
-    if FFirstVisibleIndex > 0 then Dec(FFirstVisibleIndex);
-    Invalidate;
-  end
-  else if PtInRect(FScrollRightRect, APoint) then
-  begin
-    if FFirstVisibleIndex < FTabCaptions.Count - 1 then Inc(FFirstVisibleIndex);
-    Invalidate;
-  end;
 end;
 
 function TFluentTabStrip.IsAddButtonAt(const APoint: TPoint): Boolean;
 begin
   Result := PtInRect(FAddButtonRect, APoint);
+end;
+
+function TFluentTabStrip.ScrollAt(const APoint: TPoint): Boolean;
+begin
+  Result := False;
+  if PtInRect(FScrollLeftRect, APoint) and (FFirstVisibleIndex > 0) then
+  begin
+    Dec(FFirstVisibleIndex);
+    Invalidate;
+    Exit(True);
+  end;
+  if PtInRect(FScrollRightRect, APoint) and FHasMoreTabs then
+  begin
+    Inc(FFirstVisibleIndex);
+    Invalidate;
+    Exit(True);
+  end;
 end;
 
 end.

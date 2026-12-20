@@ -637,6 +637,13 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   with `TStaticText`. Their text content, alignment, and native interaction
   remain unchanged.
 
+- The shared options chrome also covers specialized descendants of standard
+  LCL controls: KAS group boxes inherit the Fluent group-box surface and
+  typography, and auto-width combo boxes inherit the Fluent combo-box colors
+  and font. Their autosizing and layout overrides remain intact. The external
+  divider-bevel component is left on its own renderer because its implementation
+  is not part of this repository and its drawing contract has not been verified.
+
 - The favorite-tabs options tree now uses Fluent selection and foreground
   colors while focused, and the Fluent hover surface while unfocused. Its
   original system highlight colors are retained in classic mode; tree editing,

@@ -103,7 +103,7 @@ implementation
 {$R *.lfm}
 
 uses
-  LCLVersion, uFluentTheme, uFluentStyle;
+  LCLVersion, uFluentTheme, uFluentStyle, uGlobs;
 
 procedure TfrmAttributesEdit.btnOkClick(Sender: TObject);
 begin

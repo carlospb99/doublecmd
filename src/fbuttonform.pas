@@ -118,6 +118,9 @@ begin
 end;
 
 constructor TfrmButtonForm.Create(TheOwner: TComponent; FileSource: IFileSource);
+var
+  HMForm: THMForm;
+  Hotkey: THotkey;
 
   procedure ApplyFluentDialogTheme(AControl: TControl);
   var
@@ -140,9 +143,6 @@ constructor TfrmButtonForm.Create(TheOwner: TComponent; FileSource: IFileSource)
         ApplyFluentDialogTheme(TWinControl(AControl).Controls[ChildIndex]);
   end;
 
-var
-  HMForm: THMForm;
-  Hotkey: THotkey;
 begin
   FCommands := TFormCommands.Create(Self);
 

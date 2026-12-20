@@ -799,6 +799,14 @@ procedure TfrmFileProperties.FormCreate(Sender: TObject);
       FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
       TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
     end
+    else if AControl is TKASCDEdit then
+    begin
+      TKASCDEdit(AControl).ParentColor := False;
+      TKASCDEdit(AControl).Color := FluentCurrentPalette.BackgroundSecondary;
+      TKASCDEdit(AControl).ParentFont := False;
+      FluentApplyFont(TKASCDEdit(AControl).Font, ffrSecondary);
+      TKASCDEdit(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
     else if AControl is TEdit then
     begin
       TEdit(AControl).ParentColor := False;

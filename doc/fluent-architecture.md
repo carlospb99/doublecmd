@@ -350,3 +350,11 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - The operations panel exposes a palette setter for its background, text, and
   borders. Its operation-state progress gradients remain sourced from the
   existing progress-color preferences; classic mode restores legacy surfaces.
+- Disk-selection toolbars reuse the main toolbar's rounded hover/pressed
+  surface renderer and Fluent typography. Their existing KAS tool buttons,
+  actions, glyph loading, drag/drop handlers, and user-defined layout remain
+  intact; classic mode removes the Fluent draw callback and restores inherited
+  toolbar colors and button fonts.
+- Native drive, directory-hotlist, and panel-navigation buttons retain their
+  original widget classes, glyphs, actions, and configured flat behavior while
+  receiving the Fluent foreground color.

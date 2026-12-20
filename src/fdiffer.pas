@@ -305,7 +305,7 @@ implementation
 uses
   Math, LCLType, LazFileUtils, LConvEncoding, SynEditTypes, uHash, uLng, uGlobs,
   uShowMsg, DCClassesUtf8, dmCommonData, uDCUtils, uConvEncoding, uAdministrator,
-  LCLVersion, LCLStrConsts, uFileProcs
+  LCLVersion, LCLStrConsts, uFileProcs, uFluentTheme, uFluentStyle
 {$IFDEF DARWIN}
   , uCocoaModernFormConfig
 {$ENDIF}
@@ -849,6 +849,19 @@ begin
   FillEncodingMenu(pmEncodingLeft.Items, @SetEncodingLeft, 1);
   FillEncodingMenu(pmEncodingRight.Items, @SetEncodingRight, 2);
   EncodingList.Free;
+
+  if gFluentStyleEnabled then
+  begin
+    Color:= FluentCurrentPalette.Background;
+    pnlLeft.Color:= FluentCurrentPalette.Background;
+    pnlRight.Color:= FluentCurrentPalette.Background;
+    SynDiffEditLeft.Color:= FluentCurrentPalette.BackgroundSecondary;
+    SynDiffEditRight.Color:= FluentCurrentPalette.BackgroundSecondary;
+    SynDiffEditLeft.Font.Color:= FluentCurrentPalette.Text;
+    SynDiffEditRight.Font.Color:= FluentCurrentPalette.Text;
+    StatusBar.Color:= FluentCurrentPalette.Background;
+    StatusBar.Font.Color:= FluentCurrentPalette.SecondaryText;
+  end;
 
 {$IFDEF DARWIN}
   self.BorderIcons:= self.BorderIcons - [biMinimize];

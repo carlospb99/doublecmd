@@ -45,6 +45,7 @@ type
     procedure AddHeader(const aText: String; aCount: Integer; aColor: TColor);
     procedure ProcessResult(const aResult: TStringList;
                             const aText: String; aColor: TColor);
+    procedure ApplyFluentTheme;
   protected
     procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
   public
@@ -58,7 +59,7 @@ implementation
 {$R *.lfm}
 
 uses
-  uLng, uGlobs, uClassesEx, uLog;
+  uLng, uGlobs, uClassesEx, uLog, uFluentTheme, uFluentStyle;
 
 procedure ShowVerifyCheckSum(const VerifyResult: TVerifyChecksumResult);
 var
@@ -106,6 +107,22 @@ procedure TfrmCheckSumVerify.FormCreate(Sender: TObject);
 begin
   seCheckSumVerify.FixDefaultKeystrokes;
   FontOptionsToFont(gFonts[dcfLog], seCheckSumVerify.Font);
+  ApplyFluentTheme;
+end;
+
+procedure TfrmCheckSumVerify.ApplyFluentTheme;
+begin
+  if not gFluentStyleEnabled then Exit;
+  ParentColor:= False;
+  Color:= FluentCurrentPalette.Background;
+  seCheckSumVerify.ParentColor:= False;
+  seCheckSumVerify.Color:= FluentCurrentPalette.BackgroundSecondary;
+  seCheckSumVerify.Font.Color:= FluentCurrentPalette.Text;
+  seCheckSumVerify.Gutter.Color:= FluentCurrentPalette.Background;
+  seCheckSumVerify.Gutter.Font.Color:= FluentCurrentPalette.SecondaryText;
+  btnClose.ParentFont:= False;
+  FluentApplyFont(btnClose.Font, ffrSecondary);
+  btnClose.Font.Color:= FluentCurrentPalette.Text;
 end;
 
 procedure TfrmCheckSumVerify.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
@@ -129,7 +146,11 @@ begin
     case AColor of
       Ord(lmtError):   FG:= ErrorColor;
       Ord(lmtSuccess): FG:= SuccessColor;
-      else             FG:= TColor(AColor);
+      else
+        if (AColor = clWindowText) and gFluentStyleEnabled then
+          FG:= FluentCurrentPalette.Text
+        else
+          FG:= TColor(AColor);
     end;
   end;
 end;
@@ -158,6 +179,7 @@ end;
 
 procedure TfrmCheckSumVerify.CMThemeChanged(var Message: TLMessage);
 begin
+  ApplyFluentTheme;
   seCheckSumVerify.Repaint;
 end;
 

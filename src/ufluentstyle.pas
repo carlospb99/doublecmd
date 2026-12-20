@@ -35,6 +35,7 @@ type
     MenuBarHeight: Integer;
     ToolbarHeight: Integer;
     ToolbarButtonSize: Integer;
+    ToolbarButtonRadius: Integer;
     ToolbarIconSize: Integer;
     ToolbarSeparatorHeight: Integer;
     PanelOuterPadding: Integer;
@@ -163,6 +164,7 @@ begin
   Result.MenuBarHeight := FluentScaleY(30);
   Result.ToolbarHeight := FluentScaleY(48);
   Result.ToolbarButtonSize := FluentScaleX(36);
+  Result.ToolbarButtonRadius := FluentScaleX(8);
   Result.ToolbarIconSize := FluentScaleX(16);
   Result.ToolbarSeparatorHeight := FluentScaleY(22);
   Result.PanelOuterPadding := FluentScaleX(12);

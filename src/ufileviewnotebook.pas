@@ -149,7 +149,11 @@ type
 
     procedure TabShowHint(Sender: TObject; HintInfo: PHintInfo);
     procedure UpdateFluentTabHeight;
-    procedure FluentTabActivate(Sender: TObject; AIndex: Integer);\n    procedure FluentTabAdd(Sender: TObject);\n    procedure FluentTabMouseDown(Sender: TObject; Button: TMouseButton;
+    procedure FluentTabActivate(Sender: TObject; AIndex: Integer);
+    procedure FluentTabAdd(Sender: TObject);
+    procedure FluentTabActivate(Sender: TObject; AIndex: Integer);
+    procedure FluentTabAdd(Sender: TObject);
+    procedure FluentTabMouseDown(Sender: TObject; Button: TMouseButton;
       Shift: TShiftState; X, Y: Integer);
     procedure FluentTabMouseMove(Sender: TObject; Shift: TShiftState; X, Y: Integer);
     procedure FluentTabMouseUp(Sender: TObject; Button: TMouseButton;
@@ -226,7 +230,7 @@ type
 implementation
 
 uses
-  LCLIntf,
+  LCLIntf, LCLType,
   LazUTF8,
   uGlobs,
   uThreadCoordinator,
@@ -497,7 +501,9 @@ begin
   FFluentTabStrip := TFluentTabStrip.Create(Self);
   FFluentTabStrip.Parent := ParentControl;
   FFluentTabStrip.Align := alTop;
-  FFluentTabStrip.OnTabActivate := @FluentTabActivate;\n  FFluentTabStrip.OnAddTab := @FluentTabAdd;\n  FFluentTabStrip.OnMouseDown := @FluentTabMouseDown;
+  FFluentTabStrip.OnTabActivate := @FluentTabActivate;
+  FFluentTabStrip.OnAddTab := @FluentTabAdd;
+  FFluentTabStrip.OnMouseDown := @FluentTabMouseDown;
   FFluentTabStrip.OnMouseMove := @FluentTabMouseMove;
   FFluentTabStrip.OnMouseUp := @FluentTabMouseUp;
   FFluentTabStrip.OnMouseWheel := @FluentTabMouseWheel;

@@ -523,3 +523,15 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - The print-setup dialog now applies Fluent colors and typography to its
   floating-point margin editors as well as its labels and group box. Margin
   values, precision, validation, and print settings are unchanged.
+
+
+- The checksum-generation dialog applies Fluent colors to its output path,
+  algorithm selectors, file-format options, and line-ending controls. Hash
+  selection, output naming, stored preferences, and queue behavior are
+  unchanged.
+- The file-linker dialog applies Fluent surfaces and text colors to its file
+  list, destination field, grouping panels, and action buttons. File ordering,
+  target-path selection, and the combine operation are unchanged.
+- The checksum benchmark window applies Fluent styling to its results grid,
+  fixed header, caption, and close action. Benchmark execution, measurements,
+  and result sorting are unchanged.

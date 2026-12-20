@@ -99,17 +99,20 @@ var
   CenterX, CenterY, Radius, I: Integer;
   OldPenColor, OldBrushColor: TColor;
   OldPenWidth: Integer;
+  OldPenStyle: TPenStyle;
   OldBrushStyle: TBrushStyle;
 begin
   Metrics := FluentMetrics;
   Palette := FluentCurrentPalette;
   OldPenColor := Canvas.Pen.Color;
   OldPenWidth := Canvas.Pen.Width;
+  OldPenStyle := Canvas.Pen.Style;
   OldBrushColor := Canvas.Brush.Color;
   OldBrushStyle := Canvas.Brush.Style;
 
-  Canvas.Brush.Style := bsSolid;
-  Canvas.Brush.Color := Palette.Background;
+  try
+    Canvas.Brush.Style := bsSolid;
+    Canvas.Brush.Color := Palette.Background;
   Canvas.FillRect(ClientRect);
 
   if not Enabled then
@@ -175,10 +178,13 @@ begin
       CenterY + Radius - FluentScaleY(2));
   end;
 
-  Canvas.Pen.Color := OldPenColor;
-  Canvas.Pen.Width := OldPenWidth;
-  Canvas.Brush.Color := OldBrushColor;
-  Canvas.Brush.Style := OldBrushStyle;
+  finally
+    Canvas.Pen.Color := OldPenColor;
+    Canvas.Pen.Width := OldPenWidth;
+    Canvas.Pen.Style := OldPenStyle;
+    Canvas.Brush.Color := OldBrushColor;
+    Canvas.Brush.Style := OldBrushStyle;
+  end;
 end;
 
 end.

@@ -5,21 +5,30 @@ unit uFluentPanel;
 interface
 
 uses
-  Classes, Graphics, ExtCtrls, LCLIntf, uGlobs, uFluentTheme, uFluentStyle
+  Classes, Graphics, Controls, LCLIntf, uGlobs, uFluentTheme, uFluentStyle
   {$IF DEFINED(DARKWIN)}, uDarkStyle {$ENDIF};
 
 type
-  TFluentPanel = class(TPanel)
+  TFluentPanel = class(TCustomControl)
   private
     FFluentActive: Boolean;
     procedure SetFluentActive(AValue: Boolean);
   protected
     procedure Paint; override;
   public
+    constructor Create(TheOwner: TComponent); override;
     property FluentActive: Boolean read FFluentActive write SetFluentActive;
   end;
 
 implementation
+
+constructor TFluentPanel.Create(TheOwner: TComponent);
+begin
+  inherited Create(TheOwner);
+  ControlStyle := ControlStyle + [csAcceptsControls, csOpaque];
+  DoubleBuffered := True;
+  Color := clBtnFace;
+end;
 
 procedure TFluentPanel.SetFluentActive(AValue: Boolean);
 begin
@@ -35,7 +44,9 @@ var
 begin
   if not gFluentStyleEnabled then
   begin
-    inherited Paint;
+    Canvas.Brush.Style := bsSolid;
+    Canvas.Brush.Color := Color;
+    Canvas.FillRect(ClientRect);
     Exit;
   end;
 
@@ -51,7 +62,9 @@ begin
   if Color <> FluentColors.Panel then
     Color := FluentColors.Panel;
 
-  inherited Paint;
+  Canvas.Brush.Style := bsSolid;
+  Canvas.Brush.Color := FluentColors.Background;
+  Canvas.FillRect(ClientRect);
 
   if FFluentActive then
     BorderColor := FluentColors.Accent

@@ -22,6 +22,7 @@ type
     property Align;
     property ClientHeight;
     property ClientWidth;
+    property TabOrder;
   end;
 
 implementation

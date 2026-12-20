@@ -222,7 +222,7 @@ uses
   , Glib2, Gtk2
   {$ELSEIF DEFINED(LCLWIN32)}
   , Win32Proc, Win32Themes, UxTheme, Graphics
-  , Themes, uFluentTheme {$IF DEFINED(DARKWIN)}, uDarkStyle {$ENDIF}
+  , Themes, uFluentTheme, uFluentStyle {$IF DEFINED(DARKWIN)}, uDarkStyle {$ENDIF}
   {$ENDIF}
   {$IF DEFINED(MSWINDOWS)}
   , Windows, Messages
@@ -648,6 +648,7 @@ var
   ARect, ATextRect, ALastTabRect: TRect;
   TabCanvas: TCanvas;
   FluentColors: TFluentPalette;
+  FluentSizes: TFluentMetrics;
   I, TextY, TabRadius, TabPadding, SavedDC: Integer;
   TabRegion: HRGN;
   AccentBrush: HBRUSH;
@@ -666,11 +667,12 @@ begin
     FluentColors := FluentPalette(ftmLight);
     {$ENDIF}
 
+    FluentSizes := FluentMetrics;
     TabCanvas := TCanvas.Create;
     try
       TabCanvas.Handle := DC;
-      TabRadius := ScaleX(8, 96);
-      TabPadding := ScaleX(14, 96);
+      TabRadius := FluentSizes.TabRadiusX;
+      TabPadding := FluentSizes.TabHorizontalPadding;
       TabCanvas.Font.Name := 'Segoe UI';
       TabCanvas.Font.Size := 9;
       TabCanvas.Font.Style := [];
@@ -712,7 +714,7 @@ begin
         begin
           { Clip the accent strip to the rounded tab outline. }
           ATextRect := Classes.Rect(ARect.Left, ARect.Top,
-                                    ARect.Right, ARect.Top + ScaleY(2, 96));
+                                    ARect.Right, ARect.Top + FluentSizes.TabAccentHeight);
           TabRegion := CreateRoundRectRgn(ARect.Left, ARect.Top,
                                           ARect.Right, ARect.Bottom,
                                           TabRadius * 2, TabRadius * 2);
@@ -729,7 +731,7 @@ begin
         end;
 
         ATextRect := Classes.Rect(ARect.Left + TabPadding, ARect.Top,
-                                  ARect.Right - ScaleX(8, 96), ARect.Bottom);
+                                  ARect.Right - FluentSizes.TabTextRightPadding, ARect.Bottom);
         TextY := ARect.Top + (ARect.Bottom - ARect.Top - TabCanvas.TextHeight('Ag')) div 2;
         TabCanvas.TextRect(ATextRect, ATextRect.Left, TextY, Page[I].Caption);
       end;
@@ -737,12 +739,12 @@ begin
       if PageCount > 0 then
       begin
         ALastTabRect := TabRect(PageCount - 1);
-        if ALastTabRect.Right + ScaleX(32, 96) < ClientWidth then
+        if ALastTabRect.Right + FluentSizes.TabAddButtonSize + FluentSizes.TabAddButtonGap * 2 < ClientWidth then
         begin
-          FAddTabRect := Classes.Rect(ALastTabRect.Right + ScaleX(4, 96),
-                                      ScaleY(4, 96),
-                                      ALastTabRect.Right + ScaleX(30, 96),
-                                      ScaleY(30, 96));
+          FAddTabRect := Classes.Rect(ALastTabRect.Right + FluentSizes.TabAddButtonGap,
+                                      FluentSizes.TabAddButtonInset,
+                                      ALastTabRect.Right + FluentSizes.TabAddButtonGap + FluentSizes.TabAddButtonSize,
+                                      FluentSizes.TabAddButtonInset + FluentSizes.TabAddButtonSize);
           TabCanvas.Font.Size := 14;
           TabCanvas.Font.Color := FluentColors.SecondaryText;
           TabCanvas.TextOut(FAddTabRect.Left +

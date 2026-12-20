@@ -58,6 +58,7 @@ end;
 procedure TFluentPanel.Paint;
 var
   FluentColors: TFluentPalette;
+  FluentSizes: TFluentMetrics;
   BorderColor: TColor;
 begin
   if not gFluentStyleEnabled then
@@ -86,9 +87,10 @@ begin
   else
     BorderColor := FluentColors.Border;
 
+  FluentSizes := FluentMetrics;
   FluentDrawRoundedSurface(Canvas, Rect(0, 0, ClientWidth - 1, ClientHeight - 1),
-    FluentColors.Panel, BorderColor, FluentScaleX(10), FluentScaleY(10),
-    FluentScaleX(1));
+    FluentColors.Panel, BorderColor, FluentSizes.PanelRadiusX,
+    FluentSizes.PanelRadiusY, FluentSizes.BorderWidth);
 end;
 
 initialization

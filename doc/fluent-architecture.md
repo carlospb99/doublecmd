@@ -36,3 +36,45 @@ el historial ni la lógica de navegación para resolver problemas de apariencia.
 - Migrar una familia de controles completa antes de pasar a la siguiente.
 - Validar Windows y mantener compilabilidad en los demás widgetsets.
 - No declarar una fase terminada sin compilación y prueba visual del usuario.
+
+## Fundación visual: métricas compartidas
+
+La unidad `src/ufluentstyle.pas` es la propietaria de las métricas geométricas
+Fluent. `TFluentMetrics` y `FluentMetrics` centralizan dimensiones de paneles,
+pestañas, rutas, cabeceras, filas y barras a partir de las medidas de la maqueta
+a escala del 100 %. Los controles no deben volver a codificar esos valores ni
+aplicar su propio escalado.
+
+- Las dimensiones horizontales se escalan con `FluentScaleX`; las verticales,
+  con `FluentScaleY`.
+- Los radios son radios, no diámetros; las primitivas de dibujo realizan la
+  conversión requerida por la API gráfica.
+- Los valores se mantienen en una sola estructura para que una futura
+  sustitución de controles no cambie la geometría visual.
+- La paleta continúa separada en `src/ufluenttheme.pas`; las métricas no
+  contienen colores ni estado de tema.
+- La primera integración de estas métricas se limita al panel Fluent y al
+  renderizador actual de pestañas. No implica que el renderizador nativo de
+  pestañas sea la arquitectura final.
+
+## Auditoría de los componentes existentes
+
+- `TFluentPanel` ya es un contenedor propio derivado de `TCustomControl`,
+  conserva el alojamiento de controles hijos y los eventos usados por el
+  formulario. Su geometría debe depender de la fundación compartida.
+- `TFileViewNotebook` sigue derivando de `TPageControl`. La lógica de páginas,
+  clonación de vistas, activación, cierre, reordenamiento y drag-and-drop está
+  entrelazada con ese control. El dibujo Fluent actual está condicionado a
+  Windows y se ejecuta después del pintado nativo. Por tanto, no es todavía
+  una separación limpia entre presentación y comportamiento.
+- `TColumnsFileView` mantiene el motor de listado y la interacción de archivos
+  en la cuadrícula existente. Su dibujo de filas debe migrarse como una familia
+  completa, sin sustituir la selección, ordenación, navegación ni virtualización.
+- `TFileViewHeader`, `TFileViewFixedHeader` y `TPathLabel` contienen
+  comportamiento de navegación, edición de ruta, historial, ordenación y
+  redimensionamiento. No deben reemplazarse hasta definir adaptadores que
+  preserven esos contratos.
+- La reconstrucción debe seguir por familias: primero fundación y primitivas,
+  después controles visuales autónomos, luego composición y finalmente
+  adaptadores funcionales. El modo clásico debe continuar usando el camino
+  original sin cambios visuales.

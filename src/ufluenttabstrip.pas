@@ -139,7 +139,7 @@ begin
   Canvas.Font.Assign(Font);
   TextHeight := Canvas.TextHeight('Ag');
   MaxTabWidth := Metrics.TabMaxWidth;
-  TabTop := Max(0, ClientHeight - FluentScaleY(30));
+  TabTop := Metrics.TabAddButtonInset;
   TextY := TabTop + (ClientHeight - TabTop - TextHeight) div 2;
   RightEdge := ClientWidth - Metrics.TabStripHorizontalInset;
 

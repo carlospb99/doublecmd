@@ -1621,12 +1621,15 @@ var
     SetCanvasFont(GetColumnFont(aCol, True));
     if gFluentStyleEnabled then
     begin
+      Canvas.Brush.Style := bsSolid;
       Canvas.Brush.Color := FluentColors.Header;
       Canvas.Font.Color := FluentColors.SecondaryText;
       Canvas.FillRect(aRect);
+      Canvas.Pen.Style := psSolid;
       Canvas.Pen.Color := FluentColors.Border;
       Canvas.Pen.Width := FluentSizes.BorderWidth;
       Canvas.Line(aRect.Left, aRect.Bottom - 1, aRect.Right, aRect.Bottom - 1);
+      Canvas.Brush.Style := bsClear;
       TextStyle := Canvas.TextStyle;
       TextStyle.Layout := tlCenter;
       Canvas.TextStyle := TextStyle;

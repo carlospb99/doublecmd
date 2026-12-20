@@ -5,7 +5,8 @@ unit uFluentPanel;
 interface
 
 uses
-  Classes, Graphics, ExtCtrls, LCLIntf, Math, uGlobs, uFluentTheme;
+  Classes, Graphics, ExtCtrls, LCLIntf, Math, uGlobs, uFluentTheme
+  {$IF DEFINED(DARKWIN)}, uDarkStyle {$ENDIF};
 
 type
   TFluentPanel = class(TPanel)
@@ -35,10 +36,14 @@ var
 begin
   if gFluentStyleEnabled then
   begin
+    {$IF DEFINED(DARKWIN)}
     if DarkStyle then
       FluentColors := FluentPalette(ftmDark)
     else
       FluentColors := FluentPalette(ftmLight);
+    {$ELSE}
+    FluentColors := FluentPalette(ftmLight);
+    {$ENDIF}
     if Color <> FluentColors.Panel then
       Color := FluentColors.Panel;
   end;

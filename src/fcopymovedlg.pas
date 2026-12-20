@@ -73,6 +73,9 @@ type
     procedure pnlOptionsResize(Sender: TObject);
 
   private
+    procedure ApplyFluentCopyMoveTheme(AControl: TControl);
+  protected
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
     FCommands: TFormCommands;
     FDialogType: TCopyMoveDlgType;
     noteb: TFileViewNotebook;
@@ -119,7 +122,7 @@ implementation
 
 uses
   LazUTF8, fMain, LCLType, LCLVersion, uGlobs, uLng, uHotkeyManager, DCStrUtils,
-  uFluentTheme, uFluentStyle;
+  uFluentTheme, uFluentStyle, LMessages;
 
 const
   HotkeysCategory = 'Copy/Move Dialog';
@@ -421,72 +424,83 @@ begin
   btnOK.PopupMenu.PopUp;
 end;
 
+procedure TfrmCopyDlg.ApplyFluentCopyMoveTheme(AControl: TControl);
+var
+  ChildIndex: Integer;
+begin
+  if AControl is TPanel then
+  begin
+    TPanel(AControl).ParentColor := False;
+    TPanel(AControl).Color := FluentCurrentPalette.Background;
+  end
+  else if AControl is TGroupBox then
+  begin
+    TGroupBox(AControl).ParentColor := False;
+    TGroupBox(AControl).Color := FluentCurrentPalette.Background;
+    TGroupBox(AControl).ParentFont := False;
+    FluentApplyFont(TGroupBox(AControl).Font, ffrSecondary);
+    TGroupBox(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TLabel then
+  begin
+    TLabel(AControl).ParentFont := False;
+    FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+    TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TCustomEdit then
+  begin
+    TCustomEdit(AControl).ParentColor := False;
+    TCustomEdit(AControl).Color := FluentCurrentPalette.Button;
+    TCustomEdit(AControl).ParentFont := False;
+    FluentApplyFont(TCustomEdit(AControl).Font, ffrSecondary);
+    TCustomEdit(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TCheckBox then
+  begin
+    TCheckBox(AControl).ParentFont := False;
+    FluentApplyFont(TCheckBox(AControl).Font, ffrSecondary);
+    TCheckBox(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TButton then
+  begin
+    TButton(AControl).ParentFont := False;
+    FluentApplyFont(TButton(AControl).Font, ffrSecondary);
+    TButton(AControl).Font.Color := FluentCurrentPalette.Text;
+    TButton(AControl).Color := FluentCurrentPalette.Button;
+  end
+  else if AControl is TBitBtn then
+  begin
+    TBitBtn(AControl).ParentFont := False;
+    FluentApplyFont(TBitBtn(AControl).Font, ffrSecondary);
+    TBitBtn(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TSpeedButton then
+  begin
+    TSpeedButton(AControl).ParentFont := False;
+    FluentApplyFont(TSpeedButton(AControl).Font, ffrSecondary);
+    TSpeedButton(AControl).Font.Color := FluentCurrentPalette.Text;
+  end;
+
+  if AControl is TWinControl then
+    for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+      ApplyFluentCopyMoveTheme(TWinControl(AControl).Controls[ChildIndex]);
+end;
+
+procedure TfrmCopyDlg.CMThemeChanged(var Message: TLMessage);
+begin
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentCopyMoveTheme(Self);
+  end;
+end;
+
 procedure TfrmCopyDlg.FormCreate(Sender: TObject);
 var
   HMForm: THMForm;
   Hotkey: THotkey;
 
-  procedure ApplyFluentCopyMoveTheme(AControl: TControl);
-  var
-    ChildIndex: Integer;
-  begin
-    if AControl is TPanel then
-    begin
-      TPanel(AControl).ParentColor := False;
-      TPanel(AControl).Color := FluentCurrentPalette.Background;
-    end
-    else if AControl is TGroupBox then
-    begin
-      TGroupBox(AControl).ParentColor := False;
-      TGroupBox(AControl).Color := FluentCurrentPalette.Background;
-      TGroupBox(AControl).ParentFont := False;
-      FluentApplyFont(TGroupBox(AControl).Font, ffrSecondary);
-      TGroupBox(AControl).Font.Color := FluentCurrentPalette.Text;
-    end
-    else if AControl is TLabel then
-    begin
-      TLabel(AControl).ParentFont := False;
-      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
-      TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
-    end
-    else if AControl is TCustomEdit then
-    begin
-      TCustomEdit(AControl).ParentColor := False;
-      TCustomEdit(AControl).Color := FluentCurrentPalette.Button;
-      TCustomEdit(AControl).ParentFont := False;
-      FluentApplyFont(TCustomEdit(AControl).Font, ffrSecondary);
-      TCustomEdit(AControl).Font.Color := FluentCurrentPalette.Text;
-    end
-    else if AControl is TCheckBox then
-    begin
-      TCheckBox(AControl).ParentFont := False;
-      FluentApplyFont(TCheckBox(AControl).Font, ffrSecondary);
-      TCheckBox(AControl).Font.Color := FluentCurrentPalette.Text;
-    end
-    else if AControl is TButton then
-    begin
-      TButton(AControl).ParentFont := False;
-      FluentApplyFont(TButton(AControl).Font, ffrSecondary);
-      TButton(AControl).Font.Color := FluentCurrentPalette.Text;
-      TButton(AControl).Color := FluentCurrentPalette.Button;
-    end
-    else if AControl is TBitBtn then
-    begin
-      TBitBtn(AControl).ParentFont := False;
-      FluentApplyFont(TBitBtn(AControl).Font, ffrSecondary);
-      TBitBtn(AControl).Font.Color := FluentCurrentPalette.Text;
-    end
-    else if AControl is TSpeedButton then
-    begin
-      TSpeedButton(AControl).ParentFont := False;
-      FluentApplyFont(TSpeedButton(AControl).Font, ffrSecondary);
-      TSpeedButton(AControl).Font.Color := FluentCurrentPalette.Text;
-    end;
-
-    if AControl is TWinControl then
-      for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
-        ApplyFluentCopyMoveTheme(TWinControl(AControl).Controls[ChildIndex]);
-  end;
 begin
   Constraints.MinWidth := Width;
   pnlSelector.Visible := gShowCopyTabSelectPanel;

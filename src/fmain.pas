@@ -60,7 +60,7 @@ uses
   , uDarwinApplication
   , uDarwinFileView
   {$ENDIF}
-  , Types, LMessages, uFluentPanel, uFluentTheme, uFluentStyle, uFluentSearchBox, uFluentThemeButton;
+  , Types, LMessages, uFluentPanel, uFluentTheme, uFluentStyle, uFluentSearchBox, uFluentThemeButton, uFluentSpeedButton;
 
 type
 
@@ -238,12 +238,12 @@ type
     actOpenDriveByIndex: TAction;
     actSetSortMode: TAction;
     btnF10: TSpeedButton;
-    btnF3: TSpeedButton;
-    btnF4: TSpeedButton;
-    btnF5: TSpeedButton;
-    btnF6: TSpeedButton;
-    btnF7: TSpeedButton;
-    btnF8: TSpeedButton;
+    btnF3: TFluentSpeedButton;
+    btnF4: TFluentSpeedButton;
+    btnF5: TFluentSpeedButton;
+    btnF6: TFluentSpeedButton;
+    btnF7: TFluentSpeedButton;
+    btnF8: TFluentSpeedButton;
     btnF9: TSpeedButton;
     btnLeftDirectoryHotlist: TSpeedButton;
     btnRightDirectoryHotlist: TSpeedButton;
@@ -6532,7 +6532,7 @@ var
   MeasureBitmap: TBitmap;
   I: Integer;
 
-  procedure ConfigureFunctionButton(AButton: TSpeedButton; AVisible: Boolean);
+  procedure ConfigureFunctionButton(AButton: TFluentSpeedButton; AVisible: Boolean);
   var
     GlyphWidth: Integer;
     TextWidth: Integer;
@@ -6541,6 +6541,7 @@ var
     AButton.Visible := AVisible;
     if not AVisible then Exit;
 
+    AButton.FluentActive := True;
     AButton.ParentFont := False;
     FluentApplyFont(AButton.Font, ffrSecondary);
     AButton.Font.Color := Palette.Text;
@@ -6789,6 +6790,9 @@ begin
     pnlKeys.ChildSizing.TopBottomSpacing := 0;
     pnlKeys.ParentColor := True;
 
+    btnF3.FluentActive := False; btnF4.FluentActive := False;
+    btnF5.FluentActive := False; btnF6.FluentActive := False;
+    btnF7.FluentActive := False; btnF8.FluentActive := False;
     btnF3.ParentFont := True; btnF4.ParentFont := True;
     btnF5.ParentFont := True; btnF6.ParentFont := True;
     btnF7.ParentFont := True; btnF8.ParentFont := True;

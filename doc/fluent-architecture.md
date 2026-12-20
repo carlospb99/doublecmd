@@ -999,3 +999,39 @@ usan la paleta compartida. Las pestañas no definen un estado hover individual
 en la maqueta; por tanto, no se añadió uno que alterase la referencia.
 Los estados de selección y foco de filas siguen gestionados por el renderer
 de filas, conservando la selección de archivos y el cursor activo/inactivo.
+### Auditoría de navegación por teclado y foco
+
+Se revisaron los controles Fluent personalizados y la integración con la
+ventana principal. La auditoría distingue entre controles que sustituyen
+comportamiento existente y controles que solo dibujan una superficie.
+
+Resultados confirmados:
+- `TFluentSearchBox` mantiene el foco real en su `TEdit` interno. Enter
+  ejecuta `OnSearch` cuando hay texto y Escape limpia el campo. El borde
+  Accent refleja el foco del editor.
+- `TFluentTabStrip` es una capa de presentación. La selección y gestión de
+  páginas siguen perteneciendo a `TFileViewNotebook`; no se debe duplicar
+  el modelo de páginas ni interceptar sus atajos desde el strip.
+- Los botones F3-F8 conservan las acciones y atajos de la ventana principal.
+  Sus etiquetas visuales son `TLabel` y no constituyen controles de foco
+  independientes.
+- `TFluentThemeButton` tiene `TabStop=False`. El cambio de tema también
+  dispone de la acción de menú existente, por lo que el botón gráfico no
+  sustituye esa vía de acceso.
+- `TFluentSpeedButton` deriva de `TSpeedButton`, que no participa en el
+  recorrido de tabulación. Las acciones originales y los atajos F3-F8
+  permanecen en la ventana principal.
+
+Limitación pendiente:
+`TFluentBreadcrumb` publica `TabStop`, pero no implementa un modelo de foco
+de teclado, selección de segmentos con flechas ni activación con Enter.
+Actualmente la navegación por segmentos y la actualización se realizan
+mediante ratón. No se añadió un comportamiento de teclado improvisado:
+antes de hacerlo hay que definir cómo convivirá con el manejo global de
+teclas y comandos de `TfrmMain`, y cómo se anunciará visualmente el segmento
+en foco sin confundirlo con el hover del ratón.
+
+Por tanto, esta revisión confirma la cobertura de teclado del buscador y
+las rutas de acceso existentes para acciones principales, pero no declara
+la interfaz Fluent completamente accesible por teclado. El breadcrumb
+permanece como trabajo pendiente explícito.

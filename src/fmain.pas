@@ -6549,7 +6549,9 @@ var
 begin
   if not gFluentStyleEnabled then
   begin
+    MainToolbar.Align := alNone;
     MainToolbar.AutoSize := True;
+    MainToolbar.Top := 0;
     MainToolbar.ButtonWidth := 23;
     MainToolbar.ButtonHeight := 22;
     MainToolbar.GlyphSize := 16;
@@ -6611,6 +6613,7 @@ begin
   begin
     Metrics := FluentMetrics;
     Palette := FluentCurrentPalette;
+    MainToolbar.Align := alTop;
     MainToolbar.AutoSize := False;
     MainToolbar.Height := Metrics.ToolbarHeight;
     MainToolbar.ButtonWidth := Metrics.ToolbarButtonSize;
@@ -6620,8 +6623,7 @@ begin
     MainToolbar.ParentColor := False;
     MainToolbar.Color := Palette.Background;
 
-    MiddleToolbar.AutoSize := False;
-    MiddleToolbar.Height := Metrics.ToolbarHeight;
+    MiddleToolbar.AutoSize := True;
     MiddleToolbar.ButtonWidth := Metrics.ToolbarButtonSize;
     MiddleToolbar.ButtonHeight := Metrics.ToolbarButtonSize;
     MiddleToolbar.GlyphSize := Metrics.ToolbarIconSize;

@@ -171,43 +171,49 @@ var
   Palette: TFluentPalette;
   FieldRect: TRect;
   IconLeft, IconTop: Integer;
-  OldPenColor: TColor;
+  OldPenColor, OldBrushColor: TColor;
   OldPenWidth: Integer;
+  OldPenStyle: TPenStyle;
   OldBrushStyle: TBrushStyle;
-  OldBrushColor: TColor;
   FieldBorderColor: TColor;
 begin
   Metrics := FluentMetrics;
   Palette := FluentCurrentPalette;
-  OldBrushColor := Canvas.Brush.Color;
-  OldBrushStyle := Canvas.Brush.Style;
-  Canvas.Brush.Style := bsSolid;
-  Canvas.Brush.Color := Palette.Background;
-  Canvas.FillRect(ClientRect);
-  FieldRect := Rect(0, (ClientHeight - Metrics.SearchFieldHeight) div 2,
-    ClientWidth, (ClientHeight + Metrics.SearchFieldHeight) div 2);
-  FieldBorderColor := Palette.Border;
-  if FFocused then
-    FieldBorderColor := Palette.Accent;
-  FluentDrawRoundedSurface(Canvas, FieldRect, Palette.Button, FieldBorderColor,
-    Metrics.SearchFieldRadius, Metrics.SearchFieldRadius, FluentScaleX(1));
-
   OldPenColor := Canvas.Pen.Color;
   OldPenWidth := Canvas.Pen.Width;
-  Canvas.Pen.Color := Palette.SecondaryText;
-  Canvas.Pen.Width := FluentScaleX(1);
-  Canvas.Brush.Style := bsClear;
-  IconLeft := Metrics.SearchIconLeftPadding;
-  IconTop := (ClientHeight - Metrics.SearchIconSize) div 2;
-  Canvas.Ellipse(IconLeft, IconTop, IconLeft + Metrics.SearchIconSize - FluentScaleX(2),
-    IconTop + Metrics.SearchIconSize - FluentScaleX(2));
-  Canvas.MoveTo(IconLeft + Metrics.SearchIconSize - FluentScaleX(4),
-    IconTop + Metrics.SearchIconSize - FluentScaleX(4));
-  Canvas.LineTo(IconLeft + Metrics.SearchIconSize, IconTop + Metrics.SearchIconSize);
-  Canvas.Pen.Color := OldPenColor;
-  Canvas.Pen.Width := OldPenWidth;
-  Canvas.Brush.Style := OldBrushStyle;
-  Canvas.Brush.Color := OldBrushColor;
+  OldPenStyle := Canvas.Pen.Style;
+  OldBrushColor := Canvas.Brush.Color;
+  OldBrushStyle := Canvas.Brush.Style;
+  try
+    Canvas.Brush.Style := bsSolid;
+    Canvas.Brush.Color := Palette.Background;
+    Canvas.FillRect(ClientRect);
+    FieldRect := Rect(0, (ClientHeight - Metrics.SearchFieldHeight) div 2,
+      ClientWidth, (ClientHeight + Metrics.SearchFieldHeight) div 2);
+    FieldBorderColor := Palette.Border;
+    if FFocused then
+      FieldBorderColor := Palette.Accent;
+    FluentDrawRoundedSurface(Canvas, FieldRect, Palette.Button, FieldBorderColor,
+      Metrics.SearchFieldRadius, Metrics.SearchFieldRadius, FluentScaleX(1));
+
+    Canvas.Pen.Color := Palette.SecondaryText;
+    Canvas.Pen.Width := FluentScaleX(1);
+    Canvas.Pen.Style := psSolid;
+    Canvas.Brush.Style := bsClear;
+    IconLeft := Metrics.SearchIconLeftPadding;
+    IconTop := (ClientHeight - Metrics.SearchIconSize) div 2;
+    Canvas.Ellipse(IconLeft, IconTop, IconLeft + Metrics.SearchIconSize - FluentScaleX(2),
+      IconTop + Metrics.SearchIconSize - FluentScaleX(2));
+    Canvas.MoveTo(IconLeft + Metrics.SearchIconSize - FluentScaleX(4),
+      IconTop + Metrics.SearchIconSize - FluentScaleX(4));
+    Canvas.LineTo(IconLeft + Metrics.SearchIconSize, IconTop + Metrics.SearchIconSize);
+  finally
+    Canvas.Pen.Color := OldPenColor;
+    Canvas.Pen.Width := OldPenWidth;
+    Canvas.Pen.Style := OldPenStyle;
+    Canvas.Brush.Style := OldBrushStyle;
+    Canvas.Brush.Color := OldBrushColor;
+  end;
 end;
 
 end.

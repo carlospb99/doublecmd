@@ -5,7 +5,7 @@ unit uFluentPanel;
 interface
 
 uses
-  Classes, Graphics, ExtCtrls, LCLIntf, Math, uGlobs, uFluentTheme
+  Classes, Graphics, ExtCtrls, LCLIntf, uGlobs, uFluentTheme, uFluentStyle
   {$IF DEFINED(DARKWIN)}, uDarkStyle {$ENDIF};
 
 type
@@ -30,40 +30,37 @@ end;
 
 procedure TFluentPanel.Paint;
 var
-  OldStyle: TBrushStyle;
-  OldWidth: Integer;
   FluentColors: TFluentPalette;
+  BorderColor: TColor;
 begin
-  if gFluentStyleEnabled then
+  if not gFluentStyleEnabled then
   begin
-    {$IF DEFINED(DARKWIN)}
-    if DarkStyle then
-      FluentColors := FluentPalette(ftmDark)
-    else
-      FluentColors := FluentPalette(ftmLight);
-    {$ELSE}
-    FluentColors := FluentPalette(ftmLight);
-    {$ENDIF}
-    if Color <> FluentColors.Panel then
-      Color := FluentColors.Panel;
+    inherited Paint;
+    Exit;
   end;
 
-  inherited Paint;
-  if not gFluentStyleEnabled then Exit;
-
-  OldStyle := Canvas.Brush.Style;
-  OldWidth := Canvas.Pen.Width;
-  Canvas.Brush.Style := bsClear;
-  Canvas.Pen.Style := psSolid;
-  Canvas.Pen.Width := Max(1, ScaleX(1, 96));
-  if FFluentActive then
-    Canvas.Pen.Color := FluentColors.Accent
+  {$IF DEFINED(DARKWIN)}
+  if DarkStyle then
+    FluentColors := FluentPalette(ftmDark)
   else
-    Canvas.Pen.Color := FluentColors.Border;
-  Canvas.RoundRect(0, 0, ClientWidth - 1, ClientHeight - 1,
-                   ScaleX(10, 96), ScaleY(10, 96));
-  Canvas.Brush.Style := OldStyle;
-  Canvas.Pen.Width := OldWidth;
+    FluentColors := FluentPalette(ftmLight);
+  {$ELSE}
+  FluentColors := FluentPalette(ftmLight);
+  {$ENDIF}
+
+  if Color <> FluentColors.Panel then
+    Color := FluentColors.Panel;
+
+  inherited Paint;
+
+  if FFluentActive then
+    BorderColor := FluentColors.Accent
+  else
+    BorderColor := FluentColors.Border;
+
+  FluentDrawRoundedSurface(Canvas, Rect(0, 0, ClientWidth, ClientHeight),
+    FluentColors.Panel, BorderColor, FluentScaleX(10), FluentScaleY(10),
+    FluentScaleX(1));
 end;
 
 initialization

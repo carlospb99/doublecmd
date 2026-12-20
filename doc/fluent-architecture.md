@@ -218,3 +218,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - Se igualó el color Focus oscuro al valor exacto `#35516B` de la maqueta.
   El botón de tema también quedó sin borde y transparente en reposo, con
   superficie Hover al pasar el puntero y Selection al pulsarlo.
+
+- El breadcrumb rellena explícitamente las esquinas exteriores con
+  `Palette.Panel`, que es la superficie contenedora en la maqueta, y restaura
+  el estado del pincel al terminar de pintar.
+- `TFluentPanel.Paint` restaura los atributos del canvas después de dibujar,
+  tanto en Fluent como en modo clásico.

@@ -76,7 +76,7 @@ implementation
 
 uses
   Clipbrd, dmHelpManager, dmCommonData, uDCVersion, uClipboard, uOSForms,
-  uFluentTheme, uFluentStyle;
+  uFluentTheme, uFluentStyle, uGlobs;
 
 const
   cIndention = LineEnding + #32#32;
@@ -159,8 +159,6 @@ begin
 end;
 
 procedure TfrmAbout.FormCreate(Sender: TObject);
-var
-  I: Integer;
   procedure ApplyFluentAboutTheme(AControl: TControl);
   var
     J: Integer;

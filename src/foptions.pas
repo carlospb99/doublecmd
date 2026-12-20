@@ -307,6 +307,12 @@ begin
     FluentApplyFont(TCheckBox(AControl).Font, ffrSecondary);
     TCheckBox(AControl).Font.Color := FluentCurrentPalette.Text;
   end
+  else if AControl is TRadioButton then
+  begin
+    TRadioButton(AControl).ParentFont := False;
+    FluentApplyFont(TRadioButton(AControl).Font, ffrSecondary);
+    TRadioButton(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
   else if AControl is TLabel then
   begin
     TLabel(AControl).ParentFont := False;

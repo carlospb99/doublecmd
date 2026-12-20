@@ -82,7 +82,7 @@ uses
   LCLProc, Controls,
   //DC
   DCStrUtils, uLng, uFileProcs, uOperationsManager, uFileSourceCombineOperation,
-  DCOSUtils, uShowMsg, uGlobs;
+  DCOSUtils, uShowMsg, uGlobs, uFluentTheme, uFluentStyle;
 
 { ShowLinkerFilesForm:
   "TMainCommands.cm_FileLinker" function from "uMainCommands.pas" is calling this routine.}
@@ -222,9 +222,53 @@ end;
 
 {TfrmLinker.FormCreate }
 procedure TfrmLinker.FormCreate(Sender: TObject);
+  procedure ApplyFluentLinkerTheme(AControl: TControl);
+  var
+    ChildIndex: Integer;
+  begin
+    if AControl is TPanel then
+    begin
+      TPanel(AControl).ParentColor := False;
+      TPanel(AControl).Color := FluentCurrentPalette.Background;
+    end
+    else if AControl is TGroupBox then
+    begin
+      TGroupBox(AControl).ParentColor := False;
+      TGroupBox(AControl).Color := FluentCurrentPalette.Background;
+      TGroupBox(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TLabel then
+      TLabel(AControl).Font.Color := FluentCurrentPalette.Text
+    else if AControl is TListBox then
+    begin
+      TListBox(AControl).ParentColor := False;
+      TListBox(AControl).Color := FluentCurrentPalette.BackgroundSecondary;
+      TListBox(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TEdit then
+    begin
+      TEdit(AControl).ParentColor := False;
+      TEdit(AControl).Color := FluentCurrentPalette.Button;
+      TEdit(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TButton then
+    begin
+      TButton(AControl).Color := FluentCurrentPalette.Button;
+      TButton(AControl).Font.Color := FluentCurrentPalette.Text;
+    end;
+    if AControl is TWinControl then
+      for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentLinkerTheme(TWinControl(AControl).Controls[ChildIndex]);
+  end;
 begin
   InitPropStorage(Self); // Initialize property storage
   dlgSaveAll.Filter := ParseLineToFileFilter([rsFilterAnyFiles, AllFilesMask]);
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentLinkerTheme(Self);
+  end;
 end;
 
 end.

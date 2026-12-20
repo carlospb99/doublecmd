@@ -273,7 +273,7 @@ uses
   //DC
   fEditSearch, fOptionsMisc, DCStrUtils, uLng, uDCUtils, fmain,
   uFormCommands, uFileProcs, uShowMsg, DCOSUtils, uSpecialDir,
-  fhotdirexportimport, uComponentsSignature;
+  fhotdirexportimport, uComponentsSignature, uFluentTheme;
 
 { Constants used with export/import }
 const
@@ -1488,14 +1488,26 @@ end;
 // To help to catch eye's attention, let's change color of selection when tree get/lose the focus
 procedure TfrmOptionsDirectoryHotlist.tvDirectoryHotlistEnter(Sender: TObject);
 begin
-  tvDirectoryHotlist.SelectionColor := clHighlight;
+  if gFluentStyleEnabled then
+  begin
+    tvDirectoryHotlist.SelectionColor := FluentCurrentPalette.Selection;
+    tvDirectoryHotlist.SelectionTextColor := FluentCurrentPalette.Text;
+  end
+  else
+    tvDirectoryHotlist.SelectionColor := clHighlight;
 end;
 
 { TfrmOptionsDirectoryHotlist.tvDirectoryHotlistExit }
 // To help to catch eye's attention, let's change color of selection when tree get/lose the focus
 procedure TfrmOptionsDirectoryHotlist.tvDirectoryHotlistExit(Sender: TObject);
 begin
-  tvDirectoryHotlist.SelectionColor := clBtnShadow;
+  if gFluentStyleEnabled then
+  begin
+    tvDirectoryHotlist.SelectionColor := FluentCurrentPalette.Hover;
+    tvDirectoryHotlist.SelectionTextColor := FluentCurrentPalette.Text;
+  end
+  else
+    tvDirectoryHotlist.SelectionColor := clBtnShadow;
 end;
 
 { TfrmOptionsDirectoryHotlist.tvDirectoryHotlistSelectionChanged }

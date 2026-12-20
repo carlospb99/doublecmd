@@ -2181,18 +2181,23 @@ var
   aRow: Integer;
   maxWidth: Integer;
   currentWidth: Integer;
+  CellPadding: Integer;
 
   function calcCurrentWidth: Integer; inline;
   var
     currentText: String;
   begin
     currentText:= displayFiles[aRow-self.FixedRows].DisplayStrings[aCol];
-    Result:= Canvas.TextWidth(currentText) + 3*CELL_PADDING;
+    Result:= Canvas.TextWidth(currentText) + 3*CellPadding;
     if (gShowIcons <> sim_none) and (aCol=0) then
-      Result:= Result + gIconsSize + 2*CELL_PADDING;
+      Result:= Result + gIconsSize + 2*CellPadding;
   end;
 
 begin
+  if gFluentStyleEnabled then
+    CellPadding := FluentMetrics.FileRowHorizontalPadding
+  else
+    CellPadding := CELL_PADDING;
   self.SetCanvasColumnFont( aCol );
   displayFiles:= self.ColumnsView.FFiles;
   maxWidth:= 0;

@@ -605,3 +605,8 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   background and the shared Fluent selection/foreground colors for selected
   rows. Tree navigation, multiselection, drag-and-drop, sorting, and each
   tree's existing item data remain unchanged.
+
+- The directory-hotlist tree now keeps its focused and unfocused selection
+  surfaces within the active Fluent palette. Its original system highlight and
+  inactive-selection colors remain in effect when Fluent mode is disabled;
+  multiselection and drag-and-drop behavior are unchanged.

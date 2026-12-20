@@ -30,7 +30,7 @@ type
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure FormHide(Sender: TObject);
   private
-    { private declarations }
+    procedure ApplyFluentSplashTheme(AControl: TControl);
   public
     procedure AfterConstruction; override;
   end;
@@ -43,9 +43,36 @@ implementation
 {$R *.lfm}
 
 uses
-  dmCommonData, uDCVersion;
+  dmCommonData, uDCVersion, uGlobs, uFluentTheme, uFluentStyle;
 
 { TfrmStartingSplash }
+
+procedure TfrmStartingSplash.ApplyFluentSplashTheme(AControl: TControl);
+var
+  ChildIndex: Integer;
+begin
+  if AControl is TPanel then
+  begin
+    TPanel(AControl).ParentColor := False;
+    TPanel(AControl).Color := FluentCurrentPalette.Background;
+  end
+  else if AControl is TLabel then
+  begin
+    TLabel(AControl).ParentFont := False;
+    FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+    TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
+  end;
+
+  if AControl = lblTitle then
+  begin
+    lblTitle.Font.Style := [fsBold];
+    lblTitle.Font.Color := FluentCurrentPalette.Accent;
+  end;
+
+  if AControl is TWinControl then
+    for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+      ApplyFluentSplashTheme(TWinControl(AControl).Controls[ChildIndex]);
+end;
 
 procedure TfrmStartingSplash.FormCreate(Sender: TObject);
 begin
@@ -58,6 +85,11 @@ begin
   lblPlatform.Caption        := TargetCPU + '-' + TargetOS + '-' + TargetWS;
   lblOperatingSystem.Caption := OSVersion;
   lblWidgetsetVer.Caption    := WSVersion;
+  if gFluentStyleEnabled then
+  begin
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentSplashTheme(Self);
+  end;
 end;
 
 procedure TfrmStartingSplash.FormClose(Sender: TObject;

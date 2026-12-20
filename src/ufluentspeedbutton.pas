@@ -12,6 +12,7 @@ type
   TFluentSpeedButton = class(TSpeedButton)
   private
     FFluentActive: Boolean;
+    FFunctionKeyText: String;
     FHover: Boolean;
     FPressed: Boolean;
     procedure SetFluentActive(AValue: Boolean);
@@ -23,6 +24,7 @@ type
     procedure MouseUp(Button: TMouseButton; Shift: TShiftState; X, Y: Integer); override;
   public
     property FluentActive: Boolean read FFluentActive write SetFluentActive;
+    property FunctionKeyText: String read FFunctionKeyText write FFunctionKeyText;
   end;
 
 implementation
@@ -75,6 +77,7 @@ var
   SurfaceColor, SurfaceBorderColor, TextColor: TColor;
   CaptionText: String;
   GlyphWidth, TextTop, GlyphTop, CaptionLeft: Integer;
+  FunctionKeyLeft, FunctionKeyTop: Integer;
   ButtonRect: TRect;
   OldFont: TFont;
   OldBrushColor, OldPenColor: TColor;
@@ -133,17 +136,30 @@ begin
     if not Glyph.Empty then
       GlyphWidth := Glyph.Width;
 
-    // F3-F8 are rendered by separate accent labels placed over the button.
-    // Keep the glyph and action caption in fixed slots so the two never overlap.
+    // Keep the function-key label and action caption in fixed slots.
     if GlyphWidth > 0 then
     begin
       GlyphTop := (ClientHeight - Glyph.Height) div 2;
       Canvas.Draw(Margin, GlyphTop, Glyph);
     end;
 
-    CaptionLeft := Margin + GlyphWidth +
-      Metrics.FunctionButtonIconLabelGap + Metrics.FunctionKeyLabelWidth +
+    FunctionKeyLeft := Margin + GlyphWidth + Metrics.FunctionButtonIconLabelGap;
+    if FFunctionKeyText <> '' then
+    begin
+      if Enabled then
+        Canvas.Font.Color := Palette.Accent
+      else
+        Canvas.Font.Color := Palette.SecondaryText;
+      FunctionKeyTop := (ClientHeight - Canvas.TextHeight(FFunctionKeyText)) div 2;
+      Canvas.Brush.Style := bsClear;
+      Canvas.TextOut(FunctionKeyLeft +
+        (Metrics.FunctionKeyLabelWidth - Canvas.TextWidth(FFunctionKeyText)) div 2,
+        FunctionKeyTop, FFunctionKeyText);
+    end;
+
+    CaptionLeft := FunctionKeyLeft + Metrics.FunctionKeyLabelWidth +
       Metrics.FunctionKeyLabelCaptionGap;
+    Canvas.Font.Color := TextColor;
     TextTop := (ClientHeight - Canvas.TextHeight(CaptionText)) div 2;
     Canvas.Brush.Style := bsClear;
     Canvas.TextOut(CaptionLeft, TextTop, CaptionText);

@@ -29,7 +29,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, ExtCtrls, StdCtrls, EditBtn, Buttons,
-  Menus, uWCXModule, uGlobs;
+  Menus, LMessages, uWCXModule, uGlobs, uFluentTheme, uFluentStyle;
 
 type
 
@@ -87,10 +87,13 @@ type
     procedure cbExtChange(Sender: TObject);
     procedure cbPackerFlagsClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
+  protected
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
   private
     FWCXPlugins: TWCXModuleList;
     FPluginFileName: String;
     iPrevIndex: Integer;
+    procedure ApplyFluentTweakPluginTheme(AControl: TControl);
     function GetDefaultFlags(PluginFileName: String): PtrInt;
   public
     constructor Create(TheOwner: TComponent); override;
@@ -319,12 +322,92 @@ begin
     end;
 end;
 
+procedure TfrmTweakPlugin.ApplyFluentTweakPluginTheme(AControl: TControl);
+var
+  ChildIndex: Integer;
+begin
+  if AControl is TPanel then
+  begin
+    TPanel(AControl).ParentColor := False;
+    TPanel(AControl).Color := FluentCurrentPalette.Background;
+  end
+  else if AControl is TEdit then
+  begin
+    TEdit(AControl).ParentColor := False;
+    TEdit(AControl).Color := FluentCurrentPalette.Button;
+    TEdit(AControl).ParentFont := False;
+    FluentApplyFont(TEdit(AControl).Font, ffrSecondary);
+    TEdit(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TFileNameEdit then
+  begin
+    TFileNameEdit(AControl).ParentColor := False;
+    TFileNameEdit(AControl).Color := FluentCurrentPalette.Button;
+    TFileNameEdit(AControl).ParentFont := False;
+    FluentApplyFont(TFileNameEdit(AControl).Font, ffrSecondary);
+    TFileNameEdit(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TComboBox then
+  begin
+    TComboBox(AControl).ParentColor := False;
+    TComboBox(AControl).Color := FluentCurrentPalette.Button;
+    TComboBox(AControl).ParentFont := False;
+    FluentApplyFont(TComboBox(AControl).Font, ffrSecondary);
+    TComboBox(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TLabel then
+  begin
+    TLabel(AControl).ParentFont := False;
+    FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+    TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TCheckBox then
+  begin
+    TCheckBox(AControl).ParentFont := False;
+    FluentApplyFont(TCheckBox(AControl).Font, ffrSecondary);
+    TCheckBox(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TButton then
+  begin
+    TButton(AControl).ParentFont := False;
+    FluentApplyFont(TButton(AControl).Font, ffrSecondary);
+    TButton(AControl).Font.Color := FluentCurrentPalette.Text;
+    TButton(AControl).Color := FluentCurrentPalette.Button;
+  end
+  else if AControl is TSpeedButton then
+  begin
+    TSpeedButton(AControl).ParentFont := False;
+    FluentApplyFont(TSpeedButton(AControl).Font, ffrSecondary);
+    TSpeedButton(AControl).Font.Color := FluentCurrentPalette.Text;
+  end;
+  if AControl is TWinControl then
+    for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+      ApplyFluentTweakPluginTheme(TWinControl(AControl).Controls[ChildIndex]);
+end;
+
 procedure TfrmTweakPlugin.FormCreate(Sender: TObject);
 begin
 {$if lcl_fullversion >= 4990000}
   fnePlugin1.DialogOptionsEx:= [ofAllowsFilePackagesContents];
   fnePlugin2.DialogOptionsEx:= [ofAllowsFilePackagesContents];
 {$endif}
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentTweakPluginTheme(Self);
+  end;
+end;
+
+procedure TfrmTweakPlugin.CMThemeChanged(var Message: TLMessage);
+begin
+  inherited;
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentTweakPluginTheme(Self);
+  end;
 end;
 
 procedure TfrmTweakPlugin.btnDefaultClick(Sender: TObject);

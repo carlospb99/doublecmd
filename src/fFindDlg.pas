@@ -662,6 +662,9 @@ end;
 
 { TfrmFindDlg.FormCreate }
 procedure TfrmFindDlg.FormCreate(Sender: TObject);
+var
+  I: integer;
+  HMFindFiles: THMForm;
 
   procedure ApplyFluentSearchDialogTheme(AControl: TControl);
   var
@@ -713,9 +716,6 @@ procedure TfrmFindDlg.FormCreate(Sender: TObject);
         ApplyFluentSearchDialogTheme(TWinControl(AControl).Controls[ChildIndex]);
   end;
 
-var
-  I: integer;
-  HMFindFiles: THMForm;
 begin
   if not gShowMenuBarInFindFiles then FreeAndNil(mmMainMenu);
   DsxPlugins := TDSXModuleList.Create;

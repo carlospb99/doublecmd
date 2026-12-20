@@ -2187,9 +2187,9 @@ var
     currentText: String;
   begin
     currentText:= displayFiles[aRow-self.FixedRows].DisplayStrings[aCol];
-    Result:= Canvas.TextWidth(currentText) + 3*CellPadding;
+    Result:= Canvas.TextWidth(currentText) + 3*CELL_PADDING;
     if (gShowIcons <> sim_none) and (aCol=0) then
-      Result:= Result + gIconsSize + 2*CellPadding;
+      Result:= Result + gIconsSize + 2*CELL_PADDING;
   end;
 
 begin

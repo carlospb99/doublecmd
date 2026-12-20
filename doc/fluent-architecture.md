@@ -616,3 +616,8 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   the updated page surface color, preventing baked-in icon backgrounds from
   remaining on the previous light/dark theme. Icon size and theme selections
   are unchanged.
+
+- Grouped file-name edits and extended spin edits in the options dialog now
+  receive explicit Fluent surface and typography settings. The file chooser
+  button, numeric buddy controls, validation, value ranges, and existing event
+  handlers remain native and unchanged.

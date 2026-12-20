@@ -318,3 +318,8 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   with `try..finally`. They restore pen style as well as color/width, brush
   state, and (for the breadcrumb) the original canvas font, even if drawing
   raises an exception.
+
+- Dynamically created `TCustomTreeView` controls (including the shell tree)
+  now receive the active Fluent panel surface, secondary typography, and text
+  color during recursive presentation updates. The native tree control and
+  its navigation, selection, and sorting behavior remain unchanged.

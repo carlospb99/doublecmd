@@ -104,6 +104,7 @@ begin
   if AValue >= FTabCaptions.Count then AValue := FTabCaptions.Count - 1;
   if FActiveIndex = AValue then Exit;
   FActiveIndex := AValue;
+  if FKeyboardIndex < 0 then FKeyboardIndex := AValue;
   if (AValue >= 0) and ((AValue >= Length(FTabRects)) or
      (FTabRects[AValue].Right <= FTabRects[AValue].Left)) then
     FFirstVisibleIndex := AValue;
@@ -258,6 +259,16 @@ begin
     TextRect := Rect(TabRect.Left + Metrics.TabHorizontalPadding, TabRect.Top,
       TabRect.Right - Metrics.TabTextRightPadding, TabRect.Bottom);
     Canvas.TextRect(TextRect, TextRect.Left, TextY, FTabCaptions[I]);
+    if Focused and (FKeyboardIndex = I) then
+    begin
+      FocusRect := Rect(TabRect.Left + FluentScaleX(2),
+        TabRect.Top + FluentScaleY(2), TabRect.Right - FluentScaleX(2),
+        TabRect.Bottom - FluentScaleY(2));
+      Canvas.Brush.Style := bsClear;
+      Canvas.Pen.Color := Palette.Accent;
+      Canvas.Pen.Width := Max(1, Metrics.BorderWidth);
+      Canvas.Rectangle(FocusRect);
+    end;
     Inc(X, TabWidth + Metrics.TabGap);
   end;
 
@@ -271,6 +282,17 @@ begin
     (Metrics.TabAddButtonWidth - Canvas.TextWidth('+')) div 2,
     FAddButtonRect.Top +
     (Metrics.TabAddButtonHeight - Canvas.TextHeight('+')) div 2, '+');
+  if Focused and (FKeyboardIndex = FTabCaptions.Count) then
+  begin
+    FocusRect := Rect(FAddButtonRect.Left + FluentScaleX(1),
+      FAddButtonRect.Top + FluentScaleY(1),
+      FAddButtonRect.Right - FluentScaleX(1),
+      FAddButtonRect.Bottom - FluentScaleY(1));
+    Canvas.Brush.Style := bsClear;
+    Canvas.Pen.Color := Palette.Accent;
+    Canvas.Pen.Width := Max(1, Metrics.BorderWidth);
+    Canvas.Rectangle(FocusRect);
+  end;
 
   if HasOverflow then
   begin

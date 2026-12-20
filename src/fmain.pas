@@ -407,8 +407,8 @@ type
     pnlKeys: TPanel;
     pnlLeftTools: TPanel;
     pnlRightTools: TPanel;
-    pnlRight: TPanel;
-    pnlLeft: TPanel;
+    pnlRight: TFluentPanel;
+    pnlLeft: TFluentPanel;
     btnLeftDrive: TSpeedButton;
     btnLeftHome: TSpeedButton;
     btnLeftUp: TSpeedButton;

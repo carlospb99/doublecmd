@@ -31,7 +31,7 @@ uses
   Buttons, ButtonPanel,
 
   //DC
-  uOSForms, uClassesEx;
+  uOSForms, uClassesEx, LMessages;
 
 type
   { TfrmSortAnything }
@@ -46,6 +46,10 @@ type
     procedure lbSortAnythingDragOver(Sender, {%H-}Source: TObject; {%H-}X, {%H-}Y: integer; {%H-}State: TDragState; var Accept: boolean);
   private
     IniPropStorage: TIniPropStorageEx;
+    procedure ApplyFluentSortTheme(AControl: TControl);
+  protected
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
+
   end;
 
 var
@@ -67,8 +71,7 @@ uses
 { TfrmSortAnything }
 
 { TfrmSortAnything.FormCreate }
-procedure TfrmSortAnything.FormCreate(Sender: TObject);
-  procedure ApplyFluentSortTheme(AControl: TControl);
+procedure TfrmSortAnything.ApplyFluentSortTheme(AControl: TControl);
   var
     ChildIndex: Integer;
   begin
@@ -96,6 +99,9 @@ procedure TfrmSortAnything.FormCreate(Sender: TObject);
       for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
         ApplyFluentSortTheme(TWinControl(AControl).Controls[ChildIndex]);
   end;
+
+procedure TfrmSortAnything.FormCreate(Sender: TObject);
+
 begin
   IniPropStorage := InitPropStorage(Self);
   if gFluentStyleEnabled then
@@ -114,6 +120,18 @@ end;
 // If we set "D,C,A,B", or "C,D,B,A" or "D,B,C,A", it was working.
 // So it seems when it was pre-sorted reversed, it does not sort.
 // For the moment let's use a TStringList on-the-side for the job.
+
+procedure TfrmSortAnything.CMThemeChanged(var Message: TLMessage);
+begin
+  inherited;
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentSortTheme(Self);
+  end;
+end;
+
 procedure TfrmSortAnything.btnSortClick(Sender: TObject);
 var
   slJustForSort: TStringList;

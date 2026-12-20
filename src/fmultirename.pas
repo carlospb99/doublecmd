@@ -394,7 +394,7 @@ uses
   fMain, uFileSourceOperation, uOperationsManager, uOSUtils, uDCUtils, uDebug,
   DCOSUtils, DCStrUtils, uLng, uGlobs, uSpecialDir, uFileProcs, uShowForm,
   fSelectTextRange, fSelectPathRange, uShowMsg, uFileFunctions, dmCommonData,
-  fMultiRenameWait, fSortAnything, DCConvertEncoding;
+  fMultiRenameWait, fSortAnything, DCConvertEncoding, uFluentTheme, uFluentStyle;
 
 type
   tMaskHelper = record
@@ -590,6 +590,57 @@ end;
 
 { TfrmMultiRename.FormCreate }
 procedure TfrmMultiRename.FormCreate({%H-}Sender: TObject);
+
+  procedure ApplyFluentRenameDialogTheme(AControl: TControl);
+  var
+    ChildIndex: Integer;
+  begin
+    if AControl is TPanel then
+    begin
+      TPanel(AControl).ParentColor := False;
+      TPanel(AControl).Color := FluentCurrentPalette.Background;
+    end
+    else if AControl is TLabel then
+    begin
+      TLabel(AControl).ParentFont := False;
+      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+      TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TEdit then
+    begin
+      TEdit(AControl).ParentColor := False;
+      TEdit(AControl).Color := FluentCurrentPalette.Button;
+      TEdit(AControl).ParentFont := False;
+      FluentApplyFont(TEdit(AControl).Font, ffrSecondary);
+      TEdit(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TComboBox then
+    begin
+      TComboBox(AControl).ParentColor := False;
+      TComboBox(AControl).Color := FluentCurrentPalette.Button;
+      TComboBox(AControl).ParentFont := False;
+      FluentApplyFont(TComboBox(AControl).Font, ffrSecondary);
+      TComboBox(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TCheckBox then
+    begin
+      TCheckBox(AControl).ParentFont := False;
+      FluentApplyFont(TCheckBox(AControl).Font, ffrSecondary);
+      TCheckBox(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TButton then
+    begin
+      TButton(AControl).ParentFont := False;
+      FluentApplyFont(TButton(AControl).Font, ffrSecondary);
+      TButton(AControl).Font.Color := FluentCurrentPalette.Text;
+      TButton(AControl).Color := FluentCurrentPalette.Button;
+    end;
+
+    if AControl is TWinControl then
+      for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentRenameDialogTheme(TWinControl(AControl).Controls[ChildIndex]);
+  end;
+
 var
   HMMultiRename: THMForm;
 begin
@@ -650,6 +701,14 @@ begin
   PopulateMainMenu;
   gSpecialDirList.PopulateMenuWithSpecialDir(pmPathToBeRelativeToHelper, mp_PATHHELPER, nil);
   FPluginDispatcher := tfmFilename;
+
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentRenameDialogTheme(Self);
+    // Keep the rename preview grid's existing custom drawing and selection colors.
+  end;
 end;
 
 { TfrmMultiRename.FormCloseQuery }

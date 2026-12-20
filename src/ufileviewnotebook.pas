@@ -649,7 +649,7 @@ var
   TabCanvas: TCanvas;
   FluentColors: TFluentPalette;
   FluentSizes: TFluentMetrics;
-  I, TextY, TabRadius, TabPadding, SavedDC: Integer;
+  I, TextY, TabRadiusX, TabRadiusY, TabPadding, SavedDC: Integer;
   TabRegion: HRGN;
   AccentBrush: HBRUSH;
 begin
@@ -671,7 +671,8 @@ begin
     TabCanvas := TCanvas.Create;
     try
       TabCanvas.Handle := DC;
-      TabRadius := FluentSizes.TabRadiusX;
+      TabRadiusX := FluentSizes.TabRadiusX;
+      TabRadiusY := FluentSizes.TabRadiusY;
       TabPadding := FluentSizes.TabHorizontalPadding;
       TabCanvas.Font.Name := 'Segoe UI';
       TabCanvas.Font.Size := 9;
@@ -697,16 +698,16 @@ begin
         TabCanvas.Pen.Color := FluentColors.Border;
         TabCanvas.Pen.Style := psSolid;
         TabCanvas.RoundRect(ARect.Left, ARect.Top, ARect.Right, ARect.Bottom,
-                            TabRadius * 2, TabRadius * 2);
+                            TabRadiusX * 2, TabRadiusY * 2);
 
         { Square the lower corners while retaining the rounded upper corners. }
         TabCanvas.Pen.Style := psClear;
-        TabCanvas.FillRect(Classes.Rect(ARect.Left, ARect.Top + TabRadius,
+        TabCanvas.FillRect(Classes.Rect(ARect.Left, ARect.Top + TabRadiusY,
                                         ARect.Right, ARect.Bottom));
         TabCanvas.Pen.Style := psSolid;
         TabCanvas.Pen.Color := FluentColors.Border;
-        TabCanvas.Line(ARect.Left, ARect.Top + TabRadius, ARect.Left, ARect.Bottom);
-        TabCanvas.Line(ARect.Right - 1, ARect.Top + TabRadius,
+        TabCanvas.Line(ARect.Left, ARect.Top + TabRadiusY, ARect.Left, ARect.Bottom);
+        TabCanvas.Line(ARect.Right - 1, ARect.Top + TabRadiusY,
                        ARect.Right - 1, ARect.Bottom);
         TabCanvas.Line(ARect.Left, ARect.Bottom - 1, ARect.Right, ARect.Bottom - 1);
 
@@ -717,7 +718,7 @@ begin
                                     ARect.Right, ARect.Top + FluentSizes.TabAccentHeight);
           TabRegion := CreateRoundRectRgn(ARect.Left, ARect.Top,
                                           ARect.Right, ARect.Bottom,
-                                          TabRadius * 2, TabRadius * 2);
+                                          TabRadiusX * 2, TabRadiusX * 2);
           AccentBrush := CreateSolidBrush(ColorToRGB(FluentColors.Accent));
           SavedDC := SaveDC(DC);
           try
@@ -739,12 +740,12 @@ begin
       if PageCount > 0 then
       begin
         ALastTabRect := TabRect(PageCount - 1);
-        if ALastTabRect.Right + FluentSizes.TabAddButtonSize + FluentSizes.TabAddButtonGap * 2 < ClientWidth then
+        if ALastTabRect.Right + FluentSizes.TabAddButtonWidth + FluentSizes.TabAddButtonGap * 2 < ClientWidth then
         begin
           FAddTabRect := Classes.Rect(ALastTabRect.Right + FluentSizes.TabAddButtonGap,
                                       FluentSizes.TabAddButtonInset,
-                                      ALastTabRect.Right + FluentSizes.TabAddButtonGap + FluentSizes.TabAddButtonSize,
-                                      FluentSizes.TabAddButtonInset + FluentSizes.TabAddButtonSize);
+                                      ALastTabRect.Right + FluentSizes.TabAddButtonGap + FluentSizes.TabAddButtonWidth,
+                                      FluentSizes.TabAddButtonInset + FluentSizes.TabAddButtonHeight);
           TabCanvas.Font.Size := 14;
           TabCanvas.Font.Color := FluentColors.SecondaryText;
           TabCanvas.TextOut(FAddTabRect.Left +

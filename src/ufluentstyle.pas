@@ -28,7 +28,8 @@ type
     TabHorizontalPadding: Integer;
     TabTextRightPadding: Integer;
     TabAccentHeight: Integer;
-    TabAddButtonSize: Integer;
+    TabAddButtonWidth: Integer;
+    TabAddButtonHeight: Integer;
     TabAddButtonGap: Integer;
     TabAddButtonInset: Integer;
     PathHeight: Integer;
@@ -84,7 +85,8 @@ begin
   Result.TabHorizontalPadding := FluentScaleX(14);
   Result.TabTextRightPadding := FluentScaleX(8);
   Result.TabAccentHeight := FluentScaleY(2);
-  Result.TabAddButtonSize := FluentScaleY(26);
+  Result.TabAddButtonWidth := FluentScaleX(26);
+  Result.TabAddButtonHeight := FluentScaleY(26);
   Result.TabAddButtonGap := FluentScaleX(4);
   Result.TabAddButtonInset := FluentScaleY(4);
   Result.PathHeight := FluentScaleY(32);

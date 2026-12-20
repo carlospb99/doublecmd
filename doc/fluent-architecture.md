@@ -610,3 +610,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   surfaces within the active Fluent palette. Its original system highlight and
   inactive-selection colors remain in effect when Fluent mode is disabled;
   multiselection and drag-and-drop behavior are unchanged.
+
+- The icon-options page regenerates its folder and drive preview bitmaps when
+  the application theme changes. In Fluent mode, the preview renderer receives
+  the updated page surface color, preventing baked-in icon backgrounds from
+  remaining on the previous light/dark theme. Icon size and theme selections
+  are unchanged.

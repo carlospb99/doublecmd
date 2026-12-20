@@ -699,3 +699,16 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   category/selection/hint/hotkey colors and styles from leaking into later
   list items or other controls; command metadata, icons, selection updates,
   and the classic drawing path are unchanged.
+
+- The main-command selector's owner-drawn list now restores the canvas font
+  color/style and brush color after each item. The saved state uses scalar
+  properties rather than per-row object allocations, preserving the rendering
+  path's low overhead while preventing category, selection, hint, and hotkey
+  styling from leaking into subsequent controls.
+- The navigation tree menu's post-paint renderer now restores its font color
+  and style plus brush color and style after drawing each row. Its configured
+  shortcut, secondary-text, search-match, and selection colors remain intact.
+- The operations viewer's custom tree-row renderer now restores font, brush,
+  and pen state after each row, including progress tracks, status icons,
+  expand indicators, and separators. The state snapshot uses scalar properties
+  to avoid allocations in the frequently invoked paint callback.

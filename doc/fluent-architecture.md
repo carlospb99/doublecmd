@@ -542,3 +542,8 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   Shortcut capture, conflict detection, helper menus, and dynamically added
   shortcut sequence fields retain their existing behavior; shortcut glyphs
   use the Fluent accent instead of the classic red.
+
+
+- The multi-rename wait dialog applies Fluent window, message, and button
+  typography before opening the external editor. The editor launch, modal
+  confirmation, and multi-rename workflow are unchanged.

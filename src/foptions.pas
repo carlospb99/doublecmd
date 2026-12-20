@@ -291,13 +291,13 @@ begin
     FluentApplyFont(TTabSheet(AControl).Font, ffrSecondary);
     TTabSheet(AControl).Font.Color := FluentCurrentPalette.Text;
   end
-  else if AControl is TFileNameEdit then
+  else if AControl is TCustomEditButton then
   begin
-    TFileNameEdit(AControl).ParentColor := False;
-    TFileNameEdit(AControl).Color := FluentCurrentPalette.Button;
-    TFileNameEdit(AControl).ParentFont := False;
-    FluentApplyFont(TFileNameEdit(AControl).Font, ffrSecondary);
-    TFileNameEdit(AControl).Font.Color := FluentCurrentPalette.Text;
+    TCustomEditButton(AControl).ParentColor := False;
+    TCustomEditButton(AControl).Color := FluentCurrentPalette.Button;
+    TCustomEditButton(AControl).ParentFont := False;
+    FluentApplyFont(TCustomEditButton(AControl).Font, ffrSecondary);
+    TCustomEditButton(AControl).Font.Color := FluentCurrentPalette.Text;
   end
   else if AControl is TSpinEditEx then
   begin

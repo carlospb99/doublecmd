@@ -27,7 +27,8 @@ interface
 
 uses
   Classes, SysUtils, FileUtil, TreeFilterEdit, Forms, Controls, Graphics,
-  Dialogs, StdCtrls, ExtCtrls, EditBtn, Buttons, ButtonPanel, ComCtrls, Menus;
+  Dialogs, StdCtrls, ExtCtrls, EditBtn, Buttons, ButtonPanel, ComCtrls, Menus,
+  LMessages;
 
 type
 
@@ -69,6 +70,9 @@ type
     procedure LoadApplicationList;
     function TreeNodeCompare(Node1, Node2: TTreeNode): Integer;
     procedure LoadBitmap(ANode: TTreeNode; const AName: String);
+    procedure ApplyFluentOpenWithTheme(AControl: TControl);
+  protected
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
   public
     constructor Create(TheOwner: TComponent; AFileList: TStringList); reintroduce;
   end;
@@ -81,7 +85,8 @@ implementation
 
 uses
   LCLProc, DCStrUtils, uDCUtils, uOSUtils, uPixMapManager, uGlobs, uMimeActions,
-  uMimeType, uLng, LazUTF8, Math, uXdg, uGraphics;
+  uMimeType, uLng, LazUTF8, Math, uXdg, uGraphics,
+  uFluentTheme, uFluentStyle;
 
 const
   CATEGORY_OTHER = 11; // 'Other' category index
@@ -122,8 +127,7 @@ begin
   InitPropStorage(Self);
 end;
 
-procedure TfrmOpenWith.FormCreate(Sender: TObject);
-  procedure ApplyFluentOpenWithTheme(AControl: TControl);
+procedure TfrmOpenWith.ApplyFluentOpenWithTheme(AControl: TControl);
   var
     I: Integer;
   begin
@@ -171,6 +175,8 @@ procedure TfrmOpenWith.FormCreate(Sender: TObject);
       for I:= 0 to TWinControl(AControl).ControlCount - 1 do
         ApplyFluentOpenWithTheme(TWinControl(AControl).Controls[I]);
   end;
+
+procedure TfrmOpenWith.FormCreate(Sender: TObject);
 begin
   ImageList.Clear;
   ImageList.Width:= gIconsSize;
@@ -197,6 +203,17 @@ begin
   end;
   LoadApplicationList;
   tvApplications.CustomSort(@TreeNodeCompare);
+  if gFluentStyleEnabled then
+  begin
+    ParentColor:= False;
+    Color:= FluentCurrentPalette.Background;
+    ApplyFluentOpenWithTheme(Self);
+  end;
+end;
+
+procedure TfrmOpenWith.CMThemeChanged(var Message: TLMessage);
+begin
+  inherited;
   if gFluentStyleEnabled then
   begin
     ParentColor:= False;

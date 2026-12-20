@@ -74,8 +74,7 @@ var
   Metrics: TFluentMetrics;
   SurfaceColor, TextColor: TColor;
   CaptionText: String;
-  TextWidth, GlyphWidth, Gap, ContentWidth: Integer;
-  ContentLeft, TextTop, GlyphTop: Integer;
+  GlyphWidth, TextTop, GlyphTop, CaptionLeft: Integer;
   ButtonRect: TRect;
 begin
   if not FFluentActive then
@@ -114,28 +113,24 @@ begin
   CaptionText := StringReplace(Caption, '&', '', [rfReplaceAll]);
   Canvas.Font.Assign(Font);
   Canvas.Font.Color := TextColor;
-  TextWidth := Canvas.TextWidth(CaptionText);
   GlyphWidth := 0;
   if not Glyph.Empty then
     GlyphWidth := Glyph.Width;
-  Gap := 0;
-  if (GlyphWidth > 0) and (TextWidth > 0) then
-    Gap := Metrics.FunctionButtonIconLabelGap;
-  ContentWidth := GlyphWidth + Gap + TextWidth;
-  ContentLeft := (ClientWidth - ContentWidth) div 2;
 
+  // F3-F8 are rendered by separate accent labels placed over the button.
+  // Keep the glyph and action caption in fixed slots so the two never overlap.
   if GlyphWidth > 0 then
   begin
     GlyphTop := (ClientHeight - Glyph.Height) div 2;
-    if Enabled then
-      Canvas.Draw(ContentLeft, GlyphTop, Glyph)
-    else
-      Canvas.Draw(ContentLeft, GlyphTop, Glyph);
+    Canvas.Draw(Margin, GlyphTop, Glyph);
   end;
 
+  CaptionLeft := Margin + GlyphWidth +
+    Metrics.FunctionButtonIconLabelGap + Metrics.FunctionKeyLabelWidth +
+    Metrics.FunctionKeyLabelCaptionGap;
   TextTop := (ClientHeight - Canvas.TextHeight(CaptionText)) div 2;
   Canvas.Brush.Style := bsClear;
-  Canvas.TextOut(ContentLeft + GlyphWidth + Gap, TextTop, CaptionText);
+  Canvas.TextOut(CaptionLeft, TextTop, CaptionText);
   Canvas.Brush.Style := bsSolid;
 end;
 

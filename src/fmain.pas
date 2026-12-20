@@ -6564,7 +6564,18 @@ begin
     Page.Terminal.FreeNotification(Page);
     
     FontOptionsToFont(gFonts[dcfConsole], Page.Terminal.Font);
-    
+    if gFluentStyleEnabled then
+    begin
+      Page.Terminal.ParentColor := False;
+      Page.Terminal.Color := FluentCurrentPalette.BackgroundSecondary;
+      Page.Terminal.Font.Color := FluentCurrentPalette.Text;
+      if AParent is TPanel then
+      begin
+        TPanel(AParent).ParentColor := False;
+        TPanel(AParent).Color := FluentCurrentPalette.Background;
+      end;
+    end;
+
     Page.PtyDevice := TPtyDevice.Create(Self);
     Page.PtyDevice.FreeNotification(Page);
     Page.Terminal.PtyDevice := Page.PtyDevice;

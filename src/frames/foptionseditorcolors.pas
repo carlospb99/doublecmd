@@ -188,6 +188,19 @@ begin
 
   with TCustomComboBox(Control).Canvas do
   begin
+    if gFluentStyleEnabled then
+    begin
+      if odSelected in State then
+      begin
+        Brush.Color := FluentCurrentPalette.Selection;
+        Font.Color := FluentCurrentPalette.Text;
+      end
+      else
+      begin
+        Brush.Color := FluentCurrentPalette.BackgroundSecondary;
+        Font.Color := FluentCurrentPalette.Text;
+      end;
+    end;
     FillRect(ARect);
     Pen.Width := 1;
     PCol := pen.Color;
@@ -221,6 +234,20 @@ begin
 
   with TCustomComboBox(Control).Canvas do
   begin
+    if gFluentStyleEnabled then
+    begin
+      if odSelected in State then
+      begin
+        Brush.Color := FluentCurrentPalette.Selection;
+        Font.Color := FluentCurrentPalette.Text;
+      end
+      else
+      begin
+        Brush.Color := FluentCurrentPalette.BackgroundSecondary;
+        Font.Color := FluentCurrentPalette.Text;
+      end;
+      Pen.Color := FluentCurrentPalette.SecondaryText;
+    end;
     FillRect(ARect);
     Pen.Width := 2;
     pen.EndCap := pecFlat;

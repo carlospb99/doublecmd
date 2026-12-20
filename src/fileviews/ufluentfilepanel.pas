@@ -73,7 +73,7 @@ begin
   else
     ACanvas.FillRect(SurfaceRect);
 
-  if AFocused and (AAccentWidth > 0) then
+  if AFocused and (AColumn = 0) and (AAccentWidth > 0) then
   begin
     AccentRect := Rect(
       ARect.Left + AMarginX,

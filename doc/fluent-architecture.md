@@ -627,6 +627,11 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   validation, value ranges, and existing event handlers remain native and
   unchanged.
 
+- Memo controls and string grids in dynamically created options pages now
+  receive explicit Fluent surfaces, foreground typography, and grid-header
+  colors. Memo editing, grid cell data, selection, and existing plugin
+  configuration behavior remain unchanged.
+
 - The favorite-tabs options tree now uses Fluent selection and foreground
   colors while focused, and the Fluent hover surface while unfocused. Its
   original system highlight colors are retained in classic mode; tree editing,

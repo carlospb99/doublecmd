@@ -1,0 +1,282 @@
+inherited frmOptionsLog: TfrmOptionsLog
+  Height = 522
+  Width = 528
+  HelpKeyword = '/configuration.html#ConfigLog'
+  ChildSizing.LeftRightSpacing = 6
+  ChildSizing.TopBottomSpacing = 6
+  ClientHeight = 522
+  ClientWidth = 528
+  ParentShowHint = False
+  ShowHint = True
+  DesignLeft = 666
+  DesignTop = 236
+  object gbLogFile: TGroupBox[0]
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Owner
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 6
+    Height = 125
+    Top = 6
+    Width = 516
+    Anchors = [akTop, akLeft, akRight]
+    AutoSize = True
+    Caption = 'File operation log file'
+    ChildSizing.LeftRightSpacing = 10
+    ChildSizing.TopBottomSpacing = 6
+    ClientHeight = 100
+    ClientWidth = 512
+    TabOrder = 0
+    object cbLogFile: TCheckBox
+      AnchorSideTop.Control = fneLogFileName
+      AnchorSideTop.Side = asrCenter
+      Left = 10
+      Height = 24
+      Top = 8
+      Width = 133
+      Caption = 'C&reate a log file:'
+      OnChange = cbLogFileChange
+      TabOrder = 0
+    end
+    object fneLogFileName: TFileNameEdit
+      AnchorSideLeft.Control = cbLogFile
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = gbLogFile
+      AnchorSideRight.Control = btnRelativeLogFile
+      Left = 147
+      Height = 28
+      Top = 6
+      Width = 307
+      DialogOptions = []
+      FilterIndex = 0
+      HideDirectories = False
+      ButtonWidth = 23
+      NumGlyphs = 1
+      Anchors = [akTop, akLeft, akRight]
+      BorderSpacing.Left = 4
+      BorderSpacing.Top = 4
+      BorderSpacing.Bottom = 4
+      MaxLength = 0
+      TabOrder = 1
+    end
+    object cbIncludeDateInLogFilename: TCheckBox
+      AnchorSideLeft.Control = cbLogFile
+      AnchorSideTop.Control = fneLogFileName
+      AnchorSideTop.Side = asrBottom
+      Left = 10
+      Height = 24
+      Top = 38
+      Width = 210
+      BorderSpacing.Bottom = 4
+      Caption = 'Include date in log filename'
+      OnChange = cbIncludeDateInLogFilenameChange
+      TabOrder = 2
+    end
+    object btnRelativeLogFile: TSpeedButton
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = fneLogFileName
+      AnchorSideRight.Control = btnViewLogFile
+      AnchorSideBottom.Control = fneLogFileName
+      AnchorSideBottom.Side = asrBottom
+      Left = 454
+      Height = 28
+      Hint = 'Some functions to select appropriate path'
+      Top = 6
+      Width = 24
+      Anchors = [akTop, akRight, akBottom]
+      Images = dmComData.ilEditorImages
+      ImageIndex = 27
+      OnClick = btnRelativeLogFileClick
+    end
+    object btnViewLogFile: TSpeedButton
+      AnchorSideTop.Control = fneLogFileName
+      AnchorSideRight.Control = gbLogFile
+      AnchorSideRight.Side = asrBottom
+      AnchorSideBottom.Control = fneLogFileName
+      AnchorSideBottom.Side = asrBottom
+      Left = 478
+      Height = 28
+      Hint = 'View log file content'
+      Top = 6
+      Width = 24
+      Anchors = [akTop, akRight, akBottom]
+      Images = dmComData.ilEditorImages
+      ImageIndex = 26
+      OnClick = btnViewLogFileClick
+    end
+    object cbLogFileCount: TCheckBox
+      AnchorSideLeft.Control = cbIncludeDateInLogFilename
+      AnchorSideTop.Control = seLogFileCount
+      AnchorSideTop.Side = asrCenter
+      Left = 10
+      Height = 24
+      Top = 68
+      Width = 182
+      Caption = 'Maximum log file count'
+      OnChange = cbLogFileCountChange
+      TabOrder = 3
+    end
+    object seLogFileCount: TSpinEditEx
+      AnchorSideLeft.Control = cbLogFileCount
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = cbIncludeDateInLogFilename
+      AnchorSideTop.Side = asrBottom
+      Left = 204
+      Height = 28
+      Top = 66
+      Width = 80
+      BorderSpacing.Left = 12
+      MaxLength = 0
+      TabOrder = 4
+    end
+  end
+  object gbLogFileOp: TGroupBox[1]
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = gbLogFile
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 6
+    Height = 212
+    Top = 135
+    Width = 516
+    Anchors = [akTop, akLeft, akRight]
+    AutoSize = True
+    BorderSpacing.Top = 4
+    Caption = 'Log operations'
+    ChildSizing.LeftRightSpacing = 10
+    ChildSizing.TopBottomSpacing = 4
+    ChildSizing.VerticalSpacing = 2
+    ChildSizing.Layout = cclLeftToRightThenTopToBottom
+    ChildSizing.ControlsPerLine = 1
+    ClientHeight = 187
+    ClientWidth = 512
+    TabOrder = 1
+    object cbLogStartShutdown: TCheckBox
+      AnchorSideLeft.Control = cbLogCpMvLn
+      AnchorSideTop.Control = cbLogVFS
+      AnchorSideTop.Side = asrBottom
+      Left = 10
+      Height = 24
+      Top = 134
+      Width = 125
+      Caption = 'Start/shutdown'
+      TabOrder = 5
+    end
+    object cbLogCpMvLn: TCheckBox
+      AnchorSideTop.Control = gbLogFileOp
+      Left = 10
+      Height = 24
+      Top = 4
+      Width = 232
+      Caption = 'Cop&y/Move/Create link/symlink'
+      TabOrder = 0
+    end
+    object cbLogDelete: TCheckBox
+      AnchorSideLeft.Control = cbLogCpMvLn
+      AnchorSideTop.Control = cbLogCpMvLn
+      AnchorSideTop.Side = asrBottom
+      Left = 10
+      Height = 24
+      Top = 30
+      Width = 68
+      Caption = '&Delete'
+      TabOrder = 1
+    end
+    object cbLogDirOp: TCheckBox
+      AnchorSideLeft.Control = cbLogCpMvLn
+      AnchorSideTop.Control = cbLogDelete
+      AnchorSideTop.Side = asrBottom
+      Left = 10
+      Height = 24
+      Top = 56
+      Width = 191
+      Caption = 'Crea&te/Delete directories'
+      TabOrder = 2
+    end
+    object cbLogArcOp: TCheckBox
+      AnchorSideLeft.Control = cbLogCpMvLn
+      AnchorSideTop.Control = cbLogDirOp
+      AnchorSideTop.Side = asrBottom
+      Left = 10
+      Height = 24
+      Top = 82
+      Width = 109
+      Caption = '&Pack/Unpack'
+      TabOrder = 3
+    end
+    object cbLogVFS: TCheckBox
+      AnchorSideLeft.Control = cbLogCpMvLn
+      AnchorSideTop.Control = cbLogArcOp
+      AnchorSideTop.Side = asrBottom
+      Left = 10
+      Height = 24
+      Top = 108
+      Width = 148
+      Caption = '&File system plugins'
+      TabOrder = 4
+    end
+    object cbLogCommandLineExecution: TCheckBox
+      AnchorSideLeft.Control = cbLogCpMvLn
+      AnchorSideTop.Control = cbLogStartShutdown
+      AnchorSideTop.Side = asrBottom
+      Left = 10
+      Height = 24
+      Top = 160
+      Width = 244
+      BorderSpacing.Bottom = 15
+      Caption = 'External command line execution'
+      TabOrder = 6
+    end
+  end
+  object gbLogFileStatus: TGroupBox[2]
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = gbLogFileOp
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 6
+    Height = 109
+    Top = 351
+    Width = 516
+    Anchors = [akTop, akLeft, akRight]
+    AutoSize = True
+    BorderSpacing.Top = 4
+    Caption = 'Operation status'
+    ChildSizing.LeftRightSpacing = 10
+    ChildSizing.TopBottomSpacing = 4
+    ChildSizing.VerticalSpacing = 2
+    ChildSizing.Layout = cclLeftToRightThenTopToBottom
+    ClientHeight = 84
+    ClientWidth = 512
+    TabOrder = 2
+    object cbLogSuccess: TCheckBox
+      Left = 10
+      Height = 24
+      Top = 4
+      Width = 199
+      Caption = 'Log &successful operations'
+      TabOrder = 0
+    end
+    object cbLogErrors: TCheckBox
+      Left = 10
+      Height = 24
+      Top = 30
+      Width = 199
+      Caption = 'Log &errors'
+      TabOrder = 1
+    end
+    object cbLogInfo: TCheckBox
+      Left = 10
+      Height = 24
+      Top = 56
+      Width = 199
+      Caption = 'Log &information messages'
+      TabOrder = 2
+    end
+  end
+  object pmPathHelper: TPopupMenu[3]
+    Left = 440
+    Top = 64
+  end
+end

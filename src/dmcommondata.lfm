@@ -1,0 +1,30 @@
+object dmComData: TdmComData
+  OnCreate = DataModuleCreate
+  OldCreateOrder = False
+  Height = 301
+  HorizontalOffset = 748
+  VerticalOffset = 184
+  Width = 400
+  object OpenDialog: TOpenDialog
+    FilterIndex = 0
+    Left = 32
+    Top = 24
+  end
+  object SaveDialog: TSaveDialog
+    FilterIndex = 0
+    Left = 120
+    Top = 24
+  end
+  object ilEditorImages: TImageList
+    Left = 320
+    Top = 24
+  end
+  object ilViewerImages: TImageList
+    Left = 224
+    Top = 96
+  end
+  object ilButtons: TImageList
+    Left = 224
+    Top = 160
+  end
+end

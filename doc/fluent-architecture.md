@@ -899,3 +899,19 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   no solicita conciencia `PerMonitorV2`. La compatibilidad por monitor
   requiere una revisión independiente de la política DPI de Lazarus y de
   todos los diálogos/controles nativos antes de cambiar el manifiesto.
+
+- Revisión de ventanas auxiliares: los formularios revisados conservan su
+  geometría LFM y el ajuste estándar de Lazarus; no se añadieron llamadas
+  indiscriminadas a `FluentScaleX/Y`, que podrían duplicar el escalado que
+  realiza LCL sobre los controles del formulario.
+- Controles creados dinámicamente: `TfrmChooseEncoding` crea sus casillas
+  antes de aplicar recursivamente el tema; `TDialogBox` aplica el tema después
+  de `DN_INITDIALOG`, cuando el callback ya ha creado los controles; y
+  `TfrmOptions.CreateEditor` aplica el tema después de inicializar cada frame.
+- La revisión detectó además que `TfrmAbout.CMThemeChanged` solo actualizaba
+  los colores de enlaces y no la paleta Fluent del formulario. Se extrajo el
+  recorrido de controles a `ApplyFluentAboutTheme` y ahora se reaplica la
+  paleta y el color Accent cuando cambia el tema con el diálogo abierto.
+- No se encontró evidencia suficiente para modificar las dimensiones de los
+  diálogos revisados: sus controles se apoyan en el escalado LCL y no en
+  métricas Fluent fijas. La validación de DPI por monitor sigue pendiente.

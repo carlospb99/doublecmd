@@ -407,7 +407,6 @@ end;
 procedure TFluentTabStrip.MouseDown(Button: TMouseButton; Shift: TShiftState;
   X, Y: Integer);
 begin
-  inherited MouseDown(Button, Shift, X, Y);
   if Button = mbLeft then
   begin
     FPressedIndex := IndexOfTabAt(Point(X, Y));
@@ -415,8 +414,9 @@ begin
     FPressedScrollLeft := PtInRect(FScrollLeftRect, Point(X, Y)) and
       (FFirstVisibleIndex > 0);
     FPressedScrollRight := PtInRect(FScrollRightRect, Point(X, Y)) and FHasMoreTabs;
-    Invalidate;
   end;
+  inherited MouseDown(Button, Shift, X, Y);
+  if Button = mbLeft then Invalidate;
 end;
 
 procedure TFluentTabStrip.MouseUp(Button: TMouseButton; Shift: TShiftState;

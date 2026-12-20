@@ -6,7 +6,7 @@ interface
 
 uses
   SysUtils, Classes, Controls, Forms,
-  Dialogs, StdCtrls, Buttons, ExtCtrls, ComCtrls, ButtonPanel, Spin, uOSForms;
+  Dialogs, StdCtrls, Buttons, ExtCtrls, ComCtrls, ButtonPanel, Spin, uOSForms, LMessages;
 
 type
 
@@ -65,6 +65,10 @@ type
   private
     { private declarations }
     prX, prY: integer;
+    procedure ApplyFluentModViewTheme(AControl: TControl);
+  protected
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
+
   public
     Path : string;
     { public declarations }
@@ -95,8 +99,7 @@ begin
   gCopyMovePath5 := tePath5.Text;
 end;
 
-procedure TfrmModView.FormCreate(Sender: TObject);
-  procedure ApplyFluentModViewTheme(AControl: TControl);
+procedure TfrmModView.ApplyFluentModViewTheme(AControl: TControl);
   var
     ChildIndex: Integer;
   begin
@@ -176,11 +179,26 @@ procedure TfrmModView.FormCreate(Sender: TObject);
       for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
         ApplyFluentModViewTheme(TWinControl(AControl).Controls[ChildIndex]);
   end;
+
+procedure TfrmModView.FormCreate(Sender: TObject);
+
 begin
   ImageList.GetBitmap(0, btnProportion.Glyph);
 {$if lcl_fullversion >= 4990000}
   sddCopyMoveFile.OptionsEx:= [ofAllowsFilePackagesContents];
 {$endif}
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentModViewTheme(Self);
+  end;
+end;
+
+
+procedure TfrmModView.CMThemeChanged(var Message: TLMessage);
+begin
+  inherited;
   if gFluentStyleEnabled then
   begin
     ParentColor := False;

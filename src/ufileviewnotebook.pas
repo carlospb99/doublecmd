@@ -650,6 +650,7 @@ var
   FluentColors: TFluentPalette;
   I, TextY, TabRadius, TabPadding, SavedDC: Integer;
   TabRegion: HRGN;
+  AccentBrush: HBRUSH;
 begin
   inherited PaintWindow(DC);
   FAddTabRect := Classes.Rect(0, 0, 0, 0);
@@ -694,7 +695,7 @@ begin
         TabCanvas.Pen.Color := FluentColors.Border;
         TabCanvas.Pen.Style := psSolid;
         TabCanvas.RoundRect(ARect.Left, ARect.Top, ARect.Right, ARect.Bottom,
-                            TabRadius, TabRadius);
+                            TabRadius * 2, TabRadius * 2);
 
         { Square the lower corners while retaining the rounded upper corners. }
         TabCanvas.Pen.Style := psClear;
@@ -712,16 +713,17 @@ begin
           { Clip the accent strip to the rounded tab outline. }
           ATextRect := Classes.Rect(ARect.Left, ARect.Top,
                                     ARect.Right, ARect.Top + ScaleY(2, 96));
-          TabCanvas.Brush.Color := FluentColors.Accent;
           TabRegion := CreateRoundRectRgn(ARect.Left, ARect.Top,
                                           ARect.Right, ARect.Bottom,
                                           TabRadius * 2, TabRadius * 2);
+          AccentBrush := CreateSolidBrush(ColorToRGB(FluentColors.Accent));
           SavedDC := SaveDC(DC);
           try
             SelectClipRgn(DC, TabRegion);
-            TabCanvas.FillRect(ATextRect);
+            Windows.FillRect(DC, ATextRect, AccentBrush);
           finally
             RestoreDC(DC, SavedDC);
+            DeleteObject(AccentBrush);
             DeleteObject(TabRegion);
           end;
         end;

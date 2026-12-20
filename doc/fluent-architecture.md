@@ -68,14 +68,19 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   de 44 px con campo de 32 px y barra inferior de funciones de 42 px. En Fluent
   se presentan F3–F8 y se ocultan F9–F10; el modo clásico restaura las
   dimensiones, visibilidad y distribución originales. La toolbar principal y
-  la intermedia aplican botones flat, transparentes y tipografía Fluent sin
-  modificar sus acciones ni sus elementos configurables.
+  la intermedia conservan sus acciones y elementos configurables; la principal
+  usa un callback de pintura para los estados hover/pulsado y ambas aplican
+  tipografía Fluent sin alterar la transparencia nativa.
 - `TFileViewWithPanels` aplica una pie de panel de 26 px, tipografía
   secundaria y colores semánticos; la altura y fuente clásicas se restauran al
   desactivar Fluent.
 - `TFluentTabStrip` es una banda visual independiente. No posee páginas ni
   vistas. `TFileViewNotebook` mantiene páginas, clonación, activación, cierre,
   persistencia y drag-and-drop; en Fluent solo oculta su banda nativa.
+- `TFluentSearchBox` encapsula el campo editable, placeholder e icono. El
+  borde cambia al color Accent cuando el editor recibe foco; Enter ejecuta la
+  búsqueda y Escape limpia el texto. El adaptador conserva el comando de
+  búsqueda existente.
 - `TFluentBreadcrumb` es un control visual independiente que construye los
   segmentos de la ruta y expone la ruta completa de cada segmento. Incluye la
   acción de actualizar. El adaptador de `TFileViewHeader` conserva navegación,
@@ -99,7 +104,10 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - `TFileViewHeader`, `TFileViewFixedHeader` y `TPathLabel` contienen lógica
   de edición de ruta, navegación por directorios padre, historial, ordenación,
   tooltips y redimensionamiento. Los nuevos controles deben delegar esas
-  acciones mediante adaptadores explícitos.
+  acciones mediante adaptadores explícitos. La línea de comandos conserva
+  `TComboBoxWithDelItems` para mantener historial y eliminación de entradas;
+  su superficie y tipografía reciben la paleta Fluent, pero todavía no es un
+  control editable redondeado autónomo.
 
 ## Política de DPI y tipografía
 
@@ -175,3 +183,16 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   Fluent y el callback queda inactivo en modo clásico.
 - Se centralizó el radio de los botones de la toolbar en
   `TFluentMetrics.ToolbarButtonRadius`.
+
+
+## Auditoría estática — 2026-12-20 (tercera pasada)
+
+- Se corrigieron las llamadas al renderer de los botones de función, búsqueda
+  y tema: cada radio X/Y recibe ahora la métrica de radio correspondiente y
+  el ancho del borde ocupa su parámetro correcto. Antes, parte de estas
+  llamadas interpretaba el ancho del borde como radio vertical.
+- El campo de búsqueda muestra un borde Accent mientras el editor interno
+  tiene el foco y vuelve al borde normal al perderlo.
+- La línea de comandos conserva el combo de historial original y ahora recibe
+  explícitamente los colores y la tipografía de la paleta Fluent.
+- Cambios revisados estáticamente; no se ejecutó compilación ni CI.

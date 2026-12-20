@@ -712,3 +712,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   and pen state after each row, including progress tracks, status icons,
   expand indicators, and separators. The state snapshot uses scalar properties
   to avoid allocations in the frequently invoked paint callback.
+
+- File-column header drawing now snapshots and restores the incoming
+  `TTextStyle` around the custom header renderer. Per-column alignment for
+  title-like headers remains active while drawing the cell, but no longer
+  leaks into subsequent grid painting. This does not alter file-row rendering,
+  sort indicators, user column alignment, or classic-mode colors.

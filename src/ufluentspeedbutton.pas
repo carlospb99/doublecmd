@@ -76,7 +76,11 @@ var
   CaptionText: String;
   GlyphWidth, TextTop, GlyphTop, CaptionLeft: Integer;
   ButtonRect: TRect;
+  OldFont: TFont;
+  OldBrushColor, OldPenColor: TColor;
   OldBrushStyle: TBrushStyle;
+  OldPenStyle: TPenStyle;
+  OldPenWidth: Integer;
 begin
   if not FFluentActive then
   begin
@@ -109,35 +113,49 @@ begin
     TextColor := Palette.Text;
   end;
 
-  ButtonRect := Rect(0, 0, ClientWidth, ClientHeight);
-  FluentDrawRoundedSurface(Canvas, ButtonRect, SurfaceColor, SurfaceBorderColor,
-    Metrics.FunctionButtonRadius, Metrics.FunctionButtonRadius,
-    Metrics.BorderWidth);
-
-  CaptionText := StringReplace(Caption, '&', '', [rfReplaceAll]);
+  OldFont := TFont.Create;
+  OldFont.Assign(Canvas.Font);
+  OldBrushColor := Canvas.Brush.Color;
   OldBrushStyle := Canvas.Brush.Style;
-  Canvas.Font.Assign(Font);
-  Canvas.Font.Color := TextColor;
-  GlyphWidth := 0;
-  if not Glyph.Empty then
-    GlyphWidth := Glyph.Width;
+  OldPenColor := Canvas.Pen.Color;
+  OldPenStyle := Canvas.Pen.Style;
+  OldPenWidth := Canvas.Pen.Width;
+  try
+    ButtonRect := Rect(0, 0, ClientWidth, ClientHeight);
+    FluentDrawRoundedSurface(Canvas, ButtonRect, SurfaceColor, SurfaceBorderColor,
+      Metrics.FunctionButtonRadius, Metrics.FunctionButtonRadius,
+      Metrics.BorderWidth);
 
-  // F3-F8 are rendered by separate accent labels placed over the button.
-  // Keep the glyph and action caption in fixed slots so the two never overlap.
-  if GlyphWidth > 0 then
-  begin
-    GlyphTop := (ClientHeight - Glyph.Height) div 2;
-    Canvas.Draw(Margin, GlyphTop, Glyph);
+    CaptionText := StringReplace(Caption, '&', '', [rfReplaceAll]);
+    Canvas.Font.Assign(Font);
+    Canvas.Font.Color := TextColor;
+    GlyphWidth := 0;
+    if not Glyph.Empty then
+      GlyphWidth := Glyph.Width;
+
+    // F3-F8 are rendered by separate accent labels placed over the button.
+    // Keep the glyph and action caption in fixed slots so the two never overlap.
+    if GlyphWidth > 0 then
+    begin
+      GlyphTop := (ClientHeight - Glyph.Height) div 2;
+      Canvas.Draw(Margin, GlyphTop, Glyph);
+    end;
+
+    CaptionLeft := Margin + GlyphWidth +
+      Metrics.FunctionButtonIconLabelGap + Metrics.FunctionKeyLabelWidth +
+      Metrics.FunctionKeyLabelCaptionGap;
+    TextTop := (ClientHeight - Canvas.TextHeight(CaptionText)) div 2;
+    Canvas.Brush.Style := bsClear;
+    Canvas.TextOut(CaptionLeft, TextTop, CaptionText);
+  finally
+    Canvas.Font.Assign(OldFont);
+    Canvas.Brush.Color := OldBrushColor;
+    Canvas.Brush.Style := OldBrushStyle;
+    Canvas.Pen.Color := OldPenColor;
+    Canvas.Pen.Style := OldPenStyle;
+    Canvas.Pen.Width := OldPenWidth;
+    OldFont.Free;
   end;
-
-  CaptionLeft := Margin + GlyphWidth +
-    Metrics.FunctionButtonIconLabelGap + Metrics.FunctionKeyLabelWidth +
-    Metrics.FunctionKeyLabelCaptionGap;
-  TextTop := (ClientHeight - Canvas.TextHeight(CaptionText)) div 2;
-  Canvas.Brush.Style := bsClear;
-  Canvas.TextOut(CaptionLeft, TextTop, CaptionText);
-  Canvas.Brush.Style := OldBrushStyle;
-  Canvas.Font.Assign(Font);
 end;
 
 initialization

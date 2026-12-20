@@ -1537,10 +1537,13 @@ procedure TDrawGridEx.DrawColumnText(aCol, aRow: Integer; aRect: TRect;
 var
   SortingDirection: TSortDirection;
   TextStyle: TTextStyle;
+  OriginalTextStyle: TTextStyle;
   FluentColors: TFluentPalette;
   FluentSizes: TFluentMetrics;
 begin
-  SortingDirection := ColumnsView.FColumnsSortDirections[ACol];
+  OriginalTextStyle := Canvas.TextStyle;
+  try
+    SortingDirection := ColumnsView.FColumnsSortDirections[ACol];
 
   if gFluentStyleEnabled then
   begin
@@ -1577,6 +1580,9 @@ begin
   end;
 
   DrawCellText(aCol, aRow, aRect, aState, GetColumnTitle(aCol));
+  finally
+    Canvas.TextStyle := OriginalTextStyle;
+  end;
 end;
 
 function TDrawGridEx.GetFullVisibleRows: TRange;

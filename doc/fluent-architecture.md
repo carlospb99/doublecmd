@@ -88,6 +88,12 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   contextual, actualización y zoom de fuente.
   La cabecera alterna entre breadcrumb Fluent y etiqueta clásica según la
   opción existente; no duplica la lógica de navegación.
+- El árbol de directorios separado conserva `TShellTreeView`, sus eventos,
+  navegación y ordenación personalizada. Tras aplicar los colores clásicos de
+  preferencias, la integración Fluent vuelve a aplicar la paleta semántica al
+  fondo, selección y tipografía; la actualización del tema también sincroniza
+  esos tres colores sin recrear el árbol.
+
 - `TFileViewNotebook` sigue derivando de `TPageControl`. Su sustitución
   completa no es segura hasta extraer los contratos de páginas, terminales,
   vistas, notificaciones y drag-and-drop.

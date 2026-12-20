@@ -180,7 +180,8 @@ uses
    uFileSourceCalcStatisticsOperation,
    uFileSourceTestArchiveOperation,
    uFileSourceSetFilePropertyOperation,
-   uFileSourceOperationMessageBoxesUI
+   uFileSourceOperationMessageBoxesUI,
+   uGlobs, uFluentTheme, uFluentStyle
    ;
 
 type
@@ -279,10 +280,46 @@ begin
 end;
 
 procedure TfrmFileOp.FormCreate(Sender: TObject);
+
+  procedure ApplyFluentDialogTheme(AControl: TControl);
+  var
+    ChildIndex: Integer;
+  begin
+    if AControl is TPanel then
+    begin
+      TPanel(AControl).ParentColor := False;
+      TPanel(AControl).Color := FluentCurrentPalette.Background;
+    end
+    else if AControl is TLabel then
+    begin
+      TLabel(AControl).ParentFont := False;
+      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+      TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TBitBtn then
+    begin
+      TBitBtn(AControl).ParentFont := False;
+      FluentApplyFont(TBitBtn(AControl).Font, ffrSecondary);
+      TBitBtn(AControl).Font.Color := FluentCurrentPalette.Text;
+    end;
+
+    if AControl is TWinControl then
+      for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentDialogTheme(TWinControl(AControl).Controls[ChildIndex]);
+  end;
+
 begin
   pbCurrent.DoubleBuffered:= True;
   pbTotal.DoubleBuffered:= True;
   Self.DoubleBuffered:= True;
+
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentDialogTheme(Self);
+    // Keep TKASProgressBar's state-specific colors and rendering untouched.
+  end;
 
   FUpdateTimer := TTimer.Create(Self);
   FUpdateTimer.Interval := 100;

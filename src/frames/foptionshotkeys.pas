@@ -29,7 +29,7 @@ interface
 uses
   Classes, SysUtils, ExtCtrls, StdCtrls, Grids, fOptionsFrame,
   fOptionsHotkeysEditHotkey, uHotkeyManager, DCBasicTypes, Controls, Buttons,
-  Menus, ActnList, uGlobs;
+  Menus, ActnList, uGlobs, LMessages;
 
 type
   { TfrmOptionsHotkeys }
@@ -130,6 +130,7 @@ type
     procedure UpdateHotkeys(HMForm: THMForm);
     procedure UpdateHotkeysForCommand(HMForm: THMForm; RowNr: integer);
     procedure FillSCFilesList;
+    procedure ApplyFluentGridTheme;
     {en
        Return hotkeys assigned for command for the form and its controls.
     }
@@ -155,6 +156,7 @@ type
   protected
     procedure Init; override;
     procedure Load; override;
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
     function Save: TOptionsEditorSaveFlags; override;
   public
     constructor Create(TheOwner: TComponent); override;
@@ -178,7 +180,7 @@ uses
   fMain,
   Graphics, Forms, LCLType, Dialogs, LazUTF8, LCLVersion,
   uFindEx, uGlobsPaths, uLng, uKeyboard, uFormCommands, DCStrUtils,
-  DCOSUtils, uShowMsg;
+  DCOSUtils, uShowMsg, uFluentTheme, uFluentStyle;
 
 const
   stgCmdCommandIndex = 0;
@@ -943,6 +945,7 @@ begin
   stgHotkeys.Columns.Items[0].Title.Caption := rsOptHotkeysHotkey;
   stgHotkeys.Columns.Items[1].Title.Caption := rsOptHotkeysParameters;
   btnFileAction.Caption := '';
+  ApplyFluentGridTheme;
 end;
 
 { TfrmOptionsHotkeys.Load }
@@ -952,6 +955,7 @@ begin
   FillSCFilesList;
   FillCategoriesList;
   lbxCategoriesChange(lbxCategories);
+  ApplyFluentGridTheme;
 end;
 
 { TfrmOptionsHotkeys.Save }
@@ -964,6 +968,33 @@ begin
     gNameSCFile := lbSCFilesList.Items[lbSCFilesList.ItemIndex];
 
   HotMan.Save(gpCfgDir + gNameSCFile);
+end;
+
+procedure TfrmOptionsHotkeys.ApplyFluentGridTheme;
+var
+  Palette: TFluentPalette;
+begin
+  if not gFluentStyleEnabled then Exit;
+  Palette := FluentCurrentPalette;
+  stgCommands.ParentColor := False;
+  stgCommands.Color := Palette.BackgroundSecondary;
+  stgCommands.FixedColor := Palette.Background;
+  stgCommands.ParentFont := False;
+  FluentApplyFont(stgCommands.Font, ffrSecondary);
+  stgCommands.Font.Color := Palette.Text;
+  stgCommands.FixedFont.Assign(stgCommands.Font);
+
+  stgHotkeys.ParentColor := False;
+  stgHotkeys.Color := Palette.BackgroundSecondary;
+  stgHotkeys.FixedColor := Palette.Background;
+  stgHotkeys.ParentFont := False;
+  stgHotkeys.Font.Assign(stgCommands.Font);
+  stgHotkeys.FixedFont.Assign(stgCommands.FixedFont);
+end;
+
+procedure TfrmOptionsHotkeys.CMThemeChanged(var Message: TLMessage);
+begin
+  ApplyFluentGridTheme;
 end;
 
 { TfrmOptionsHotkeys.SelectHotkey }

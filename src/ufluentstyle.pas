@@ -64,6 +64,10 @@ type
     ColumnHeaderHeight: Integer;
     ColumnHeaderHorizontalPadding: Integer;
     FileRowHeight: Integer;
+    FileRowVerticalMargin: Integer;
+    FileSelectionSlotWidth: Integer;
+    FileSelectionBoxSize: Integer;
+    FileSelectionBoxRadius: Integer;
     FileRowRadiusX: Integer;
     FileRowRadiusY: Integer;
     FileRowHorizontalMargin: Integer;
@@ -239,6 +243,10 @@ begin
   Result.ColumnHeaderHeight := FluentScaleY(28);
   Result.ColumnHeaderHorizontalPadding := FluentScaleX(14);
   Result.FileRowHeight := FluentScaleY(35);
+  Result.FileRowVerticalMargin := FluentScaleY(1);
+  Result.FileSelectionSlotWidth := FluentScaleX(32);
+  Result.FileSelectionBoxSize := FluentScaleX(16);
+  Result.FileSelectionBoxRadius := FluentScaleX(4);
   Result.FileRowRadiusX := FluentScaleX(6);
   Result.FileRowRadiusY := FluentScaleY(6);
   Result.FileRowHorizontalMargin := FluentScaleX(6);

@@ -234,6 +234,7 @@ uses
   uFileFunctions,
   uFileViewNotebook,
   uFluentTheme,
+  uFluentStyle,
   uOSForms,
   fOptionsCustomColumns;
 
@@ -1573,6 +1574,7 @@ var
   params: TFileSourceUIParams;
   FluentColors: TFluentPalette;
   IsFluentCursor: Boolean;
+  FluentSizes: TFluentMetrics;
 
   //------------------------------------------------------
   // begin subprocedures
@@ -1580,7 +1582,7 @@ var
 
   function FluentPx(const AValue: Integer): Integer; inline;
   begin
-    Result := Round(AValue * GetCanvasScaleFactor);
+    Result := FluentScaleX(AValue);
   end;
 
   procedure DrawFixed;
@@ -1618,20 +1620,20 @@ var
     if gFluentStyleEnabled then
     begin
       // The mockup reserves a 16 px selection slot before the file icon.
-      IconLeft := aRect.Left + FluentPx(32);
+      IconLeft := aRect.Left + FluentSizes.FileSelectionSlotWidth;
       TextLeft := IconLeft;
 
       if AFile.Selected then
       begin
         CheckRect := Rect(aRect.Left + FluentPx(8),
-                          aRect.Top + (aRect.Height - FluentPx(16)) div 2,
+                          aRect.Top + (aRect.Height - FluentSizes.FileSelectionBoxSize) div 2,
                           aRect.Left + FluentPx(24),
                           aRect.Top + (aRect.Height + FluentPx(16)) div 2);
         Canvas.Brush.Style := bsSolid;
         Canvas.Brush.Color := FluentColors.Accent;
         Canvas.Pen.Color := FluentColors.Accent;
         Canvas.RoundRect(CheckRect.Left, CheckRect.Top,
-                         CheckRect.Right, CheckRect.Bottom, FluentPx(4), FluentPx(4));
+                         CheckRect.Right, CheckRect.Bottom, FluentSizes.FileSelectionBoxRadius, FluentPx(4));
         Canvas.Pen.Color := clWhite;
         Canvas.Pen.Width := 2;
         Canvas.Line(CheckRect.Left + FluentPx(4), CheckRect.Top + FluentPx(8),
@@ -1747,7 +1749,7 @@ var
       // visual row. Middle columns remain square so the row has no seams.
       if (ColCount = 1) then
       begin
-        Canvas.RoundRect(aRect.Left + FluentPx(6), aRect.Top + FluentPx(1),
+        Canvas.RoundRect(aRect.Left + FluentSizes.FileRowHorizontalMargin, aRect.Top + FluentSizes.FileRowVerticalMargin,
                          aRect.Right - FluentPx(6), aRect.Bottom - FluentPx(1),
                          FluentPx(6), FluentPx(6));
       end
@@ -2076,6 +2078,7 @@ var
   //------------------------------------------------------
 
 begin
+  FluentSizes := FluentMetrics;
   ColumnsSet := ColumnsView.GetColumnsClass;
 
   if gFluentStyleEnabled then

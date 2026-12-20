@@ -256,3 +256,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   (Segoe UI Variable en Windows).
 - Esta migración no se considera validada hasta compilar con FPC/Lazarus y
   comprobar la presentación en los widgetsets soportados.
+
+
+- `UpdateFluentPresentation` now recognizes `TFluentSurfacePanel`
+  explicitly during recursive theme propagation. Native toolbar/status hosts
+  receive the active Fluent background and typography when the theme changes,
+  rather than relying only on one-time assignments at construction.

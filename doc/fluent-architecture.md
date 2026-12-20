@@ -600,3 +600,8 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - Option-frame check groups and track bars now receive the Fluent surface
   background. Check-group typography follows the secondary UI font; slider
   values, event handlers, and native interaction remain unchanged.
+
+- Option-frame tree views now use the Fluent secondary surface for their
+  background and the shared Fluent selection/foreground colors for selected
+  rows. Tree navigation, multiselection, drag-and-drop, sorting, and each
+  tree's existing item data remain unchanged.

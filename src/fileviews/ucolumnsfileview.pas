@@ -1777,12 +1777,12 @@ var
       begin
         Canvas.RoundRect(aRect.Left + FluentSizes.FileRowHorizontalMargin, aRect.Top + FluentSizes.FileRowVerticalMargin,
                          aRect.Right - FluentSizes.FileRowHorizontalMargin, aRect.Bottom - FluentSizes.FileRowVerticalMargin,
-                         FluentSizes.FileRowRadiusX, FluentSizes.FileRowRadiusY);
+                         FluentSizes.FileRowRadiusX * 2, FluentSizes.FileRowRadiusY * 2);
       end
       else if ACol = 0 then
       begin
         Canvas.RoundRect(aRect.Left + FluentSizes.FileRowHorizontalMargin, aRect.Top + FluentSizes.FileRowVerticalMargin,
-                         aRect.Right, aRect.Bottom - FluentSizes.FileRowVerticalMargin, FluentSizes.FileRowRadiusX, FluentSizes.FileRowRadiusY);
+                         aRect.Right, aRect.Bottom - FluentSizes.FileRowVerticalMargin, FluentSizes.FileRowRadiusX * 2, FluentSizes.FileRowRadiusY * 2);
         Canvas.FillRect(Rect(aRect.Left + FluentPx(12), aRect.Top + FluentSizes.FileRowVerticalMargin,
                              aRect.Right, aRect.Bottom - FluentSizes.FileRowVerticalMargin));
       end
@@ -1790,7 +1790,7 @@ var
       begin
         Canvas.RoundRect(aRect.Left, aRect.Top + FluentSizes.FileRowVerticalMargin,
                          aRect.Right - FluentSizes.FileRowHorizontalMargin, aRect.Bottom - FluentSizes.FileRowVerticalMargin,
-                         FluentSizes.FileRowRadiusX, FluentSizes.FileRowRadiusY);
+                         FluentSizes.FileRowRadiusX * 2, FluentSizes.FileRowRadiusY * 2);
         Canvas.FillRect(Rect(aRect.Left, aRect.Top + FluentSizes.FileRowVerticalMargin,
                              aRect.Right - FluentPx(12), aRect.Bottom - FluentSizes.FileRowVerticalMargin));
       end

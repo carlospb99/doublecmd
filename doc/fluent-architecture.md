@@ -736,3 +736,7 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   running. The progress bars retain their operation-state colors and native
   rendering, and the operation timer, pause/resume, cancellation, and queue
   behavior are not reinitialized by the theme notification.
+
+- The checksum benchmark results window reapplies its Fluent palette on
+  application theme notifications, including while the benchmark is running.
+  Its result grid, benchmark operation, and completion handling are unchanged.

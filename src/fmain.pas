@@ -4394,6 +4394,12 @@ begin
       EnableAutoSizing;
     end;
   end;
+
+  // Reapply Fluent metrics after Lazarus has updated the form's DPI.
+  // This recalculates fixed Fluent spacing as well as child control sizes.
+  if (AMode = lapAutoAdjustForDPI) and gFluentStyleEnabled and
+     Assigned(pnlNotebooks) then
+    UpdateFluentPresentation;
 end;
 
 procedure TfrmMain.FormKeyUp( Sender: TObject; var Key: Word;

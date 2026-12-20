@@ -6805,6 +6805,46 @@ var
         ApplyFluentControlTheme(TWinControl(AControl).Controls[ChildIndex]);
   end;
 
+  procedure RestoreClassicControlTheme(AControl: TControl);
+  var
+    ChildIndex: Integer;
+  begin
+    // Undo only the inherited-style overrides made by ApplyFluentControlTheme.
+    // These controls inherit their classic appearance from their original
+    // parent again; user-configured file colors and the log editor are restored
+    // separately by their existing configuration paths.
+    if AControl is TKASToolPanel then
+    begin
+      TKASToolPanel(AControl).ParentColor := True;
+      TKASToolPanel(AControl).ParentFont := True;
+    end
+    else if AControl is TPanel then
+      TPanel(AControl).ParentColor := True
+    else if AControl is TComboBox then
+    begin
+      TComboBox(AControl).ParentColor := True;
+      TComboBox(AControl).ParentFont := True;
+    end
+    else if AControl is TEdit then
+    begin
+      TEdit(AControl).ParentColor := True;
+      TEdit(AControl).ParentFont := True;
+    end
+    else if AControl is TLabel then
+      TLabel(AControl).ParentFont := True
+    else if AControl is TSpeedButton then
+      TSpeedButton(AControl).ParentFont := True
+    else if AControl is TButton then
+    begin
+      TButton(AControl).ParentColor := True;
+      TButton(AControl).ParentFont := True;
+    end;
+
+    if AControl is TWinControl then
+      for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+        RestoreClassicControlTheme(TWinControl(AControl).Controls[ChildIndex]);
+  end;
+
 begin
   FluentSetThemePreference(TFluentThemePreference(gFluentThemePreference));
   Metrics := FluentMetrics;
@@ -6828,6 +6868,20 @@ begin
       FluentApplyFont(ShellTreeView.Font, ffrSecondary);
       ShellTreeView.Font.Color := Palette.Text;
     end;
+  else if gSeparateTree and Assigned(ShellTreeView) then
+  begin
+    // Restore the user's legacy file-panel colors and configured tree font
+    // after the recursive Fluent pass has been disabled.
+    ShellTreeView.ParentColor := True;
+    ShellTreeView.ParentFont := True;
+    with gColors.FilePanel^ do
+    begin
+      ShellTreeView.Font.Color := ForeColor;
+      ShellTreeView.BackgroundColor := BackColor;
+      ShellTreeView.SelectionColor := CursorColor;
+    end;
+    FontOptionsToFont(gFonts[dcfMain], ShellTreeView.Font);
+  end;
   end;
   case gFluentThemePreference of
     1: mnuConfigFluentTheme.Caption := 'Tema Fluent: Claro';
@@ -6955,6 +7009,7 @@ begin
 
   if not gFluentStyleEnabled then
   begin
+    RestoreClassicControlTheme(Self);
     pnlFluentStatus.ParentColor := True;
     if Assigned(FOperationsPanel) then
       FOperationsPanel.SetFluentTheme(False, clBtnFace, clWindowText, cl3DDkShadow);

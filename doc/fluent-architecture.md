@@ -636,3 +636,8 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   and secondary typography to LCL toolbars. Dynamically-created toolbar
   previews in the toolbar options page therefore follow theme changes without
   replacing their KAS toolbar buttons, glyphs, actions, or customization logic.
+
+- The toolbar options page also applies the current Fluent palette at the point
+  each preview toolbar is created. This covers toolbars added after the options
+  dialog has already been themed, rather than relying only on the initial
+  recursive theme pass.

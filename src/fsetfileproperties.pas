@@ -150,10 +150,7 @@ implementation
 {$R *.lfm}
 
 uses
-  uFluentTheme, uFluentStyle;
-
-uses
-  LCLType, ImgList, EditBtn,
+  LCLType, ImgList, EditBtn, uFluentTheme, uFluentStyle,
   uFileSource, uFileSystemFileSource, uFileSourceManager,
   DCFileAttributes, DCStrUtils, uDCUtils, uKeyboard, uClipboard,
   fSetFilePropertiesAdvLoad;

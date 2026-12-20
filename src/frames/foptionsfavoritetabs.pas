@@ -160,7 +160,7 @@ uses
 
   //DC
   DCStrUtils, uGlobs, uLng, uDCUtils, uDebug, fmain, uShowMsg,
-  uComponentsSignature;
+  uComponentsSignature, uFluentTheme;
 
 { TfrmOptionsFavoriteTabs.Init }
 procedure TfrmOptionsFavoriteTabs.Init;
@@ -455,14 +455,26 @@ end;
 // To help to catch eye's attention, let's change color of selection when tree get/lose the focus
 procedure TfrmOptionsFavoriteTabs.tvFavoriteTabsEnter(Sender: TObject);
 begin
-  tvFavoriteTabs.SelectionColor := clHighlight;
+  if gFluentStyleEnabled then
+  begin
+    tvFavoriteTabs.SelectionColor := FluentCurrentPalette.Selection;
+    tvFavoriteTabs.SelectionFontColor := FluentCurrentPalette.Text;
+  end
+  else
+    tvFavoriteTabs.SelectionColor := clHighlight;
 end;
 
 { TfrmOptionsFavoriteTabs.tvFavoriteTabsExit }
 // To help to catch eye's attention, let's change color of selection when tree get/lose the focus
 procedure TfrmOptionsFavoriteTabs.tvFavoriteTabsExit(Sender: TObject);
 begin
-  tvFavoriteTabs.SelectionColor := clBtnShadow;
+  if gFluentStyleEnabled then
+  begin
+    tvFavoriteTabs.SelectionColor := FluentCurrentPalette.Hover;
+    tvFavoriteTabs.SelectionFontColor := FluentCurrentPalette.Text;
+  end
+  else
+    tvFavoriteTabs.SelectionColor := clBtnShadow;
 end;
 
 { TfrmOptionsFavoriteTabs.tvFavoriteTabsSelectionChanged }

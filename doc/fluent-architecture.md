@@ -864,3 +864,19 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   restauración y las operaciones mantienen su restauración propia.
 - Los controles Fluent que permanecen ocultos en modo clásico se actualizan
   nuevamente al activar Fluent; no se sustituyen acciones ni controles nativos.
+
+### Persistencia y cambios de tema
+
+- `FluentStyleEnabled` y `FluentThemePreference` se leen y escriben en la
+  configuración global. La preferencia usa `0` = sistema, `1` = claro y
+  `2` = oscuro; valores fuera de ese intervalo se normalizan a sistema.
+- La preferencia de tema se conserva aunque el estilo Fluent esté desactivado,
+  de modo que al reactivarlo se recupera el modo elegido.
+- El botón de la barra alterna entre claro y oscuro; el elemento de menú
+  recorre sistema, claro y oscuro.
+- `AppThemeChange` vuelve a aplicar la presentación Fluent tras una señal
+  de cambio de tema del sistema. En Windows, el modo sistema consulta el
+  estado oscuro de la integración `DARKWIN`; en otras compilaciones el
+  modo sistema usa la paleta clara.
+- El formulario de opciones y sus editores reciben `CM_THEMECHANGED` para
+  actualizar los controles que implementan su propia presentación.

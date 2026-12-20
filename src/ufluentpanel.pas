@@ -5,7 +5,7 @@ unit uFluentPanel;
 interface
 
 uses
-  Classes, Graphics, ExtCtrls, LCLIntf, Math, uGlobs;
+  Classes, Graphics, ExtCtrls, LCLIntf, Math, uGlobs, uFluentTheme;
 
 type
   TFluentPanel = class(TPanel)
@@ -31,18 +31,24 @@ procedure TFluentPanel.Paint;
 var
   OldStyle: TBrushStyle;
   OldWidth: Integer;
+  FluentColors: TFluentPalette;
 begin
   inherited Paint;
   if not gFluentStyleEnabled then Exit;
+  if DarkStyle then
+    FluentColors := FluentPalette(ftmDark)
+  else
+    FluentColors := FluentPalette(ftmLight);
+
   OldStyle := Canvas.Brush.Style;
   OldWidth := Canvas.Pen.Width;
   Canvas.Brush.Style := bsClear;
   Canvas.Pen.Style := psSolid;
   Canvas.Pen.Width := Max(1, ScaleX(1, 96));
   if FFluentActive then
-    Canvas.Pen.Color := clHighlight
+    Canvas.Pen.Color := FluentColors.Accent
   else
-    Canvas.Pen.Color := cl3DLight;
+    Canvas.Pen.Color := FluentColors.Border;
   Canvas.RoundRect(0, 0, ClientWidth - 1, ClientHeight - 1,
                    ScaleX(10, 96), ScaleY(10, 96));
   Canvas.Brush.Style := OldStyle;

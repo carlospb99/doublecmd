@@ -29,7 +29,7 @@ interface
 
 uses
   Classes, SysUtils, FileUtil, Forms, Controls, Graphics, Dialogs, StdCtrls,
-  ExtCtrls, Buttons;
+  ExtCtrls, Buttons, LMessages;
 
 type
   { TTfrmConfirmCommandLine }
@@ -41,6 +41,9 @@ type
     lbleParameters: TLabeledEdit;
     procedure FormCreate(Sender: TObject);
   private
+    procedure ApplyFluentConfirmTheme(AControl: TControl);
+  protected
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
     { private declarations }
   public
     { public declarations }
@@ -80,35 +83,46 @@ begin
 end;
 
 { TTfrmConfirmCommandLine }
-procedure TTfrmConfirmCommandLine.FormCreate(Sender: TObject);
-  procedure ApplyFluentConfirmTheme(AControl: TControl);
-  var
-    ChildIndex: Integer;
+procedure TTfrmConfirmCommandLine.ApplyFluentConfirmTheme(AControl: TControl);
+var
+ChildIndex: Integer;
+begin
+if AControl is TLabeledEdit then
+begin
+TLabeledEdit(AControl).ParentColor := False;
+TLabeledEdit(AControl).Color := FluentCurrentPalette.Button;
+TLabeledEdit(AControl).ParentFont := False;
+FluentApplyFont(TLabeledEdit(AControl).Font, ffrSecondary);
+TLabeledEdit(AControl).Font.Color := FluentCurrentPalette.Text;
+end
+else if AControl is TLabel then
+begin
+TLabel(AControl).ParentFont := False;
+FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
+end
+else if AControl is TBitBtn then
+begin
+TBitBtn(AControl).ParentFont := False;
+FluentApplyFont(TBitBtn(AControl).Font, ffrSecondary);
+TBitBtn(AControl).Font.Color := FluentCurrentPalette.Text;
+end;
+if AControl is TWinControl then
+for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+ApplyFluentConfirmTheme(TWinControl(AControl).Controls[ChildIndex]);
+end;
+
+procedure TTfrmConfirmCommandLine.CMThemeChanged(var Message: TLMessage);
+begin
+  if gFluentStyleEnabled then
   begin
-    if AControl is TLabeledEdit then
-    begin
-      TLabeledEdit(AControl).ParentColor := False;
-      TLabeledEdit(AControl).Color := FluentCurrentPalette.Button;
-      TLabeledEdit(AControl).ParentFont := False;
-      FluentApplyFont(TLabeledEdit(AControl).Font, ffrSecondary);
-      TLabeledEdit(AControl).Font.Color := FluentCurrentPalette.Text;
-    end
-    else if AControl is TLabel then
-    begin
-      TLabel(AControl).ParentFont := False;
-      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
-      TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
-    end
-    else if AControl is TBitBtn then
-    begin
-      TBitBtn(AControl).ParentFont := False;
-      FluentApplyFont(TBitBtn(AControl).Font, ffrSecondary);
-      TBitBtn(AControl).Font.Color := FluentCurrentPalette.Text;
-    end;
-    if AControl is TWinControl then
-      for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
-        ApplyFluentConfirmTheme(TWinControl(AControl).Controls[ChildIndex]);
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentConfirmTheme(Self);
   end;
+end;
+
+procedure TTfrmConfirmCommandLine.FormCreate(Sender: TObject);
 begin
   InitPropStorage(Self);
   if gFluentStyleEnabled then

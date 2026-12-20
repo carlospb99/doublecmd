@@ -283,9 +283,13 @@ var
   OldPenStyle: TPenStyle;
   OldPenColor: TColor;
   OldPenWidth: Integer;
+  RadiusX, RadiusY: Integer;
 begin
   if (ARect.Right <= ARect.Left) or (ARect.Bottom <= ARect.Top) then
     Exit;
+
+  RadiusX := Min(Max(0, ARadiusX), (ARect.Right - ARect.Left) div 2);
+  RadiusY := Min(Max(0, ARadiusY), (ARect.Bottom - ARect.Top) div 2);
 
   OldBrushStyle := ACanvas.Brush.Style;
   OldBrushColor := ACanvas.Brush.Color;
@@ -305,7 +309,7 @@ begin
       ACanvas.Pen.Style := psClear;
 
     ACanvas.RoundRect(ARect.Left, ARect.Top, ARect.Right, ARect.Bottom,
-      Max(0, ARadiusX) * 2, Max(0, ARadiusY) * 2);
+      RadiusX * 2, RadiusY * 2);
   finally
     ACanvas.Brush.Style := OldBrushStyle;
     ACanvas.Brush.Color := OldBrushColor;

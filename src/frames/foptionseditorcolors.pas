@@ -178,9 +178,22 @@ procedure TfrmOptionsEditorColors.FrameEdgesBoxDrawItem(Control: TWinControl;
 var
   r: TRect;
   PCol: Integer;
+  ACanvas: TCanvas;
+  OldBrushColor, OldFontColor, OldPenColor: TColor;
+  OldBrushStyle: TBrushStyle;
+  OldPenStyle: TPenStyle;
+  OldPenWidth: Integer;
 begin
-  if Index  < 0 then exit;;
+  if Index < 0 then Exit;
 
+  ACanvas := TCustomComboBox(Control).Canvas;
+  OldBrushColor := ACanvas.Brush.Color;
+  OldBrushStyle := ACanvas.Brush.Style;
+  OldFontColor := ACanvas.Font.Color;
+  OldPenColor := ACanvas.Pen.Color;
+  OldPenStyle := ACanvas.Pen.Style;
+  OldPenWidth := ACanvas.Pen.Width;
+  try
   r.top := ARect.top + 3;
   r.bottom := ARect.bottom - 3;
   r.left := ARect.left + 5;
@@ -223,16 +236,37 @@ begin
         end;
     end;
   end;
+  finally
+    ACanvas.Brush.Color := OldBrushColor;
+    ACanvas.Brush.Style := OldBrushStyle;
+    ACanvas.Font.Color := OldFontColor;
+    ACanvas.Pen.Color := OldPenColor;
+    ACanvas.Pen.Style := OldPenStyle;
+    ACanvas.Pen.Width := OldPenWidth;
+  end;
 end;
 
 procedure TfrmOptionsEditorColors.FrameStyleBoxDrawItem(Control: TWinControl;
   Index: Integer; ARect: TRect; State: TOwnerDrawState); //++
 var
   p: TPoint;
+  ACanvas: TCanvas;
+  OldBrushColor, OldFontColor, OldPenColor: TColor;
+  OldBrushStyle: TBrushStyle;
+  OldPenStyle: TPenStyle;
+  OldPenWidth: Integer;
 begin
-  if Index  < 0 then exit;;
+  if Index < 0 then Exit;
 
-  with TCustomComboBox(Control).Canvas do
+  ACanvas := TCustomComboBox(Control).Canvas;
+  OldBrushColor := ACanvas.Brush.Color;
+  OldBrushStyle := ACanvas.Brush.Style;
+  OldFontColor := ACanvas.Font.Color;
+  OldPenColor := ACanvas.Pen.Color;
+  OldPenStyle := ACanvas.Pen.Style;
+  OldPenWidth := ACanvas.Pen.Width;
+  try
+  with ACanvas do
   begin
     if gFluentStyleEnabled then
     begin
@@ -264,6 +298,14 @@ begin
       MoveTo(ARect.Left + 5, (ARect.Top + ARect.Bottom) div 2);
       LineTo(ARect.Right - 5, (ARect.Top + ARect.Bottom) div 2);
     end;
+  end;
+  finally
+    ACanvas.Brush.Color := OldBrushColor;
+    ACanvas.Brush.Style := OldBrushStyle;
+    ACanvas.Font.Color := OldFontColor;
+    ACanvas.Pen.Color := OldPenColor;
+    ACanvas.Pen.Style := OldPenStyle;
+    ACanvas.Pen.Width := OldPenWidth;
   end;
 end;
 

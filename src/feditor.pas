@@ -187,6 +187,7 @@ type
     }
     function SaveFile(const aFileName: String): Boolean;
     procedure SetFileName(const AValue: String);
+    procedure ApplyFluentTheme;
 
     procedure DoZoom( const inc: Integer );
     function DoZoomIn: Boolean;
@@ -387,15 +388,7 @@ begin
 
   FMultiCaret := TSynPluginMultiCaret.Create(Editor);
 
-  if gFluentStyleEnabled then
-  begin
-    Color:= FluentCurrentPalette.Background;
-    Editor.ParentColor:= False;
-    Editor.Color:= FluentCurrentPalette.BackgroundSecondary;
-    Editor.Font.Color:= FluentCurrentPalette.Text;
-    StatusBar.Color:= FluentCurrentPalette.Background;
-    StatusBar.Font.Color:= FluentCurrentPalette.SecondaryText;
-  end;
+  ApplyFluentTheme;
 
 {$IFDEF DARWIN}
   self.BorderIcons:= self.BorderIcons - [biMinimize];
@@ -668,10 +661,24 @@ begin
   end;
 end;
 
+procedure TfrmEditor.ApplyFluentTheme;
+begin
+  if not gFluentStyleEnabled then
+    Exit;
+
+  Color:= FluentCurrentPalette.Background;
+  Editor.ParentColor:= False;
+  Editor.Color:= FluentCurrentPalette.BackgroundSecondary;
+  Editor.Font.Color:= FluentCurrentPalette.Text;
+  StatusBar.Color:= FluentCurrentPalette.Background;
+  StatusBar.Font.Color:= FluentCurrentPalette.SecondaryText;
+end;
+
 procedure TfrmEditor.CMThemeChanged(var Message: TLMessage);
 var
   Highlighter: TSynCustomHighlighter;
 begin
+  ApplyFluentTheme;
   Highlighter:= TSynCustomHighlighter(dmHighl.SynHighlighterHashList.Data[StatusBar.Panels[6].Text]);
   if Assigned(Highlighter) then dmHighl.SetHighlighter(Editor, Highlighter);
 end;

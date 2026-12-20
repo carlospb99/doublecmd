@@ -205,3 +205,7 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - Los botones F3–F8 mantienen ahora una superficie transparente en estado
   normal, con borde y texto semánticos; hover y pulsado aplican Hover y
   Selection respectivamente, según la maqueta.
+
+- Se ajustaron los diámetros de las esquinas de las filas: `TCanvas.RoundRect`
+  recibe diámetros, mientras que `TFluentMetrics` almacena radios. Las filas
+  usan ahora el doble de cada radio, coincidiendo con la maqueta.

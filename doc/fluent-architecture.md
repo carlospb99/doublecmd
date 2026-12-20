@@ -765,3 +765,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   now reapply their Fluent surfaces and control typography when the application
   theme changes. The refresh does not reset password input, Argon2 parameters,
   selected property sources, description text, or registered hotkeys.
+
+- The hotkey editor, custom-list sorting dialog, and image-modification dialog now
+  reapply their Fluent palette when the application theme changes. The hotkey
+  editor continues to style shortcut fields as they are created dynamically;
+  sorting drag-and-drop, image paths, dimensions, quality controls, and shortcut
+  editing behavior remain unchanged.

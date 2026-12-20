@@ -94,7 +94,7 @@ procedure TFluentThemeButton.Paint;
 var
   Metrics: TFluentMetrics;
   Palette: TFluentPalette;
-  SurfaceColor, IconColor: TColor;
+  SurfaceColor, SurfaceBorderColor, IconColor: TColor;
   ButtonRect: TRect;
   CenterX, CenterY, Radius, I: Integer;
   OldPenColor, OldBrushColor: TColor;
@@ -114,7 +114,8 @@ begin
 
   if not Enabled then
   begin
-    SurfaceColor := Palette.BackgroundSecondary;
+    SurfaceColor := Palette.Background;
+    SurfaceBorderColor := Palette.Background;
     IconColor := Palette.SecondaryText;
   end
   else
@@ -125,14 +126,16 @@ begin
     else if FHover then
       SurfaceColor := Palette.Hover
     else
-      SurfaceColor := Palette.Button;
+      SurfaceColor := Palette.Background;
+    // The reference theme toggle is borderless and transparent at rest.
+    SurfaceBorderColor := SurfaceColor;
   end;
   ButtonRect := Rect((ClientWidth - Metrics.ThemeButtonWidth) div 2,
     (ClientHeight - Metrics.ThemeButtonHeight) div 2,
     (ClientWidth + Metrics.ThemeButtonWidth) div 2,
     (ClientHeight + Metrics.ThemeButtonHeight) div 2);
-  FluentDrawRoundedSurface(Canvas, ButtonRect, SurfaceColor, Palette.Border,
-    Metrics.ThemeButtonRadius, Metrics.ThemeButtonRadius, FluentScaleX(1));
+  FluentDrawRoundedSurface(Canvas, ButtonRect, SurfaceColor, SurfaceBorderColor,
+    Metrics.ThemeButtonRadius, Metrics.ThemeButtonRadius, 0);
 
   CenterX := (ButtonRect.Left + ButtonRect.Right) div 2;
   CenterY := (ButtonRect.Top + ButtonRect.Bottom) div 2;

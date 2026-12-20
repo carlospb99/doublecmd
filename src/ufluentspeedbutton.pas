@@ -72,7 +72,7 @@ procedure TFluentSpeedButton.Paint;
 var
   Palette: TFluentPalette;
   Metrics: TFluentMetrics;
-  SurfaceColor, TextColor: TColor;
+  SurfaceColor, SurfaceBorderColor, TextColor: TColor;
   CaptionText: String;
   GlyphWidth, TextTop, GlyphTop, CaptionLeft: Integer;
   ButtonRect: TRect;
@@ -85,9 +85,10 @@ begin
 
   Palette := FluentCurrentPalette;
   Metrics := FluentMetrics;
+  SurfaceBorderColor := Palette.Border;
   if not Enabled then
   begin
-    SurfaceColor := Palette.BackgroundSecondary;
+    SurfaceColor := Palette.Background;
     TextColor := Palette.SecondaryText;
   end
   else if FPressed or Down then
@@ -102,12 +103,13 @@ begin
   end
   else
   begin
-    SurfaceColor := Palette.Button;
+    // The reference keeps function buttons transparent until interaction.
+    SurfaceColor := Palette.Background;
     TextColor := Palette.Text;
   end;
 
   ButtonRect := Rect(0, 0, ClientWidth, ClientHeight);
-  FluentDrawRoundedSurface(Canvas, ButtonRect, SurfaceColor, Palette.Border,
+  FluentDrawRoundedSurface(Canvas, ButtonRect, SurfaceColor, SurfaceBorderColor,
     Metrics.FunctionButtonRadius, Metrics.FunctionButtonRadius,
     Metrics.BorderWidth);
 

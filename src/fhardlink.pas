@@ -3,7 +3,7 @@ unit fHardLink;
 interface
 
 uses
-  SysUtils, Classes, Controls, Forms, StdCtrls, Buttons;
+  SysUtils, Classes, Controls, Forms, StdCtrls, Buttons, LMessages;
 
 type
 
@@ -21,6 +21,9 @@ type
 
   private
     FCurrentPath: String;
+    procedure ApplyFluentHardLinkTheme(AControl: TControl);
+  protected
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
 
   public
     constructor Create(TheOwner: TComponent;
@@ -51,9 +54,7 @@ begin
   end;
 end;
 
-constructor TfrmHardLink.Create(TheOwner: TComponent;
-                                CurrentPath: String);
-  procedure ApplyFluentHardLinkTheme(AControl: TControl);
+procedure TfrmHardLink.ApplyFluentHardLinkTheme(AControl: TControl);
   var
     I: Integer;
   begin
@@ -81,9 +82,23 @@ constructor TfrmHardLink.Create(TheOwner: TComponent;
       for I:= 0 to TWinControl(AControl).ControlCount - 1 do
         ApplyFluentHardLinkTheme(TWinControl(AControl).Controls[I]);
   end;
+
+constructor TfrmHardLink.Create(TheOwner: TComponent;
+                                CurrentPath: String);
 begin
   inherited Create(TheOwner);
   FCurrentPath := CurrentPath;
+  if gFluentStyleEnabled then
+  begin
+    ParentColor:= False;
+    Color:= FluentCurrentPalette.Background;
+    ApplyFluentHardLinkTheme(Self);
+  end;
+end;
+
+procedure TfrmHardLink.CMThemeChanged(var Message: TLMessage);
+begin
+  inherited;
   if gFluentStyleEnabled then
   begin
     ParentColor:= False;

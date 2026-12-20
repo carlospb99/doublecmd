@@ -6532,7 +6532,7 @@ var
   MeasureBitmap: TBitmap;
   I: Integer;
 
-  procedure ConfigureFunctionButton(AButton: TFluentSpeedButton; AVisible: Boolean);
+  procedure ConfigureFunctionButton(AButton: TSpeedButton; AVisible: Boolean);
   var
     GlyphWidth: Integer;
     TextWidth: Integer;
@@ -6541,7 +6541,8 @@ var
     AButton.Visible := AVisible;
     if not AVisible then Exit;
 
-    AButton.FluentActive := True;
+    if AButton is TFluentSpeedButton then
+      TFluentSpeedButton(AButton).FluentActive := True;
     AButton.ParentFont := False;
     FluentApplyFont(AButton.Font, ffrSecondary);
     AButton.Font.Color := Palette.Text;
@@ -6593,7 +6594,6 @@ var
     else if AControl is TButton then
     begin
       TButton(AControl).ParentFont := False;
-      TButton(AControl).ParentColor := False;
       TButton(AControl).Color := Palette.Button;
       TButton(AControl).Font.Color := Palette.Text;
     end;

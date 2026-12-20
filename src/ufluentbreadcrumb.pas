@@ -234,8 +234,11 @@ begin
   FirstVisible := 0;
   TotalWidth := 0;
   for I := 0 to FSegmentTexts.Count - 1 do
-    Inc(TotalWidth, Canvas.TextWidth(FSegmentTexts[I]) +
-      IfThen(I < FSegmentTexts.Count - 1, ChevronWidth, 0));
+  begin
+    Inc(TotalWidth, Canvas.TextWidth(FSegmentTexts[I]));
+    if I < FSegmentTexts.Count - 1 then
+      Inc(TotalWidth, ChevronWidth);
+  end;
   while (FirstVisible < FSegmentTexts.Count - 1) and
         (TotalWidth > AvailableWidth) do
   begin

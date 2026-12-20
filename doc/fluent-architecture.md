@@ -494,3 +494,12 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   checkbox, and button styling after its operation-specific option controls are
   created. Destination autocomplete, queue selection, operation options,
   hotkeys, and copy/move execution remain unchanged.
+
+
+- The find-text dialog applies Fluent field, checkbox, label, and button styling
+  without changing search history, matching options, or keyboard behavior.
+- The sort-list dialog applies Fluent list, label, and button styling while
+  retaining drag-and-drop ordering and its existing sorting behavior.
+- The master-key dialog applies Fluent surfaces and typography to password,
+  key-derivation, and work-factor controls. Argon2 selection, parameters,
+  password validation, and key-derivation tests remain unchanged.

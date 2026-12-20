@@ -60,7 +60,7 @@ uses
   , uDarwinApplication
   , uDarwinFileView
   {$ENDIF}
-  , Types, LMessages, uFluentPanel, uFluentTheme, uFluentStyle, uFluentSearchBox, uFluentThemeButton, uFluentSpeedButton;
+  , Types, LMessages, uFluentPanel, uFluentTheme, uFluentStyle, uFluentRenderer, uFluentSearchBox, uFluentThemeButton, uFluentSpeedButton;
 
 type
 
@@ -652,6 +652,8 @@ type
       iIconSize: Integer; clBackColor: TColor): TBitmap;
     procedure MainToolBarMouseUp(Sender: TObject; Button: TMouseButton;
       Shift: TShiftState; X, Y: Integer);
+    procedure MainToolBarDrawFluentSurface(Sender: TObject; ACanvas: TCanvas;
+      const ARect: TRect; AState: TButtonState);
     procedure frmMainClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure frmMainAfterShow(Sender: TObject);
     procedure frmMainShow(Sender: TObject);
@@ -2482,6 +2484,34 @@ begin
       FreeAndNil(aFile);
     end;
   end;
+end;
+
+procedure TfrmMain.MainToolBarDrawFluentSurface(Sender: TObject;
+  ACanvas: TCanvas; const ARect: TRect; AState: TButtonState);
+var
+  Palette: TFluentPalette;
+  SurfaceColor: TColor;
+  SurfaceRect: TRect;
+  Metrics: TFluentMetrics;
+begin
+  if not gFluentStyleEnabled then Exit;
+  if not (AState in [bsHot, bsDown, bsExclusive]) then Exit;
+
+  Palette := FluentCurrentPalette;
+  Metrics := FluentMetrics;
+  case AState of
+    bsDown, bsExclusive: SurfaceColor := Palette.Selection;
+  else
+    SurfaceColor := Palette.Hover;
+  end;
+
+  SurfaceRect := ARect;
+  Inc(SurfaceRect.Left, FluentScaleX(2));
+  Inc(SurfaceRect.Top, FluentScaleY(2));
+  Dec(SurfaceRect.Right, FluentScaleX(2));
+  Dec(SurfaceRect.Bottom, FluentScaleY(2));
+  FluentDrawRoundedSurface(ACanvas, SurfaceRect, SurfaceColor, SurfaceColor,
+    Metrics.ThemeButtonRadius, Metrics.ThemeButtonRadius, Metrics.BorderWidth);
 end;
 
 function TfrmMain.MainToolBarLoadButtonGlyph(ToolItem: TKASToolItem;
@@ -6859,6 +6889,7 @@ begin
     MainToolbar.Flat := True;
     MainToolbar.ParentColor := False;
     MainToolbar.Color := Palette.Background;
+    MainToolbar.OnToolButtonDrawSurface := @MainToolBarDrawFluentSurface;
     ConfigureToolbarButtons(MainToolbar);
 
     MiddleToolbar.AutoSize := True;
@@ -6868,6 +6899,7 @@ begin
     MiddleToolbar.Flat := True;
     MiddleToolbar.ParentColor := False;
     MiddleToolbar.Color := Palette.Background;
+    MiddleToolbar.OnToolButtonDrawSurface := @MainToolBarDrawFluentSurface;
     ConfigureToolbarButtons(MiddleToolbar);
 
     pnlCmdLine.AutoSize := False;

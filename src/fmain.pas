@@ -6586,6 +6586,10 @@ begin
     end;
 
     pnlFluentToolbarHost.Visible := True;
+    MainToolbar.Parent := pnlFluentToolbarHost;
+    MainToolbar.Align := alClient;
+    FFluentSearchBox.Parent := pnlFluentToolbarHost;
+    FFluentSearchBox.Align := alRight;
     pnlFluentToolbarHost.Height := Metrics.ToolbarHeight;
     pnlFluentToolbarHost.ParentColor := False;
     pnlFluentToolbarHost.Color := Palette.Background;

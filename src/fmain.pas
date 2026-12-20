@@ -60,7 +60,7 @@ uses
   , uDarwinApplication
   , uDarwinFileView
   {$ENDIF}
-  , Types, LMessages, uFluentPanel, uFluentTheme, uFluentLayout;
+  , Types, LMessages;
 
 type
 
@@ -407,8 +407,8 @@ type
     pnlKeys: TPanel;
     pnlLeftTools: TPanel;
     pnlRightTools: TPanel;
-    pnlRight: TFluentPanel;
-    pnlLeft: TFluentPanel;
+    pnlRight: TPanel;
+    pnlLeft: TPanel;
     btnLeftDrive: TSpeedButton;
     btnLeftHome: TSpeedButton;
     btnLeftUp: TSpeedButton;
@@ -728,7 +728,6 @@ type
   private
     { Private declarations }
     FMainSplitterPos: Double;
-    pnlMiddleToolbarHost: TPanel;
     PanelSelected: TFilePanelSelect;
     DrivesList : TDrivesList;
     MainSplitterHintWnd: THintWindow;
@@ -1160,7 +1159,6 @@ procedure TfrmMain.FormCreate(Sender: TObject);
 
 var
   HMMainForm: THMForm;
-  FluentColors: TFluentPalette;
   I: Integer;
 begin
   Application.OnException := @AppException;
@@ -1232,42 +1230,6 @@ begin
 
   nbLeft := CreateNotebook(pnlLeft, fpLeft);
   nbRight := CreateNotebook(pnlRight, fpRight);
-
-  // The optional middle toolbar gets its own layout host. Its orientation is
-  // still controlled by Align (left for vertical, top for horizontal), while
-  // the host itself is positioned by the Fluent layout manager.
-  pnlMiddleToolbarHost := TPanel.Create(Self);
-  pnlMiddleToolbarHost.Parent := pnlNotebooks;
-  pnlMiddleToolbarHost.BevelOuter := bvNone;
-  pnlMiddleToolbarHost.ParentColor := False;
-  pnlMiddleToolbarHost.Color := pnlNotebooks.Color;
-  pnlMiddleToolbarHost.Visible := False;
-  MiddleToolBar.Parent := pnlMiddleToolbarHost;
-  MiddleToolBar.Align := alNone;
-
-  // Fluent card surfaces are presentation-only; the notebook and file-view
-  // controls remain the original Double Commander instances.
-  FluentColors := FluentPalette(ftmLight);
-  Color := FluentColors.WindowBackground;
-  pnlMain.ParentColor := False;
-  pnlMain.Color := FluentColors.WindowBackground;
-  pnlNotebooks.ParentColor := False;
-  pnlNotebooks.Color := FluentColors.WindowBackground;
-  pnlMiddleToolbarHost.Color := FluentColors.WindowBackground;
-  MainToolbar.ParentColor := False;
-  MainToolbar.Color := FluentColors.WindowBackground;
-  pnlCommand.ParentColor := False;
-  pnlCommand.Color := FluentColors.WindowBackground;
-  pnlKeys.ParentColor := False;
-  pnlKeys.Color := FluentColors.WindowBackground;
-  pnlLeft.ApplyPalette(FluentColors);
-  pnlRight.ApplyPalette(FluentColors);
-  pnlLeft.Active := True;
-  pnlRight.Active := False;
-  // The notebook is inset inside the rounded card so its rectangular client
-  // area cannot paint over the card corners.
-  nbLeft.BorderSpacing.Around := ScaleX(6, 96);
-  nbRight.BorderSpacing.Around := ScaleX(6, 96);
 
   FDrivesListPopup := TDrivesListPopup.Create(Self, Self);
   FDrivesListPopup.OnDriveSelected := @DriveListDriveSelected;
@@ -2327,81 +2289,62 @@ procedure TfrmMain.MainSplitterMouseMove(Sender: TObject; Shift: TShiftState;
 var
   Rect: TRect;
   sHint: String;
+  Delta: Integer;
   APoint: TPoint;
-  AxisSize, OuterMargin, SplitterOffset, GapTotal, Available: Integer;
-  MiddleExtent, Candidate, MinCandidate, MaxCandidate, MinPanel: Integer;
   Moved: Boolean = False;
 begin
   if MainSplitterLeftMouseBtnDown then
   begin
-    if not gHorizontalFilePanels then
+    if not gHorizontalFilePanels and
+       (MainSplitter.Left + X > MainSplitter.Width) and
+       (MainSplitter.Left + X + MainSplitter.Width < pnlNotebooks.Width) then
     begin
-      AxisSize := pnlNotebooks.ClientWidth;
-      OuterMargin := ScaleX(12, 96);
-      SplitterOffset := ScaleX(4, 96);
-      MinPanel := ScaleX(120, 96);
-      MiddleExtent := IfThen(MiddleToolBar.Visible, ScaleX(gMiddleToolBarButtonSize + 6, 96), 0);
-      if MiddleToolBar.Visible then
-        GapTotal := ScaleX(16, 96) + MiddleExtent
-      else
-        GapTotal := ScaleX(12, 96);
-      Available := AxisSize - 2 * OuterMargin - GapTotal;
-      Candidate := MainSplitter.Left + X - MainSplitterMouseDownX;
-      MinCandidate := OuterMargin + SplitterOffset + MinPanel;
-      MaxCandidate := OuterMargin + SplitterOffset + Available - MinPanel;
-      if (Available >= 2 * MinPanel) and
-         (Candidate >= MinCandidate) and (Candidate <= MaxCandidate) then
-      begin
-        MainSplitter.Left := Candidate;
-        FMainSplitterPos := (Candidate - OuterMargin - SplitterOffset) * 100.0 / Available;
-        Moved := True;
-      end;
+      MainSplitter.Left := MainSplitter.Left + X - MainSplitterMouseDownX;
+      Moved := True;
     end
-    else
+    else if gHorizontalFilePanels and
+       (MainSplitter.Top + Y > MainSplitter.Height) and
+       (MainSplitter.Top + Y + MainSplitter.Height < pnlNotebooks.Height) then
     begin
-      AxisSize := pnlNotebooks.ClientHeight;
-      OuterMargin := ScaleY(12, 96);
-      SplitterOffset := ScaleY(4, 96);
-      MinPanel := ScaleY(120, 96);
-      MiddleExtent := IfThen(MiddleToolBar.Visible, ScaleY(gMiddleToolBarButtonSize + 6, 96), 0);
-      if MiddleToolBar.Visible then
-        GapTotal := ScaleY(16, 96) + MiddleExtent
-      else
-        GapTotal := ScaleY(12, 96);
-      Available := AxisSize - 2 * OuterMargin - GapTotal;
-      Candidate := MainSplitter.Top + Y - MainSplitterMouseDownY;
-      MinCandidate := OuterMargin + SplitterOffset + MinPanel;
-      MaxCandidate := OuterMargin + SplitterOffset + Available - MinPanel;
-      if (Available >= 2 * MinPanel) and
-         (Candidate >= MinCandidate) and (Candidate <= MaxCandidate) then
-      begin
-        MainSplitter.Top := Candidate;
-        FMainSplitterPos := (Candidate - OuterMargin - SplitterOffset) * 100.0 / Available;
-        Moved := True;
-      end;
+      MainSplitter.Top := MainSplitter.Top + Y - MainSplitterMouseDownY;
+      Moved := True;
     end;
 
     if Moved then
     begin
-      // Keep the cards and splitter synchronized while dragging.
-      pnlNotebooksResize(pnlNotebooks);
-
+      // create hint
       if not Assigned(MainSplitterHintWnd) then
       begin
         MainSplitterHintWnd := THintWindow.Create(nil);
         MainSplitterHintWnd.Color := Application.HintColor;
       end;
 
-      sHint := FloatToStrF(FMainSplitterPos, ffFixed, 15, 1) + '%';
-      Rect := MainSplitterHintWnd.CalcHintRect(200, sHint, nil);
-      APoint := Mouse.CursorPos;
+      // calculate percent
+      if not gHorizontalFilePanels then
+      begin
+        Delta:= IfThen(MiddleToolBar.Visible, MiddleToolBar.Width);
+        FMainSplitterPos:= MainSplitter.Left * 100 / (pnlNotebooks.Width-MainSplitter.Width - Delta);
+      end
+      else begin
+        Delta:= IfThen(MiddleToolBar.Visible, MiddleToolBar.Height);
+        FMainSplitterPos:= MainSplitter.Top * 100 / (pnlNotebooks.Height-MainSplitter.Height - Delta);
+      end;
+
+      // generate hint text
+      sHint:= FloatToStrF(FMainSplitterPos, ffFixed, 15, 1) + '%';
+
+      // calculate hint position
+      Rect:= MainSplitterHintWnd.CalcHintRect(200, sHint, nil);
+      APoint:= Mouse.CursorPos;
       with Rect do
       begin
-        Right := APoint.X + 8 + Right;
-        Bottom := APoint.Y + 12 + Bottom;
-        Left := APoint.X + 8;
-        Top := APoint.Y + 12;
+        Right:= APoint.X + 8 + Right;
+        Bottom:= APoint.Y + 12 + Bottom;
+        Left:= APoint.X + 8;
+        Top:= APoint.Y + 12;
       end;
+
+      // show hint
       MainSplitterHintWnd.ActivateHint(Rect, sHint);
     end;
   end;
@@ -2417,11 +2360,20 @@ begin
     FreeAndNil(MainSplitterHintWnd);
   end;
 
-  if MainSplitterLeftMouseBtnDown then
+  if (MainSplitterLeftMouseBtnDown) then
   begin
-    MainSplitter.ParentColor := True;
-    MainSplitterLeftMouseBtnDown := False;
-    pnlNotebooksResize(pnlNotebooks);
+    MainSplitter.ParentColor:=true;
+    MainSplitterLeftMouseBtnDown:=false;
+
+    if not FResizingFilePanels then
+    begin
+      FResizingFilePanels := True;
+      if not gHorizontalFilePanels then
+        pnlLeft.Width := MainSplitter.Left
+      else
+        pnlLeft.Height := MainSplitter.Top;
+      FResizingFilePanels := False;
+    end;
   end;
 end;
 
@@ -4531,13 +4483,29 @@ end;
 
 procedure TfrmMain.pnlLeftResize(Sender: TObject);
 begin
-  // The Fluent workspace owns all panel geometry. This handler only keeps
-  // the optional drive bar synchronized with the left file panel.
-  if gDriveBarSyncWidth and gDriveBar1 and gDriveBar2 and
-     not gHorizontalFilePanels then
+  if gDriveBarSyncWidth then
   begin
-    pnlDskLeft.Constraints.MinWidth := pnlLeft.Width;
-    pnlDskLeft.Constraints.MaxWidth := pnlLeft.Width;
+    if gDriveBar1 and gDriveBar2 and not gHorizontalFilePanels then
+    begin
+      pnlDskLeft.Constraints.MinWidth:= pnlLeft.Width;
+      pnlDskLeft.Constraints.MaxWidth:= pnlLeft.Width;
+    end;
+  end;
+
+  // Put splitter after left panel.
+  if not gHorizontalFilePanels then
+  begin
+    MainSplitter.Left   := pnlLeft.Width;
+    MainSplitter.Top    := pnlLeft.Top;
+    MainSplitter.Height := pnlLeft.Height;
+    MainSplitter.Width  := 3;
+  end
+  else
+  begin
+    MainSplitter.Top    := pnlLeft.Height;
+    MainSplitter.Left   := pnlLeft.Left;
+    MainSplitter.Width  := pnlLeft.Width;
+    MainSplitter.Height := 3;
   end;
 end;
 
@@ -4595,106 +4563,24 @@ end;
 
 procedure TfrmMain.pnlNotebooksResize(Sender: TObject);
 var
-  Layout: TFluentPanelLayout;
-  Metrics: TFluentLayoutMetrics;
-  MiddleExtent: Integer;
+  Delta: Integer;
 begin
-  if FResizingFilePanels then Exit;
-
-  FResizingFilePanels := True;
-  try
-    // The two cards, splitter and optional middle toolbar are laid out from
-    // one client rectangle. No child relies on Align plus manual offsets.
-    pnlLeft.Align := alNone;
-    pnlRight.Align := alNone;
-    MainSplitter.Align := alNone;
-    if Assigned(pnlMiddleToolbarHost) then
-      pnlMiddleToolbarHost.Align := alNone;
-
-    pnlLeft.BorderSpacing.Right := 0;
-    pnlLeft.BorderSpacing.Bottom := 0;
-    pnlRight.BorderSpacing.Right := 0;
-    pnlRight.BorderSpacing.Bottom := 0;
-
-    Metrics.OuterMarginX := ScaleX(12, 96);
-    Metrics.OuterMarginY := ScaleY(12, 96);
-    Metrics.SplitterThickness := ScaleX(4, 96);
-    Metrics.PanelGap := ScaleX(12, 96);
-    Metrics.ToolbarGap := ScaleX(4, 96);
-    Metrics.MinPanelSize := ScaleX(120, 96);
-
-    if gHorizontalFilePanels then
+  if not FResizingFilePanels then
+  begin
+    FResizingFilePanels := True;
+    if not gHorizontalFilePanels then
     begin
-      Metrics.SplitterThickness := ScaleY(4, 96);
-      Metrics.PanelGap := ScaleY(12, 96);
-      Metrics.ToolbarGap := ScaleY(4, 96);
-      Metrics.MinPanelSize := ScaleY(120, 96);
-      MiddleExtent := ScaleY(gMiddleToolBarButtonSize + 6, 96);
-      if MiddleToolBar.Visible then
-      begin
-        MiddleToolBar.Align := alTop;
-        MiddleToolBar.Height := MiddleExtent;
-      end;
+      pnlLeft.BorderSpacing.Bottom:= 0;
+      Delta:= IfThen(MiddleToolBar.Visible, MiddleToolBar.Width);
+      pnlLeft.BorderSpacing.Right:= 4 - (pnlNotebooks.Width - Delta) mod 2;
+      pnlLeft.Width := Round(Double(pnlNotebooks.Width - pnlLeft.BorderSpacing.Right - Delta) * FMainSplitterPos / 100.0);
     end
-    else
-    begin
-      MiddleExtent := ScaleX(gMiddleToolBarButtonSize + 6, 96);
-      if MiddleToolBar.Visible then
-      begin
-        MiddleToolBar.Align := alLeft;
-        MiddleToolBar.Width := MiddleExtent;
-      end;
+    else begin
+      pnlLeft.BorderSpacing.Right:= 0;
+      Delta:= IfThen(MiddleToolBar.Visible, MiddleToolBar.Height);
+      pnlLeft.BorderSpacing.Bottom:= 4 - (pnlNotebooks.Height - Delta) mod 2;
+      pnlLeft.Height := Round(Double(pnlNotebooks.Height - pnlLeft.BorderSpacing.Bottom - Delta) * FMainSplitterPos / 100.0);
     end;
-
-    if not MiddleToolBar.Visible then
-    begin
-      MiddleExtent := 0;
-      MiddleToolBar.Align := alNone;
-    end;
-
-    Layout := CalculateFluentPanelLayout(
-      pnlNotebooks.ClientRect,
-      gHorizontalFilePanels,
-      FMainSplitterPos,
-      MiddleToolBar.Visible,
-      MiddleExtent,
-      Metrics
-    );
-
-    pnlLeft.SetBounds(
-      Layout.LeftPanel.Left, Layout.LeftPanel.Top,
-      Layout.LeftPanel.Right - Layout.LeftPanel.Left,
-      Layout.LeftPanel.Bottom - Layout.LeftPanel.Top
-    );
-    MainSplitter.SetBounds(
-      Layout.Splitter.Left, Layout.Splitter.Top,
-      Layout.Splitter.Right - Layout.Splitter.Left,
-      Layout.Splitter.Bottom - Layout.Splitter.Top
-    );
-    pnlRight.SetBounds(
-      Layout.RightPanel.Left, Layout.RightPanel.Top,
-      Layout.RightPanel.Right - Layout.RightPanel.Left,
-      Layout.RightPanel.Bottom - Layout.RightPanel.Top
-    );
-
-    if Assigned(pnlMiddleToolbarHost) then
-    begin
-      if MiddleToolBar.Visible then
-      begin
-        pnlMiddleToolbarHost.SetBounds(
-          Layout.MiddleToolbar.Left, Layout.MiddleToolbar.Top,
-          Layout.MiddleToolbar.Right - Layout.MiddleToolbar.Left,
-          Layout.MiddleToolbar.Bottom - Layout.MiddleToolbar.Top
-        );
-        pnlMiddleToolbarHost.Visible := True;
-      end
-      else
-      begin
-        pnlMiddleToolbarHost.Visible := False;
-        pnlMiddleToolbarHost.SetBounds(0, 0, 0, 0);
-      end;
-    end;
-  finally
     FResizingFilePanels := False;
   end;
 end;
@@ -5199,10 +5085,6 @@ begin
       SelectedPanel := Page.Notebook.Side;
       UpdateSelectedDrive(Page.Notebook);
       UpdateFreeSpace(Page.Notebook.Side, False);
-
-      // Keep the Fluent active-panel accent synchronized with the real notebook.
-      pnlLeft.Active := Page.Notebook = nbLeft;
-      pnlRight.Active := Page.Notebook = nbRight;
     end;
   UpdateFileView;
 
@@ -6754,27 +6636,30 @@ var
 begin
   DisableAutoSizing;
   try
-    // The Fluent layout uses explicit, non-overlapping rectangles instead of
-    // mixing LCL Align with hand-positioned splitter offsets.
-    pnlLeft.Align := alNone;
-    pnlRight.Align := alNone;
-    MainSplitter.Align := alNone;
-    pnlLeft.BorderSpacing.Right := 0;
-    pnlLeft.BorderSpacing.Bottom := 0;
-    pnlRight.BorderSpacing.Right := 0;
-    pnlRight.BorderSpacing.Bottom := 0;
-
     if gHorizontalFilePanels then
-      MainSplitter.Cursor := crVSplit
+    begin
+      pnlLeft.Align := alTop;
+      pnlLeft.BorderSpacing.Right  := 0;
+      pnlLeft.BorderSpacing.Bottom := 3;
+      MainSplitter.Cursor := crVSplit;
+      MiddleToolBar.Align:= alTop;
+      MiddleToolBar.Top:= pnlLeft.Height + 1;
+    end
     else
+    begin
+      pnlLeft.Align := alLeft;
+      pnlLeft.BorderSpacing.Right  := 3;
+      pnlLeft.BorderSpacing.Bottom := 0;
       MainSplitter.Cursor := crHSplit;
+      MiddleToolBar.Align:= alLeft;
+      MiddleToolBar.Left:= pnlLeft.Width + 1;
+    end;
 
     (* Middle Tool Bar *)
-    MiddleToolbar.Visible := gMiddleToolBar;
-    MiddleToolbar.AutoSize := False;
-    MiddleToolbar.Flat := gMiddleToolBarFlat;
-    MiddleToolbar.GlyphSize := gMiddleToolBarIconSize;
-    MiddleToolbar.ShowCaptions := gMiddleToolBarShowCaptions;
+    MiddleToolbar.Visible:= gMiddleToolBar;
+    MiddleToolbar.Flat:= gMiddleToolBarFlat;
+    MiddleToolbar.GlyphSize:= gMiddleToolBarIconSize;
+    MiddleToolbar.ShowCaptions:= gMiddleToolBarShowCaptions;
     MiddleToolbar.SetButtonSize(gMiddleToolBarButtonSize, gMiddleToolBarButtonSize);
     LoadToolbar(MiddleToolBar);
 
@@ -6822,41 +6707,13 @@ begin
     (*Main menu*)
     Commands.DoShowMainMenu(gMainMenu);
 
-    (* Main Tool Bar *)
-    MainToolbar.Align := alTop;
-    MainToolbar.AutoSize := False;
-    MainToolbar.Height := ScaleY(48, 96);
-    MainToolbar.Constraints.MinHeight := ScaleY(48, 96);
-    MainToolBar.Visible := gButtonBar;
-    MainToolBar.Flat := gToolBarFlat;
-    MainToolBar.GlyphSize := ScaleX(16, 96);
-    MainToolBar.ShowCaptions := gToolBarShowCaptions;
-    MainToolBar.SetButtonSize(ScaleX(36, 96), ScaleY(36, 96));
+    (*Main Tool Bar*)
+    MainToolBar.Visible:= gButtonBar;
+    MainToolBar.Flat:= gToolBarFlat;
+    MainToolBar.GlyphSize:= gToolBarIconSize;
+    MainToolBar.ShowCaptions:= gToolBarShowCaptions;
+    MainToolBar.SetButtonSize(gToolBarButtonSize, gToolBarButtonSize);
     LoadToolbar(MainToolBar);
-
-    // Keep the native main menu and title bar; only the client workspace is
-    // rebuilt. The optional tree remains a separate, collapsible region.
-    TreePanel.Align := alLeft;
-    TreeSplitter.Align := alLeft;
-    TreeSplitter.Visible := TreePanel.Visible;
-    pnlMain.Align := alClient;
-    pnlDisk.Align := alTop;
-    pnlNotebooks.Align := alClient;
-    // Keep the command/terminal container autosized so the integrated
-    // terminal can still expand and collapse without clipping.
-    pnlCommand.AutoSize := True;
-    pnlCmdLine.AutoSize := False;
-    pnlCmdLine.Height := ScaleY(44, 96);
-    edtCommand.Height := ScaleY(32, 96);
-    pnlKeys.Height := ScaleY(42, 96);
-    btnF3.Height := ScaleY(30, 96);
-    btnF4.Height := ScaleY(30, 96);
-    btnF5.Height := ScaleY(30, 96);
-    btnF6.Height := ScaleY(30, 96);
-    btnF7.Height := ScaleY(30, 96);
-    btnF8.Height := ScaleY(30, 96);
-    btnF9.Visible := False;
-    btnF10.Visible := False;
 
     btnLeftDrive.Visible := gDrivesListButton;
     btnLeftDrive.Flat := gInterfaceFlat;
@@ -7418,11 +7275,7 @@ end;
 procedure TfrmMain.SetMainSplitterPos(AValue: Double);
 begin
   if (AValue >= 0) and (AValue <= 100) then
-  begin
-    FMainSplitterPos := AValue;
-    if Assigned(pnlNotebooks) then
-      pnlNotebooksResize(pnlNotebooks);
-  end;
+    FMainSplitterPos:= AValue;
 end;
 
 procedure TfrmMain.SetPanelSelected(AValue: TFilePanelSelect);

@@ -29,7 +29,7 @@ interface
 uses
   SysUtils, Classes, Controls, Forms, StdCtrls, ComCtrls, Buttons, ExtCtrls,
   KASProgressBar, uOperationsManager, uFileSourceOperation,
-  uFileSourceOperationUI, uOSForms;
+  uFileSourceOperationUI, uOSForms, LMessages;
 
 type
 
@@ -87,6 +87,7 @@ type
     FStopOperationOnClose: Boolean;
 
     procedure OnUpdateTimer(Sender: TObject);
+    procedure ApplyFluentDialogTheme(AControl: TControl);
 
     function  AddToOpenedForms(OpManItem: TOperationsManagerItem): Boolean;
     procedure CloseDialog;
@@ -139,6 +140,7 @@ type
 
 protected
   procedure DoAutoSize; override;
+  procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
 
   public
     constructor Create(OperationHandle: TOperationHandle); reintroduce;
@@ -279,35 +281,44 @@ begin
   FinalizeOperation;
 end;
 
-procedure TfrmFileOp.FormCreate(Sender: TObject);
-
-  procedure ApplyFluentDialogTheme(AControl: TControl);
-  var
-    ChildIndex: Integer;
+procedure TfrmFileOp.ApplyFluentDialogTheme(AControl: TControl);
+var
+  ChildIndex: Integer;
+begin
+  if AControl is TPanel then
   begin
-    if AControl is TPanel then
-    begin
-      TPanel(AControl).ParentColor := False;
-      TPanel(AControl).Color := FluentCurrentPalette.Background;
-    end
-    else if AControl is TLabel then
-    begin
-      TLabel(AControl).ParentFont := False;
-      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
-      TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
-    end
-    else if AControl is TBitBtn then
-    begin
-      TBitBtn(AControl).ParentFont := False;
-      FluentApplyFont(TBitBtn(AControl).Font, ffrSecondary);
-      TBitBtn(AControl).Font.Color := FluentCurrentPalette.Text;
-    end;
-
-    if AControl is TWinControl then
-      for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
-        ApplyFluentDialogTheme(TWinControl(AControl).Controls[ChildIndex]);
+    TPanel(AControl).ParentColor := False;
+    TPanel(AControl).Color := FluentCurrentPalette.Background;
+  end
+  else if AControl is TLabel then
+  begin
+    TLabel(AControl).ParentFont := False;
+    FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+    TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TBitBtn then
+  begin
+    TBitBtn(AControl).ParentFont := False;
+    FluentApplyFont(TBitBtn(AControl).Font, ffrSecondary);
+    TBitBtn(AControl).Font.Color := FluentCurrentPalette.Text;
   end;
 
+  if AControl is TWinControl then
+    for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+      ApplyFluentDialogTheme(TWinControl(AControl).Controls[ChildIndex]);
+end;
+
+procedure TfrmFileOp.CMThemeChanged(var Message: TLMessage);
+begin
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentDialogTheme(Self);
+  end;
+end;
+
+procedure TfrmFileOp.FormCreate(Sender: TObject);
 begin
   pbCurrent.DoubleBuffered:= True;
   pbTotal.DoubleBuffered:= True;

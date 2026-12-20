@@ -60,7 +60,7 @@ uses
   , uDarwinApplication
   , uDarwinFileView
   {$ENDIF}
-  , Types, LMessages, uFluentPanel;
+  , Types, LMessages, uFluentPanel, uFluentTheme, uFluentStyle;
 
 type
 
@@ -1232,6 +1232,7 @@ begin
 
   nbLeft := CreateNotebook(pnlLeft, fpLeft);
   nbRight := CreateNotebook(pnlRight, fpRight);
+  pnlNotebooksResize(pnlNotebooks);
 
   FDrivesListPopup := TDrivesListPopup.Create(Self, Self);
   FDrivesListPopup.OnDriveSelected := @DriveListDriveSelected;
@@ -4567,20 +4568,38 @@ procedure TfrmMain.pnlNotebooksResize(Sender: TObject);
 var
   Delta: Integer;
 begin
+  if gFluentStyleEnabled then
+  begin
+    pnlNotebooks.BorderSpacing.Around := FluentScaleX(12);
+    pnlNotebooks.Color := FluentCurrentPalette.Background;
+  end
+  else
+  begin
+    pnlNotebooks.BorderSpacing.Around := 0;
+    pnlNotebooks.Color := clBtnFace;
+  end;
+
   if not FResizingFilePanels then
   begin
     FResizingFilePanels := True;
     if not gHorizontalFilePanels then
     begin
-      pnlLeft.BorderSpacing.Bottom:= 0;
-      Delta:= IfThen(MiddleToolBar.Visible, MiddleToolBar.Width);
-      pnlLeft.BorderSpacing.Right:= 4 - (pnlNotebooks.Width - Delta) mod 2;
+      pnlLeft.BorderSpacing.Bottom := 0;
+      Delta := IfThen(MiddleToolBar.Visible, MiddleToolBar.Width);
+      if gFluentStyleEnabled then
+        pnlLeft.BorderSpacing.Right := FluentScaleX(12)
+      else
+        pnlLeft.BorderSpacing.Right := 4 - (pnlNotebooks.Width - Delta) mod 2;
       pnlLeft.Width := Round(Double(pnlNotebooks.Width - pnlLeft.BorderSpacing.Right - Delta) * FMainSplitterPos / 100.0);
     end
-    else begin
-      pnlLeft.BorderSpacing.Right:= 0;
-      Delta:= IfThen(MiddleToolBar.Visible, MiddleToolBar.Height);
-      pnlLeft.BorderSpacing.Bottom:= 4 - (pnlNotebooks.Height - Delta) mod 2;
+    else
+    begin
+      pnlLeft.BorderSpacing.Right := 0;
+      Delta := IfThen(MiddleToolBar.Visible, MiddleToolBar.Height);
+      if gFluentStyleEnabled then
+        pnlLeft.BorderSpacing.Bottom := FluentScaleY(12)
+      else
+        pnlLeft.BorderSpacing.Bottom := 4 - (pnlNotebooks.Height - Delta) mod 2;
       pnlLeft.Height := Round(Double(pnlNotebooks.Height - pnlLeft.BorderSpacing.Bottom - Delta) * FMainSplitterPos / 100.0);
     end;
     FResizingFilePanels := False;
@@ -6496,6 +6515,7 @@ begin
     nbLeft.UpdateFluentPresentation;
   if Assigned(nbRight) then
     nbRight.UpdateFluentPresentation;
+  pnlNotebooksResize(pnlNotebooks);
 end;
 
 procedure TfrmMain.ToggleFullscreenConsole;

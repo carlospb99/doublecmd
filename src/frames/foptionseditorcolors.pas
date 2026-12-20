@@ -183,6 +183,7 @@ var
   OldBrushStyle: TBrushStyle;
   OldPenStyle: TPenStyle;
   OldPenWidth: Integer;
+  OldPenEndCap: TPenEndCap;
 begin
   if Index < 0 then Exit;
 
@@ -193,6 +194,7 @@ begin
   OldPenColor := ACanvas.Pen.Color;
   OldPenStyle := ACanvas.Pen.Style;
   OldPenWidth := ACanvas.Pen.Width;
+  OldPenEndCap := ACanvas.Pen.EndCap;
   try
   r.top := ARect.top + 3;
   r.bottom := ARect.bottom - 3;
@@ -237,6 +239,7 @@ begin
     end;
   end;
   finally
+    ACanvas.Pen.EndCap := OldPenEndCap;
     ACanvas.Brush.Color := OldBrushColor;
     ACanvas.Brush.Style := OldBrushStyle;
     ACanvas.Font.Color := OldFontColor;
@@ -255,6 +258,7 @@ var
   OldBrushStyle: TBrushStyle;
   OldPenStyle: TPenStyle;
   OldPenWidth: Integer;
+  OldPenEndCap: TPenEndCap;
 begin
   if Index < 0 then Exit;
 
@@ -265,6 +269,7 @@ begin
   OldPenColor := ACanvas.Pen.Color;
   OldPenStyle := ACanvas.Pen.Style;
   OldPenWidth := ACanvas.Pen.Width;
+  OldPenEndCap := ACanvas.Pen.EndCap;
   try
   with ACanvas do
   begin
@@ -300,6 +305,7 @@ begin
     end;
   end;
   finally
+    ACanvas.Pen.EndCap := OldPenEndCap;
     ACanvas.Brush.Color := OldBrushColor;
     ACanvas.Brush.Style := OldBrushStyle;
     ACanvas.Font.Color := OldFontColor;

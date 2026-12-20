@@ -6653,6 +6653,16 @@ var
       FluentApplyFont(TFluentSurfacePanel(AControl).Font, ffrSecondary);
       TFluentSurfacePanel(AControl).Font.Color := Palette.Text;
     end
+    else if AControl is TKASToolPanel then
+    begin
+      // The disk toolbar host derives from TToolWindow rather than TPanel,
+      // so it needs an explicit background assignment in the Fluent theme.
+      TKASToolPanel(AControl).ParentColor := False;
+      TKASToolPanel(AControl).Color := Palette.Background;
+      TKASToolPanel(AControl).ParentFont := False;
+      FluentApplyFont(TKASToolPanel(AControl).Font, ffrSecondary);
+      TKASToolPanel(AControl).Font.Color := Palette.Text;
+    end
     else if AControl is TPanel then
     begin
       // Ordinary panels are layout hosts, not Fluent content surfaces.
@@ -6862,6 +6872,10 @@ begin
   if not gFluentStyleEnabled then
   begin
     pnlFluentStatus.ParentColor := True;
+    // Restore the streamed host inheritance after Fluent has assigned its
+    // explicit surface color.
+    pnlDisk.ParentColor := True;
+    pnlDisk.ParentFont := True;
     MainToolbar.Align := alNone;
     MainToolbar.AutoSize := True;
     MainToolbar.Top := 0;

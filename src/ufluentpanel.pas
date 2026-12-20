@@ -33,12 +33,18 @@ var
   OldWidth: Integer;
   FluentColors: TFluentPalette;
 begin
+  if gFluentStyleEnabled then
+  begin
+    if DarkStyle then
+      FluentColors := FluentPalette(ftmDark)
+    else
+      FluentColors := FluentPalette(ftmLight);
+    if Color <> FluentColors.Panel then
+      Color := FluentColors.Panel;
+  end;
+
   inherited Paint;
   if not gFluentStyleEnabled then Exit;
-  if DarkStyle then
-    FluentColors := FluentPalette(ftmDark)
-  else
-    FluentColors := FluentPalette(ftmLight);
 
   OldStyle := Canvas.Brush.Style;
   OldWidth := Canvas.Pen.Width;

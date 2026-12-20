@@ -199,7 +199,7 @@ uses
 
   //DC
   uVariableMenuSupport, DCStrUtils, uOSForms, fMain, uFile, uPixMapManager,
-  uLng, uDCUtils, DCOSUtils, uShowMsg, uSpecialDir, uFluentTheme;
+  uLng, uDCUtils, DCOSUtils, uShowMsg, uSpecialDir, uFluentTheme, uFluentStyle;
 
 const
   ACTUAL_ADD_ACTION = 1;

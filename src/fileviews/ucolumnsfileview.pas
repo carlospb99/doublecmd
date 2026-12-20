@@ -1663,9 +1663,9 @@ var
 
       if AFile.Selected then
       begin
-        CheckRect := Rect(aRect.Left + FluentPx(8),
+        CheckRect := Rect(aRect.Left + FluentSizes.FileRowHorizontalPadding,
                           aRect.Top + (aRect.Height - FluentSizes.FileSelectionBoxSize) div 2,
-                          aRect.Left + FluentPx(8) + FluentSizes.FileSelectionBoxSize,
+                          aRect.Left + FluentSizes.FileRowHorizontalPadding + FluentSizes.FileSelectionBoxSize,
                           aRect.Top + (aRect.Height + FluentSizes.FileSelectionBoxSize) div 2);
         FluentDrawRoundedSurface(Canvas, CheckRect, FluentColors.Accent,
           FluentColors.Accent, FluentSizes.FileSelectionBoxRadius,
@@ -1694,10 +1694,10 @@ var
       PixMapManager.DrawBitmapOverlay(AFile, FileSourceDirectAccess, Canvas,
                                       params.iconRect.Left,
                                       params.iconRect.Top);
-      TextLeft := IconLeft + gIconsSize + FluentPx(8);
+      TextLeft := IconLeft + gIconsSize + FluentSizes.FileRowHorizontalPadding;
     end
     else if gFluentStyleEnabled then
-      TextLeft := IconLeft + FluentPx(8);
+      TextLeft := IconLeft + FluentSizes.FileRowHorizontalPadding;
 
     s := AFile.DisplayStrings.Strings[ACol];
 

@@ -53,11 +53,11 @@ type
     procedure lbDirectoriesSelectionChange(Sender: TObject; {%H-}User: boolean);
     procedure SomethingChange(Sender: TObject);
   private
+    FPrefix: string;
+    procedure ResfreshHint;
     procedure ApplyFluentRangeDialogTheme(AControl: TControl);
   protected
     procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
-    FPrefix: string;
-    procedure ResfreshHint;
   public
     property Prefix: string read FPrefix write FPrefix;
   end;

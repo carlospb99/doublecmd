@@ -399,17 +399,17 @@ begin
     VK_LEFT:
       begin
         if FKeyboardIndex = LastIndex then
-          FKeyboardIndex := LastIndex - 1
+          I := LastIndex - 1
         else
-          for I := FKeyboardIndex - 1 downto FFirstVisibleIndex do
-            if (I >= 0) and (I < Length(FSegmentRects)) and
-               (FSegmentRects[I].Right > FSegmentRects[I].Left) then
-            begin
-              FKeyboardIndex := I;
-              Break;
-            end;
-        if FKeyboardIndex < FFirstVisibleIndex then
-          FKeyboardIndex := FFirstVisibleIndex;
+          I := FKeyboardIndex - 1;
+        while (I >= FFirstVisibleIndex) and
+              ((I >= Length(FSegmentRects)) or
+               (FSegmentRects[I].Right <= FSegmentRects[I].Left)) do
+          Dec(I);
+        if I >= FFirstVisibleIndex then
+          FKeyboardIndex := I
+        else if FKeyboardIndex = LastIndex then
+          FKeyboardIndex := LastIndex;
         Invalidate;
         Key := 0;
       end;

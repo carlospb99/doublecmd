@@ -5,7 +5,7 @@ unit fChooseEncoding;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ButtonPanel, StdCtrls;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ButtonPanel, StdCtrls, ExtCtrls;
 
 type
 
@@ -28,7 +28,7 @@ function ChooseEncoding(TheOwner: TComponent; AList: TStrings): Boolean;
 implementation
 
 uses
-  uConvEncoding;
+  uConvEncoding, uFluentTheme, uFluentStyle, uGlobs;
 
 function ChooseEncoding(TheOwner: TComponent; AList: TStrings): Boolean;
 begin
@@ -70,6 +70,32 @@ procedure TfrmChooseEncoding.FormCreate(Sender: TObject);
 var
   Index: Integer;
   CheckBox: TCheckBox;
+  procedure ApplyFluentEncodingTheme(AControl: TControl);
+  var
+    I: Integer;
+  begin
+    if AControl is TScrollBox then
+    begin
+      TScrollBox(AControl).ParentColor:= False;
+      TScrollBox(AControl).Color:= FluentCurrentPalette.BackgroundSecondary;
+    end
+    else if AControl is TCheckBox then
+    begin
+      TCheckBox(AControl).ParentFont:= False;
+      FluentApplyFont(TCheckBox(AControl).Font, ffrSecondary);
+      TCheckBox(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TButton then
+    begin
+      TButton(AControl).ParentFont:= False;
+      FluentApplyFont(TButton(AControl).Font, ffrSecondary);
+      TButton(AControl).Font.Color:= FluentCurrentPalette.Text;
+      TButton(AControl).Color:= FluentCurrentPalette.Button;
+    end;
+    if AControl is TWinControl then
+      for I:= 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentEncodingTheme(TWinControl(AControl).Controls[I]);
+  end;
 begin
   for Index:= 0 to FList.Count - 1 do
   begin
@@ -79,6 +105,12 @@ begin
     CheckBox.Tag:= Index;
     CheckBox.OnChange:= @CheckBoxChange;
     CheckBox.Checked:= Boolean(PtrInt(FList.Objects[Index]));
+  end;
+  if gFluentStyleEnabled then
+  begin
+    ParentColor:= False;
+    Color:= FluentCurrentPalette.Background;
+    ApplyFluentEncodingTheme(Self);
   end;
 end;
 

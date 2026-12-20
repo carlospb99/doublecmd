@@ -728,6 +728,7 @@ type
   private
     { Private declarations }
     FMainSplitterPos: Double;
+    pnlMiddleToolbarHost: TPanel;
     PanelSelected: TFilePanelSelect;
     DrivesList : TDrivesList;
     MainSplitterHintWnd: THintWindow;
@@ -1231,6 +1232,18 @@ begin
 
   nbLeft := CreateNotebook(pnlLeft, fpLeft);
   nbRight := CreateNotebook(pnlRight, fpRight);
+
+  // The optional middle toolbar gets its own layout host. Its orientation is
+  // still controlled by Align (left for vertical, top for horizontal), while
+  // the host itself is positioned by the Fluent layout manager.
+  pnlMiddleToolbarHost := TPanel.Create(Self);
+  pnlMiddleToolbarHost.Parent := pnlNotebooks;
+  pnlMiddleToolbarHost.BevelOuter := bvNone;
+  pnlMiddleToolbarHost.ParentColor := False;
+  pnlMiddleToolbarHost.Color := pnlNotebooks.Color;
+  pnlMiddleToolbarHost.Visible := False;
+  MiddleToolBar.Parent := pnlMiddleToolbarHost;
+  MiddleToolBar.Align := alNone;
 
   // Fluent card surfaces are presentation-only; the notebook and file-view
   // controls remain the original Double Commander instances.
@@ -2326,7 +2339,7 @@ begin
       OuterMargin := ScaleX(12, 96);
       SplitterOffset := ScaleX(4, 96);
       MinPanel := ScaleX(120, 96);
-      MiddleExtent := IfThen(MiddleToolBar.Visible, MiddleToolBar.Width, 0);
+      MiddleExtent := IfThen(MiddleToolBar.Visible, ScaleX(gMiddleToolBarButtonSize + 6, 96), 0);
       if MiddleToolBar.Visible then
         GapTotal := ScaleX(16, 96) + MiddleExtent
       else
@@ -2349,7 +2362,7 @@ begin
       OuterMargin := ScaleY(12, 96);
       SplitterOffset := ScaleY(4, 96);
       MinPanel := ScaleY(120, 96);
-      MiddleExtent := IfThen(MiddleToolBar.Visible, MiddleToolBar.Height, 0);
+      MiddleExtent := IfThen(MiddleToolBar.Visible, ScaleY(gMiddleToolBarButtonSize + 6, 96), 0);
       if MiddleToolBar.Visible then
         GapTotal := ScaleY(16, 96) + MiddleExtent
       else
@@ -4594,7 +4607,8 @@ begin
     pnlLeft.Align := alNone;
     pnlRight.Align := alNone;
     MainSplitter.Align := alNone;
-    MiddleToolBar.Align := alNone;
+    if Assigned(pnlMiddleToolbarHost) then
+      pnlMiddleToolbarHost.Align := alNone;
 
     pnlLeft.BorderSpacing.Right := 0;
     pnlLeft.BorderSpacing.Bottom := 0;
@@ -4614,20 +4628,28 @@ begin
       Metrics.PanelGap := ScaleY(12, 96);
       Metrics.ToolbarGap := ScaleY(4, 96);
       Metrics.MinPanelSize := ScaleY(120, 96);
-      MiddleExtent := MiddleToolBar.Height;
+      MiddleExtent := ScaleY(gMiddleToolBarButtonSize + 6, 96);
+      if MiddleToolBar.Visible then
+      begin
+        MiddleToolBar.Align := alTop;
+        MiddleToolBar.Height := MiddleExtent;
+      end;
     end
     else
-      MiddleExtent := MiddleToolBar.Width;
-
-    if MiddleToolBar.Visible then
     begin
-      if gHorizontalFilePanels then
-        MiddleExtent := Max(MiddleExtent, ScaleY(20, 96))
-      else
-        MiddleExtent := Max(MiddleExtent, ScaleX(20, 96));
-    end
-    else
+      MiddleExtent := ScaleX(gMiddleToolBarButtonSize + 6, 96);
+      if MiddleToolBar.Visible then
+      begin
+        MiddleToolBar.Align := alLeft;
+        MiddleToolBar.Width := MiddleExtent;
+      end;
+    end;
+
+    if not MiddleToolBar.Visible then
+    begin
       MiddleExtent := 0;
+      MiddleToolBar.Align := alNone;
+    end;
 
     Layout := CalculateFluentPanelLayout(
       pnlNotebooks.ClientRect,
@@ -4654,14 +4676,23 @@ begin
       Layout.RightPanel.Bottom - Layout.RightPanel.Top
     );
 
-    if MiddleToolBar.Visible then
-      MiddleToolBar.SetBounds(
-        Layout.MiddleToolbar.Left, Layout.MiddleToolbar.Top,
-        Layout.MiddleToolbar.Right - Layout.MiddleToolbar.Left,
-        Layout.MiddleToolbar.Bottom - Layout.MiddleToolbar.Top
-      )
-    else
-      MiddleToolBar.SetBounds(0, 0, 0, 0);
+    if Assigned(pnlMiddleToolbarHost) then
+    begin
+      if MiddleToolBar.Visible then
+      begin
+        pnlMiddleToolbarHost.SetBounds(
+          Layout.MiddleToolbar.Left, Layout.MiddleToolbar.Top,
+          Layout.MiddleToolbar.Right - Layout.MiddleToolbar.Left,
+          Layout.MiddleToolbar.Bottom - Layout.MiddleToolbar.Top
+        );
+        pnlMiddleToolbarHost.Visible := True;
+      end
+      else
+      begin
+        pnlMiddleToolbarHost.Visible := False;
+        pnlMiddleToolbarHost.SetBounds(0, 0, 0, 0);
+      end;
+    end;
   finally
     FResizingFilePanels := False;
   end;
@@ -6727,7 +6758,6 @@ begin
     pnlLeft.Align := alNone;
     pnlRight.Align := alNone;
     MainSplitter.Align := alNone;
-    MiddleToolBar.Align := alNone;
     pnlLeft.BorderSpacing.Right := 0;
     pnlLeft.BorderSpacing.Bottom := 0;
     pnlRight.BorderSpacing.Right := 0;

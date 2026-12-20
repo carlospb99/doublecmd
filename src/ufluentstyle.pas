@@ -110,7 +110,9 @@ procedure FluentDrawFocusIndicator(ACanvas: TCanvas; const ARect: TRect;
 procedure FluentDrawChevron(ACanvas: TCanvas; const ARect: TRect;
   AColor: TColor; AStrokeWidth: Integer = 1);
 
-implementationfunction FluentTypography: TFluentTypography;
+implementation
+
+function FluentTypography: TFluentTypography;
 begin
   Result.Family := 'Segoe UI Variable';
   Result.PrimarySize := 10;
@@ -186,21 +188,6 @@ begin
     ACanvas.Pen.Width := OldPenWidth;
   end;
 end;
-
-procedure FluentDrawRoundedSurface(ACanvas: TCanvas; const ARect: TRect;
-  AFillColor, ABorderColor: TColor; ARadiusX, ARadiusY: Integer;
-  ABorderWidth: Integer = 1);
-
-procedure FluentDrawTopRoundedSurface(ACanvas: TCanvas; const ARect: TRect;
-  AFillColor, ABorderColor: TColor; ARadiusX, ARadiusY: Integer;
-  ABorderWidth: Integer = 1);
-
-procedure FluentDrawFocusIndicator(ACanvas: TCanvas; const ARect: TRect;
-  AColor: TColor; AWidth: Integer);
-procedure FluentDrawChevron(ACanvas: TCanvas; const ARect: TRect;
-  AColor: TColor; AStrokeWidth: Integer = 1);
-
-implementation
 
 function FluentScaleX(AValue: Integer): Integer; inline;
 begin

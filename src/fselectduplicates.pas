@@ -34,10 +34,10 @@ type
     procedure chkLeaveUnselectedChange(Sender: TObject);
     procedure cmbFirstMethodChange(Sender: TObject);
   private
+    FFileView: TFileView;
     procedure ApplyFluentSelectionDialogTheme(AControl: TControl);
   protected
     procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
-    FFileView: TFileView;
   end;
 
 procedure TfrmSelectDuplicates.ApplyFluentSelectionDialogTheme(AControl: TControl);

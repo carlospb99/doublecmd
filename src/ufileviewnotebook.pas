@@ -149,7 +149,7 @@ type
 
     procedure TabShowHint(Sender: TObject; HintInfo: PHintInfo);
     procedure UpdateFluentTabHeight;
-    procedure FluentTabMouseDown(Sender: TObject; Button: TMouseButton;
+    procedure FluentTabActivate(Sender: TObject; AIndex: Integer);\n    procedure FluentTabAdd(Sender: TObject);\n    procedure FluentTabMouseDown(Sender: TObject; Button: TMouseButton;
       Shift: TShiftState; X, Y: Integer);
     procedure FluentTabMouseMove(Sender: TObject; Shift: TShiftState; X, Y: Integer);
     procedure FluentTabMouseUp(Sender: TObject; Button: TMouseButton;
@@ -497,7 +497,7 @@ begin
   FFluentTabStrip := TFluentTabStrip.Create(Self);
   FFluentTabStrip.Parent := ParentControl;
   FFluentTabStrip.Align := alTop;
-  FFluentTabStrip.OnMouseDown := @FluentTabMouseDown;
+  FFluentTabStrip.OnTabActivate := @FluentTabActivate;\n  FFluentTabStrip.OnAddTab := @FluentTabAdd;\n  FFluentTabStrip.OnMouseDown := @FluentTabMouseDown;
   FFluentTabStrip.OnMouseMove := @FluentTabMouseMove;
   FFluentTabStrip.OnMouseUp := @FluentTabMouseUp;
   FFluentTabStrip.OnMouseWheel := @FluentTabMouseWheel;
@@ -797,6 +797,25 @@ end;
 function TFileViewNotebook.FluentTabPointToNotebook(const APoint: TPoint): TPoint;
 begin
   Result := ScreenToClient(FFluentTabStrip.ClientToScreen(APoint));
+end;
+
+procedure TFileViewNotebook.FluentTabActivate(Sender: TObject; AIndex: Integer);
+begin
+  if (AIndex >= 0) and (AIndex < PageCount) then
+    Page[AIndex].MakeActive;
+end;
+
+procedure TFileViewNotebook.FluentTabAdd(Sender: TObject);
+var
+  ANewPage: TFileViewPage;
+begin
+  if Assigned(ActivePage) then
+  begin
+    ANewPage := NewPage(ActivePage);
+    if Assigned(ANewPage) then ANewPage.MakeActive;
+  end
+  else
+    NewEmptyPage;
 end;
 
 procedure TFileViewNotebook.FluentTabMouseDown(Sender: TObject; Button: TMouseButton;

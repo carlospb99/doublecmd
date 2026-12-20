@@ -455,3 +455,16 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - The viewer applies Fluent surfaces to its text and folder-list areas and its
   status bar. Image backgrounds, image processing, WLX plugin rendering,
   transparency, and image-editing preferences remain unchanged.
+
+
+- The file-properties dialog applies Fluent window, panel, tab, label, field,
+  checkbox, and plugin-grid surfaces/typography. File metadata, plugin values,
+  permission tri-state handling, owner/group selection, folder-size calculation,
+  and property-operation behavior remain unchanged.
+- The change-file-properties dialog applies Fluent surfaces and typography to
+  timestamp, Windows attribute, and Unix permission controls. Date/time values,
+  copy-from-source/target/clipboard actions, tri-state semantics, and recursive
+  operation settings remain unchanged.
+- The advanced change-file-properties loader applies Fluent surfaces and
+  typography to its source selector, attribute options, and dialog buttons.
+  Source selection and the selected property-copy options remain unchanged.

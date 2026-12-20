@@ -284,3 +284,8 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   interior now derive their fill overlap from `FileRowRadiusX * 2` instead of
   a fixed 12-pixel literal. This keeps the multi-column row continuous when
   DPI scaling or the shared row-radius metric changes.
+
+
+- File selection-slot and icon-to-text spacing now reuse the centralized
+  `FileRowHorizontalPadding` metric instead of duplicating an 8-pixel value.
+  Both positions therefore follow the same DPI-aware row spacing token.

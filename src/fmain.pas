@@ -617,7 +617,7 @@ type
     procedure MainToolBarToolButtonMouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
 
     procedure ContextMenuDrawItem(Sender: TObject; ACanvas: TCanvas;
-      ARect: TRect; AState: Menus.TOwnerDrawState);
+      ARect: TRect; AState: LCLType.TOwnerDrawState);
     procedure ContextMenuMeasureItem(Sender: TObject; ACanvas: TCanvas;
       var AWidth, AHeight: Integer);
     procedure BuildFluentMenuBar;
@@ -3663,7 +3663,7 @@ begin
 end;
 
 procedure TfrmMain.ContextMenuDrawItem(Sender: TObject; ACanvas: TCanvas;
-  ARect: TRect; AState: Menus.TOwnerDrawState);
+  ARect: TRect; AState: LCLType.TOwnerDrawState);
 var
   MenuItem: TMenuItem;
   BackgroundColor, TextColor, GlyphColor: TColor;

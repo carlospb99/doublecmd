@@ -391,3 +391,19 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   window, panel, label, edit, radio-button, checkbox, and standard-button
   styling. Their text-selection calculations, search history, and native
   editing behavior remain unchanged.
+
+
+- The About dialog applies Fluent window/panel surfaces, memo background,
+  typography, and accent-colored title/home-page link while retaining version
+  metadata, clipboard export, logo loading, and external-link behavior.
+- The file-attributes editor applies Fluent panel/group-box surfaces and
+  typography to its controls. Tri-state permission values, platform-specific
+  attribute groups, reset behavior, and attribute-string generation remain
+  unchanged.
+- The encoding-selection dialog styles its dynamically-created checkboxes and
+  scroll surface after populating the list. Encoding choices and checkbox
+  object-state mapping are unchanged.
+- The checksum-verification window applies the Fluent palette to its SynEdit
+  surface and gutter, and resolves neutral log headings against the current
+  text color. Existing success/error log colors, keyboard handling, and
+  verification-result generation are preserved.

@@ -658,3 +658,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   queue interaction, drag-and-drop, and the classic themed-tree rendering path
   remain intact.
 
+- Runtime-created dialog API windows now apply Fluent surfaces and secondary
+  typography after their initialization callback has populated the controls.
+  The shared dialog host covers panels, group boxes, edits, combos, lists,
+  labels, static text, checkboxes, radio buttons, and standard buttons without
+  changing dialog callbacks, control names, message routing, or classic mode.
+

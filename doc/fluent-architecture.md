@@ -224,3 +224,5 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   el estado del pincel al terminar de pintar.
 - `TFluentPanel.Paint` restaura los atributos del canvas después de dibujar,
   tanto en Fluent como en modo clásico.
+- `TFluentTabStrip.Paint` restaura fuente, pincel y pluma después de dibujar
+  pestañas, acento y controles de desbordamiento.

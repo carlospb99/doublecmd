@@ -125,8 +125,10 @@ type
 
     function CreateNewProperties(const f: TFile): TFileProperties;
     procedure LoadProperties(const checked: Boolean);
+    procedure ApplyFluentSetPropertiesTheme(AControl: TControl);
   protected
     function DialogChar(var Message: TLMKey): Boolean; override;
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
   public
     constructor Create(
       const aOwner: TComponent;
@@ -277,12 +279,7 @@ begin
   end;
 end;
 
-procedure TfrmSetFileProperties.FormCreate(Sender: TObject);
-var
-  AGlyphs: TLCLGlyphs;
-  AIndex: TImageIndex;
-
-  procedure ApplyFluentSetPropertiesTheme(AControl: TControl);
+procedure TfrmSetFileProperties.ApplyFluentSetPropertiesTheme(AControl: TControl);
   var
     ChildIndex: Integer;
   begin
@@ -351,6 +348,11 @@ var
       for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
         ApplyFluentSetPropertiesTheme(TWinControl(AControl).Controls[ChildIndex]);
   end;
+
+procedure TfrmSetFileProperties.FormCreate(Sender: TObject);
+var
+  AGlyphs: TLCLGlyphs;
+  AIndex: TImageIndex;
 begin
   AGlyphs:= LCLGlyphs;
   AIndex:= AGlyphs.GetImageIndex(ResBtnTime);
@@ -362,6 +364,17 @@ begin
   btnLastWriteTime.ImageIndex:= AIndex;
   btnLastAccessTime.ImageIndex:= AIndex;
 
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentSetPropertiesTheme(Self);
+  end;
+end;
+
+procedure TfrmSetFileProperties.CMThemeChanged(var Message: TLMessage);
+begin
+  inherited;
   if gFluentStyleEnabled then
   begin
     ParentColor := False;

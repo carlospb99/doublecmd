@@ -915,3 +915,36 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - No se encontró evidencia suficiente para modificar las dimensiones de los
   diálogos revisados: sus controles se apoyan en el escalado LCL y no en
   métricas Fluent fijas. La validación de DPI por monitor sigue pendiente.
+### Verificación de refresco de controles Fluent tras un ajuste DPI
+
+Se revisó el recorrido de lapAutoAdjustForDPI y la actualización de los controles
+que dependen de las métricas compartidas:
+
+- TfrmMain.DoAutoAdjustLayout vuelve a ejecutar UpdateFluentPresentation
+  después del ajuste de Lazarus y actualiza explícitamente ambos notebooks.
+- TfrmMain.UpdateFluentPresentation vuelve a asignar las dimensiones y el
+  espaciado de la toolbar, el botón de tema, la búsqueda, la línea de comandos,
+  la barra de funciones y la barra de estado. También recalcula las etiquetas
+  F3–F8 y la distribución de sus botones.
+- TFileViewNotebook.UpdateFluentPresentation recalcula la altura de la tira
+  de pestañas y propaga la actualización a las vistas con paneles.
+- TFileViewHeader.UpdateFluentPresentation vuelve a asignar la altura y los
+  márgenes de la ruta Fluent. TFileViewWithPanels.UpdateFluentPresentation
+  actualiza la altura y la tipografía del pie de panel.
+- TFluentSearchBox.Resize recalcula los límites del editor y del placeholder;
+  además, la actualización de la ventana vuelve a establecer su altura.
+- Los controles de dibujo (TFluentTabStrip, TFluentBreadcrumb, TFluentPanel,
+  TFluentSpeedButton y TFluentThemeButton) consultan las métricas compartidas
+  durante el dibujo, por lo que no conservan radios ni grosores geométricos
+  codificados para un único DPI.
+
+Esta revisión confirma la ruta de actualización para un cambio de DPI que
+Lazarus notifique a la aplicación. No demuestra que Windows envíe ni que LCL
+gestione correctamente cambios entre monitores con escalas distintas: las
+funciones ScaleX/ScaleY continúan dependiendo del PPI global disponible en
+LCL y el manifiesto no declara PerMonitorV2.
+
+No se habilitó PerMonitorV2, no se modificó la política DPI del proyecto y no
+se aplicó escalado manual a los diálogos. La comprobación de cambios reales
+entre monitores y de los distintos widgetsets sigue requiriendo pruebas en
+ejecución.

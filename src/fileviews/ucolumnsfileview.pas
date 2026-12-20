@@ -1537,7 +1537,7 @@ begin
   if gFluentStyleEnabled then
   begin
     FluentColors := FluentCurrentPalette;
-    FluentSizes := FFluentMetrics
+    FluentSizes := FFluentMetrics;
     Inc(aRect.Left, FluentSizes.ColumnHeaderHorizontalPadding);
     Dec(aRect.Right, FluentSizes.ColumnHeaderHorizontalPadding);
     FluentApplyFont(Canvas.Font, ffrSecondary);
@@ -2097,7 +2097,7 @@ var
   //------------------------------------------------------
 
 begin
-  FluentSizes := FluentMetrics;
+  FluentSizes := FFluentMetrics;
   ColumnsSet := ColumnsView.GetColumnsClass;
 
   if gFluentStyleEnabled then

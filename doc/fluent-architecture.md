@@ -740,3 +740,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - The checksum benchmark results window reapplies its Fluent palette on
   application theme notifications, including while the benchmark is running.
   Its result grid, benchmark operation, and completion handling are unchanged.
+
+- Long-lived modal dialogs now refresh their Fluent styling when the application
+  theme changes: copy/move options, duplicate selection, command-line execution
+  confirmation, and the multi-rename path/text range selectors. Their existing
+  controls and operation-specific behavior are retained; the recursive styling
+  helpers are reused rather than rebuilding dialog state.

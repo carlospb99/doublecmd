@@ -59,9 +59,6 @@ begin
   FluentColors := FluentPalette(ftmLight);
   {$ENDIF}
 
-  if Color <> FluentColors.Panel then
-    Color := FluentColors.Panel;
-
   Canvas.Brush.Style := bsSolid;
   Canvas.Brush.Color := FluentColors.Background;
   Canvas.FillRect(ClientRect);

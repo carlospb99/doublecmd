@@ -215,7 +215,9 @@ begin
   OldBrushStyle := Canvas.Brush.Style;
   OldBrushColor := Canvas.Brush.Color;
   Canvas.Brush.Style := bsSolid;
-  Canvas.Brush.Color := Palette.Background;
+  // The breadcrumb sits inside a file panel, so its rounded corners
+  // must reveal the panel surface rather than the window background.
+  Canvas.Brush.Color := Palette.Panel;
   Canvas.FillRect(ClientRect);
   FluentDrawRoundedSurface(Canvas, ClientRect, Palette.Button,
     Palette.Border, Metrics.PathRadiusX, Metrics.PathRadiusY,

@@ -551,7 +551,8 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 
 - The options dialog now applies Fluent styling to its navigation tree, search
   field, and editor host. Newly instantiated option-editor frames are themed
-  recursively after initialization, so controls created lazily on first
-  selection receive the active palette too. The editors retain their native
+  recursively after initialization, including labels, buttons, edits, combos,
+  checkboxes, lists, trees, page controls, and scroll surfaces. Controls created
+  lazily on first selection receive the active palette too. The editors retain their native
   control classes, configuration logic, and specialized drawing behavior. The options window also
   reapplies the current palette when it receives a system-theme change.

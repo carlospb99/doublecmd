@@ -515,3 +515,11 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   field, label, and action-button styling after archive metadata is populated.
   Packer details, file attributes, size/compression calculations, and unpack
   or execute actions remain unchanged.
+
+
+- The file-properties plugin grid now uses the same secondary surface and
+  header colors as the rest of the Fluent dialog, including its fixed header
+  font. Plugin-provided property rows and their data remain untouched.
+- The print-setup dialog now applies Fluent colors and typography to its
+  floating-point margin editors as well as its labels and group box. Margin
+  values, precision, validation, and print settings are unchanged.

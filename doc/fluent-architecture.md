@@ -268,3 +268,6 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   only. The Figma composition intentionally keeps the tab strip flush with
   the panel top and the footer flush with its bottom; applying the corner
   radius as a vertical inset displaced both and reduced the usable height.
+
+
+- The command-line area host in fmain.lfm is now TFluentSurfacePanel, replacing the legacy TPanel while retaining the original TComboBoxWithDelItems child. The combo remains the authoritative command editor so its history, keyboard navigation, deletion support, and existing event handlers are preserved. Its native combo frame is intentionally not faked or replaced until a cross-widgetset Fluent combo implementation can preserve those semantics.

@@ -535,3 +535,10 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - The checksum benchmark window applies Fluent styling to its results grid,
   fixed header, caption, and close action. Benchmark execution, measurements,
   and result sorting are unchanged.
+
+
+- The hotkey editor applies Fluent surfaces and typography to shortcut fields,
+  command parameters, applicable-control groups, conflict labels, and actions.
+  Shortcut capture, conflict detection, helper menus, and dynamically added
+  shortcut sequence fields retain their existing behavior; shortcut glyphs
+  use the Fluent accent instead of the classic red.

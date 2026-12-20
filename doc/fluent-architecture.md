@@ -581,7 +581,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - The file-type color-category list follows the same Fluent selection surface
   and foreground for the selected row, while preserving each category's
   configured text color and the configured file-panel background for unselected
-  rows. Classic cursor colors remain unchanged when Fluent mode is disabled.
+  rows. Its owner-draw handler now restores the canvas state after painting and
+  retains the focused-row indicator. Classic cursor colors remain unchanged
+  when Fluent mode is disabled.
 
 - The shared options chrome now applies Fluent typography to radio buttons,
   including choices in legacy option frames. Their native radio indicators,

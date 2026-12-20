@@ -915,6 +915,7 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - No se encontró evidencia suficiente para modificar las dimensiones de los
   diálogos revisados: sus controles se apoyan en el escalado LCL y no en
   métricas Fluent fijas. La validación de DPI por monitor sigue pendiente.
+
 ### Verificación de refresco de controles Fluent tras un ajuste DPI
 
 Se revisó el recorrido de lapAutoAdjustForDPI y la actualización de los controles

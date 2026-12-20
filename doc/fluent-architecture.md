@@ -289,3 +289,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - File selection-slot and icon-to-text spacing now reuse the centralized
   `FileRowHorizontalPadding` metric instead of duplicating an 8-pixel value.
   Both positions therefore follow the same DPI-aware row spacing token.
+
+
+- Sorted Fluent column headers reserve an explicit DPI-scaled gap after the
+  sort-direction glyph. The gap is part of `TFluentMetrics`, so header text
+  does not sit directly against the indicator and the classic header spacing
+  remains unchanged.

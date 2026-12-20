@@ -5,7 +5,7 @@ unit uFluentThemeButton;
 interface
 
 uses
-  Classes, SysUtils, Controls, Graphics,
+  Classes, SysUtils, Controls, Graphics, LCLType, Math,
   uFluentStyle, uFluentRenderer, uFluentTheme;
 
 type
@@ -16,6 +16,7 @@ type
     FPressed: Boolean;
   protected
     procedure Paint; override;
+    procedure KeyDown(var Key: Word; Shift: TShiftState); override;
     procedure MouseEnter; override;
     procedure MouseLeave; override;
     procedure MouseDown(Button: TMouseButton; Shift: TShiftState; X, Y: Integer); override;
@@ -42,7 +43,7 @@ constructor TFluentThemeButton.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
   ControlStyle := ControlStyle + [csOpaque, csClickEvents];
-  TabStop := False;
+  TabStop := True;
   Width := FluentMetrics.ThemeButtonWidth;
   Height := FluentMetrics.ToolbarHeight;
   Hint := 'Cambiar tema claro/oscuro';
@@ -54,6 +55,17 @@ procedure TFluentThemeButton.UpdateTheme;
 begin
   FDark := FluentCurrentThemeMode = ftmDark;
   Invalidate;
+end;
+
+procedure TFluentThemeButton.KeyDown(var Key: Word; Shift: TShiftState);
+begin
+  if Enabled and (Key in [VK_RETURN, VK_SPACE]) then
+  begin
+    Key := 0;
+    Click;
+    Exit;
+  end;
+  inherited KeyDown(Key, Shift);
 end;
 
 procedure TFluentThemeButton.MouseEnter;
@@ -139,6 +151,15 @@ begin
     (ClientHeight + Metrics.ThemeButtonHeight) div 2);
   FluentDrawRoundedSurface(Canvas, ButtonRect, SurfaceColor, SurfaceBorderColor,
     Metrics.ThemeButtonRadius, Metrics.ThemeButtonRadius, 0);
+
+  if Focused and Enabled then
+  begin
+    Canvas.Brush.Style := bsClear;
+    Canvas.Pen.Color := Palette.Accent;
+    Canvas.Pen.Width := Max(1, Metrics.BorderWidth);
+    Canvas.Pen.Style := psSolid;
+    Canvas.Rectangle(ButtonRect);
+  end;
 
   CenterX := (ButtonRect.Left + ButtonRect.Right) div 2;
   CenterY := (ButtonRect.Top + ButtonRect.Bottom) div 2;

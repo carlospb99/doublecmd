@@ -75,7 +75,8 @@ implementation
 {$R *.lfm}
 
 uses
-  Clipbrd, dmHelpManager, dmCommonData, uDCVersion, uClipboard, uOSForms;
+  Clipbrd, dmHelpManager, dmCommonData, uDCVersion, uClipboard, uOSForms,
+  uFluentTheme, uFluentStyle;
 
 const
   cIndention = LineEnding + #32#32;
@@ -158,10 +159,60 @@ begin
 end;
 
 procedure TfrmAbout.FormCreate(Sender: TObject);
+var
+  I: Integer;
+  procedure ApplyFluentAboutTheme(AControl: TControl);
+  var
+    J: Integer;
+  begin
+    if AControl is TPanel then
+    begin
+      TPanel(AControl).ParentColor:= False;
+      TPanel(AControl).Color:= FluentCurrentPalette.Background;
+    end
+    else if AControl is TMemo then
+    begin
+      TMemo(AControl).ParentColor:= False;
+      TMemo(AControl).Color:= FluentCurrentPalette.BackgroundSecondary;
+      TMemo(AControl).ParentFont:= False;
+      FluentApplyFont(TMemo(AControl).Font, ffrSecondary);
+      TMemo(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TLabel then
+    begin
+      TLabel(AControl).ParentFont:= False;
+      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+      TLabel(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TButton then
+    begin
+      TButton(AControl).ParentFont:= False;
+      FluentApplyFont(TButton(AControl).Font, ffrSecondary);
+      TButton(AControl).Font.Color:= FluentCurrentPalette.Text;
+      TButton(AControl).Color:= FluentCurrentPalette.Button;
+    end
+    else if AControl is TBitBtn then
+    begin
+      TBitBtn(AControl).ParentFont:= False;
+      FluentApplyFont(TBitBtn(AControl).Font, ffrSecondary);
+      TBitBtn(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end;
+    if AControl is TWinControl then
+      for J:= 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentAboutTheme(TWinControl(AControl).Controls[J]);
+  end;
 begin
   UpdateStyle;
   lblTitle.Font.Color:= FMouseEnter;
   lblHomePageAddress.Font.Color:= FMouseLeave;
+  if gFluentStyleEnabled then
+  begin
+    ParentColor:= False;
+    Color:= FluentCurrentPalette.Background;
+    ApplyFluentAboutTheme(Self);
+    lblTitle.Font.Color:= FluentCurrentPalette.Accent;
+    lblHomePageAddress.Font.Color:= FluentCurrentPalette.Accent;
+  end;
 end;
 
 procedure TfrmAbout.frmAboutShow(Sender: TObject);

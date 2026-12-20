@@ -29,7 +29,7 @@ interface
 uses
   Classes, SysUtils, LResources, Forms, Controls, Graphics, Dialogs, StdCtrls,
   Types, Buttons, ExtCtrls, EditBtn, Extension, ComCtrls, DividerBevel, SynEdit,
-  RttiUtils, TypInfo, uGlobs, uFluentTheme, uFluentStyle;
+  RttiUtils, TypInfo;
 
 type
 
@@ -128,7 +128,7 @@ implementation
 
 uses
   LCLStrConsts, LazFileUtils, DCOSUtils, DCStrUtils, uShowMsg,
-  uDebug, uTranslator, uGlobs, uFileProcs;
+  uDebug, uTranslator, uGlobs, uFileProcs, uFluentTheme, uFluentStyle;
 
 type
   TControlProtected = class(TControl);

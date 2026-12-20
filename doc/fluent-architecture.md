@@ -577,7 +577,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 
 - File-association option lists retain their owner-drawn icons and text layout,
   but selected rows now use the Fluent selection surface and foreground.
-  Classic selection colors remain unchanged when Fluent mode is disabled.
+  Their drawing handlers restore brush, pen, and font state after painting and
+  show the focused-row indicator in Fluent mode. Classic selection colors
+  remain unchanged when Fluent mode is disabled.
 - The file-type color-category list follows the same Fluent selection surface
   and foreground for the selected row, while preserving each category's
   configured text color and the configured file-panel background for unselected

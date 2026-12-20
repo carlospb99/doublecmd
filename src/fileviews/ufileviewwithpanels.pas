@@ -42,6 +42,7 @@ type
     lblInfo: TLabel;
 
     pnlFooter: TPanel;
+    FStatusBorder: TShape;
     pnlHeader: TFileViewHeader;
 
     procedure UpdateStatusBarFont;
@@ -129,6 +130,13 @@ begin
   lblInfo.AutoSize := False;
   lblInfo.Align    := alClient;
 
+  FStatusBorder := TShape.Create(pnlFooter);
+  FStatusBorder.Parent := pnlFooter;
+  FStatusBorder.Align := alTop;
+  FStatusBorder.Height := 1;
+  FStatusBorder.Pen.Style := psClear;
+  FStatusBorder.Visible := False;
+
   {$IF DEFINED(LCLGTK2)}
   // Workaround: "Layout and line"
   // http://doublecmd.sourceforge.net/mantisbt/view.php?id=573
@@ -192,9 +200,11 @@ begin
     Metrics := FluentMetrics;
     Palette := FluentCurrentPalette;
     pnlFooter.AutoSize := False;
-    pnlFooter.Height := Metrics.StatusBarHeight;
+    pnlFooter.Height := Metrics.PanelFooterHeight;
     pnlFooter.ParentColor := False;
-    pnlFooter.Color := Palette.Background;
+    pnlFooter.Color := Palette.Panel;
+    FStatusBorder.Brush.Color := Palette.Border;
+    FStatusBorder.Visible := True;
     lblInfo.ParentFont := False;
     lblInfo.BorderSpacing.Left := Metrics.PanelOuterPadding;
     lblInfo.BorderSpacing.Right := Metrics.PanelOuterPadding;
@@ -204,6 +214,7 @@ begin
   begin
     pnlFooter.AutoSize := True;
     pnlFooter.ParentColor := True;
+    FStatusBorder.Visible := False;
     lblInfo.ParentFont := True;
     lblInfo.BorderSpacing.Left := 0;
     lblInfo.BorderSpacing.Right := 0;
@@ -218,7 +229,10 @@ procedure TFileViewWithPanels.UpdateColor;
 begin
   pnlHeader.UpdateColor;
   if gFluentStyleEnabled then
-    pnlFooter.Color := FluentCurrentPalette.Background;
+  begin
+    pnlFooter.Color := FluentCurrentPalette.Panel;
+    FStatusBorder.Brush.Color := FluentCurrentPalette.Border;
+  end;
   pnlFooter.Invalidate;
 end;
 

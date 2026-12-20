@@ -409,7 +409,12 @@ end;
 
 procedure TFileViewHeader.UpdatePathLabel;
 begin
-  FPathLabel.Caption := MinimizeFilePath(FFileView.CurrentPath, FPathLabel.Canvas, FPathLabel.Width);
+  if FFluentBreadcrumb.Visible then
+    FPathLabel.Caption := MinimizeFilePath(FFileView.CurrentPath,
+      FFluentBreadcrumb.Canvas, FFluentBreadcrumb.Width)
+  else
+    FPathLabel.Caption := MinimizeFilePath(FFileView.CurrentPath,
+      FPathLabel.Canvas, FPathLabel.Width);
   FFluentBreadcrumb.Path := FFileView.CurrentPath;
 end;
 

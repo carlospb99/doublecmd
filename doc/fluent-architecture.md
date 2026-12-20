@@ -39,12 +39,18 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 ### Fundación
 
 - `uFluentTheme.pas` es el único punto de resolución del tema actual y de la
-  paleta. La consulta de modo oscuro de Windows queda aislada en esta unidad.
-- `uFluentStyle.pas` es propietario de las métricas DPI y de las primitivas
-  de dibujo. Las métricas incluyen dimensiones de ventana, barras, paneles,
-  pestañas, rutas, cabeceras, filas, etiquetas, campos y botones de función.
-- `TFluentPanel` y `TFluentTabStrip` consumen el mismo resolver de paleta;
-  no duplican comprobaciones de plataforma para elegir Light/Dark.
+  paleta. La consulta del modo oscuro del sistema en Windows queda aislada en
+  esta unidad. Existe una preferencia explícita System/Light/Dark para que la
+  futura opción de usuario no requiera cambios en los controles; su persistencia
+  y la interfaz de selección todavía deben integrarse.
+- `uFluentStyle.pas` es propietario de la tipografía, las métricas DPI y las
+  primitivas de dibujo. Las métricas incluyen dimensiones de ventana, barras,
+  paneles, pestañas, rutas, cabeceras, filas, selección, etiquetas, campos y
+  botones de función. Las primitivas restauran los atributos de canvas que
+  modifican.
+- `TFluentPanel`, `TFluentTabStrip`, la cuadrícula de archivos y el breadcrumb
+  consumen el mismo resolver de paleta; no duplican comprobaciones de
+  plataforma para elegir Light/Dark.
 
 ### Controles existentes y migración requerida
 
@@ -54,11 +60,20 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - `TFluentTabStrip` es una banda visual independiente. No posee páginas ni
   vistas. `TFileViewNotebook` mantiene páginas, clonación, activación, cierre,
   persistencia y drag-and-drop; en Fluent solo oculta su banda nativa.
+- `TFluentBreadcrumb` es un control visual independiente que construye los
+  segmentos de la ruta y expone la ruta completa de cada segmento. El adaptador
+  de `TFileViewHeader` conserva navegación, selección de la carpeta hija,
+  historial, edición de ruta, doble clic, menú contextual y zoom de fuente.
+  La cabecera alterna entre breadcrumb Fluent y etiqueta clásica según la
+  opción existente; no duplica la lógica de navegación.
 - `TFileViewNotebook` sigue derivando de `TPageControl`. Su sustitución
   completa no es segura hasta extraer los contratos de páginas, terminales,
   vistas, notificaciones y drag-and-drop.
-- `TColumnsFileView` conserva la cuadrícula y el motor de archivos. La
-  representación de filas debe aislarse del cálculo de propiedades, selección,
+- `TColumnsFileView` conserva la cuadrícula y el motor de archivos. El dibujo
+  Fluent de filas consume métricas compartidas para radios, márgenes, foco y
+  casilla de selección, y utiliza primitivas comunes para el indicador de foco
+  y la casilla. La representación todavía vive dentro de `DrawCell`; su
+  extracción completa debe aislarse del cálculo de propiedades, selección,
   virtualización, navegación y ordenación. No se reemplazará la cuadrícula por
   un control que duplique el almacenamiento de archivos.
 - `TFileViewHeader`, `TFileViewFixedHeader` y `TPathLabel` contienen lógica
@@ -80,13 +95,15 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 
 ## Secuencia de reconstrucción
 
-1. Consolidar tema, paleta, tipografía y métricas DPI.
+1. Consolidar tema, paleta, tipografía y métricas DPI. (Base implementada;
+   falta persistir y exponer la preferencia manual de tema.)
 2. Completar el renderer: clipping, superficies, bordes, estados y sombras
    compatibles con los widgetsets soportados.
-3. Extraer controles autónomos: pestañas, breadcrumb, botones, campos y
-   cabeceras.
+3. Extraer controles autónomos: pestañas y breadcrumb implementados; faltan
+   botones, campos y cabeceras.
 4. Reconstruir composición de paneles, barras y ventana.
-5. Integrar adaptadores funcionales y preservar el camino clásico.
+5. Integrar adaptadores funcionales y preservar el camino clásico. Los
+   adaptadores de pestañas y breadcrumb ya están conectados.
 6. Validar visualmente Light/Dark, 100/125/150 % y resolución 1024×600.
 
 ## Restricciones de validación

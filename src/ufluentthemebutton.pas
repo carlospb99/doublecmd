@@ -123,7 +123,7 @@ begin
   end
   else
   begin
-    IconColor := Palette.Accent;
+    IconColor := Palette.SecondaryText;
     if FPressed then
       SurfaceColor := Palette.Selection
     else if FHover then

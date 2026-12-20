@@ -566,3 +566,10 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   color swatches drawn beside each syntax element.
 - The shared options chrome now also themes notebook controls and their pages,
   covering legacy option frames that use TNotebook rather than page controls.
+
+
+- Custom-column and hotkey option grids now use Fluent body surfaces, fixed
+  header surfaces, and shared typography. Their existing grid editing,
+  sorting, command-specific hotkey emphasis, and custom-column preview
+  behavior remain owned by the original controls. Both grids refresh their
+  Fluent palette when the application theme changes.

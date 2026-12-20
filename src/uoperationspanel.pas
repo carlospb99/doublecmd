@@ -446,7 +446,7 @@ begin
   OriginalBrushColor := Canvas.Brush.Color;
   OriginalBrushStyle := Canvas.Brush.Style;
   try
-
+    ItemRect := ClientRect;
     Canvas.Font.Color := FFluentTextColor;
 
     Canvas.Pen.Color:= FFluentBorderColor;

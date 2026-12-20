@@ -6573,6 +6573,23 @@ var
       TextWidth + GlyphWidth + AButton.Spacing);
   end;
 
+  procedure ConfigureToolbarButtons(AToolBar: TKASToolBar);
+  var
+    ButtonIndex: Integer;
+    ToolButton: TKASToolButton;
+  begin
+    for ButtonIndex := 0 to AToolBar.ButtonCount - 1 do
+    begin
+      ToolButton := AToolBar.Buttons[ButtonIndex];
+      ToolButton.Flat := True;
+      ToolButton.Transparent := True;
+      ToolButton.ParentFont := False;
+      FluentApplyFont(ToolButton.Font, ffrSecondary);
+      ToolButton.Font.Color := Palette.Text;
+      ToolButton.Margin := -1;
+    end;
+  end;
+
   procedure ApplyFluentControlTheme(AControl: TControl);
   var
     ChildIndex: Integer;
@@ -6842,6 +6859,7 @@ begin
     MainToolbar.Flat := True;
     MainToolbar.ParentColor := False;
     MainToolbar.Color := Palette.Background;
+    ConfigureToolbarButtons(MainToolbar);
 
     MiddleToolbar.AutoSize := True;
     MiddleToolbar.ButtonWidth := Metrics.ToolbarButtonSize;
@@ -6850,6 +6868,7 @@ begin
     MiddleToolbar.Flat := True;
     MiddleToolbar.ParentColor := False;
     MiddleToolbar.Color := Palette.Background;
+    ConfigureToolbarButtons(MiddleToolbar);
 
     pnlCmdLine.AutoSize := False;
     pnlCmdLine.Height := Metrics.CommandLineAreaHeight;

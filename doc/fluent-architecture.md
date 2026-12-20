@@ -835,3 +835,8 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   disabled conserva `SecondaryText`. No se alteraron los colores semánticos
   de archivos, iconos ni operaciones.
 - Auditoría estática: no se ejecutó compilación, CI ni prueba visual.
+
+- Contraste calculado con la fórmula WCAG para texto normal (referencia AA:
+  4.5:1): Light, texto principal 16.10:1, secundario 6.05:1 y Accent
+  5.67:1 sobre Panel; Dark, 12.61:1, 7.51:1 y 7.85:1 respectivamente.
+  Las etiquetas semánticas también superan 5.5:1 en sus pares de fondo/texto.

@@ -6559,6 +6559,17 @@ begin
     mnuConfigFluentTheme.Caption := 'Fluent theme: System';
   end;
 
+  if not Assigned(shpFluentToolbarBorder) then
+  begin
+    shpFluentToolbarBorder := TShape.Create(MainToolbar);
+    shpFluentToolbarBorder.Parent := MainToolbar;
+    shpFluentToolbarBorder.Align := alBottom;
+    shpFluentToolbarBorder.Height := 1;
+    shpFluentToolbarBorder.Pen.Style := psClear;
+  end;
+  shpFluentToolbarBorder.Visible := gFluentStyleEnabled;
+  shpFluentToolbarBorder.Brush.Color := Palette.Border;
+
   if not Assigned(pnlFluentStatus) then
   begin
     pnlFluentStatus := TPanel.Create(Self);
@@ -6599,7 +6610,7 @@ begin
   begin
     pnlFluentStatus.Height := Metrics.StatusBarHeight;
     pnlFluentStatus.ParentColor := False;
-    pnlFluentStatus.Color := Palette.Panel;
+    pnlFluentStatus.Color := Palette.Background;
     shpFluentStatusBorder.Brush.Color := Palette.Border;
     lblFluentStatusLeft.Caption := 'Listo';
     if FluentCurrentThemeMode = ftmDark then
@@ -6624,6 +6635,7 @@ begin
     MainToolbar.ButtonWidth := 23;
     MainToolbar.ButtonHeight := 22;
     MainToolbar.GlyphSize := 16;
+    MainToolbar.Indent := 0;
     MainToolbar.ParentColor := True;
     MiddleToolbar.AutoSize := True;
     MiddleToolbar.ButtonWidth := 23;
@@ -6686,6 +6698,7 @@ begin
     MainToolbar.ButtonWidth := Metrics.ToolbarButtonSize;
     MainToolbar.ButtonHeight := Metrics.ToolbarButtonSize;
     MainToolbar.GlyphSize := Metrics.ToolbarIconSize;
+    MainToolbar.Indent := Metrics.PanelOuterPadding;
     MainToolbar.Flat := True;
     MainToolbar.ParentColor := False;
     MainToolbar.Color := Palette.Background;

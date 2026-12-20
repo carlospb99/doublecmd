@@ -808,3 +808,15 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   fuente configurada. La transición se aplica tanto al activar/desactivar la
   presentación como al actualizar las opciones de fuente, sin modificar la
   navegación, el historial ni la edición de rutas.
+
+
+### Actualización por cambios de DPI
+
+- La ventana principal vuelve a aplicar la composición Fluent cuando Lazarus
+  notifica un ajuste de DPI, después de actualizar el espaciado y las
+  restricciones del formulario. Así se recalculan las dimensiones asignadas
+  explícitamente a barras, línea de comandos y teclas de función.
+- La cuadrícula de archivos conserva su política existente de no autoescalar
+  anchos de columnas, pero actualiza las métricas Fluent, la altura de filas y
+  la altura de cabecera ante `lapAutoAdjustForDPI`. Esto evita mantener
+  dimensiones de la escala anterior al mover la ventana entre monitores.

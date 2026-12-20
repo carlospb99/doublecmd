@@ -74,8 +74,6 @@ type
 
   private
     procedure ApplyFluentCopyMoveTheme(AControl: TControl);
-  protected
-    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
     FCommands: TFormCommands;
     FDialogType: TCopyMoveDlgType;
     noteb: TFileViewNotebook;
@@ -100,6 +98,9 @@ type
       const sort: TFileSortType ): TStringList;
 
     property {%H-}Commands: TFormCommands read FCommands implements IFormCommands;
+
+  protected
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
 
   public
     constructor Create(TheOwner: TComponent; DialogType: TCopyMoveDlgType;

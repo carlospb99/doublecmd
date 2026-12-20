@@ -113,7 +113,6 @@ var
   OverflowRight, HasOverflow: Boolean;
 begin
   OldFont := TFont.Create;
-  OldFont.Assign(Canvas.Font);
   OldBrushColor := Canvas.Brush.Color;
   OldBrushStyle := Canvas.Brush.Style;
   OldPenColor := Canvas.Pen.Color;
@@ -121,6 +120,7 @@ begin
   OldPenWidth := Canvas.Pen.Width;
 
   try
+    OldFont.Assign(Canvas.Font);
     Palette := GetPalette;
   Metrics := FluentMetrics;
   Canvas.Brush.Style := bsSolid;

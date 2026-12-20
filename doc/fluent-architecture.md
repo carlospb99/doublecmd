@@ -416,3 +416,17 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - The hard-link dialog applies Fluent window, edit-field, label, and button
   colors/typography without changing path resolution, privilege elevation,
   logging, or hard-link creation behavior.
+
+
+- The print-setup dialog applies Fluent window/group-box surfaces and
+  typography while preserving the existing margin values, spin-edit controls,
+  and modal validation behavior.
+- The create-directory dialog styles its window, path combo box, labels,
+  extended-syntax checkbox, and panel without changing autocomplete, history,
+  path normalization, or extended-directory parsing.
+- The file-mask dialog styles its input fields, template list, labels,
+  checkboxes, and buttons while preserving search-template selection,
+  attribute-filter editing, and legacy/full dialog modes.
+- The symbolic-link dialog applies Fluent surfaces and typography to its
+  fields, labels, checkbox, and buttons. Relative-path handling, elevation,
+  logging, and symbolic-link creation remain unchanged.

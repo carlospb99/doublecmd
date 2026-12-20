@@ -1491,7 +1491,7 @@ begin
   if gFluentStyleEnabled then
   begin
     tvDirectoryHotlist.SelectionColor := FluentCurrentPalette.Selection;
-    tvDirectoryHotlist.SelectionTextColor := FluentCurrentPalette.Text;
+    tvDirectoryHotlist.SelectionFontColor := FluentCurrentPalette.Text;
   end
   else
     tvDirectoryHotlist.SelectionColor := clHighlight;
@@ -1504,7 +1504,7 @@ begin
   if gFluentStyleEnabled then
   begin
     tvDirectoryHotlist.SelectionColor := FluentCurrentPalette.Hover;
-    tvDirectoryHotlist.SelectionTextColor := FluentCurrentPalette.Text;
+    tvDirectoryHotlist.SelectionFontColor := FluentCurrentPalette.Text;
   end
   else
     tvDirectoryHotlist.SelectionColor := clBtnShadow;

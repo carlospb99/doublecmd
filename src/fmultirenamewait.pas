@@ -27,7 +27,7 @@ function ShowMultiRenameWaitForm(const AFileName: String; TheOwner: TCustomForm)
 implementation
 
 uses
-  uShowForm;
+  uShowForm, uGlobs, uFluentTheme, uFluentStyle;
 
 function ShowMultiRenameWaitForm(const AFileName: String; TheOwner: TCustomForm): Boolean;
 begin
@@ -45,8 +45,25 @@ end;
 { TfrmMultiRenameWait }
 
 procedure TfrmMultiRenameWait.FormPaint(Sender: TObject);
+var
+  I: Integer;
 begin
   OnPaint := nil;
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    lblMessage.ParentFont := False;
+    FluentApplyFont(lblMessage.Font, ffrSecondary);
+    lblMessage.Font.Color := FluentCurrentPalette.Text;
+    for I := 0 to ButtonPanel.ControlCount - 1 do
+      if ButtonPanel.Controls[I] is TBitBtn then
+      begin
+        TBitBtn(ButtonPanel.Controls[I]).ParentFont := False;
+        FluentApplyFont(TBitBtn(ButtonPanel.Controls[I]).Font, ffrSecondary);
+        TBitBtn(ButtonPanel.Controls[I]).Font.Color := FluentCurrentPalette.Text;
+      end;
+  end;
   ShowEditorByGlob(Hint);
 end;
 

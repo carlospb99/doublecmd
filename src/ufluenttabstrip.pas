@@ -29,6 +29,14 @@ type
     FScrollRightRect: TRect;
     FFirstVisibleIndex: Integer;
     FHasMoreTabs: Boolean;
+    FHotIndex: Integer;
+    FHotAdd: Boolean;
+    FHotScrollLeft: Boolean;
+    FHotScrollRight: Boolean;
+    FPressedIndex: Integer;
+    FPressedAdd: Boolean;
+    FPressedScrollLeft: Boolean;
+    FPressedScrollRight: Boolean;
     procedure SetActiveIndex(AValue: Integer);
     procedure CaptionsChanged(Sender: TObject);
     function GetPalette: TFluentPalette;
@@ -37,6 +45,10 @@ type
     procedure DoEnter; override;
     procedure DoExit; override;
     procedure KeyDown(var Key: Word; Shift: TShiftState); override;
+    procedure MouseMove(Shift: TShiftState; X, Y: Integer); override;
+    procedure MouseLeave; override;
+    procedure MouseDown(Button: TMouseButton; Shift: TShiftState; X, Y: Integer); override;
+    procedure MouseUp(Button: TMouseButton; Shift: TShiftState; X, Y: Integer); override;
   public
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
@@ -73,6 +85,8 @@ begin
   FKeyboardIndex := -1;
   TabStop := True;
   FFirstVisibleIndex := 0;
+  FHotIndex := -1;
+  FPressedIndex := -1;
   FTabCaptions := TStringList.Create;
   FTabCaptions.OnChange := @CaptionsChanged;
   FluentApplyFont(Font, ffrPrimary);
@@ -251,8 +265,15 @@ begin
     end
     else
     begin
-      FluentDrawTopRoundedSurface(Canvas, TabRect, Palette.Header,
-        Palette.Header, Metrics.TabRadiusX, Metrics.TabRadiusY, 0);
+      if (I = FPressedIndex) then
+        FluentDrawTopRoundedSurface(Canvas, TabRect, Palette.Selection,
+          Palette.Selection, Metrics.TabRadiusX, Metrics.TabRadiusY, 0)
+      else if I = FHotIndex then
+        FluentDrawTopRoundedSurface(Canvas, TabRect, Palette.Hover,
+          Palette.Hover, Metrics.TabRadiusX, Metrics.TabRadiusY, 0)
+      else
+        FluentDrawTopRoundedSurface(Canvas, TabRect, Palette.Header,
+          Palette.Header, Metrics.TabRadiusX, Metrics.TabRadiusY, 0);
       Canvas.Font.Color := Palette.SecondaryText;
     end;
 
@@ -276,6 +297,12 @@ begin
   FAddButtonRect := Rect(X + Metrics.TabAddButtonGap, Metrics.TabAddButtonInset,
     X + Metrics.TabAddButtonGap + Metrics.TabAddButtonWidth,
     Metrics.TabAddButtonInset + Metrics.TabAddButtonHeight);
+  if FPressedAdd then
+    FluentDrawRoundedSurface(Canvas, FAddButtonRect, Palette.Selection,
+      Palette.Selection, Metrics.TabRadiusX, Metrics.TabRadiusY, 0)
+  else if FHotAdd then
+    FluentDrawRoundedSurface(Canvas, FAddButtonRect, Palette.Hover,
+      Palette.Hover, Metrics.TabRadiusX, Metrics.TabRadiusY, 0);
   Canvas.Font.Color := Palette.SecondaryText;
   Canvas.Font.Size := Metrics.SecondaryFontSize;
   Canvas.TextOut(FAddButtonRect.Left +
@@ -304,6 +331,18 @@ begin
       Metrics.TabScrollVerticalInset,
       RightEdge - Metrics.TabScrollRightInset,
       ClientHeight - Metrics.TabScrollVerticalInset);
+    if FPressedScrollLeft then
+      FluentDrawRoundedSurface(Canvas, FScrollLeftRect, Palette.Selection,
+        Palette.Selection, Metrics.TabRadiusX, Metrics.TabRadiusY, 0)
+    else if FHotScrollLeft then
+      FluentDrawRoundedSurface(Canvas, FScrollLeftRect, Palette.Hover,
+        Palette.Hover, Metrics.TabRadiusX, Metrics.TabRadiusY, 0);
+    if FPressedScrollRight then
+      FluentDrawRoundedSurface(Canvas, FScrollRightRect, Palette.Selection,
+        Palette.Selection, Metrics.TabRadiusX, Metrics.TabRadiusY, 0)
+    else if FHotScrollRight then
+      FluentDrawRoundedSurface(Canvas, FScrollRightRect, Palette.Hover,
+        Palette.Hover, Metrics.TabRadiusX, Metrics.TabRadiusY, 0);
     Canvas.Font.Color := Palette.SecondaryText;
     if FFirstVisibleIndex > 0 then
       Canvas.TextOut(FScrollLeftRect.Left + Metrics.TabScrollGlyphInset,
@@ -322,6 +361,73 @@ begin
     Canvas.Pen.Width := OldPenWidth;
     OldFont.Free;
   end;
+end;
+
+procedure TFluentTabStrip.MouseMove(Shift: TShiftState; X, Y: Integer);
+var
+  NewHotIndex: Integer;
+  NewHotAdd, NewHotScrollLeft, NewHotScrollRight: Boolean;
+begin
+  inherited MouseMove(Shift, X, Y);
+  NewHotIndex := IndexOfTabAt(Point(X, Y));
+  NewHotAdd := IsAddButtonAt(Point(X, Y));
+  NewHotScrollLeft := PtInRect(FScrollLeftRect, Point(X, Y)) and
+    (FFirstVisibleIndex > 0);
+  NewHotScrollRight := PtInRect(FScrollRightRect, Point(X, Y)) and FHasMoreTabs;
+  if (FHotIndex <> NewHotIndex) or (FHotAdd <> NewHotAdd) or
+     (FHotScrollLeft <> NewHotScrollLeft) or
+     (FHotScrollRight <> NewHotScrollRight) then
+  begin
+    FHotIndex := NewHotIndex;
+    FHotAdd := NewHotAdd;
+    FHotScrollLeft := NewHotScrollLeft;
+    FHotScrollRight := NewHotScrollRight;
+    if (FHotIndex >= 0) or FHotAdd or FHotScrollLeft or FHotScrollRight then
+      Cursor := crHandPoint
+    else
+      Cursor := crDefault;
+    Invalidate;
+  end;
+end;
+
+procedure TFluentTabStrip.MouseLeave;
+begin
+  inherited MouseLeave;
+  if (FHotIndex <> -1) or FHotAdd or FHotScrollLeft or FHotScrollRight then
+  begin
+    FHotIndex := -1;
+    FHotAdd := False;
+    FHotScrollLeft := False;
+    FHotScrollRight := False;
+    Cursor := crDefault;
+    Invalidate;
+  end;
+end;
+
+procedure TFluentTabStrip.MouseDown(Button: TMouseButton; Shift: TShiftState;
+  X, Y: Integer);
+begin
+  inherited MouseDown(Button, Shift, X, Y);
+  if Button = mbLeft then
+  begin
+    FPressedIndex := IndexOfTabAt(Point(X, Y));
+    FPressedAdd := IsAddButtonAt(Point(X, Y));
+    FPressedScrollLeft := PtInRect(FScrollLeftRect, Point(X, Y)) and
+      (FFirstVisibleIndex > 0);
+    FPressedScrollRight := PtInRect(FScrollRightRect, Point(X, Y)) and FHasMoreTabs;
+    Invalidate;
+  end;
+end;
+
+procedure TFluentTabStrip.MouseUp(Button: TMouseButton; Shift: TShiftState;
+  X, Y: Integer);
+begin
+  inherited MouseUp(Button, Shift, X, Y);
+  FPressedIndex := -1;
+  FPressedAdd := False;
+  FPressedScrollLeft := False;
+  FPressedScrollRight := False;
+  Invalidate;
 end;
 
 procedure TFluentTabStrip.DoEnter;

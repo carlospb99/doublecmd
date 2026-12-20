@@ -14,11 +14,11 @@ uses
   Classes, SysUtils, Types, Graphics, Controls, uFluentTheme, uFluentStyle, uFluentRenderer;
 
 type
-  TFluentTabStrip = class(TCustomControl)
+  TFluentTabActivateEvent = procedure(Sender: TObject; AIndex: Integer) of object;\n\n  TFluentTabStrip = class(TCustomControl)
   private
     FTabCaptions: TStringList;
     FTabRects: array of TRect;
-    FActiveIndex: Integer;
+    FActiveIndex: Integer;\n    FKeyboardIndex: Integer;\n    FOnTabActivate: TFluentTabActivateEvent;\n    FOnAddTab: TNotifyEvent;
     FAddButtonRect: TRect;
     FScrollLeftRect: TRect;
     FScrollRightRect: TRect;
@@ -36,9 +36,9 @@ type
     function IsAddButtonAt(const APoint: TPoint): Boolean;
     function ScrollAt(const APoint: TPoint): Boolean;
     property TabCaptions: TStringList read FTabCaptions;
-    property ActiveIndex: Integer read FActiveIndex write SetActiveIndex;
+    property ActiveIndex: Integer read FActiveIndex write SetActiveIndex;\n    property OnTabActivate: TFluentTabActivateEvent read FOnTabActivate write FOnTabActivate;\n    property OnAddTab: TNotifyEvent read FOnAddTab write FOnAddTab;
   published
-    property OnMouseDown;
+    property TabOrder;\n    property TabStop;\n    property OnMouseDown;
     property OnMouseMove;
     property OnMouseUp;
     property OnMouseWheel;
@@ -57,7 +57,7 @@ begin
   ControlStyle := ControlStyle + [csOpaque];
   DoubleBuffered := True;
   Height := FluentMetrics.TabHeight;
-  FActiveIndex := -1;
+  FActiveIndex := -1;\n  FKeyboardIndex := -1;\n  TabStop := True;
   FFirstVisibleIndex := 0;
   FTabCaptions := TStringList.Create;
   FTabCaptions.OnChange := @CaptionsChanged;
@@ -110,7 +110,7 @@ var
   OldBrushStyle: TBrushStyle;
   OldPenStyle: TPenStyle;
   OldPenWidth: Integer;
-  OverflowRight, HasOverflow: Boolean;
+  OverflowRight, HasOverflow: Boolean;\n  FocusRect: TRect;
 begin
   OldFont := TFont.Create;
   OldBrushColor := Canvas.Brush.Color;
@@ -283,6 +283,71 @@ begin
     Canvas.Pen.Width := OldPenWidth;
     OldFont.Free;
   end;
+end;
+
+procedure TFluentTabStrip.DoEnter;
+begin
+  inherited DoEnter;
+  FKeyboardIndex := FActiveIndex;
+  if FKeyboardIndex < 0 then FKeyboardIndex := 0;
+  Invalidate;
+end;
+
+procedure TFluentTabStrip.DoExit;
+begin
+  FKeyboardIndex := -1;
+  Invalidate;
+  inherited DoExit;
+end;
+
+procedure TFluentTabStrip.KeyDown(var Key: Word; Shift: TShiftState);
+var
+  LastIndex: Integer;
+begin
+  LastIndex := FTabCaptions.Count;
+  case Key of
+    VK_LEFT:
+      begin
+        if FKeyboardIndex < 0 then FKeyboardIndex := FActiveIndex;
+        if FKeyboardIndex > 0 then Dec(FKeyboardIndex);
+        Invalidate;
+        Key := 0;
+      end;
+    VK_RIGHT:
+      begin
+        if FKeyboardIndex < 0 then FKeyboardIndex := FActiveIndex;
+        if FKeyboardIndex < LastIndex then Inc(FKeyboardIndex);
+        Invalidate;
+        Key := 0;
+      end;
+    VK_HOME:
+      begin
+        FKeyboardIndex := 0;
+        Invalidate;
+        Key := 0;
+      end;
+    VK_END:
+      begin
+        FKeyboardIndex := LastIndex;
+        Invalidate;
+        Key := 0;
+      end;
+    VK_RETURN, VK_SPACE:
+      begin
+        if FKeyboardIndex = LastIndex then
+        begin
+          if Assigned(FOnAddTab) then FOnAddTab(Self);
+        end
+        else if (FKeyboardIndex >= 0) and
+                (FKeyboardIndex < FTabCaptions.Count) then
+        begin
+          if Assigned(FOnTabActivate) then
+            FOnTabActivate(Self, FKeyboardIndex);
+        end;
+        Key := 0;
+      end;
+  end;
+  if Key <> 0 then inherited KeyDown(Key, Shift);
 end;
 
 function TFluentTabStrip.IndexOfTabAt(const APoint: TPoint): Integer;

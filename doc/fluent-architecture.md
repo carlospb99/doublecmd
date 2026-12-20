@@ -376,3 +376,7 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   panels, labels, edit fields, combo boxes, checkboxes, and standard buttons.
   Search-result list font/drawing preferences and all search/plugin actions
   remain unchanged.
+- The Multi-Rename dialog applies Fluent surfaces and typography to its window,
+  panels, labels, edit fields, combo boxes, checkboxes, and standard buttons.
+  The rename preview grid keeps its existing custom drawing and selection
+  colors; preset, mask, preview, and rename actions are unchanged.

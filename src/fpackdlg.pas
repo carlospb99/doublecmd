@@ -29,8 +29,7 @@ uses
   SysUtils, Classes, Forms, Controls, Dialogs, StdCtrls, EditBtn, ExtCtrls,
   Buttons, Menus, DividerBevel, fButtonForm,
   uWcxArchiveFileSource, uArchiveFileSource, uFile,
-  uFileSource, uFileSourceManager, uFileSourceOperation,
-  uFluentTheme, uFluentStyle;
+  uFileSource, uFileSourceManager, uFileSourceOperation;
 
 type
 
@@ -102,7 +101,8 @@ uses
   uOperationsManager, uArchiveFileSourceUtil, uMultiArchiveFileSource,
   uWcxArchiveCopyInOperation, uMultiArchiveCopyInOperation, uMasks,
   DCStrUtils, uMultiArc, uWcxModule, uTempFileSystemFileSource,
-  uFileSourceCopyOperation, uShowForm, uShowMsg, uGlobsPaths, uGlobs;
+  uFileSourceCopyOperation, uShowForm, uShowMsg, uGlobsPaths, uGlobs,
+  uFluentTheme, uFluentStyle;
 
 procedure ShowPackDlg(const TheOwner: TComponent;
                       var params: TFileSourceConsultParams;

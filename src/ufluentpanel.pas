@@ -13,6 +13,7 @@ type
     FFluentActive: Boolean;
     procedure SetFluentActive(AValue: Boolean);
   protected
+    procedure AdjustClientRect(var ARect: TRect); override;
     procedure Paint; override;
   public
     constructor Create(TheOwner: TComponent); override;
@@ -52,6 +53,27 @@ begin
   if FFluentActive = AValue then Exit;
   FFluentActive := AValue;
   Invalidate;
+end;
+
+procedure TFluentPanel.AdjustClientRect(var ARect: TRect);
+var
+  Metrics: TFluentMetrics;
+  InsetX, InsetY: Integer;
+begin
+  inherited AdjustClientRect(ARect);
+  if not gFluentStyleEnabled then Exit;
+
+  Metrics := FluentMetrics;
+  InsetX := Metrics.PanelRadiusX;
+  InsetY := Metrics.PanelRadiusY;
+  Inc(ARect.Left, InsetX);
+  Inc(ARect.Top, InsetY);
+  Dec(ARect.Right, InsetX);
+  Dec(ARect.Bottom, InsetY);
+  if ARect.Right < ARect.Left then
+    ARect.Right := ARect.Left;
+  if ARect.Bottom < ARect.Top then
+    ARect.Bottom := ARect.Top;
 end;
 
 procedure TFluentPanel.Paint;

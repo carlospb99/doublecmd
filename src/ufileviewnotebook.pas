@@ -491,7 +491,7 @@ begin
   FNotebookSide := NotebookSide;
   FStartDrag := False;
   FLastMouseDownPageIndex := -1;
-  FFluentTabStrip := TFluentTabStrip.Create(ParentControl);
+  FFluentTabStrip := TFluentTabStrip.Create(Self);
   FFluentTabStrip.Parent := ParentControl;
   FFluentTabStrip.Align := alTop;
   FFluentTabStrip.OnMouseDown := @FluentTabMouseDown;

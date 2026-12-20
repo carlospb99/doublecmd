@@ -99,7 +99,7 @@ procedure TFluentTabStrip.Paint;
 var
   Palette: TFluentPalette;
   Metrics: TFluentMetrics;
-  I, X, AvailableRight, TabWidth, TextY, TextHeight, MaxTabWidth: Integer;
+  I, X, TabsRight, RightEdge, TabWidth, TabTop, TextY, TextHeight, MaxTabWidth: Integer;
   TabRect, TextRect: TRect;
   OverflowRight, HasOverflow: Boolean;
 begin
@@ -121,19 +121,20 @@ begin
 
   Canvas.Font.Assign(Font);
   TextHeight := Canvas.TextHeight('Ag');
-  TextY := (ClientHeight - TextHeight) div 2;
   MaxTabWidth := FluentScaleX(240);
+  TabTop := Max(0, ClientHeight - FluentScaleY(30));
+  TextY := TabTop + (ClientHeight - TabTop - TextHeight) div 2;
+  RightEdge := ClientWidth - FluentScaleX(8);
 
   { First detect whether the current suffix needs overflow navigation. }
   X := FluentScaleX(8);
-  AvailableRight := ClientWidth - FluentScaleX(8) -
-    Metrics.TabAddButtonWidth - Metrics.TabAddButtonGap;
+  TabsRight := RightEdge - Metrics.TabAddButtonWidth - Metrics.TabAddButtonGap;
   OverflowRight := False;
   for I := FFirstVisibleIndex to FTabCaptions.Count - 1 do
   begin
     TabWidth := Min(Canvas.TextWidth(FTabCaptions[I]) +
       Metrics.TabHorizontalPadding * 2, MaxTabWidth);
-    if X + TabWidth > AvailableRight then
+    if X + TabWidth > TabsRight then
     begin
       OverflowRight := True;
       Break;
@@ -144,27 +145,23 @@ begin
   HasOverflow := OverflowRight or (FFirstVisibleIndex > 0);
   if HasOverflow then
   begin
-    AvailableRight := ClientWidth - FluentScaleX(8) -
-      Metrics.TabAddButtonWidth - Metrics.TabAddButtonGap * 2 -
-      FluentScaleX(44);
-    { Re-evaluate with the navigation buttons reserved. }
+    { Reserve room for two compact navigation arrows after the add control. }
+    TabsRight := RightEdge - Metrics.TabAddButtonWidth -
+      Metrics.TabAddButtonGap * 2 - FluentScaleX(44) - FluentScaleX(4);
     X := FluentScaleX(8);
     OverflowRight := False;
     for I := FFirstVisibleIndex to FTabCaptions.Count - 1 do
     begin
       TabWidth := Min(Canvas.TextWidth(FTabCaptions[I]) +
         Metrics.TabHorizontalPadding * 2, MaxTabWidth);
-      if X + TabWidth > AvailableRight then
+      if X + TabWidth > TabsRight then
       begin
         OverflowRight := True;
         Break;
       end;
       Inc(X, TabWidth + FluentScaleX(2));
     end;
-  end
-  else
-    AvailableRight := ClientWidth - FluentScaleX(8) -
-      Metrics.TabAddButtonWidth - Metrics.TabAddButtonGap;
+  end;
 
   FHasMoreTabs := OverflowRight;
   X := FluentScaleX(8);
@@ -172,15 +169,14 @@ begin
   begin
     TabWidth := Min(Canvas.TextWidth(FTabCaptions[I]) +
       Metrics.TabHorizontalPadding * 2, MaxTabWidth);
-    if X + TabWidth > AvailableRight then Break;
-    TabRect := Rect(X, 0, X + TabWidth, ClientHeight);
+    if X + TabWidth > TabsRight then Break;
+    TabRect := Rect(X, TabTop, X + TabWidth, ClientHeight);
     FTabRects[I] := TabRect;
 
     if I = FActiveIndex then
     begin
       FluentDrawTopRoundedSurface(Canvas, TabRect, Palette.Panel,
-        Palette.Border, Metrics.TabRadiusX, Metrics.TabRadiusY,
-        Metrics.BorderWidth);
+        Palette.Panel, Metrics.TabRadiusX, Metrics.TabRadiusY, 0);
       Canvas.Pen.Color := Palette.Accent;
       Canvas.Pen.Width := Metrics.TabAccentHeight;
       Canvas.Line(TabRect.Left + Metrics.TabRadiusX, TabRect.Top + 1,
@@ -190,8 +186,7 @@ begin
     else
     begin
       FluentDrawTopRoundedSurface(Canvas, TabRect, Palette.Header,
-        Palette.Border, Metrics.TabRadiusX, Metrics.TabRadiusY,
-        Metrics.BorderWidth);
+        Palette.Header, Metrics.TabRadiusX, Metrics.TabRadiusY, 0);
       Canvas.Font.Color := Palette.SecondaryText;
     end;
 
@@ -201,12 +196,23 @@ begin
     Inc(X, TabWidth + FluentScaleX(2));
   end;
 
+  { The add button follows the last visible tab, matching the reference layout. }
+  FAddButtonRect := Rect(X + Metrics.TabAddButtonGap, Metrics.TabAddButtonInset,
+    X + Metrics.TabAddButtonGap + Metrics.TabAddButtonWidth,
+    Metrics.TabAddButtonInset + Metrics.TabAddButtonHeight);
+  Canvas.Font.Color := Palette.SecondaryText;
+  Canvas.Font.Size := 14;
+  Canvas.TextOut(FAddButtonRect.Left +
+    (Metrics.TabAddButtonWidth - Canvas.TextWidth('+')) div 2,
+    FAddButtonRect.Top +
+    (Metrics.TabAddButtonHeight - Canvas.TextHeight('+')) div 2, '+');
+
   if HasOverflow then
   begin
-    FScrollLeftRect := Rect(AvailableRight + FluentScaleX(2), FluentScaleY(4),
-      AvailableRight + FluentScaleX(22), FluentScaleY(30));
-    FScrollRightRect := Rect(AvailableRight + FluentScaleX(22), FluentScaleY(4),
-      AvailableRight + FluentScaleX(42), FluentScaleY(30));
+    FScrollLeftRect := Rect(RightEdge - FluentScaleX(44), FluentScaleY(4),
+      RightEdge - FluentScaleX(24), FluentScaleY(30));
+    FScrollRightRect := Rect(RightEdge - FluentScaleX(22), FluentScaleY(4),
+      RightEdge - FluentScaleX(2), FluentScaleY(30));
     Canvas.Font.Color := Palette.SecondaryText;
     if FFirstVisibleIndex > 0 then
       Canvas.TextOut(FScrollLeftRect.Left + FluentScaleX(6),
@@ -215,17 +221,6 @@ begin
       Canvas.TextOut(FScrollRightRect.Left + FluentScaleX(6),
         FScrollRightRect.Top + FluentScaleY(4), '>');
   end;
-
-  FAddButtonRect := Rect(ClientWidth - FluentScaleX(8) -
-    Metrics.TabAddButtonWidth, Metrics.TabAddButtonInset,
-    ClientWidth - FluentScaleX(8), Metrics.TabAddButtonInset +
-    Metrics.TabAddButtonHeight);
-  Canvas.Font.Color := Palette.SecondaryText;
-  Canvas.Font.Size := 14;
-  Canvas.TextOut(FAddButtonRect.Left +
-    (Metrics.TabAddButtonWidth - Canvas.TextWidth('+')) div 2,
-    FAddButtonRect.Top +
-    (Metrics.TabAddButtonHeight - Canvas.TextHeight('+')) div 2, '+');
 end;
 
 function TFluentTabStrip.IndexOfTabAt(const APoint: TPoint): Integer;

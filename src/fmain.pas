@@ -463,6 +463,7 @@ type
     mnuFilesSymLink: TMenuItem;
     mnuConfig: TMenuItem;
     mnuConfigOptions: TMenuItem;
+    mnuConfigFluentTheme: TMenuItem;
     mnuMark: TMenuItem;
     mnuMarkSGroup: TMenuItem;
     mnuMarkUGroup: TMenuItem;
@@ -953,6 +954,7 @@ type
     procedure ReLoadTabs(ANoteBook: TFileViewNotebook);
     procedure ShowOptionsLayout(Data: PtrInt);
     procedure UpdateFluentPresentation;
+    procedure ToggleFluentTheme(Sender: TObject);
     procedure ToggleFullscreenConsole;
     procedure GetOrCreateTabTerminal(Page: TFileViewPage; AParent: TWinControl);
     procedure SwitchTabTerminal(Notebook: TFileViewNotebook);
@@ -6547,6 +6549,14 @@ var
   end;
 
 begin
+  FluentSetThemePreference(TFluentThemePreference(gFluentThemePreference));
+  case gFluentThemePreference of
+    1: mnuConfigFluentTheme.Caption := 'Fluent theme: Light';
+    2: mnuConfigFluentTheme.Caption := 'Fluent theme: Dark';
+  else
+    mnuConfigFluentTheme.Caption := 'Fluent theme: System';
+  end;
+
   if not gFluentStyleEnabled then
   begin
     MainToolbar.Align := alNone;
@@ -6681,6 +6691,13 @@ begin
   if Assigned(nbLeft) then nbLeft.UpdateFluentPresentation;
   if Assigned(nbRight) then nbRight.UpdateFluentPresentation;
   pnlNotebooksResize(pnlNotebooks);
+end;
+
+procedure TfrmMain.ToggleFluentTheme(Sender: TObject);
+begin
+  gFluentThemePreference := (gFluentThemePreference + 1) mod 3;
+  FluentSetThemePreference(TFluentThemePreference(gFluentThemePreference));
+  UpdateFluentPresentation;
 end;
 
 procedure TfrmMain.ShowOptionsLayout(Data: PtrInt);

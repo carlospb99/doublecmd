@@ -383,6 +383,7 @@ var
   gColumnsAutoSaveWidth: Boolean;
   gColumnsTitleStyle: TTitleStyle;
   gFluentStyleEnabled: Boolean;
+  gFluentThemePreference: Integer;
   gCustomColumnsChangeAllColumns: Boolean;
   
   gSpecialDirList:TSpecialDirList=nil;
@@ -1905,6 +1906,7 @@ begin
   gColumnsAutoSaveWidth := True;
   gColumnsTitleStyle := tsNative;
   gFluentStyleEnabled := False;
+  gFluentThemePreference := 0;
   gCustomColumnsChangeAllColumns := False;
   gDateTimeFormat := DefaultDateTimeFormat;
   gColumnsTitleLikeValues := False;
@@ -2891,6 +2893,9 @@ begin
       gDateTimeFormat := GetValidDateTimeFormat(GetValue(Node, 'DateTimeFormat', gDateTimeFormat), DefaultDateTimeFormat);
       gColumnsTitleLikeValues := GetValue(Node, 'ColumnsTitleLikeValues', gColumnsTitleLikeValues);
       gFluentStyleEnabled := GetValue(Node, 'FluentStyleEnabled', gFluentStyleEnabled);
+      gFluentThemePreference := GetValue(Node, 'FluentThemePreference', gFluentThemePreference);
+      if (gFluentThemePreference < 0) or (gFluentThemePreference > 2) then
+        gFluentThemePreference := 0;
       gCutTextToColWidth := GetValue(Node, 'CutTextToColumnWidth', gCutTextToColWidth);
       gExtendCellWidth := GetValue(Node, 'ExtendCellWidth', gExtendCellWidth);
       gShowSystemFiles := GetValue(Node, 'ShowSystemFiles', gShowSystemFiles);
@@ -3652,6 +3657,7 @@ begin
     SetValue(Node, 'DateTimeFormat', gDateTimeFormat);
     SetValue(Node, 'ColumnsTitleLikeValues', gColumnsTitleLikeValues);
     SetValue(Node, 'FluentStyleEnabled', gFluentStyleEnabled);
+    SetValue(Node, 'FluentThemePreference', gFluentThemePreference);
     SetValue(Node, 'CutTextToColumnWidth', gCutTextToColWidth);
     SetValue(Node, 'ExtendCellWidth', gExtendCellWidth);
     SetValue(Node, 'ShowSystemFiles', gShowSystemFiles);

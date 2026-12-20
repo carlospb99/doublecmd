@@ -6235,6 +6235,46 @@ begin
 end;
 
 procedure TfrmMain.ToggleConsole;
+
+  procedure ApplyTerminalFluentTheme(ATerminal: TVirtualTerminal;
+    AContainer, AToolbar: TPanel; ALinkButton, ADirButton: TSpeedButton);
+  var
+    Palette: TFluentPalette;
+  begin
+    if not gFluentStyleEnabled then Exit;
+    Palette := FluentCurrentPalette;
+
+    if Assigned(AContainer) then
+    begin
+      AContainer.ParentColor := False;
+      AContainer.Color := Palette.Background;
+    end;
+    if Assigned(AToolbar) then
+    begin
+      AToolbar.ParentColor := False;
+      AToolbar.Color := Palette.Background;
+    end;
+    if Assigned(ATerminal) then
+    begin
+      ATerminal.ParentColor := False;
+      ATerminal.Color := Palette.BackgroundSecondary;
+      ATerminal.Font.Color := Palette.Text;
+    end;
+
+    if Assigned(ALinkButton) then
+    begin
+      ALinkButton.ParentFont := False;
+      ALinkButton.Font.Color := Palette.Text;
+      ALinkButton.Flat := True;
+    end;
+    if Assigned(ADirButton) then
+    begin
+      ADirButton.ParentFont := False;
+      ADirButton.Font.Color := Palette.Text;
+      ADirButton.Flat := True;
+    end;
+  end;
+
 begin
   if gTermWindow and (gTermWindowMode >= twmPerPanel) then
   begin
@@ -6350,6 +6390,8 @@ begin
         cmdConsoleLeft.ShowHint := False;
       end;
       FontOptionsToFont(gFonts[dcfConsole], cmdConsoleLeft.Font);
+      ApplyTerminalFluentTheme(cmdConsoleLeft, pnlTermContainerLeft,
+        tlbTermLeft, btnTermLinkLeft, btnTermDirLeft);
       if not Assigned(ConsLeft) then
       begin
         ConsLeft := TPtyDevice.Create(Self);
@@ -6374,6 +6416,8 @@ begin
         cmdConsoleRight.ShowHint := False;
       end;
       FontOptionsToFont(gFonts[dcfConsole], cmdConsoleRight.Font);
+      ApplyTerminalFluentTheme(cmdConsoleRight, pnlTermContainerRight,
+        tlbTermRight, btnTermLinkRight, btnTermDirRight);
       if not Assigned(ConsRight) then
       begin
         ConsRight := TPtyDevice.Create(Self);
@@ -6435,6 +6479,7 @@ begin
       cmdConsole.ShowHint:= False;
     end;
     FontOptionsToFont(gFonts[dcfConsole], cmdConsole.Font); //We set the font here because if we're coming back from configuration the font in options, we'll later pass here to affect that font if ever displayed.
+    ApplyTerminalFluentTheme(cmdConsole, nil, nil, nil, nil);
     if not Assigned(Cons) then
     begin
       Cons:= TPtyDevice.Create(Self);

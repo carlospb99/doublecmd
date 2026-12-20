@@ -60,7 +60,7 @@ uses
   , uDarwinApplication
   , uDarwinFileView
   {$ENDIF}
-  , Types, LMessages, uFluentPanel, uFluentTheme, uFluentStyle;
+  , Types, LMessages, uFluentPanel, uFluentTheme, uFluentStyle, uFluentSearchBox;
 
 type
 

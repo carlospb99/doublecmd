@@ -35,6 +35,7 @@ type
   { TfrmOptionsLayout }
 
   TfrmOptionsLayout = class(TOptionsEditor)
+    cbFluentStyle: TCheckBox;
     cbFlatDiskPanel: TCheckBox;
     cbFlatInterface: TCheckBox;
     cbFreespaceInd: TCheckBox;
@@ -130,6 +131,7 @@ begin
   cbProgInMenuBar.Checked := gProgInMenuBar;
   cbPanelOfOperations.Checked := gPanelOfOp;
   cbShowShortDriveFreeSpace.Checked:= gShortFormatDriveInfo;
+  cbFluentStyle.Checked := gFluentStyleEnabled;
 end;
 
 function TfrmOptionsLayout.Save: TOptionsEditorSaveFlags;
@@ -158,6 +160,7 @@ begin
   gProgInMenuBar := cbProgInMenuBar.Checked;
   gPanelOfOp := cbPanelOfOperations.Checked;
   gShortFormatDriveInfo := cbShowShortDriveFreeSpace.Checked;
+  gFluentStyleEnabled := cbFluentStyle.Checked;
 end;
 
 end.

@@ -1,9 +1,9 @@
 inherited frmOptionsLayout: TfrmOptionsLayout
-  Height = 650
+  Height = 674
   Width = 784
   HelpKeyword = '/configuration.html#ConfigLayout'
   AutoSize = True
-  ClientHeight = 650
+  ClientHeight = 674
   ClientWidth = 784
   DesignLeft = 276
   DesignTop = 44
@@ -13,7 +13,7 @@ inherited frmOptionsLayout: TfrmOptionsLayout
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
     Left = 6
-    Height = 630
+    Height = 654
     Top = 6
     Width = 772
     Anchors = [akTop, akLeft, akRight]
@@ -22,7 +22,7 @@ inherited frmOptionsLayout: TfrmOptionsLayout
     Caption = ' Screen layout '
     ChildSizing.LeftRightSpacing = 12
     ChildSizing.TopBottomSpacing = 6
-    ClientHeight = 612
+    ClientHeight = 636
     ClientWidth = 768
     TabOrder = 0
     object cbShowMainMenu: TCheckBox
@@ -250,6 +250,17 @@ inherited frmOptionsLayout: TfrmOptionsLayout
       BorderSpacing.Top = 2
       Caption = 'Show panel of operation in background'
       TabOrder = 21
+    end
+    object cbFluentStyle: TCheckBox
+      AnchorSideTop.Control = cbPanelOfOperations
+      AnchorSideTop.Side = asrBottom
+      Left = 12
+      Height = 22
+      Top = 610
+      Width = 180
+      BorderSpacing.Top = 2
+      Caption = 'Enable &Fluent style'
+      TabOrder = 22
     end
     object cbShowDriveFreeSpace: TCheckBox
       AnchorSideTop.Control = cbShowDrivesListButton

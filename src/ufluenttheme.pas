@@ -57,7 +57,7 @@ begin
     Result.SecondaryText := RGBToColor($B9, $BD, $C8);
     Result.Hover := RGBToColor($35, $38, $41);
     Result.Button := RGBToColor($30, $33, $3C);
-    Result.SideSurface := RGBToColor($2B, $2D, $35);
+    Result.SideSurface := RGBToColor($2B, $2C, $32);
     Result.Selection := RGBToColor($34, $46, $5B);
     Result.Accent := RGBToColor($60, $CD, $FF);
     Result.Track := RGBToColor($45, $4A, $57);

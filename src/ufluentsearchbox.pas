@@ -1,0 +1,185 @@
+unit uFluentSearchBox;
+
+{$mode objfpc}{$H+}
+
+interface
+
+uses
+  Classes, SysUtils, Controls, StdCtrls, Graphics, LCLType,
+  uFluentStyle, uFluentTheme;
+
+type
+  TFluentSearchEvent = procedure(Sender: TObject; const AText: String) of object;
+
+  TFluentSearchBox = class(TCustomControl)
+  private
+    FEdit: TEdit;
+    FPlaceholder: TLabel;
+    FOnSearch: TFluentSearchEvent;
+    function GetText: String;
+    procedure SetText(const AValue: String);
+    procedure EditChange(Sender: TObject);
+    procedure EditKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+    procedure PlaceholderClick(Sender: TObject);
+    procedure LayoutChildren;
+  protected
+    procedure Paint; override;
+    procedure Resize; override;
+  public
+    constructor Create(AOwner: TComponent); override;
+    procedure UpdateTheme;
+    property Text: String read GetText write SetText;
+    property Edit: TEdit read FEdit;
+  published
+    property OnSearch: TFluentSearchEvent read FOnSearch write FOnSearch;
+    property Align;
+    property Anchors;
+    property BorderSpacing;
+    property Enabled;
+    property Visible;
+    property Hint;
+    property ShowHint;
+    property TabOrder;
+    property TabStop;
+  end;
+
+implementation
+
+constructor TFluentSearchBox.Create(AOwner: TComponent);
+begin
+  inherited Create(AOwner);
+  ControlStyle := ControlStyle + [csAcceptsControls, csOpaque];
+  Width := FluentMetrics.SearchFieldWidth;
+  Height := FluentMetrics.ToolbarHeight;
+
+  FEdit := TEdit.Create(Self);
+  FEdit.Parent := Self;
+  FEdit.BorderStyle := bsNone;
+  FEdit.ParentColor := False;
+  FEdit.ParentFont := False;
+  FEdit.TabOrder := 0;
+  FEdit.OnChange := @EditChange;
+  FEdit.OnKeyDown := @EditKeyDown;
+
+  FPlaceholder := TLabel.Create(Self);
+  FPlaceholder.Parent := Self;
+  FPlaceholder.AutoSize := False;
+  FPlaceholder.Transparent := True;
+  FPlaceholder.Cursor := crIBeam;
+  FPlaceholder.Caption := 'Buscar en archivos';
+  FPlaceholder.OnClick := @PlaceholderClick;
+
+  UpdateTheme;
+  LayoutChildren;
+end;
+
+function TFluentSearchBox.GetText: String;
+begin
+  Result := FEdit.Text;
+end;
+
+procedure TFluentSearchBox.SetText(const AValue: String);
+begin
+  FEdit.Text := AValue;
+  FPlaceholder.Visible := FEdit.Text = '';
+end;
+
+procedure TFluentSearchBox.EditChange(Sender: TObject);
+begin
+  FPlaceholder.Visible := FEdit.Text = '';
+end;
+
+procedure TFluentSearchBox.EditKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+begin
+  if Key = VK_RETURN then
+  begin
+    Key := 0;
+    if (FEdit.Text <> '') and Assigned(FOnSearch) then
+      FOnSearch(Self, FEdit.Text);
+  end
+  else if Key = VK_ESCAPE then
+  begin
+    FEdit.Clear;
+    Key := 0;
+  end;
+end;
+
+procedure TFluentSearchBox.PlaceholderClick(Sender: TObject);
+begin
+  FEdit.SetFocus;
+end;
+
+procedure TFluentSearchBox.LayoutChildren;
+var
+  Metrics: TFluentMetrics;
+  FieldTop, EditLeft, EditTop, EditWidth: Integer;
+begin
+  if not Assigned(FEdit) then Exit;
+  Metrics := FluentMetrics;
+  FieldTop := (ClientHeight - Metrics.SearchFieldHeight) div 2;
+  EditLeft := Metrics.SearchIconLeftPadding + Metrics.SearchIconSize + Metrics.SearchTextGap;
+  EditTop := FieldTop + (Metrics.SearchFieldHeight - Metrics.SearchEditHeight) div 2;
+  EditWidth := Max(0, ClientWidth - EditLeft - Metrics.SearchTextRightPadding);
+  FEdit.SetBounds(EditLeft, EditTop, EditWidth, Metrics.SearchEditHeight);
+  FPlaceholder.SetBounds(EditLeft, EditTop, EditWidth, Metrics.SearchEditHeight);
+  FPlaceholder.Visible := FEdit.Text = '';
+end;
+
+procedure TFluentSearchBox.Resize;
+begin
+  inherited Resize;
+  LayoutChildren;
+end;
+
+procedure TFluentSearchBox.UpdateTheme;
+var
+  Palette: TFluentPalette;
+  Metrics: TFluentMetrics;
+begin
+  Palette := FluentCurrentPalette;
+  Metrics := FluentMetrics;
+  FEdit.Color := Palette.Button;
+  FluentApplyFont(FEdit.Font, ffrSecondary);
+  FEdit.Font.Color := Palette.Text;
+  FluentApplyFont(FPlaceholder.Font, ffrSecondary);
+  FPlaceholder.Font.Color := Palette.SecondaryText;
+  LayoutChildren;
+  Invalidate;
+end;
+
+procedure TFluentSearchBox.Paint;
+var
+  Metrics: TFluentMetrics;
+  Palette: TFluentPalette;
+  FieldRect: TRect;
+  IconLeft, IconTop: Integer;
+  OldPenColor: TColor;
+  OldPenWidth: Integer;
+  OldBrushStyle: TBrushStyle;
+begin
+  Metrics := FluentMetrics;
+  Palette := FluentCurrentPalette;
+  FieldRect := Rect(0, (ClientHeight - Metrics.SearchFieldHeight) div 2,
+    ClientWidth, (ClientHeight + Metrics.SearchFieldHeight) div 2);
+  FluentDrawRoundedSurface(Canvas, FieldRect, Palette.Button, Palette.Border,
+    Metrics.SearchFieldRadius, FluentScaleX(1));
+
+  OldPenColor := Canvas.Pen.Color;
+  OldPenWidth := Canvas.Pen.Width;
+  OldBrushStyle := Canvas.Brush.Style;
+  Canvas.Pen.Color := Palette.SecondaryText;
+  Canvas.Pen.Width := FluentScaleX(1);
+  Canvas.Brush.Style := bsClear;
+  IconLeft := Metrics.SearchIconLeftPadding;
+  IconTop := (ClientHeight - Metrics.SearchIconSize) div 2;
+  Canvas.Ellipse(IconLeft, IconTop, IconLeft + Metrics.SearchIconSize - FluentScaleX(2),
+    IconTop + Metrics.SearchIconSize - FluentScaleX(2));
+  Canvas.MoveTo(IconLeft + Metrics.SearchIconSize - FluentScaleX(4),
+    IconTop + Metrics.SearchIconSize - FluentScaleX(4));
+  Canvas.LineTo(IconLeft + Metrics.SearchIconSize, IconTop + Metrics.SearchIconSize);
+  Canvas.Pen.Color := OldPenColor;
+  Canvas.Pen.Width := OldPenWidth;
+  Canvas.Brush.Style := OldBrushStyle;
+end;
+
+end.

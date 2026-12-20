@@ -95,6 +95,11 @@ type
     SearchFieldWidth: Integer;
     SearchFieldHeight: Integer;
     SearchFieldRadius: Integer;
+    SearchIconSize: Integer;
+    SearchIconLeftPadding: Integer;
+    SearchTextGap: Integer;
+    SearchTextRightPadding: Integer;
+    SearchEditHeight: Integer;
     BaseFontSize: Integer;
     SecondaryFontSize: Integer;
   end;

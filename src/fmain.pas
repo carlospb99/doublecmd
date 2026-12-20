@@ -955,6 +955,7 @@ type
     procedure ShowOptionsLayout(Data: PtrInt);
     procedure UpdateFluentPresentation;
     procedure ToggleFluentTheme(Sender: TObject);
+    procedure FluentSearchBoxSearch(Sender: TObject; const AText: String);
     procedure ToggleFullscreenConsole;
     procedure GetOrCreateTabTerminal(Page: TFileViewPage; AParent: TWinControl);
     procedure SwitchTabTerminal(Notebook: TFileViewNotebook);
@@ -6570,6 +6571,22 @@ begin
   shpFluentToolbarBorder.Visible := gFluentStyleEnabled;
   shpFluentToolbarBorder.Brush.Color := Palette.Border;
 
+  if not Assigned(FFluentSearchBox) then
+  begin
+    FFluentSearchBox := TFluentSearchBox.Create(MainToolbar);
+    FFluentSearchBox.Parent := MainToolbar;
+    FFluentSearchBox.Align := alRight;
+    FFluentSearchBox.OnSearch := @FluentSearchBoxSearch;
+  end;
+  FFluentSearchBox.Visible := gFluentStyleEnabled;
+  if gFluentStyleEnabled then
+  begin
+    FFluentSearchBox.Width := Metrics.SearchFieldWidth;
+    FFluentSearchBox.Height := Metrics.ToolbarHeight;
+    FFluentSearchBox.BorderSpacing.Right := Metrics.PanelOuterPadding;
+    FFluentSearchBox.UpdateTheme;
+  end;
+
   if not Assigned(pnlFluentStatus) then
   begin
     pnlFluentStatus := TPanel.Create(Self);
@@ -6768,6 +6785,12 @@ begin
   pnlCmdLine.Invalidate;
   MainToolbar.Invalidate;
   pnlNotebooksResize(pnlNotebooks);
+end;
+
+procedure TfrmMain.FluentSearchBoxSearch(Sender: TObject; const AText: String);
+begin
+  if Assigned(FCommands) and (AText <> '') then
+    FCommands.cm_QuickSearch([AText]);
 end;
 
 procedure TfrmMain.ToggleFluentTheme(Sender: TObject);

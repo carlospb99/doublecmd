@@ -27,7 +27,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, StdCtrls, Buttons, ActnList, uDescr,
-  uFormCommands, KASButtonPanel, uFileView;
+  uFormCommands, KASButtonPanel, uFileView, LMessages;
 
 type
 
@@ -52,6 +52,9 @@ type
     FDescr: TDescription;
     FCommands: TFormCommands;
     procedure DisplayEncoding;
+    procedure ApplyFluentDescriptionTheme(AControl: TControl);
+  protected
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
     property Commands: TFormCommands read FCommands implements IFormCommands;
   public
     constructor Create(TheOwner: TComponent); override;
@@ -111,12 +114,7 @@ end;
 
 { TfrmDescrEdit }
 
-procedure TfrmDescrEdit.FormCreate(Sender: TObject);
-var
-  HMForm: THMForm;
-  Hotkey: THotkey;
-
-  procedure ApplyFluentDescriptionTheme(AControl: TControl);
+procedure TfrmDescrEdit.ApplyFluentDescriptionTheme(AControl: TControl);
   var
     ChildIndex: Integer;
   begin
@@ -150,6 +148,11 @@ var
       for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
         ApplyFluentDescriptionTheme(TWinControl(AControl).Controls[ChildIndex]);
   end;
+
+procedure TfrmDescrEdit.FormCreate(Sender: TObject);
+var
+  HMForm: THMForm;
+  Hotkey: THotkey;
 begin
   InitPropStorage(Self);
 
@@ -166,6 +169,18 @@ begin
     ApplyFluentDescriptionTheme(Self);
   end;
 end;
+
+procedure TfrmDescrEdit.CMThemeChanged(var Message: TLMessage);
+begin
+  inherited;
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentDescriptionTheme(Self);
+  end;
+end;
+
 
 procedure TfrmDescrEdit.FormDestroy(Sender: TObject);
 begin

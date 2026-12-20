@@ -100,7 +100,7 @@ begin
 
   CenterX := (ButtonRect.Left + ButtonRect.Right) div 2;
   CenterY := (ButtonRect.Top + ButtonRect.Bottom) div 2;
-  Radius := FluentScaleX(5);
+  Radius := FluentScaleX(6);
   Canvas.Pen.Color := Palette.Accent;
   Canvas.Pen.Width := FluentScaleX(1);
   Canvas.Brush.Style := bsSolid;

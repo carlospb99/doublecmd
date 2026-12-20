@@ -1054,3 +1054,9 @@ Auditoría de teclado de pestañas Fluent:
 Ajuste de superficies de la barra F3–F8:
 - El estado normal y deshabilitado de los botones usa el color de superficie del panel, no el fondo exterior de la ventana.
 - Se conserva el borde semántico, el hover, la selección al pulsar y la jerarquía de texto; esto reproduce el fondo transparente de la maqueta sobre la superficie real del pie del panel.
+
+
+Integración y foco del sistema de pestañas:
+- Se eliminaron declaraciones duplicadas de los callbacks de activación y creación de pestañas en `TFileViewNotebook`; las implementaciones y asignaciones de eventos se mantienen únicas.
+- Al desplazar la tira de pestañas con sus controles de desbordamiento, el índice de foco por teclado se sincroniza con el primer elemento visible para que el indicador no quede fuera del área presentada.
+- El redimensionamiento de la barra F3–F8 continúa conectado al evento `OnResize` de su contenedor y recalcula posiciones de etiquetas y botones.

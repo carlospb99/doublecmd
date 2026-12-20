@@ -71,6 +71,14 @@ procedure TfrmPrintSetup.FormCreate(Sender: TObject);
       FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
       TLabel(AControl).Font.Color:= FluentCurrentPalette.Text;
     end
+    else if AControl is TFloatSpinEditEx then
+    begin
+      TFloatSpinEditEx(AControl).ParentColor:= False;
+      TFloatSpinEditEx(AControl).Color:= FluentCurrentPalette.Button;
+      TFloatSpinEditEx(AControl).ParentFont:= False;
+      FluentApplyFont(TFloatSpinEditEx(AControl).Font, ffrSecondary);
+      TFloatSpinEditEx(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
     else if AControl is TButton then
     begin
       TButton(AControl).ParentFont:= False;

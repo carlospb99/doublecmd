@@ -309,3 +309,7 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   brush, and pen in a `try..finally` block. The shared rounded-surface renderer,
   glyph, and caption therefore cannot leak drawing state into later controls,
   including when painting exits through an exception.
+
+- `TFluentSearchBox.Paint` also restores pen and brush state through
+  `try..finally`, including the pen style used by its search glyph. This keeps
+  custom drawing isolated from the embedded editor and subsequent LCL paints.

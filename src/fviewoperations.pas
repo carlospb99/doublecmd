@@ -339,7 +339,7 @@ begin
       end;
     else          // Paint "Hourglass"
       begin
-        if gFluentStyleEnabled then Canvas.Brush.Color := FluentCurrentPalette.Warning
+        if gFluentStyleEnabled then Canvas.Brush.Color := FluentCurrentPalette.SecondaryText
         else Canvas.Brush.Color := RGBToColor(255, 255, 255);
         DrawMovePolygon(Canvas, StatusIconHourglass1, IconRect.Left, IconRect.Top);
         DrawMovePolygon(Canvas, StatusIconHourglass2, IconRect.Left, IconRect.Top);

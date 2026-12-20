@@ -64,6 +64,7 @@ type
     PathChevronSize: Integer;
     ColumnHeaderHeight: Integer;
     ColumnHeaderHorizontalPadding: Integer;
+    ColumnHeaderSortIconGap: Integer;
     FileRowHeight: Integer;
     FileRowVerticalMargin: Integer;
     FileSelectionSlotWidth: Integer;
@@ -193,6 +194,7 @@ begin
   Result.PathChevronSize := FluentScaleX(12);
   Result.ColumnHeaderHeight := FluentScaleY(28);
   Result.ColumnHeaderHorizontalPadding := FluentScaleX(14);
+  Result.ColumnHeaderSortIconGap := FluentScaleX(6);
   Result.FileRowHeight := FluentScaleY(35);
   Result.FileRowVerticalMargin := FluentScaleY(1);
   Result.FileSelectionSlotWidth := FluentScaleX(32);

@@ -103,7 +103,7 @@ implementation
 {$R *.lfm}
 
 uses
-  LCLVersion;
+  LCLVersion, uFluentTheme, uFluentStyle;
 
 procedure TfrmAttributesEdit.btnOkClick(Sender: TObject);
 begin
@@ -143,6 +143,55 @@ begin
 end;
 
 constructor TfrmAttributesEdit.Create(TheOwner: TComponent);
+var
+  procedure ApplyFluentAttributesTheme(AControl: TControl);
+  var
+    I: Integer;
+  begin
+    if AControl is TPanel then
+    begin
+      TPanel(AControl).ParentColor:= False;
+      TPanel(AControl).Color:= FluentCurrentPalette.Background;
+    end
+    else if AControl is TGroupBox then
+    begin
+      TGroupBox(AControl).ParentColor:= False;
+      TGroupBox(AControl).Color:= FluentCurrentPalette.Background;
+      TGroupBox(AControl).ParentFont:= False;
+      FluentApplyFont(TGroupBox(AControl).Font, ffrSecondary);
+      TGroupBox(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TLabel then
+    begin
+      TLabel(AControl).ParentFont:= False;
+      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+      TLabel(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TEdit then
+    begin
+      TEdit(AControl).ParentColor:= False;
+      TEdit(AControl).Color:= FluentCurrentPalette.Button;
+      TEdit(AControl).ParentFont:= False;
+      FluentApplyFont(TEdit(AControl).Font, ffrSecondary);
+      TEdit(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TCheckBox then
+    begin
+      TCheckBox(AControl).ParentFont:= False;
+      FluentApplyFont(TCheckBox(AControl).Font, ffrSecondary);
+      TCheckBox(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TButton then
+    begin
+      TButton(AControl).ParentFont:= False;
+      FluentApplyFont(TButton(AControl).Font, ffrSecondary);
+      TButton(AControl).Font.Color:= FluentCurrentPalette.Text;
+      TButton(AControl).Color:= FluentCurrentPalette.Button;
+    end;
+    if AControl is TWinControl then
+      for I:= 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentAttributesTheme(TWinControl(AControl).Controls[I]);
+  end;
 begin
   FOnOk := nil;
   FUpdatingControls := False;
@@ -152,6 +201,12 @@ begin
 {$ELSEIF DEFINED(UNIX)}
   pnlUnixAttrs.Visible := True;
 {$ENDIF}
+  if gFluentStyleEnabled then
+  begin
+    ParentColor:= False;
+    Color:= FluentCurrentPalette.Background;
+    ApplyFluentAttributesTheme(Self);
+  end;
 end;
 
 procedure TfrmAttributesEdit.Reset;

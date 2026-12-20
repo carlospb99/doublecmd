@@ -777,3 +777,17 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   frame and generated button-panel controls. The plugin configuration dialog also
   refreshes its nested controls while preserving plugin paths, capability flags,
   extension lists, and existing plugin configuration actions.
+
+
+- La auditoría de formularios detectó que `TfrmButtonForm` aplicaba el tema solo
+  durante la construcción. Su rutina de estilo ahora es un método reutilizable
+  y el formulario base responde a `CM_THEMECHANGED`; esto cubre también los
+  diálogos derivados que no implementan un controlador propio.
+- `TfrmSplitter` completa esa cobertura con los controles propios de división
+  de archivos (grupo, selector de tamaño, unidades, campos y opciones) y
+  vuelve a aplicar su estilo después de un cambio de tema. Se mantienen intactos
+  el cálculo de volúmenes, las rutas, la validación y la ejecución de la operación.
+- El splash de inicio conserva su presentación compacta independiente, y
+  `TfrmConnectionManager` no se incorpora a la migración porque su constructor
+  y la carga de conexiones están actualmente comentados. El formulario
+  `TfrmHackForm` es un contenedor vacío sin interfaz funcional.

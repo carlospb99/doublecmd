@@ -200,12 +200,18 @@ var
   OldBrushColor: TColor;
   OldBrushStyle: TBrushStyle;
   OldFontColor: TColor;
+  OldPenColor: TColor;
+  OldPenStyle: TPenStyle;
+  OldPenWidth: Integer;
   IsSelected: Boolean;
 begin
   ListBox := Control as TListBox;
   OldBrushColor := ListBox.Canvas.Brush.Color;
   OldBrushStyle := ListBox.Canvas.Brush.Style;
   OldFontColor := ListBox.Canvas.Font.Color;
+  OldPenColor := ListBox.Canvas.Pen.Color;
+  OldPenStyle := ListBox.Canvas.Pen.Style;
+  OldPenWidth := ListBox.Canvas.Pen.Width;
   try
     IsSelected := odSelected in State;
     if not IsSelected and Assigned(ListBox.Items.Objects[Index]) then
@@ -231,12 +237,15 @@ begin
     ListBox.Canvas.TextRect(ARect, ARect.Left + 2, ARect.Top,
       ListBox.Items[Index]);
 
-    if IsSelected and (odFocused in State) then
+    if gFluentStyleEnabled and IsSelected and (odFocused in State) then
       ListBox.Canvas.DrawFocusRect(ARect);
   finally
     ListBox.Canvas.Brush.Color := OldBrushColor;
     ListBox.Canvas.Brush.Style := OldBrushStyle;
     ListBox.Canvas.Font.Color := OldFontColor;
+    ListBox.Canvas.Pen.Color := OldPenColor;
+    ListBox.Canvas.Pen.Style := OldPenStyle;
+    ListBox.Canvas.Pen.Width := OldPenWidth;
   end;
 end;
 

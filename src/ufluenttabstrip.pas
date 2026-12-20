@@ -37,6 +37,13 @@ type
     function ScrollAt(const APoint: TPoint): Boolean;
     property TabCaptions: TStringList read FTabCaptions;
     property ActiveIndex: Integer read FActiveIndex write SetActiveIndex;
+  published
+    property OnMouseDown;
+    property OnMouseMove;
+    property OnMouseUp;
+    property OnMouseWheel;
+    property OnDragOver;
+    property OnDragDrop;
   end;
 
 implementation

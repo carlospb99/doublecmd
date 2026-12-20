@@ -924,12 +924,12 @@ begin
 end;
 
 procedure TFileViewNotebook.MouseDown(Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+{$IF DEFINED(LCLGTK2)}
 var
-  {$IF DEFINED(LCLGTK2)}
   ArrowWidth: Integer;
   arrow_spacing: gint = 0;
   scroll_arrow_hlength: gint = 16;
-  {$ENDIF}
+{$ENDIF}
 begin
   inherited;
 

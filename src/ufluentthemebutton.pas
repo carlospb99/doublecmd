@@ -96,7 +96,7 @@ begin
     (ClientWidth + Metrics.ThemeButtonWidth) div 2,
     (ClientHeight + Metrics.ThemeButtonHeight) div 2);
   FluentDrawRoundedSurface(Canvas, ButtonRect, SurfaceColor, Palette.Border,
-    Metrics.ThemeButtonRadius, FluentScaleX(1));
+    Metrics.ThemeButtonRadius, Metrics.ThemeButtonRadius, FluentScaleX(1));
 
   CenterX := (ButtonRect.Left + ButtonRect.Right) div 2;
   CenterY := (ButtonRect.Top + ButtonRect.Bottom) div 2;

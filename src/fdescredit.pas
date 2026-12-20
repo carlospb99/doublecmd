@@ -115,8 +115,42 @@ procedure TfrmDescrEdit.FormCreate(Sender: TObject);
 var
   HMForm: THMForm;
   Hotkey: THotkey;
+
+  procedure ApplyFluentDescriptionTheme(AControl: TControl);
+  var
+    ChildIndex: Integer;
+  begin
+    if AControl is TMemo then
+    begin
+      TMemo(AControl).ParentColor := False;
+      TMemo(AControl).Color := FluentCurrentPalette.BackgroundSecondary;
+      TMemo(AControl).ParentFont := False;
+      FluentApplyFont(TMemo(AControl).Font, ffrSecondary);
+      TMemo(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TStaticText then
+    begin
+      TStaticText(AControl).ParentFont := False;
+      FluentApplyFont(TStaticText(AControl).Font, ffrSecondary);
+      TStaticText(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TLabel then
+    begin
+      TLabel(AControl).ParentFont := False;
+      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+      TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TBitBtn then
+    begin
+      TBitBtn(AControl).ParentFont := False;
+      FluentApplyFont(TBitBtn(AControl).Font, ffrSecondary);
+      TBitBtn(AControl).Font.Color := FluentCurrentPalette.Text;
+    end;
+    if AControl is TWinControl then
+      for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentDescriptionTheme(TWinControl(AControl).Controls[ChildIndex]);
+  end;
 begin
-  // Initialize property storage
   InitPropStorage(Self);
 
   HMForm := HotMan.Register(Self, HotkeysCategory);
@@ -124,6 +158,13 @@ begin
 
   if Assigned(Hotkey) then
     btnOK.Caption := btnOK.Caption + ' (' + ShortcutsToText(Hotkey.Shortcuts) + ')';
+
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentDescriptionTheme(Self);
+  end;
 end;
 
 procedure TfrmDescrEdit.FormDestroy(Sender: TObject);

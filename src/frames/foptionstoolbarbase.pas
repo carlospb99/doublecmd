@@ -32,7 +32,8 @@ uses
   ComCtrls, ExtCtrls, Buttons, Menus,
   //DC
   uGlobs, fOptionsFrame, KASToolBar, KASToolItems, uFormCommands,
-  uHotkeyManager, DCBasicTypes, fOptionsHotkeysEditHotkey, DCXmlConfig;
+  uHotkeyManager, DCBasicTypes, fOptionsHotkeysEditHotkey, DCXmlConfig,
+  uFluentTheme, uFluentStyle;
 
 type
 
@@ -599,6 +600,14 @@ end;
 function TfrmOptionsToolbarBase.CreateToolbar(Items: TKASToolBarItems): TKASToolBar;
 begin
   Result := TKASToolBar.Create(pnToolbars);
+  if gFluentStyleEnabled then
+  begin
+    Result.ParentColor := False;
+    Result.Color := FluentCurrentPalette.Background;
+    Result.ParentFont := False;
+    FluentApplyFont(Result.Font, ffrSecondary);
+    Result.Font.Color := FluentCurrentPalette.Text;
+  end;
   Result.AutoSize                := True;
   Result.Anchors := [akTop, akLeft, akRight];
   Result.Constraints.MinHeight   := 24;

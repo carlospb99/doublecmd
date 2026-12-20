@@ -6607,7 +6607,11 @@ begin
   Metrics := FluentMetrics;
   Palette := FluentCurrentPalette;
   if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := Palette.Background;
     ApplyFluentControlTheme(Self);
+  end;
   case gFluentThemePreference of
     1: mnuConfigFluentTheme.Caption := 'Tema Fluent: Claro';
     2: mnuConfigFluentTheme.Caption := 'Tema Fluent: Oscuro';

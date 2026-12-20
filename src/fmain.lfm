@@ -1001,7 +1001,7 @@ object frmMain: TfrmMain
     FullRepaint = False
     TabOrder = 3
     Visible = False
-    object btnF3: TSpeedButton
+    object btnF3: TFluentSpeedButton
       Left = 0
       Height = 20
       Top = 0
@@ -1011,7 +1011,7 @@ object frmMain: TfrmMain
       OnMouseWheelDown = btnF3MouseWheelDown
       OnMouseWheelUp = btnF3MouseWheelUp
     end
-    object btnF4: TSpeedButton
+    object btnF4: TFluentSpeedButton
       Left = 89
       Height = 20
       Top = 0
@@ -1021,7 +1021,7 @@ object frmMain: TfrmMain
       OnMouseWheelDown = btnF3MouseWheelDown
       OnMouseWheelUp = btnF3MouseWheelUp
     end
-    object btnF5: TSpeedButton
+    object btnF5: TFluentSpeedButton
       Left = 173
       Height = 20
       Top = 0
@@ -1031,7 +1031,7 @@ object frmMain: TfrmMain
       OnMouseWheelDown = btnF3MouseWheelDown
       OnMouseWheelUp = btnF3MouseWheelUp
     end
-    object btnF6: TSpeedButton
+    object btnF6: TFluentSpeedButton
       Left = 265
       Height = 20
       Top = 0
@@ -1041,7 +1041,7 @@ object frmMain: TfrmMain
       OnMouseWheelDown = btnF3MouseWheelDown
       OnMouseWheelUp = btnF3MouseWheelUp
     end
-    object btnF7: TSpeedButton
+    object btnF7: TFluentSpeedButton
       Left = 359
       Height = 20
       Top = 0
@@ -1052,7 +1052,7 @@ object frmMain: TfrmMain
       OnMouseWheelDown = btnF3MouseWheelDown
       OnMouseWheelUp = btnF3MouseWheelUp
     end
-    object btnF8: TSpeedButton
+    object btnF8: TFluentSpeedButton
       Left = 471
       Height = 20
       Top = 0

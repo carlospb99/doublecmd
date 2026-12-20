@@ -49,6 +49,7 @@ constructor TFluentSearchBox.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
   ControlStyle := ControlStyle + [csAcceptsControls, csOpaque];
+  TabStop := False;
   Width := FluentMetrics.SearchFieldWidth;
   Height := FluentMetrics.ToolbarHeight;
 
@@ -65,6 +66,7 @@ begin
   FPlaceholder.Parent := Self;
   FPlaceholder.AutoSize := False;
   FPlaceholder.Transparent := True;
+  FPlaceholder.ParentFont := False;
   FPlaceholder.Cursor := crIBeam;
   FPlaceholder.Caption := 'Buscar en archivos';
   FPlaceholder.OnClick := @PlaceholderClick;

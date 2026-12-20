@@ -7,6 +7,7 @@ object frmBenchmark: TfrmBenchmark
   ClientHeight = 560
   ClientWidth = 480
   OnClose = FormClose
+  OnCreate = FormCreate
   Position = poOwnerFormCenter
   ShowInTaskBar = stAlways
   LCLVersion = '1.8.1.0'

@@ -368,7 +368,8 @@ begin
     if Assigned(FOnSegmentClick) then
       FOnSegmentClick(Self, FSegmentPaths[ReleasedIndex]);
   end
-  else if (Button = mbLeft) and (ReleasedIndex < 0) and
+  else if (Button = mbLeft) and (FPressedIndex < 0) and
+          (ReleasedIndex < 0) and
           (not PtInRect(FRefreshRect, Point(X, Y))) then
   begin
     if Assigned(FOnBlankClick) then FOnBlankClick(Self);

@@ -497,6 +497,7 @@ begin
   FFluentTabStrip.OnMouseDown := @FluentTabMouseDown;
   FFluentTabStrip.OnMouseMove := @FluentTabMouseMove;
   FFluentTabStrip.OnMouseUp := @FluentTabMouseUp;
+  FFluentTabStrip.ShowHint := True;
   FFluentTabStrip.OnShowHint := @TabShowHint;
   FFluentTabStrip.OnDragOver := @FluentTabDragOver;
   FFluentTabStrip.OnDragDrop := @FluentTabDragDrop;
@@ -827,7 +828,7 @@ begin
         FLastMouseDownTime := Now;
         FLastMouseDownPageIndex := FDraggedPageIndex;
       end
-      else if (FDraggedPageIndex = FLastMouseDownPageIndex) and (FDraggedPageIndex <> -1) then
+      else if (FDraggedPageIndex = FLastMouseDownPageIndex) then
       begin
 {$IFNDEF LCLCOCOA}
         OnDblClick(Self);
@@ -994,7 +995,8 @@ begin
   if HandleAllocated and (DC <> 0) then
   begin
     ARect := Classes.Rect(0, 0, Width, Height);
-    Windows.TabCtrl_AdjustRect(Handle, False, ARect);
+    if not gFluentStyleEnabled then
+      Windows.TabCtrl_AdjustRect(Handle, False, ARect);
     SaveIndex := SaveDC(DC);
     Clip := ExcludeClipRect(DC, ARect.Left, ARect.Top, ARect.Right, ARect.Bottom);
     if Clip <> NullRegion then

@@ -110,7 +110,7 @@ implementation
 {$R *.lfm}
 
 uses
-  HelpIntfs, LCLProc, LCLVersion, LazUTF8, LResources, Menus, Translations, Graphics,
+  HelpIntfs, LCLProc, LCLVersion, LazUTF8, LResources, Menus, Translations, Graphics, Grids,
   DCStrUtils, uTranslator, uLng, uGlobsPaths, fMain,
   uGlobs, uFluentTheme, uFluentStyle;
 
@@ -259,6 +259,16 @@ begin
     FluentApplyFont(TTreeView(AControl).Font, ffrSecondary);
     TTreeView(AControl).Font.Color := FluentCurrentPalette.Text;
   end
+  else if AControl is TStringGrid then
+  begin
+    TStringGrid(AControl).ParentColor := False;
+    TStringGrid(AControl).Color := FluentCurrentPalette.BackgroundSecondary;
+    TStringGrid(AControl).FixedColor := FluentCurrentPalette.Background;
+    TStringGrid(AControl).ParentFont := False;
+    FluentApplyFont(TStringGrid(AControl).Font, ffrSecondary);
+    TStringGrid(AControl).Font.Color := FluentCurrentPalette.Text;
+    TStringGrid(AControl).FixedFont.Color := FluentCurrentPalette.Text;
+  end
   else if AControl is TListView then
   begin
     TListView(AControl).ParentColor := False;
@@ -322,6 +332,14 @@ begin
     TSpinEditEx(AControl).ParentFont := False;
     FluentApplyFont(TSpinEditEx(AControl).Font, ffrSecondary);
     TSpinEditEx(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TMemo then
+  begin
+    TMemo(AControl).ParentColor := False;
+    TMemo(AControl).Color := FluentCurrentPalette.BackgroundSecondary;
+    TMemo(AControl).ParentFont := False;
+    FluentApplyFont(TMemo(AControl).Font, ffrSecondary);
+    TMemo(AControl).Font.Color := FluentCurrentPalette.Text;
   end
   else if AControl is TCustomEdit then
   begin

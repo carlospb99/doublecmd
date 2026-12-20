@@ -42,9 +42,9 @@ type
     procedure FormCreate(Sender: TObject);
   private
     procedure ApplyFluentConfirmTheme(AControl: TControl);
+    { private declarations }
   protected
     procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
-    { private declarations }
   public
     { public declarations }
   end;

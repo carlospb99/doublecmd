@@ -6492,6 +6492,10 @@ end;
 procedure TfrmMain.ShowOptionsLayout(Data: PtrInt);
 begin
   ShowOptions('TfrmOptionsLayout');
+  if Assigned(nbLeft) then
+    nbLeft.UpdateFluentPresentation;
+  if Assigned(nbRight) then
+    nbRight.UpdateFluentPresentation;
 end;
 
 procedure TfrmMain.ToggleFullscreenConsole;

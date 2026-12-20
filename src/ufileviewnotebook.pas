@@ -197,6 +197,7 @@ type
     procedure RemovePage(var aPage: TFileViewPage);
     procedure DestroyAllPages;
     procedure UpdateFluentTabStrip;
+    procedure UpdateFluentPresentation;
     procedure ActivatePrevTab;
     procedure ActivateNextTab;
     procedure ActivateTabByIndex(Index: Integer);
@@ -1081,6 +1082,11 @@ begin
     TabHeight := 0;
   end;
   UpdateFluentTabStrip;
+end;
+
+procedure TFileViewNotebook.UpdateFluentPresentation;
+begin
+  UpdateFluentTabHeight;
 end;
 
 procedure TFileViewNotebook.UpdateFluentTabStrip;

@@ -89,7 +89,9 @@ begin
   if AValue >= FTabCaptions.Count then AValue := FTabCaptions.Count - 1;
   if FActiveIndex = AValue then Exit;
   FActiveIndex := AValue;
-  if AValue >= 0 then FFirstVisibleIndex := AValue;
+  if (AValue >= 0) and ((AValue >= Length(FTabRects)) or
+     (FTabRects[AValue].Right <= FTabRects[AValue].Left)) then
+    FFirstVisibleIndex := AValue;
   Invalidate;
 end;
 

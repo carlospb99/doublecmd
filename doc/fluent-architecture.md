@@ -369,3 +369,6 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   button typography/surfaces at creation. The custom KAS progress bars retain
   their existing state-specific rendering and color preferences, and operation
   controls, pause/cancel behavior, and queue handling are not modified.
+- The operation-queue confirmation dialog receives Fluent window and panel
+  surfaces plus button typography. Queue selection, hotkey registration,
+  command dispatch, and native button glyphs remain unchanged.

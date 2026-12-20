@@ -1629,11 +1629,9 @@ var
                           aRect.Top + (aRect.Height - FluentSizes.FileSelectionBoxSize) div 2,
                           aRect.Left + FluentPx(24),
                           aRect.Top + (aRect.Height + FluentSizes.FileSelectionBoxSize) div 2);
-        Canvas.Brush.Style := bsSolid;
-        Canvas.Brush.Color := FluentColors.Accent;
-        Canvas.Pen.Color := FluentColors.Accent;
-        Canvas.RoundRect(CheckRect.Left, CheckRect.Top,
-                         CheckRect.Right, CheckRect.Bottom, FluentSizes.FileSelectionBoxRadius, FluentSizes.FileSelectionBoxRadius);
+        FluentDrawRoundedSurface(Canvas, CheckRect, FluentColors.Accent,
+          FluentColors.Accent, FluentSizes.FileSelectionBoxRadius,
+          FluentSizes.FileSelectionBoxRadius, 1);
         Canvas.Pen.Color := clWhite;
         Canvas.Pen.Width := 2;
         Canvas.Line(CheckRect.Left + FluentSizes.FileSelectionBoxRadius, CheckRect.Top + FluentPx(8),
@@ -1774,10 +1772,11 @@ var
 
       if IsFluentCursor and (ACol = 0) then
       begin
-        Canvas.Brush.Color := FluentColors.Accent;
-        Canvas.Pen.Color := FluentColors.Accent;
-        Canvas.FillRect(Rect(aRect.Left + FluentSizes.FileRowHorizontalMargin, aRect.Top + FluentSizes.FileRowVerticalMargin,
-                             aRect.Left + (FluentSizes.FileRowHorizontalMargin + FluentSizes.FileRowFocusIndicatorWidth), aRect.Bottom - FluentSizes.FileRowVerticalMargin));
+        FluentDrawFocusIndicator(Canvas,
+          Rect(aRect.Left + FluentSizes.FileRowHorizontalMargin,
+               aRect.Top + FluentSizes.FileRowVerticalMargin,
+               aRect.Right, aRect.Bottom - FluentSizes.FileRowVerticalMargin),
+          FluentColors.Accent, FluentSizes.FileRowFocusIndicatorWidth);
       end;
 
       Canvas.Font.Color := TextColor;

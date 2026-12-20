@@ -800,3 +800,11 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   `TButton` de la ventana principal usan el rol tipográfico secundario común,
   manteniendo los overrides semánticos posteriores (como las teclas de función),
   los glyphs, las acciones y el comportamiento clásico.
+
+
+- La cabecera de los paneles de archivos conserva la fuente configurable del
+  usuario en el modo clásico. En Fluent, la ruta de navegación nativa usa el
+  rol tipográfico secundario compartido; al volver al modo clásico recupera la
+  fuente configurada. La transición se aplica tanto al activar/desactivar la
+  presentación como al actualizar las opciones de fuente, sin modificar la
+  navegación, el historial ni la edición de rutas.

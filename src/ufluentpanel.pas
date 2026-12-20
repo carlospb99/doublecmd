@@ -5,7 +5,7 @@ unit uFluentPanel;
 interface
 
 uses
-  Classes, Graphics, Controls, LCLIntf, uGlobs, uFluentTheme, uFluentStyle;
+  Classes, Graphics, Controls, LCLIntf, uGlobs, uFluentTheme, uFluentStyle, uFluentRenderer;
 
 type
   TFluentPanel = class(TCustomControl)

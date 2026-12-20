@@ -12,7 +12,7 @@ unit uFluentBreadcrumb;
 interface
 
 uses
-  Classes, SysUtils, Types, Graphics, Controls, uFluentTheme, uFluentStyle;
+  Classes, SysUtils, Types, Graphics, Controls, uFluentTheme, uFluentStyle, uFluentRenderer;
 
 type
   TFluentBreadcrumbSegmentClick = procedure(Sender: TObject;

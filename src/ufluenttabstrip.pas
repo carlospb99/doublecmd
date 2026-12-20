@@ -11,7 +11,7 @@ unit uFluentTabStrip;
 interface
 
 uses
-  Classes, SysUtils, Types, Graphics, Controls, uFluentTheme, uFluentStyle;
+  Classes, SysUtils, Types, Graphics, Controls, uFluentTheme, uFluentStyle, uFluentRenderer;
 
 type
   TFluentTabStrip = class(TCustomControl)

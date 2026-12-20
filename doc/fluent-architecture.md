@@ -65,7 +65,7 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   de 44 px con campo de 32 px y barra inferior de funciones de 42 px. En Fluent
   se presentan F3–F8 y se ocultan F9–F10; el modo clásico restaura las
   dimensiones, visibilidad y distribución originales.
-- `TFileViewWithPanels` aplica una barra de estado de 28 px, tipografía
+- `TFileViewWithPanels` aplica una pie de panel de 26 px, tipografía
   secundaria y colores semánticos; la altura y fuente clásicas se restauran al
   desactivar Fluent.
 - `TFluentTabStrip` es una banda visual independiente. No posee páginas ni

@@ -387,3 +387,7 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   chrome. Individual option-editor widgets, the options tree, and their
   specialized rendering/settings are deliberately left under their own
   implementations.
+- The path-range, text-range, and search/replace helper dialogs apply Fluent
+  window, panel, label, edit, radio-button, checkbox, and standard-button
+  styling. Their text-selection calculations, search history, and native
+  editing behavior remain unchanged.

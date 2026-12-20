@@ -718,3 +718,15 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   title-like headers remains active while drawing the cell, but no longer
   leaks into subsequent grid painting. This does not alter file-row rendering,
   sort indicators, user column alignment, or classic-mode colors.
+
+- The file viewer now reapplies its Fluent window, text, folder-list, and status
+  surfaces when the application theme changes. Its scaled-image fast path also
+  restores the canvas brush and antialiasing mode after drawing, without
+  changing image pixels, transparency backgrounds, or editing behavior.
+- The text editor and file differ window now reapply their Fluent surfaces when
+  the application theme changes. The editor continues to refresh its selected
+  syntax highlighter, and the differ continues to retain configured added,
+  deleted, and modified colors.
+- The operations progress panel now restores the incoming canvas font, pen,
+  and brush colors and styles after painting. Progress-state colors, gradients,
+  paused/stopped patterns, and queue interaction remain unchanged.

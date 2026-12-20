@@ -112,6 +112,7 @@ var
   AccentRadiusX, AccentRadiusY: Integer;
   J: Integer;
   Angle: Double;
+  OldAntialiasingMode: TAntialiasingMode;
   OverflowRight, HasOverflow: Boolean;
 begin
   Palette := GetPalette;
@@ -215,7 +216,13 @@ begin
       Canvas.Pen.Color := Palette.Accent;
       Canvas.Pen.Width := Metrics.TabAccentHeight;
       Canvas.Pen.Style := psSolid;
-      Canvas.Polyline(AccentPoints);
+      OldAntialiasingMode := Canvas.AntialiasingMode;
+      Canvas.AntialiasingMode := amOn;
+      try
+        Canvas.Polyline(AccentPoints);
+      finally
+        Canvas.AntialiasingMode := OldAntialiasingMode;
+      end;
       Canvas.Font.Color := Palette.Text;
     end
     else

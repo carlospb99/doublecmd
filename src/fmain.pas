@@ -6579,8 +6579,11 @@ var
   begin
     if AControl is TPanel then
     begin
+      // Ordinary panels are layout hosts, not Fluent content surfaces.
+      // Keep them on the window background so rounded TFluentPanel corners
+      // reveal the correct surrounding color.
       TPanel(AControl).ParentColor := False;
-      TPanel(AControl).Color := Palette.Panel;
+      TPanel(AControl).Color := Palette.Background;
     end
     else if AControl is TEdit then
     begin

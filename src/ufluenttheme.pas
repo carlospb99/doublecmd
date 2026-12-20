@@ -20,6 +20,7 @@ uses
 
 type
   TFluentThemeMode = (ftmLight, ftmDark);
+  TFluentThemePreference = (ftpSystem, ftpLight, ftpDark);
 
   TFluentPalette = record
     Background: TColor;
@@ -44,6 +45,8 @@ type
 
 function FluentPalette(AMode: TFluentThemeMode): TFluentPalette;
 function FluentCurrentThemeMode: TFluentThemeMode;
+function FluentThemePreference: TFluentThemePreference;
+procedure FluentSetThemePreference(APreference: TFluentThemePreference);
 function FluentCurrentPalette: TFluentPalette;
 
 implementation
@@ -53,8 +56,25 @@ uses
   uDarkStyle;
 {$ENDIF}
 
+var
+  GFluentThemePreference: TFluentThemePreference = ftpSystem;
+
+function FluentThemePreference: TFluentThemePreference;
+begin
+  Result := GFluentThemePreference;
+end;
+
+procedure FluentSetThemePreference(APreference: TFluentThemePreference);
+begin
+  GFluentThemePreference := APreference;
+end;
+
 function FluentCurrentThemeMode: TFluentThemeMode;
 begin
+  case GFluentThemePreference of
+    ftpLight: Exit(ftmLight);
+    ftpDark: Exit(ftmDark);
+  end;
   {$IF DEFINED(LCLWIN32) and DEFINED(DARKWIN)}
   if g_darkModeEnabled then
     Result := ftmDark

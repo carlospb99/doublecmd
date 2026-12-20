@@ -954,14 +954,29 @@ var
   end;
 var
   VertMid: Integer;
+  SavedFontColor: TColor;
+  SavedFontStyle: TFontStyles;
+  SavedBrushColor: TColor;
+  SavedBrushStyle: TBrushStyle;
+  SavedPenColor: TColor;
+  SavedPenStyle: TPenStyle;
+  SavedPenWidth: Integer;
 begin
   if not Assigned(Node.Data) then
     Exit;
 
-  Item := TViewBaseItem(Node.Data);
-  NodeRect := Node.DisplayRect(False);
+  SavedFontColor := Sender.Canvas.Font.Color;
+  SavedFontStyle := Sender.Canvas.Font.Style;
+  SavedBrushColor := Sender.Canvas.Brush.Color;
+  SavedBrushStyle := Sender.Canvas.Brush.Style;
+  SavedPenColor := Sender.Canvas.Pen.Color;
+  SavedPenStyle := Sender.Canvas.Pen.Style;
+  SavedPenWidth := Sender.Canvas.Pen.Width;
+  try
+    Item := TViewBaseItem(Node.Data);
+    NodeRect := Node.DisplayRect(False);
 
-  Item.Draw(Sender.Canvas, NodeRect);
+    Item.Draw(Sender.Canvas, NodeRect);
 
   if tvOperations.ShowButtons and Node.HasChildren and ((tvoShowRoot in tvOperations.Options) or (Node.Parent <> nil)) then
   begin
@@ -980,7 +995,16 @@ begin
     Sender.Canvas.LineTo(NodeRect.Right,NodeRect.Bottom-1);
   end;
 
-  DefaultDraw := False;
+    DefaultDraw := False;
+  finally
+    Sender.Canvas.Font.Color := SavedFontColor;
+    Sender.Canvas.Font.Style := SavedFontStyle;
+    Sender.Canvas.Brush.Color := SavedBrushColor;
+    Sender.Canvas.Brush.Style := SavedBrushStyle;
+    Sender.Canvas.Pen.Color := SavedPenColor;
+    Sender.Canvas.Pen.Style := SavedPenStyle;
+    Sender.Canvas.Pen.Width := SavedPenWidth;
+  end;
 end;
 
 procedure TfrmViewOperations.tvOperationsDeletion(Sender: TObject; Node: TTreeNode);

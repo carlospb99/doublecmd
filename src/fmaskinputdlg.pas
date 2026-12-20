@@ -70,7 +70,8 @@ implementation
 {$R *.lfm}
 
 uses
-  HelpIntfs, fAttributesEdit, fFindDlg, uGlobs, uSearchTemplate;
+  HelpIntfs, fAttributesEdit, fFindDlg, uGlobs, uSearchTemplate,
+  uFluentTheme, uFluentStyle;
 
 { ShowMaskInputDlg }
 function ShowMaskInputDlg(const sCaption, sPrompt: string; slValueList: TStringList; var sValue: string): boolean;
@@ -167,10 +168,66 @@ end;
 procedure TfrmMaskInputDlg.FormCreate(Sender: TObject);
 var
   I: integer;
+  procedure ApplyFluentMaskTheme(AControl: TControl);
+  var
+    J: Integer;
+  begin
+    if AControl is TLabel then
+    begin
+      TLabel(AControl).ParentFont:= False;
+      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+      TLabel(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TEdit then
+    begin
+      TEdit(AControl).ParentColor:= False;
+      TEdit(AControl).Color:= FluentCurrentPalette.Button;
+      TEdit(AControl).ParentFont:= False;
+      FluentApplyFont(TEdit(AControl).Font, ffrSecondary);
+      TEdit(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TComboBox then
+    begin
+      TComboBox(AControl).ParentColor:= False;
+      TComboBox(AControl).Color:= FluentCurrentPalette.Button;
+      TComboBox(AControl).ParentFont:= False;
+      FluentApplyFont(TComboBox(AControl).Font, ffrSecondary);
+      TComboBox(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TListBox then
+    begin
+      TListBox(AControl).ParentColor:= False;
+      TListBox(AControl).Color:= FluentCurrentPalette.BackgroundSecondary;
+      TListBox(AControl).ParentFont:= False;
+      FluentApplyFont(TListBox(AControl).Font, ffrSecondary);
+      TListBox(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TCheckBox then
+    begin
+      TCheckBox(AControl).ParentFont:= False;
+      FluentApplyFont(TCheckBox(AControl).Font, ffrSecondary);
+      TCheckBox(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TBitBtn then
+    begin
+      TBitBtn(AControl).ParentFont:= False;
+      FluentApplyFont(TBitBtn(AControl).Font, ffrSecondary);
+      TBitBtn(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end;
+    if AControl is TWinControl then
+      for J:= 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentMaskTheme(TWinControl(AControl).Controls[J]);
+  end;
 begin
   InitPropStorage(Self);
   for I := 0 to gSearchTemplateList.Count - 1 do
     lbxSearchTemplate.Items.Add(gSearchTemplateList.Templates[I].TemplateName);
+  if gFluentStyleEnabled then
+  begin
+    ParentColor:= False;
+    Color:= FluentCurrentPalette.Background;
+    ApplyFluentMaskTheme(Self);
+  end;
 end;
 
 procedure TfrmMaskInputDlg.btnDefineTemplateClick(Sender: TObject);

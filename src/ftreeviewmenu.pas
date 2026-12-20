@@ -177,6 +177,7 @@ type
     LastMousePos: TPoint;
   protected
     procedure UpdateColors;
+    procedure ApplyFluentChrome;
     procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
   public
     { public declarations }
@@ -203,7 +204,7 @@ uses
   LCLType, LCLIntf, LazUTF8,
 
   //DC
-  uLng, fMain, uGlobs, uAccentsUtils;
+  uLng, fMain, uGlobs, uAccentsUtils, uFluentTheme, uFluentStyle;
 
 const
   CONST_CANCEL_ACTION = -1;
@@ -369,6 +370,7 @@ begin
   FontOptionsToFont(gFonts[dcfTreeViewMenu], tvMainMenu.Font);
   TreeViewMenuGenericRoutineAndVarHolder := TTreeViewMenuGenericRoutineAndVarHolder.Create;
   UpdateColors;
+  ApplyFluentChrome;
   tvMainMenu.OnAdvancedCustomDrawItem := @TreeViewMenuGenericRoutineAndVarHolder.TreeViewMenuAdvancedCustomDrawItem;
   edSearchingEntryChange(nil);
 end;
@@ -934,9 +936,39 @@ begin
   end;
 end;
 
+procedure TfrmTreeViewMenu.ApplyFluentChrome;
+var
+  Palette: TFluentPalette;
+begin
+  if not gFluentStyleEnabled then Exit;
+  Palette := FluentCurrentPalette;
+
+  // Keep the tree's independently configurable item colors intact. Fluent
+  // styles only the popup shell and its search controls.
+  ParentColor := False;
+  Color := Palette.Background;
+  pnlAll.ParentColor := False;
+  pnlAll.Color := Palette.Background;
+  tbOptions.ParentColor := False;
+  tbOptions.Color := Palette.Background;
+  tbClose.ParentColor := False;
+  tbClose.Color := Palette.Background;
+
+  edSearchingEntry.ParentColor := False;
+  edSearchingEntry.Color := Palette.Button;
+  edSearchingEntry.ParentFont := False;
+  FluentApplyFont(edSearchingEntry.Font, ffrSecondary);
+  edSearchingEntry.Font.Color := Palette.Text;
+
+  lblSearchingEntry.ParentFont := False;
+  FluentApplyFont(lblSearchingEntry.Font, ffrSecondary);
+  lblSearchingEntry.Font.Color := Palette.SecondaryText;
+end;
+
 procedure TfrmTreeViewMenu.CMThemeChanged(var Message: TLMessage);
 begin
   UpdateColors;
+  ApplyFluentChrome;
   tvMainMenu.Repaint;
 end;
 

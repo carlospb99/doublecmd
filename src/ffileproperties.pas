@@ -862,10 +862,12 @@ begin
     Color := FluentCurrentPalette.Background;
     ApplyFluentPropertiesTheme(Self);
     sgPlugins.ParentColor := False;
-    sgPlugins.Color := FluentCurrentPalette.Button;
+    sgPlugins.Color := FluentCurrentPalette.BackgroundSecondary;
+    sgPlugins.FixedColor := FluentCurrentPalette.Background;
     sgPlugins.ParentFont := False;
     FluentApplyFont(sgPlugins.Font, ffrSecondary);
     sgPlugins.Font.Color := FluentCurrentPalette.Text;
+    sgPlugins.FixedFont.Assign(sgPlugins.Font);
   end;
 end;
 

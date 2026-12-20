@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls,
-  Spin, ButtonPanel, Argon2;
+  Spin, ButtonPanel, Argon2, LMessages;
 
 type
 
@@ -42,6 +42,10 @@ type
   private
     FTest: Boolean;
     function Test(Finish: Boolean): Boolean;
+    procedure ApplyFluentMasterKeyTheme(AControl: TControl);
+  protected
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
+
   end;
 
 function CreateMasterKey(Short: Boolean; out Password: String; out ArgonType: Targon2_type; out M: UInt32; out T, P: UInt16): Boolean;
@@ -86,8 +90,7 @@ end;
 
 { TfrmMasterKey }
 
-procedure TfrmMasterKey.FormCreate(Sender: TObject);
-  procedure ApplyFluentMasterKeyTheme(AControl: TControl);
+procedure TfrmMasterKey.ApplyFluentMasterKeyTheme(AControl: TControl);
   var
     ChildIndex: Integer;
   begin
@@ -145,28 +148,9 @@ procedure TfrmMasterKey.FormCreate(Sender: TObject);
       for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
         ApplyFluentMasterKeyTheme(TWinControl(AControl).Controls[ChildIndex]);
   end;
-begin
-  if gFluentStyleEnabled then
-  begin
-    ParentColor := False;
-    Color := FluentCurrentPalette.Background;
-    ApplyFluentMasterKeyTheme(Self);
-  end;
-end;
 
-function TfrmMasterKey.Test(Finish: Boolean): Boolean;
-const
-  HASH_LEN = 88;
-  SALT = 'a5abbcdd86a5d7f9c8a76ea7d0197ed1';
-  Buttons: array[Boolean] of TMsgDlgButtons = ([mbOK], [mbOK, mbCancel]);
-var
-  Ret: Integer;
-  Delay: Double;
-  StartTime: QWord;
-  Res: TModalResult;
-  ArgonType: Targon2_type;
-  t_cost, m_cost, parallelism: UInt32;
-  Hash: array[0..Pred(HASH_LEN)] of Byte;
+procedure TfrmMasterKey.FormCreate(Sender: TObject);
+procedure TfrmMasterKey.FormCreate(Sender: TObject);
 begin
   t_cost:= seIterations.Value;
   m_cost:= seMemory.Value * 1024;
@@ -194,6 +178,18 @@ begin
 
   Result:= FTest;
 end;
+
+procedure TfrmMasterKey.CMThemeChanged(var Message: TLMessage);
+begin
+  inherited;
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentMasterKeyTheme(Self);
+  end;
+end;
+
 
 procedure TfrmMasterKey.btnTestClick(Sender: TObject);
 begin

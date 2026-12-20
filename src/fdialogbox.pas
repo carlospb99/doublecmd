@@ -29,7 +29,7 @@ interface
 uses
   Classes, SysUtils, LResources, Forms, Controls, Graphics, Dialogs, StdCtrls,
   Types, Buttons, ExtCtrls, EditBtn, Extension, ComCtrls, DividerBevel, SynEdit,
-  RttiUtils, TypInfo;
+  RttiUtils, TypInfo, uGlobs, uFluentTheme, uFluentStyle;
 
 type
 
@@ -962,9 +962,96 @@ begin
 end;
 
 procedure TDialogBox.DialogBoxShow(Sender: TObject);
+  procedure ApplyFluentDialogTheme(AControl: TControl);
+  var
+    ChildIndex: Integer;
+  begin
+    if AControl is TPanel then
+    begin
+      TPanel(AControl).ParentColor := False;
+      TPanel(AControl).Color := FluentCurrentPalette.Background;
+    end
+    else if AControl is TGroupBox then
+    begin
+      TGroupBox(AControl).ParentColor := False;
+      TGroupBox(AControl).Color := FluentCurrentPalette.Background;
+      TGroupBox(AControl).ParentFont := False;
+      FluentApplyFont(TGroupBox(AControl).Font, ffrSecondary);
+      TGroupBox(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TCustomEdit then
+    begin
+      TCustomEdit(AControl).ParentColor := False;
+      TCustomEdit(AControl).Color := FluentCurrentPalette.Button;
+      TCustomEdit(AControl).ParentFont := False;
+      FluentApplyFont(TCustomEdit(AControl).Font, ffrSecondary);
+      TCustomEdit(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TComboBox then
+    begin
+      TComboBox(AControl).ParentColor := False;
+      TComboBox(AControl).Color := FluentCurrentPalette.Button;
+      TComboBox(AControl).ParentFont := False;
+      FluentApplyFont(TComboBox(AControl).Font, ffrSecondary);
+      TComboBox(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TListBox then
+    begin
+      TListBox(AControl).Color := FluentCurrentPalette.BackgroundSecondary;
+      TListBox(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TLabel then
+    begin
+      TLabel(AControl).ParentFont := False;
+      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+      TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TStaticText then
+    begin
+      TStaticText(AControl).ParentFont := False;
+      FluentApplyFont(TStaticText(AControl).Font, ffrSecondary);
+      TStaticText(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TCheckBox then
+    begin
+      TCheckBox(AControl).ParentFont := False;
+      FluentApplyFont(TCheckBox(AControl).Font, ffrSecondary);
+      TCheckBox(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TRadioButton then
+    begin
+      TRadioButton(AControl).ParentFont := False;
+      FluentApplyFont(TRadioButton(AControl).Font, ffrSecondary);
+      TRadioButton(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TButton then
+    begin
+      TButton(AControl).ParentFont := False;
+      FluentApplyFont(TButton(AControl).Font, ffrSecondary);
+      TButton(AControl).Font.Color := FluentCurrentPalette.Text;
+      TButton(AControl).Color := FluentCurrentPalette.Button;
+    end
+    else if AControl is TBitBtn then
+    begin
+      TBitBtn(AControl).ParentFont := False;
+      FluentApplyFont(TBitBtn(AControl).Font, ffrSecondary);
+      TBitBtn(AControl).Font.Color := FluentCurrentPalette.Text;
+    end;
+
+    if AControl is TWinControl then
+      for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentDialogTheme(TWinControl(AControl).Controls[ChildIndex]);
+  end;
 begin
   if Assigned(fDlgProc) then
     fDlgProc(FSelf, PAnsiChar((Sender as TControl).Name), DN_INITDIALOG,0,0);
+
+  if gFluentStyleEnabled then
+  begin
+    Color := FluentCurrentPalette.Background;
+    Font.Color := FluentCurrentPalette.Text;
+    ApplyFluentDialogTheme(Self);
+  end;
 end;
 
 procedure TDialogBox.DialogBoxClose(Sender: TObject; var CloseAction: TCloseAction);

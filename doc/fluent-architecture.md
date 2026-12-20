@@ -621,3 +621,8 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   receive explicit Fluent surface and typography settings. The file chooser
   button, numeric buddy controls, validation, value ranges, and existing event
   handlers remain native and unchanged.
+
+- The favorite-tabs options tree now uses Fluent selection and foreground
+  colors while focused, and the Fluent hover surface while unfocused. Its
+  original system highlight colors are retained in classic mode; tree editing,
+  multiselection, and drag-and-drop remain unchanged.

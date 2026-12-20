@@ -93,7 +93,7 @@ begin
   SurfaceBorderColor := Palette.Border;
   if not Enabled then
   begin
-    SurfaceColor := Palette.Background;
+    SurfaceColor := Palette.Panel;
     TextColor := Palette.SecondaryText;
   end
   else if FPressed or Down then
@@ -109,7 +109,7 @@ begin
   else
   begin
     // The reference keeps function buttons transparent until interaction.
-    SurfaceColor := Palette.Background;
+    SurfaceColor := Palette.Panel;
     TextColor := Palette.Text;
   end;
 

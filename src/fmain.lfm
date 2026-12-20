@@ -538,14 +538,13 @@ object frmMain: TfrmMain
     ClientWidth = 760
     FullRepaint = False
     TabOrder = 8
-    object pnlCmdLine: TPanel
+    object pnlCmdLine: TFluentSurfacePanel
       Left = 0
       Height = 27
       Top = 54
       Width = 760
       Align = alClient
       AutoSize = True
-      BevelOuter = bvNone
       ChildSizing.TopBottomSpacing = 2
       ClientHeight = 27
       ClientWidth = 760

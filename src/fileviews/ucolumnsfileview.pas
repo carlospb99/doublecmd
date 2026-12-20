@@ -1797,7 +1797,7 @@ var
                aRect.Right, aRect.Bottom - FluentSizes.FileRowVerticalMargin),
           BackgroundColor, BackgroundColor, FluentSizes.FileRowRadiusX,
           FluentSizes.FileRowRadiusY, 0);
-        Canvas.FillRect(Rect(aRect.Left + FluentPx(12), aRect.Top + FluentSizes.FileRowVerticalMargin,
+        Canvas.FillRect(Rect(aRect.Left + FluentSizes.FileRowRadiusX * 2, aRect.Top + FluentSizes.FileRowVerticalMargin,
                              aRect.Right, aRect.Bottom - FluentSizes.FileRowVerticalMargin));
       end
       else if ACol = ColCount - 1 then
@@ -1809,7 +1809,7 @@ var
           BackgroundColor, BackgroundColor, FluentSizes.FileRowRadiusX,
           FluentSizes.FileRowRadiusY, 0);
         Canvas.FillRect(Rect(aRect.Left, aRect.Top + FluentSizes.FileRowVerticalMargin,
-                             aRect.Right - FluentPx(12), aRect.Bottom - FluentSizes.FileRowVerticalMargin));
+                             aRect.Right - FluentSizes.FileRowRadiusX * 2, aRect.Bottom - FluentSizes.FileRowVerticalMargin));
       end
       else
         Canvas.FillRect(Rect(aRect.Left, aRect.Top + FluentSizes.FileRowVerticalMargin,

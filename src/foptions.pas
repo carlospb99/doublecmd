@@ -312,6 +312,19 @@ begin
     FluentApplyFont(TListBox(AControl).Font, ffrSecondary);
     TListBox(AControl).Font.Color := FluentCurrentPalette.Text;
   end
+  else if AControl is TCheckGroup then
+  begin
+    TCheckGroup(AControl).ParentColor := False;
+    TCheckGroup(AControl).Color := FluentCurrentPalette.Background;
+    TCheckGroup(AControl).ParentFont := False;
+    FluentApplyFont(TCheckGroup(AControl).Font, ffrSecondary);
+    TCheckGroup(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TTrackBar then
+  begin
+    TTrackBar(AControl).ParentColor := False;
+    TTrackBar(AControl).Color := FluentCurrentPalette.Background;
+  end
   else if AControl is TCheckBox then
   begin
     TCheckBox(AControl).ParentFont := False;

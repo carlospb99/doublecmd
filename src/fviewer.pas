@@ -596,7 +596,8 @@ uses
   uConvEncoding, DCBasicTypes, DCOSUtils, uOSUtils, uFindByrMr, uFileViewWithGrid,
   fPrintSetup, uFindFiles, uAdministrator, uOfficeXML, uHighlighterProcs, dmHigh,
   SynEditTypes, uFile, uFileSystemFileSource, uFileProcs, uOperationsManager,
-  LazLogger, uFileSourceOperationOptions, uGraphics, uScaleBitmap
+  LazLogger, uFileSourceOperationOptions, uGraphics, uScaleBitmap,
+  uFluentTheme, uFluentStyle
 {$if lcl_fullversion >= 4990000}
   , SynEditWrappedView
 {$endif}
@@ -2707,6 +2708,18 @@ begin
                              GraphicFilter(TJPEGImage) + '|' +
                              GraphicFilter(TIcon) + '|' +
                              GraphicFilter(TPortableAnyMapGraphic);
+
+  if gFluentStyleEnabled then
+  begin
+    Color:= FluentCurrentPalette.Background;
+    pnlText.Color:= FluentCurrentPalette.Background;
+    ViewerControl.Color:= FluentCurrentPalette.BackgroundSecondary;
+    ViewerControl.Font.Color:= FluentCurrentPalette.Text;
+    memFolder.Color:= FluentCurrentPalette.BackgroundSecondary;
+    memFolder.Font.Color:= FluentCurrentPalette.Text;
+    Status.Color:= FluentCurrentPalette.Background;
+    Status.Font.Color:= FluentCurrentPalette.SecondaryText;
+  end;
 
 {$IFDEF DARWIN}
   self.BorderIcons:= self.BorderIcons - [biMinimize];

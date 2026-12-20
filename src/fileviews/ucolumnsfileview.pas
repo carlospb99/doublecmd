@@ -1527,10 +1527,7 @@ begin
 
   if gFluentStyleEnabled then
   begin
-    if DarkStyle then
-      FluentColors := FluentPalette(ftmDark)
-    else
-      FluentColors := FluentPalette(ftmLight);
+    FluentColors := FluentCurrentPalette;
     Canvas.Font.Color := FluentColors.SecondaryText;
     if SortingDirection <> sdNone then
     begin

@@ -295,3 +295,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   sort-direction glyph. The gap is part of `TFluentMetrics`, so header text
   does not sit directly against the indicator and the classic header spacing
   remains unchanged.
+
+
+- The tab strip's width cap, horizontal inset, overflow-arrow geometry, and
+  arrow glyph offsets are now centralized in DPI-scaled `TFluentMetrics`.
+  This removes duplicated geometry literals while preserving the existing
+  tab overflow layout and hit rectangles.

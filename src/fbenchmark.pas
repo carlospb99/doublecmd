@@ -18,6 +18,7 @@ type
     lblBenchmarkSize: TLabel;
     stgResult: TStringGrid;
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
+    procedure FormCreate(Sender: TObject);
   end;
 
   { TBenchmarkResult }
@@ -49,7 +50,8 @@ type
 implementation
 
 uses
-  ISAAC, DCOSUtils, uFileSystemFileSource, uHash, uGlobs, uDCUtils;
+  ISAAC, DCOSUtils, uFileSystemFileSource, uHash, uGlobs, uDCUtils,
+  uFluentTheme, uFluentStyle;
 
 const
   cSize = 1024 * 1024 * 256;
@@ -66,6 +68,34 @@ begin
 end;
 
 { TfrmBenchmark }
+
+procedure TfrmBenchmark.FormCreate(Sender: TObject);
+var
+  I: Integer;
+begin
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    lblBenchmarkSize.ParentFont := False;
+    FluentApplyFont(lblBenchmarkSize.Font, ffrSecondary);
+    lblBenchmarkSize.Font.Color := FluentCurrentPalette.Text;
+    stgResult.ParentColor := False;
+    stgResult.Color := FluentCurrentPalette.BackgroundSecondary;
+    stgResult.FixedColor := FluentCurrentPalette.Background;
+    stgResult.ParentFont := False;
+    FluentApplyFont(stgResult.Font, ffrSecondary);
+    stgResult.Font.Color := FluentCurrentPalette.Text;
+    stgResult.FixedFont.Assign(stgResult.Font);
+    for I := 0 to ButtonPanel.ControlCount - 1 do
+      if ButtonPanel.Controls[I] is TBitBtn then
+      begin
+        TBitBtn(ButtonPanel.Controls[I]).ParentFont := False;
+        FluentApplyFont(TBitBtn(ButtonPanel.Controls[I]).Font, ffrSecondary);
+        TBitBtn(ButtonPanel.Controls[I]).Font.Color := FluentCurrentPalette.Text;
+      end;
+  end;
+end;
 
 procedure TfrmBenchmark.FormClose(Sender: TObject; var CloseAction: TCloseAction);
 begin

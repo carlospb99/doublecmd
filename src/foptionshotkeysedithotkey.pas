@@ -109,7 +109,7 @@ implementation
 
 uses
   LCLType, dmHelpManager, uKeyboard, uLng, uGlobs, uFormCommands, DCStrUtils,
-  uPixMapManager;
+  uPixMapManager, uFluentTheme, uFluentStyle;
 
 const
   MaxShortcutSequenceLength = 5;
@@ -123,7 +123,16 @@ begin
   if GetShortcutsEditorsCount < MaxShortcutSequenceLength then
   begin
     EditControl := TEdit.Create(Self);
-    EditControl.Font.Color:=clRed;
+    if gFluentStyleEnabled then
+    begin
+      EditControl.ParentColor := False;
+      EditControl.Color := FluentCurrentPalette.Button;
+      EditControl.ParentFont := False;
+      FluentApplyFont(EditControl.Font, ffrSecondary);
+      EditControl.Font.Color := FluentCurrentPalette.Accent;
+    end
+    else
+      EditControl.Font.Color:=clRed;
     EditControl.Parent := pnlShortcuts;
     EditControl.OnKeyDown  := @edtShortcutKeyDown;
     EditControl.OnKeyPress := @edtShortcutKeyPress;
@@ -527,12 +536,80 @@ begin
 end;
 
 procedure TfrmEditHotkey.FormCreate(Sender: TObject);
+  procedure ApplyFluentHotkeyTheme(AControl: TControl);
+  var
+    ChildIndex: Integer;
+  begin
+    if AControl is TPanel then
+    begin
+      TPanel(AControl).ParentColor := False;
+      TPanel(AControl).Color := FluentCurrentPalette.Background;
+    end
+    else if AControl is TLabel then
+    begin
+      TLabel(AControl).ParentFont := False;
+      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+      TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TCheckGroup then
+    begin
+      TCheckGroup(AControl).ParentColor := False;
+      TCheckGroup(AControl).Color := FluentCurrentPalette.Background;
+      TCheckGroup(AControl).ParentFont := False;
+      FluentApplyFont(TCheckGroup(AControl).Font, ffrSecondary);
+      TCheckGroup(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TMemo then
+    begin
+      TMemo(AControl).ParentColor := False;
+      TMemo(AControl).Color := FluentCurrentPalette.BackgroundSecondary;
+      TMemo(AControl).ParentFont := False;
+      FluentApplyFont(TMemo(AControl).Font, ffrSecondary);
+      TMemo(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TEdit then
+    begin
+      TEdit(AControl).ParentColor := False;
+      TEdit(AControl).Color := FluentCurrentPalette.Button;
+      TEdit(AControl).ParentFont := False;
+      FluentApplyFont(TEdit(AControl).Font, ffrSecondary);
+      TEdit(AControl).Font.Color := FluentCurrentPalette.Accent;
+    end
+    else if AControl is TButton then
+    begin
+      TButton(AControl).ParentFont := False;
+      FluentApplyFont(TButton(AControl).Font, ffrSecondary);
+      TButton(AControl).Font.Color := FluentCurrentPalette.Text;
+      TButton(AControl).Color := FluentCurrentPalette.Button;
+    end
+    else if AControl is TBitBtn then
+    begin
+      TBitBtn(AControl).ParentFont := False;
+      FluentApplyFont(TBitBtn(AControl).Font, ffrSecondary);
+      TBitBtn(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TSpeedButton then
+    begin
+      TSpeedButton(AControl).ParentFont := False;
+      FluentApplyFont(TSpeedButton(AControl).Font, ffrSecondary);
+      TSpeedButton(AControl).Font.Color := FluentCurrentPalette.Text;
+    end;
+    if AControl is TWinControl then
+      for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentHotkeyTheme(TWinControl(AControl).Controls[ChildIndex]);
+  end;
 begin
   FForms := TStringList.Create;
   FFormsTranslated := TStringList.Create;
   TFormCommands.GetCategoriesList(FForms, FFormsTranslated);
 
   AddShortcutEditor;
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentHotkeyTheme(Self);
+  end;
 end;
 
 procedure TfrmEditHotkey.FormShow(Sender: TObject);

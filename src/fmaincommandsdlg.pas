@@ -108,7 +108,8 @@ uses
   Clipbrd, LCLType, Graphics, LazUTF8, LCLIntf, Math,
 
   //DC
-  DCStrUtils, dmHelpManager, uLng, uPixMapManager, uGlobs, fMain, uDebug, uClipboard;
+  DCStrUtils, dmHelpManager, uLng, uPixMapManager, uGlobs, fMain, uDebug, uClipboard,
+  uFluentTheme, uFluentStyle;
 
 function ShowMainCommandDlgForm(DefaultCmd: string; var ReturnedCmd: string): boolean;
 var
@@ -136,12 +137,81 @@ end;
 
 { TfrmMainCommandsDlg.FormCreate }
 procedure TfrmMainCommandsDlg.FormCreate(Sender: TObject);
+  procedure ApplyFluentMainCommandsTheme(AControl: TControl);
+  var
+    ChildIndex: Integer;
+  begin
+    if AControl is TPanel then
+    begin
+      TPanel(AControl).ParentColor := False;
+      TPanel(AControl).Color := FluentCurrentPalette.Background;
+    end
+    else if AControl is TGroupBox then
+    begin
+      TGroupBox(AControl).ParentColor := False;
+      TGroupBox(AControl).Color := FluentCurrentPalette.Background;
+      TGroupBox(AControl).ParentFont := False;
+      FluentApplyFont(TGroupBox(AControl).Font, ffrSecondary);
+      TGroupBox(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TListBox then
+    begin
+      TListBox(AControl).Color := FluentCurrentPalette.BackgroundSecondary;
+      TListBox(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TCustomEdit then
+    begin
+      TCustomEdit(AControl).Color := FluentCurrentPalette.Button;
+      TCustomEdit(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TComboBox then
+    begin
+      TComboBox(AControl).Color := FluentCurrentPalette.Button;
+      TComboBox(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TLabel then
+    begin
+      TLabel(AControl).ParentFont := False;
+      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+      TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TCheckBox then
+    begin
+      TCheckBox(AControl).ParentFont := False;
+      FluentApplyFont(TCheckBox(AControl).Font, ffrSecondary);
+      TCheckBox(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TButton then
+    begin
+      TButton(AControl).ParentFont := False;
+      FluentApplyFont(TButton(AControl).Font, ffrSecondary);
+      TButton(AControl).Font.Color := FluentCurrentPalette.Text;
+      TButton(AControl).Color := FluentCurrentPalette.Button;
+    end
+    else if AControl is TBitBtn then
+    begin
+      TBitBtn(AControl).ParentFont := False;
+      FluentApplyFont(TBitBtn(AControl).Font, ffrSecondary);
+      TBitBtn(AControl).Font.Color := FluentCurrentPalette.Text;
+    end;
+
+    if AControl is TWinControl then
+      for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentMainCommandsTheme(TWinControl(AControl).Controls[ChildIndex]);
+  end;
 begin
   ParseLineToList(rsCmdKindOfSort, cbCategorySortOrNot.Items);
   ParseLineToList(rsCmdKindOfSort, cbCommandsSortOrNot.Items);
   InitPropStorage(Self); // Initialize property storage
   FFormCommands := frmMain as IFormCommands;
   ListCommands := TStringList.Create;
+
+  if gFluentStyleEnabled then
+  begin
+    Color := FluentCurrentPalette.Background;
+    Font.Color := FluentCurrentPalette.Text;
+    ApplyFluentMainCommandsTheme(Self);
+  end;
 end;
 
 { TfrmMainCommandsDlg.FormDestroy }
@@ -192,7 +262,47 @@ begin
   begin
     FFormCommands.ExtractCommandFields(Items.Strings[Index], sCategory, sCommand, sHint, sHotKey, FlagCategoryTitle);
 
-    if FlagCategoryTitle then
+    if gFluentStyleEnabled then
+    begin
+      Canvas.Font.Style := [];
+      if FlagCategoryTitle then
+      begin
+        if odSelected in State then
+        begin
+          Canvas.Brush.Color := FluentCurrentPalette.Selection;
+          Canvas.Font.Color := FluentCurrentPalette.Text;
+        end
+        else
+        begin
+          Canvas.Brush.Color := FluentCurrentPalette.Background;
+          Canvas.Font.Color := FluentCurrentPalette.SecondaryText;
+        end;
+        Canvas.FillRect(ARect);
+        Canvas.Font.Style := [fsItalic, fsBold];
+        Canvas.TextOut(ARect.Left, ARect.Top, '       ' + rsSimpleWordCategory + ': ' + sCommand);
+      end
+      else
+      begin
+        if odSelected in State then
+        begin
+          Canvas.Brush.Color := FluentCurrentPalette.Selection;
+          Canvas.Font.Color := FluentCurrentPalette.Text;
+        end
+        else
+        begin
+          Canvas.Brush.Color := FluentCurrentPalette.BackgroundSecondary;
+          Canvas.Font.Color := FluentCurrentPalette.Text;
+        end;
+        Canvas.FillRect(ARect);
+        Canvas.Font.Style := [];
+        Canvas.TextOut(ARect.Left, ARect.Top, sCommand);
+        Canvas.Font.Color := FluentCurrentPalette.SecondaryText;
+        Canvas.TextOut(ARect.Left + OffsetForHint, ARect.Top, sHint);
+        Canvas.Font.Color := FluentCurrentPalette.Accent;
+        Canvas.TextOut(ARect.Left + OffsetForHotKey, ARect.Top, sHotKey);
+      end;
+    end
+    else if FlagCategoryTitle then
     begin
       Canvas.Brush.Color := clBtnFace;
       Canvas.FillRect(ARect);

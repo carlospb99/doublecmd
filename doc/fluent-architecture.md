@@ -760,3 +760,8 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   runtime theme notifications. The refresh reuses each dialog's existing control
   styling and does not reload file metadata, application lists, search history,
   hotlist selections, or user-entered paths.
+
+- The master-key, advanced file-properties loading, and file-description dialogs
+  now reapply their Fluent surfaces and control typography when the application
+  theme changes. The refresh does not reset password input, Argon2 parameters,
+  selected property sources, description text, or registered hotkeys.

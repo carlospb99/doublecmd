@@ -4399,7 +4399,17 @@ begin
   // This recalculates fixed Fluent spacing as well as child control sizes.
   if (AMode = lapAutoAdjustForDPI) and gFluentStyleEnabled and
      Assigned(pnlNotebooks) then
+  begin
     UpdateFluentPresentation;
+
+    // The notebook owns the Fluent tab strip and each file-view header.
+    // Refresh both after LCL has adjusted the form for the new DPI so their
+    // fixed heights and spacing are recalculated from the shared metrics.
+    if Assigned(LeftTabs) then
+      LeftTabs.UpdateFluentPresentation;
+    if Assigned(RightTabs) then
+      RightTabs.UpdateFluentPresentation;
+  end;
 end;
 
 procedure TfrmMain.FormKeyUp( Sender: TObject; var Key: Word;

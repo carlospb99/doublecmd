@@ -1528,12 +1528,16 @@ var
   SortingDirection: TSortDirection;
   TextStyle: TTextStyle;
   FluentColors: TFluentPalette;
+  FluentSizes: TFluentMetrics;
 begin
   SortingDirection := ColumnsView.FColumnsSortDirections[ACol];
 
   if gFluentStyleEnabled then
   begin
     FluentColors := FluentCurrentPalette;
+    FluentSizes := FluentMetrics;
+    Inc(aRect.Left, FluentSizes.ColumnHeaderHorizontalPadding);
+    Dec(aRect.Right, FluentSizes.ColumnHeaderHorizontalPadding);
     FluentApplyFont(Canvas.Font, ffrSecondary);
     Canvas.Font.Color := FluentColors.SecondaryText;
     if SortingDirection <> sdNone then
@@ -1589,6 +1593,14 @@ var
   function FluentPx(const AValue: Integer): Integer; inline;
   begin
     Result := FluentScaleX(AValue);
+  end;
+
+  function CellPadding: Integer; inline;
+  begin
+    if gFluentStyleEnabled then
+      Result := FluentSizes.FileRowHorizontalPadding
+    else
+      Result := CELL_PADDING;
   end;
 
   procedure DrawFixed;
@@ -1678,7 +1690,7 @@ var
 
     if gCutTextToColWidth then
     begin
-      targetWidth := aRect.Right - TextLeft - CELL_PADDING;
+      targetWidth := aRect.Right - TextLeft - CellPadding;
       s := FitFileName(s, Canvas, AFile.FSFile, targetWidth);
     end;
 
@@ -1694,22 +1706,22 @@ var
     s := AFile.DisplayStrings.Strings[ACol];
 
     if gCutTextToColWidth then
-      s := FitOtherCellText(s, Canvas, ARect.Width - 2*CELL_PADDING);
+      s := FitOtherCellText(s, Canvas, ARect.Width - 2*CellPadding);
 
     case ColumnsSet.GetColumnAlign(ACol) of
 
       taRightJustify:
         begin
           tw := Canvas.TextWidth(s);
-          vTextLeft := aRect.Right - tw - CELL_PADDING;
+          vTextLeft := aRect.Right - tw - CellPadding;
           if aCol = ColCount - 1 then
-            Dec(vTextLeft, CELL_PADDING);
+            Dec(vTextLeft, CellPadding);
           Canvas.TextOut(vTextLeft, iTextTop, s);
         end;
 
       taLeftJustify:
         begin
-          Canvas.TextOut(aRect.Left + CELL_PADDING, iTextTop, s);
+          Canvas.TextOut(aRect.Left + CellPadding, iTextTop, s);
         end;
 
       taCenter:
@@ -1956,7 +1968,7 @@ var
       ColAlign: TAlignment;
     begin
       CellText := AFile.DisplayStrings[ACell.Col];
-      CellWidth := Canvas.TextWidth(CellText) + 3*CELL_PADDING;
+      CellWidth := Canvas.TextWidth(CellText) + 3*CellPadding;
       if (ACell.Col = 0) and (gShowIcons <> sim_none) then
         CellWidth := CellWidth + gIconsSize + 2;
 
@@ -2172,9 +2184,9 @@ var
     currentText: String;
   begin
     currentText:= displayFiles[aRow-self.FixedRows].DisplayStrings[aCol];
-    Result:= Canvas.TextWidth(currentText) + 2*CELL_PADDING + CELL_PADDING;
+    Result:= Canvas.TextWidth(currentText) + 3*CellPadding;
     if (gShowIcons <> sim_none) and (aCol=0) then
-      Result:= Result + gIconsSize + 2*CELL_PADDING;
+      Result:= Result + gIconsSize + 2*CellPadding;
   end;
 
 begin

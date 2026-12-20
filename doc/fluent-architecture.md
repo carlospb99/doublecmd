@@ -56,14 +56,17 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 
 - `TFluentPanel` es un contenedor propio derivado de `TCustomControl`. Debe
   conservar alojamiento, alineación, eventos y tab-order. La superficie
-  redondeada no implica clipping automático de los controles hijos.
+  redondeada no implica clipping automático de los controles hijos. La
+  composición principal aplica 12 px de margen exterior y separación entre
+  paneles en Fluent; al desactivarlo, restaura el espaciado clásico.
 - `TFluentTabStrip` es una banda visual independiente. No posee páginas ni
   vistas. `TFileViewNotebook` mantiene páginas, clonación, activación, cierre,
   persistencia y drag-and-drop; en Fluent solo oculta su banda nativa.
 - `TFluentBreadcrumb` es un control visual independiente que construye los
-  segmentos de la ruta y expone la ruta completa de cada segmento. El adaptador
-  de `TFileViewHeader` conserva navegación, selección de la carpeta hija,
-  historial, edición de ruta, doble clic, menú contextual y zoom de fuente.
+  segmentos de la ruta y expone la ruta completa de cada segmento. Incluye la
+  acción de actualizar. El adaptador de `TFileViewHeader` conserva navegación,
+  selección de la carpeta hija, historial, edición de ruta, doble clic, menú
+  contextual, actualización y zoom de fuente.
   La cabecera alterna entre breadcrumb Fluent y etiqueta clásica según la
   opción existente; no duplica la lógica de navegación.
 - `TFileViewNotebook` sigue derivando de `TPageControl`. Su sustitución

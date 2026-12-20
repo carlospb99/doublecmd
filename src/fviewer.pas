@@ -921,6 +921,9 @@ var
   ARect: TRect;
   ASize: TSize;
   Graphic: TRasterImage;
+  OriginalBrushColor: TColor;
+  OriginalBrushStyle: TBrushStyle;
+  OriginalAntialiasingMode: TAntialiasingMode;
 begin
   if (not FEdit) and ScaleFastAvailable(TRasterImage(Picture.Graphic)) then
   begin
@@ -938,12 +941,21 @@ begin
         FBitmap.Handle;
       end;
       C:= TGraphicControl(Self).Canvas;
-      C.AntialiasingMode:= AntialiasingMode;
-      if Assigned(OnPaintBackground) then
-      begin
-        OnPaintBackground(Self, C, ARect);
+      OriginalBrushColor := C.Brush.Color;
+      OriginalBrushStyle := C.Brush.Style;
+      OriginalAntialiasingMode := C.AntialiasingMode;
+      try
+        C.AntialiasingMode:= AntialiasingMode;
+        if Assigned(OnPaintBackground) then
+        begin
+          OnPaintBackground(Self, C, ARect);
+        end;
+        C.StretchDraw(ARect, FBitmap);
+      finally
+        C.Brush.Color := OriginalBrushColor;
+        C.Brush.Style := OriginalBrushStyle;
+        C.AntialiasingMode := OriginalAntialiasingMode;
       end;
-      C.StretchDraw(ARect, FBitmap);
       Exit;
     end;
   end;

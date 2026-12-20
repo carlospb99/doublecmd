@@ -45,12 +45,69 @@ implementation
 
 uses
   uFile, uFileSorting, uFileFunctions, uDisplayFile, uFileProperty, uTypes,
-  uGlobs, fMaskInputDlg, uLng, uSearchTemplate, DCStrUtils;
+  uGlobs, fMaskInputDlg, uLng, uSearchTemplate, DCStrUtils, uFluentTheme, uFluentStyle;
 
 procedure ShowSelectDuplicates(TheOwner: TCustomForm; AFileView: TFileView);
+  
+  procedure ApplyFluentSelectionDialogTheme(AControl: TControl);
+  var
+    ChildIndex: Integer;
+  begin
+    if AControl is TPanel then
+    begin
+      TPanel(AControl).ParentColor := False;
+      TPanel(AControl).Color := FluentCurrentPalette.Background;
+    end
+    else if AControl is TLabel then
+    begin
+      TLabel(AControl).ParentFont := False;
+      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+      TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TEdit then
+    begin
+      TEdit(AControl).ParentColor := False;
+      TEdit(AControl).Color := FluentCurrentPalette.Button;
+      TEdit(AControl).ParentFont := False;
+      FluentApplyFont(TEdit(AControl).Font, ffrSecondary);
+      TEdit(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TComboBox then
+    begin
+      TComboBox(AControl).ParentColor := False;
+      TComboBox(AControl).Color := FluentCurrentPalette.Button;
+      TComboBox(AControl).ParentFont := False;
+      FluentApplyFont(TComboBox(AControl).Font, ffrSecondary);
+      TComboBox(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TCheckBox then
+    begin
+      TCheckBox(AControl).ParentFont := False;
+      FluentApplyFont(TCheckBox(AControl).Font, ffrSecondary);
+      TCheckBox(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TButton then
+    begin
+      TButton(AControl).ParentFont := False;
+      FluentApplyFont(TButton(AControl).Font, ffrSecondary);
+      TButton(AControl).Font.Color := FluentCurrentPalette.Text;
+      TButton(AControl).Color := FluentCurrentPalette.Button;
+    end;
+
+    if AControl is TWinControl then
+      for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentSelectionDialogTheme(TWinControl(AControl).Controls[ChildIndex]);
+  end;
+
 begin
   with TfrmSelectDuplicates.Create(TheOwner) do
   begin
+    if gFluentStyleEnabled then
+    begin
+      ParentColor := False;
+      Color := FluentCurrentPalette.Background;
+      ApplyFluentSelectionDialogTheme(Self);
+    end;
     FFileView:= AFileView;
     cmbFirstMethod.ItemIndex:= 0;
     cmbSecondMethod.ItemIndex:= 2;

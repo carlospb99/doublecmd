@@ -67,7 +67,7 @@ implementation
 
 uses
   TypInfo, LCLType, LConvEncoding, DCStrUtils, uHotkeyManager, uLng, uGlobs,
-  uFileSystemFileSource, uConvEncoding;
+  uFileSystemFileSource, uConvEncoding, uFluentTheme, uFluentStyle;
 
 const
   HotkeysCategory = 'Edit Comment Dialog';

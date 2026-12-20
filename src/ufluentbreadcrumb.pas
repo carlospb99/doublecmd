@@ -314,8 +314,10 @@ begin
   if FHotIndex <> NewHotIndex then
   begin
     FHotIndex := NewHotIndex;
-    if FHotIndex >= 0 then Cursor := crHandPoint
-    else Cursor := crDefault;
+    if (FHotIndex >= 0) or PtInRect(FRefreshRect, Point(X, Y)) then
+      Cursor := crHandPoint
+    else
+      Cursor := crDefault;
     Invalidate;
   end;
 end;
@@ -346,9 +348,10 @@ var
 begin
   ReleasedIndex := IndexOfSegmentAt(Point(X, Y));
   inherited MouseUp(Button, Shift, X, Y);
-  if (Button = mbLeft) and FPressedRefresh and PtInRect(FRefreshRect, Point(X, Y)) then
+  if (Button = mbLeft) and FPressedRefresh then
   begin
-    if Assigned(FOnRefreshClick) then FOnRefreshClick(Self);
+    if PtInRect(FRefreshRect, Point(X, Y)) and Assigned(FOnRefreshClick) then
+      FOnRefreshClick(Self);
   end
   else if (Button = mbLeft) and (ReleasedIndex >= 0) and
      (ReleasedIndex = FPressedIndex) then

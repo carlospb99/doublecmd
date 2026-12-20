@@ -399,6 +399,10 @@ begin
     FHotAdd := False;
     FHotScrollLeft := False;
     FHotScrollRight := False;
+    FPressedIndex := -1;
+    FPressedAdd := False;
+    FPressedScrollLeft := False;
+    FPressedScrollRight := False;
     Cursor := crDefault;
     Invalidate;
   end;

@@ -80,33 +80,49 @@ procedure TFluentPanel.Paint;
 var
   FluentColors: TFluentPalette;
   FluentSizes: TFluentMetrics;
-  BorderColor: TColor;
+  BorderColor, OldBrushColor, OldPenColor: TColor;
+  OldBrushStyle: TBrushStyle;
+  OldPenStyle: TPenStyle;
+  OldPenWidth: Integer;
 begin
-  if not gFluentStyleEnabled then
-  begin
+  OldBrushColor := Canvas.Brush.Color;
+  OldBrushStyle := Canvas.Brush.Style;
+  OldPenColor := Canvas.Pen.Color;
+  OldPenStyle := Canvas.Pen.Style;
+  OldPenWidth := Canvas.Pen.Width;
+  try
+    if not gFluentStyleEnabled then
+    begin
+      Canvas.Brush.Style := bsSolid;
+      Canvas.Brush.Color := Color;
+      Canvas.FillRect(ClientRect);
+      Exit;
+    end;
+
+    FluentColors := FluentCurrentPalette;
+
+    // Expose the window background in the corners outside the rounded
+    // panel surface. The parent host must use the same background palette.
     Canvas.Brush.Style := bsSolid;
-    Canvas.Brush.Color := Color;
+    Canvas.Brush.Color := FluentColors.Background;
     Canvas.FillRect(ClientRect);
-    Exit;
+
+    if FFluentActive then
+      BorderColor := FluentColors.Accent
+    else
+      BorderColor := FluentColors.Border;
+
+    FluentSizes := FluentMetrics;
+    FluentDrawRoundedSurface(Canvas, Rect(0, 0, ClientWidth - 1, ClientHeight - 1),
+      FluentColors.Panel, BorderColor, FluentSizes.PanelRadiusX,
+      FluentSizes.PanelRadiusY, FluentSizes.BorderWidth);
+  finally
+    Canvas.Brush.Color := OldBrushColor;
+    Canvas.Brush.Style := OldBrushStyle;
+    Canvas.Pen.Color := OldPenColor;
+    Canvas.Pen.Style := OldPenStyle;
+    Canvas.Pen.Width := OldPenWidth;
   end;
-
-  FluentColors := FluentCurrentPalette;
-
-  // Expose the window background in the corners outside the rounded
-  // panel surface. The parent host must use the same background palette.
-  Canvas.Brush.Style := bsSolid;
-  Canvas.Brush.Color := FluentColors.Background;
-  Canvas.FillRect(ClientRect);
-
-  if FFluentActive then
-    BorderColor := FluentColors.Accent
-  else
-    BorderColor := FluentColors.Border;
-
-  FluentSizes := FluentMetrics;
-  FluentDrawRoundedSurface(Canvas, Rect(0, 0, ClientWidth - 1, ClientHeight - 1),
-    FluentColors.Panel, BorderColor, FluentSizes.PanelRadiusX,
-    FluentSizes.PanelRadiusY, FluentSizes.BorderWidth);
 end;
 
 initialization

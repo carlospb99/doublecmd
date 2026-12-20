@@ -94,7 +94,7 @@ procedure TFluentThemeButton.Paint;
 var
   Metrics: TFluentMetrics;
   Palette: TFluentPalette;
-  SurfaceColor: TColor;
+  SurfaceColor, IconColor: TColor;
   ButtonRect: TRect;
   CenterX, CenterY, Radius, I: Integer;
   OldPenColor, OldBrushColor: TColor;
@@ -113,13 +113,20 @@ begin
   Canvas.FillRect(ClientRect);
 
   if not Enabled then
-    SurfaceColor := Palette.BackgroundSecondary
-  else if FPressed then
-    SurfaceColor := Palette.Selection
-  else if FHover then
-    SurfaceColor := Palette.Hover
+  begin
+    SurfaceColor := Palette.BackgroundSecondary;
+    IconColor := Palette.SecondaryText;
+  end
   else
-    SurfaceColor := Palette.Button;
+  begin
+    IconColor := Palette.Accent;
+    if FPressed then
+      SurfaceColor := Palette.Selection
+    else if FHover then
+      SurfaceColor := Palette.Hover
+    else
+      SurfaceColor := Palette.Button;
+  end;
   ButtonRect := Rect((ClientWidth - Metrics.ThemeButtonWidth) div 2,
     (ClientHeight - Metrics.ThemeButtonHeight) div 2,
     (ClientWidth + Metrics.ThemeButtonWidth) div 2,
@@ -130,10 +137,10 @@ begin
   CenterX := (ButtonRect.Left + ButtonRect.Right) div 2;
   CenterY := (ButtonRect.Top + ButtonRect.Bottom) div 2;
   Radius := FluentScaleX(6);
-  Canvas.Pen.Color := Palette.Accent;
+  Canvas.Pen.Color := IconColor;
   Canvas.Pen.Width := FluentScaleX(1);
   Canvas.Brush.Style := bsSolid;
-  Canvas.Brush.Color := Palette.Accent;
+  Canvas.Brush.Color := IconColor;
 
   if FDark then
   begin

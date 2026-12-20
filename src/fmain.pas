@@ -60,7 +60,7 @@ uses
   , uDarwinApplication
   , uDarwinFileView
   {$ENDIF}
-  , Types, LMessages, uFluentPanel, uFluentTheme, uFluentStyle, uFluentRenderer, uFluentSearchBox, uFluentThemeButton, uFluentSpeedButton;
+  , Types, LMessages, uFluentPanel, uFluentTheme, uFluentStyle, uFluentRenderer, uFluentSearchBox, uFluentThemeButton, uFluentSpeedButton, uFluentSurfacePanel;
 
 type
 
@@ -733,11 +733,11 @@ type
     { Private declarations }
     { Runtime-created Fluent toolbar and status controls. }
     FFunctionKeyLabels: array[0..5] of TLabel;
-    pnlFluentToolbarHost: TPanel;
+    pnlFluentToolbarHost: TFluentSurfacePanel;
     shpFluentToolbarBorder: TShape;
     FFluentThemeButton: TFluentThemeButton;
     FFluentSearchBox: TFluentSearchBox;
-    pnlFluentStatus: TPanel;
+    pnlFluentStatus: TFluentSurfacePanel;
     shpFluentStatusBorder: TShape;
     lblFluentStatusLeft: TLabel;
     lblFluentStatusRight: TLabel;
@@ -6699,11 +6699,9 @@ begin
   begin
     if not Assigned(pnlFluentToolbarHost) then
     begin
-      pnlFluentToolbarHost := TPanel.Create(Self);
+      pnlFluentToolbarHost := TFluentSurfacePanel.Create(Self);
       pnlFluentToolbarHost.Parent := Self;
       pnlFluentToolbarHost.Align := alTop;
-      pnlFluentToolbarHost.BevelOuter := bvNone;
-      pnlFluentToolbarHost.AutoSize := False;
 
       MainToolbar.Parent := pnlFluentToolbarHost;
       MainToolbar.Align := alClient;
@@ -6760,12 +6758,10 @@ begin
 
   if not Assigned(pnlFluentStatus) then
   begin
-    pnlFluentStatus := TPanel.Create(Self);
+    pnlFluentStatus := TFluentSurfacePanel.Create(Self);
     pnlFluentStatus.Parent := Self;
     pnlFluentStatus.Align := alBottom;
     pnlFluentStatus.Height := Metrics.StatusBarHeight;
-    pnlFluentStatus.BevelOuter := bvNone;
-    pnlFluentStatus.AutoSize := False;
 
     shpFluentStatusBorder := TShape.Create(pnlFluentStatus);
     shpFluentStatusBorder.Parent := pnlFluentStatus;

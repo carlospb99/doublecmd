@@ -97,7 +97,20 @@ function FluentMetrics: TFluentMetrics;
 function FluentTypography: TFluentTypography;
 procedure FluentApplyFont(AFont: TFont; ARole: TFluentFontRole);
 
-function FluentTypography: TFluentTypography;
+procedure FluentDrawRoundedSurface(ACanvas: TCanvas; const ARect: TRect;
+  AFillColor, ABorderColor: TColor; ARadiusX, ARadiusY: Integer;
+  ABorderWidth: Integer = 1);
+
+procedure FluentDrawTopRoundedSurface(ACanvas: TCanvas; const ARect: TRect;
+  AFillColor, ABorderColor: TColor; ARadiusX, ARadiusY: Integer;
+  ABorderWidth: Integer = 1);
+
+procedure FluentDrawFocusIndicator(ACanvas: TCanvas; const ARect: TRect;
+  AColor: TColor; AWidth: Integer);
+procedure FluentDrawChevron(ACanvas: TCanvas; const ARect: TRect;
+  AColor: TColor; AStrokeWidth: Integer = 1);
+
+implementationfunction FluentTypography: TFluentTypography;
 begin
   Result.Family := 'Segoe UI Variable';
   Result.PrimarySize := 10;

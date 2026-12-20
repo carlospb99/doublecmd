@@ -1041,3 +1041,11 @@ Implementación de navegación por teclado:
 La navegación real sigue delegada a `TFileViewHeader`, que devuelve el foco a
 la vista de archivos al activar una ruta. La auditoría es estática; no se
 ejecutaron compilación, CI ni pruebas visuales.
+
+Auditoría de teclado de pestañas Fluent:
+- La banda de pestañas ahora recibe foco cuando está visible y participa en la tabulación.
+- Flechas izquierda/derecha recorren pestañas y el control de nueva pestaña; Inicio y Fin llevan al principio y al botón de nueva pestaña.
+- Enter/Espacio activan la pestaña enfocada o crean una nueva mediante los métodos existentes del notebook.
+- El foco se representa con un contorno Accent, independiente del estado de pestaña activa.
+- La activación se delega a TFileViewNotebook; no se cambia la gestión de páginas ni los atajos globales.
+- Auditoría estática: no se ejecutaron compilación, CI ni pruebas visuales.

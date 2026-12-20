@@ -28,7 +28,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, StdCtrls, ExtCtrls, Buttons, ButtonPanel,
-  SynEdit, SynEditTypes, uOSForms, DCClassesUtf8;
+  SynEdit, SynEditTypes, uOSForms, DCClassesUtf8, LMessages;
 
 type
   { TEditSearchOptions }
@@ -74,6 +74,9 @@ type
     procedure RequestAlign(Data: PtrInt);
   private
     function GetSearchOptions: TEditSearchOptions;
+    procedure ApplyFluentRangeDialogTheme(AControl: TControl);
+  protected
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
     procedure SetSearchOptions(AValue: TEditSearchOptions);
     function GetTextSearchOptions: UIntPtr;
   public
@@ -257,9 +260,7 @@ begin
     InsertFirstItem(cbReplaceText.Text, cbReplaceText, GetTextSearchOptions);
 end;
 
-procedure TfrmEditSearchReplace.FormCreate(Sender: TObject);
-
-  procedure ApplyFluentRangeDialogTheme(AControl: TControl);
+procedure TfrmEditSearchReplace.ApplyFluentRangeDialogTheme(AControl: TControl);
   var
     ChildIndex: Integer;
   begin
@@ -307,8 +308,21 @@ procedure TfrmEditSearchReplace.FormCreate(Sender: TObject);
         ApplyFluentRangeDialogTheme(TWinControl(AControl).Controls[ChildIndex]);
   end;
 
+
+procedure TfrmEditSearchReplace.FormCreate(Sender: TObject);
 begin
   InitPropStorage(Self);
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentRangeDialogTheme(Self);
+  end;
+end;
+
+procedure TfrmEditSearchReplace.CMThemeChanged(var Message: TLMessage);
+begin
+  inherited;
   if gFluentStyleEnabled then
   begin
     ParentColor := False;

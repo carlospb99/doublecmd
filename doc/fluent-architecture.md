@@ -372,3 +372,7 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - The operation-queue confirmation dialog receives Fluent window and panel
   surfaces plus button typography. Queue selection, hotkey registration,
   command dispatch, and native button glyphs remain unchanged.
+- The Find Files dialog applies Fluent surfaces and typography to its window,
+  panels, labels, edit fields, combo boxes, checkboxes, and standard buttons.
+  Search-result list font/drawing preferences and all search/plugin actions
+  remain unchanged.

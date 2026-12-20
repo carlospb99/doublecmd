@@ -33,10 +33,12 @@ type
     procedure mnuQueueNumberClick(Sender: TObject);
   private
     FCommands: TFormCommands;
+    procedure ApplyFluentDialogTheme(AControl: TControl);
     function GetQueueIdentifier: TOperationsManagerQueueIdentifier;
     property {%H-}Commands: TFormCommands read FCommands implements IFormCommands;
   protected
     procedure DoAutoSize; override;
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
   public
     constructor Create(TheOwner: TComponent); override;
     constructor Create(TheOwner: TComponent; FileSource: IFileSource); reintroduce;

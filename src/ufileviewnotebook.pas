@@ -146,6 +146,7 @@ type
     function GetPage(Index: Integer): TFileViewPage; reintroduce;
 
     procedure TabShowHint(Sender: TObject; HintInfo: PHintInfo);
+    procedure UpdateFluentTabHeight;
 
   protected
     procedure DoChange; override;
@@ -475,6 +476,7 @@ begin
   FStartDrag := False;
 
   OnShowHint := @TabShowHint;
+  UpdateFluentTabHeight;
 
   {$IFDEF MSWINDOWS}
   // The pages contents are removed from drawing background in EraseBackground.
@@ -939,8 +941,22 @@ begin
   end;
 end;
 
+procedure TFileViewNotebook.UpdateFluentTabHeight;
+var
+  ATabHeight: SmallInt;
+begin
+  if gFluentStyleEnabled then
+    ATabHeight := 34
+  else
+    ATabHeight := 0;
+
+  if TabHeight <> ATabHeight then
+    TabHeight := ATabHeight;
+end;
+
 procedure TFileViewNotebook.DoChange;
 begin
+  UpdateFluentTabHeight;
   inherited DoChange;
   ActivePage.DoActivate;
 {$IF DEFINED(LCLWIN32)}

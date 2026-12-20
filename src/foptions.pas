@@ -390,6 +390,14 @@ begin
     FluentApplyFont(TRadioButton(AControl).Font, ffrSecondary);
     TRadioButton(AControl).Font.Color := FluentCurrentPalette.Text;
   end
+  else if AControl is TStaticText then
+  begin
+    TStaticText(AControl).ParentColor := False;
+    TStaticText(AControl).Color := FluentCurrentPalette.Background;
+    TStaticText(AControl).ParentFont := False;
+    FluentApplyFont(TStaticText(AControl).Font, ffrSecondary);
+    TStaticText(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
   else if AControl is TLabel then
   begin
     TLabel(AControl).ParentFont := False;

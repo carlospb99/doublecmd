@@ -547,3 +547,10 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - The multi-rename wait dialog applies Fluent window, message, and button
   typography before opening the external editor. The editor launch, modal
   confirmation, and multi-rename workflow are unchanged.
+
+
+- The options dialog now applies Fluent styling to its navigation tree, search
+  field, and editor host. Newly instantiated option-editor frames are themed
+  recursively after initialization, so controls created lazily on first
+  selection receive the active palette too. The editors retain their native
+  control classes, configuration logic, and specialized drawing behavior.

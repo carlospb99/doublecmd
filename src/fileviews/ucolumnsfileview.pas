@@ -1521,8 +1521,23 @@ procedure TDrawGridEx.DrawColumnText(aCol, aRow: Integer; aRect: TRect;
 var
   SortingDirection: TSortDirection;
   TextStyle: TTextStyle;
+  FluentColors: TFluentPalette;
 begin
   SortingDirection := ColumnsView.FColumnsSortDirections[ACol];
+
+  if gFluentStyleEnabled then
+  begin
+    if DarkStyle then
+      FluentColors := FluentPalette(ftmDark)
+    else
+      FluentColors := FluentPalette(ftmLight);
+    Canvas.Font.Color := FluentColors.SecondaryText;
+    if SortingDirection <> sdNone then
+    begin
+      Canvas.Font.Color := FluentColors.Accent;
+      Canvas.Font.Style := Canvas.Font.Style + [fsBold];
+    end;
+  end;
 
   if SortingDirection <> sdNone then
   begin

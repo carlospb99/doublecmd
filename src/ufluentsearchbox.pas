@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, Math, Controls, StdCtrls, Graphics, LCLType,
-  uFluentStyle, uFluentTheme;
+  uFluentStyle, uFluentRenderer, uFluentTheme;
 
 type
   TFluentSearchEvent = procedure(Sender: TObject; const AText: String) of object;

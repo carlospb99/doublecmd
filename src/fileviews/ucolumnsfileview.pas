@@ -23,7 +23,7 @@ uses
 {$ENDIF}
   uFileViewBaseGrid,
   uFileViewWithGrid,
-  uFluentStyle;
+  uFluentStyle, uFluentRenderer;
 
 type
   TFunctionDime = function (AColor: TColor): TColor of Object;
@@ -1655,19 +1655,12 @@ var
       begin
         CheckRect := Rect(aRect.Left + FluentPx(8),
                           aRect.Top + (aRect.Height - FluentSizes.FileSelectionBoxSize) div 2,
-                          aRect.Left + FluentPx(24),
+                          aRect.Left + FluentPx(8) + FluentSizes.FileSelectionBoxSize,
                           aRect.Top + (aRect.Height + FluentSizes.FileSelectionBoxSize) div 2);
         FluentDrawRoundedSurface(Canvas, CheckRect, FluentColors.Accent,
           FluentColors.Accent, FluentSizes.FileSelectionBoxRadius,
           FluentSizes.FileSelectionBoxRadius, 1);
-        Canvas.Pen.Color := clWhite;
-        Canvas.Pen.Width := 2;
-        Canvas.Line(CheckRect.Left + FluentSizes.FileSelectionBoxRadius, CheckRect.Top + FluentPx(8),
-                    CheckRect.Left + FluentPx(7), CheckRect.Top + FluentPx(11));
-        Canvas.Line(CheckRect.Left + FluentPx(7), CheckRect.Top + FluentPx(11),
-                    CheckRect.Left + FluentPx(12), CheckRect.Top + FluentPx(5));
-        Canvas.Pen.Width := 1;
-        Canvas.Brush.Style := bsClear;
+        FluentDrawCheckMark(Canvas, CheckRect, clWhite, FluentPx(1));
       end;
     end;
 

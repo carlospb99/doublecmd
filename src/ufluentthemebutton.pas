@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, Controls, Graphics,
-  uFluentStyle, uFluentTheme;
+  uFluentStyle, uFluentRenderer, uFluentTheme;
 
 type
   TFluentThemeButton = class(TCustomControl)

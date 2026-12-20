@@ -6562,10 +6562,52 @@ var
       TextWidth + GlyphWidth + AButton.Spacing);
   end;
 
+  procedure ApplyFluentControlTheme(AControl: TControl);
+  var
+    ChildIndex: Integer;
+  begin
+    if AControl is TPanel then
+    begin
+      TPanel(AControl).ParentColor := False;
+      TPanel(AControl).Color := Palette.Panel;
+    end
+    else if AControl is TEdit then
+    begin
+      TEdit(AControl).ParentColor := False;
+      TEdit(AControl).Color := Palette.Button;
+      TEdit(AControl).ParentFont := False;
+      FluentApplyFont(TEdit(AControl).Font, ffrSecondary);
+      TEdit(AControl).Font.Color := Palette.Text;
+    end
+    else if AControl is TLabel then
+    begin
+      TLabel(AControl).ParentFont := False;
+      TLabel(AControl).Font.Color := Palette.Text;
+    end
+    else if AControl is TSpeedButton then
+    begin
+      TSpeedButton(AControl).ParentFont := False;
+      TSpeedButton(AControl).Font.Color := Palette.Text;
+    end
+    else if AControl is TButton then
+    begin
+      TButton(AControl).ParentFont := False;
+      TButton(AControl).ParentColor := False;
+      TButton(AControl).Color := Palette.Button;
+      TButton(AControl).Font.Color := Palette.Text;
+    end;
+
+    if AControl is TWinControl then
+      for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentControlTheme(TWinControl(AControl).Controls[ChildIndex]);
+  end;
+
 begin
   FluentSetThemePreference(TFluentThemePreference(gFluentThemePreference));
   Metrics := FluentMetrics;
   Palette := FluentCurrentPalette;
+  if gFluentStyleEnabled then
+    ApplyFluentControlTheme(Self);
   case gFluentThemePreference of
     1: mnuConfigFluentTheme.Caption := 'Tema Fluent: Claro';
     2: mnuConfigFluentTheme.Caption := 'Tema Fluent: Oscuro';

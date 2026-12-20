@@ -167,7 +167,8 @@ implementation
 
 uses
   GraphMath, GraphType, Math,
-  fFileOpDlg, uLng, uGlobs, uFileSourceOperationMisc;
+  fFileOpDlg, uLng, uGlobs, uFileSourceOperationMisc,
+  uFluentTheme, uFluentStyle;
 
 const
   ExpandSignSize = 9;
@@ -247,6 +248,16 @@ procedure TViewBaseItem.DrawThemedBackground(Canvas: TCanvas; Element: TThemedTr
 var
   Details: TThemedElementDetails;
 begin
+  if gFluentStyleEnabled then
+  begin
+    if FTreeNode.Selected then
+      Canvas.Brush.Color := FluentCurrentPalette.Selection
+    else
+      Canvas.Brush.Color := FluentCurrentPalette.BackgroundSecondary;
+    Canvas.FillRect(ARect);
+    Exit;
+  end;
+
   Details := ThemeServices.GetElementDetails(Element);
   if ThemeServices.HasTransparentParts(Details) then
   begin
@@ -267,7 +278,18 @@ begin
     NodeRect.Top    := NodeRect.Top + (NodeRect.Bottom - NodeRect.Top - ProgressHeight) div 2;
     NodeRect.Bottom := NodeRect.Top + ProgressHeight;
 
-    if ThemeServices.ThemesEnabled then
+    if gFluentStyleEnabled then
+    begin
+      Canvas.Pen.Color := FluentCurrentPalette.Border;
+      Canvas.Brush.Color := FluentCurrentPalette.Track;
+      Canvas.RoundRect(NodeRect, 3, 3);
+      InflateRect(NodeRect, -2, -2);
+      ApplyProgress(NodeRect, Progress);
+      Canvas.Pen.Color := FluentCurrentPalette.Accent;
+      Canvas.Brush.Color := FluentCurrentPalette.Accent;
+      Canvas.RoundRect(NodeRect, 3, 3);
+    end
+    else if ThemeServices.ThemesEnabled then
     begin
       Details := ThemeServices.GetElementDetails(tpBar);
       ThemeServices.DrawElement(Canvas.Handle, Details, NodeRect, nil);
@@ -293,7 +315,10 @@ var
   IconRect: TRect;
 begin
   Canvas.Brush.Color := GetBackgroundColor;
-  Canvas.Pen.Color := clWindowText;
+  if gFluentStyleEnabled then
+    Canvas.Pen.Color := FluentCurrentPalette.SecondaryText
+  else
+    Canvas.Pen.Color := clWindowText;
 
   IconRect := MoveRect(GetStatusIconRect(NodeRect), NodeRect.Left, NodeRect.Top);
   Canvas.Rectangle(IconRect);
@@ -301,18 +326,21 @@ begin
   case Icon of
     vosiPlay:     // Paint "Play" triangle
       begin
-        Canvas.Brush.Color := RGBToColor(0, 200, 0);
+        if gFluentStyleEnabled then Canvas.Brush.Color := FluentCurrentPalette.Accent
+        else Canvas.Brush.Color := RGBToColor(0, 200, 0);
         DrawMovePolygon(Canvas, StatusIconPlay, IconRect.Left, IconRect.Top);
       end;
     vosiPause:    // Paint "Pause" double line
       begin
-        Canvas.Brush.Color := RGBToColor(0, 0, 200);
+        if gFluentStyleEnabled then Canvas.Brush.Color := FluentCurrentPalette.SecondaryText
+        else Canvas.Brush.Color := RGBToColor(0, 0, 200);
         DrawMovePolygon(Canvas, StatusIconPause1, IconRect.Left, IconRect.Top);
         DrawMovePolygon(Canvas, StatusIconPause2, IconRect.Left, IconRect.Top);
       end;
     else          // Paint "Hourglass"
       begin
-        Canvas.Brush.Color := RGBToColor(255, 255, 255);
+        if gFluentStyleEnabled then Canvas.Brush.Color := FluentCurrentPalette.Warning
+        else Canvas.Brush.Color := RGBToColor(255, 255, 255);
         DrawMovePolygon(Canvas, StatusIconHourglass1, IconRect.Left, IconRect.Top);
         DrawMovePolygon(Canvas, StatusIconHourglass2, IconRect.Left, IconRect.Top);
       end;
@@ -324,9 +352,15 @@ var
   Details: TThemedElementDetails;
   Flags: Cardinal = DT_WORDBREAK or DT_NOPREFIX;
 begin
-  Details := ThemeServices.GetElementDetails(Element);
   if Center then
     Flags := Flags + DT_VCENTER;
+  if gFluentStyleEnabled then
+  begin
+    Canvas.Font.Color := FluentCurrentPalette.Text;
+    DrawText(Canvas.Handle, PChar(AText), Length(AText), NodeRect, Flags);
+    Exit;
+  end;
+  Details := ThemeServices.GetElementDetails(Element);
   ThemeServices.DrawText(Canvas, Details, AText, NodeRect, Flags, 0);
 end;
 
@@ -662,6 +696,29 @@ begin
   tvOperations.DoubleBuffered := True;
   DoubleBuffered := True;
 
+  if gFluentStyleEnabled then
+  begin
+    Color := FluentCurrentPalette.Background;
+    Font.Color := FluentCurrentPalette.Text;
+    pnlHeader.ParentColor := False;
+    pnlHeader.Color := FluentCurrentPalette.Background;
+    pnlTopHeader.ParentColor := False;
+    pnlTopHeader.Color := FluentCurrentPalette.Background;
+    tvOperations.ParentColor := False;
+    tvOperations.Color := FluentCurrentPalette.BackgroundSecondary;
+    tvOperations.BackgroundColor := FluentCurrentPalette.BackgroundSecondary;
+    tvOperations.SelectionColor := FluentCurrentPalette.Selection;
+    tvOperations.SelectionFontColor := FluentCurrentPalette.Text;
+    tvOperations.ParentFont := False;
+    FluentApplyFont(tvOperations.Font, ffrSecondary);
+    tvOperations.Font.Color := FluentCurrentPalette.Text;
+    cbAlwaysOnTop.Font.Color := FluentCurrentPalette.Text;
+    lblUseDragDrop.Font.Color := FluentCurrentPalette.SecondaryText;
+    btnStop.Font.Color := FluentCurrentPalette.Text;
+    btnStartPause.Font.Color := FluentCurrentPalette.Text;
+    tbPauseAll.Font.Color := FluentCurrentPalette.Text;
+  end;
+
   CreateNodes;
 
   OperationsManager.AddEventsListener(
@@ -850,7 +907,6 @@ var
 
   procedure DrawExpandSign(MidX, MidY: integer; CollapseSign: boolean);
   const
-    ExpandSignColor = clWindowText;
   var
     HalfSize, ALeft, ATop, ARight, ABottom: integer;
     Points: array [0..2] of TPoint;
@@ -858,8 +914,16 @@ var
   begin
     with Sender.Canvas do
     begin
-      Brush.Color := clWindow;
-      Pen.Color := ExpandSignColor;
+      if gFluentStyleEnabled then
+      begin
+        Brush.Color := FluentCurrentPalette.BackgroundSecondary;
+        Pen.Color := FluentCurrentPalette.SecondaryText;
+      end
+      else
+      begin
+        Brush.Color := clWindow;
+        Pen.Color := clWindowText;
+      end;
       Pen.Style := psSolid;
 
       HalfSize := ExpandSignSize shr 1;
@@ -908,7 +972,10 @@ begin
   // draw separator
   if (tvoShowSeparators in tvOperations.Options) then
   begin
-    Sender.Canvas.Pen.Color:=tvOperations.SeparatorColor;
+    if gFluentStyleEnabled then
+      Sender.Canvas.Pen.Color := FluentCurrentPalette.Border
+    else
+      Sender.Canvas.Pen.Color := tvOperations.SeparatorColor;
     Sender.Canvas.MoveTo(NodeRect.Left,NodeRect.Bottom-1);
     Sender.Canvas.LineTo(NodeRect.Right,NodeRect.Bottom-1);
   end;

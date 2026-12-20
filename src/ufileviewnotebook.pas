@@ -154,6 +154,8 @@ type
     procedure FluentTabMouseMove(Sender: TObject; Shift: TShiftState; X, Y: Integer);
     procedure FluentTabMouseUp(Sender: TObject; Button: TMouseButton;
       Shift: TShiftState; X, Y: Integer);
+    procedure FluentTabMouseWheel(Sender: TObject; Shift: TShiftState;
+      WheelDelta: Integer; MousePos: TPoint; var Handled: Boolean);
     procedure FluentTabDragOver(Sender, Source: TObject; X, Y: Integer;
       State: TDragState; var Accept: Boolean);
     procedure FluentTabDragDrop(Sender, Source: TObject; X, Y: Integer);
@@ -497,6 +499,7 @@ begin
   FFluentTabStrip.OnMouseDown := @FluentTabMouseDown;
   FFluentTabStrip.OnMouseMove := @FluentTabMouseMove;
   FFluentTabStrip.OnMouseUp := @FluentTabMouseUp;
+  FFluentTabStrip.OnMouseWheel := @FluentTabMouseWheel;
   FFluentTabStrip.ShowHint := True;
   FFluentTabStrip.OnShowHint := @TabShowHint;
   FFluentTabStrip.OnDragOver := @FluentTabDragOver;
@@ -874,6 +877,27 @@ begin
   FStartDrag := False;
   if Assigned(OnMouseUp) then
     OnMouseUp(Self, Button, Shift, NotebookPoint.X, NotebookPoint.Y);
+end;
+
+procedure TFileViewNotebook.FluentTabMouseWheel(Sender: TObject;
+  Shift: TShiftState; WheelDelta: Integer; MousePos: TPoint;
+  var Handled: Boolean);
+begin
+  Handled := False;
+  if PageCount > 1 then
+  begin
+    if WheelDelta < 0 then
+    begin
+      if PageIndex = PageCount - 1 then PageIndex := 0
+      else PageIndex := PageIndex + 1;
+    end
+    else
+    begin
+      if PageIndex = 0 then PageIndex := PageCount - 1
+      else PageIndex := PageIndex - 1;
+    end;
+    Handled := True;
+  end;
 end;
 
 procedure TFileViewNotebook.FluentTabDragOver(Sender, Source: TObject; X, Y: Integer;

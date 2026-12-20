@@ -104,7 +104,7 @@ begin
   if AValue >= FTabCaptions.Count then AValue := FTabCaptions.Count - 1;
   if FActiveIndex = AValue then Exit;
   FActiveIndex := AValue;
-  if FKeyboardIndex < 0 then FKeyboardIndex := AValue;
+  FKeyboardIndex := AValue;
   if (AValue >= 0) and ((AValue >= Length(FTabRects)) or
      (FTabRects[AValue].Right <= FTabRects[AValue].Left)) then
     FFirstVisibleIndex := AValue;

@@ -26,6 +26,7 @@ type
     FSegmentRects: array of TRect;
     FHotIndex: Integer;
     FKeyboardIndex: Integer;
+    FFirstVisibleIndex: Integer;
     FPressedIndex: Integer;
     FRefreshRect: TRect;
     FHotRefresh: Boolean;
@@ -86,7 +87,7 @@ type
 implementation
 
 uses
-  Math;
+  Math, LCLType;
 
 constructor TFluentBreadcrumb.Create(AOwner: TComponent);
 begin
@@ -98,6 +99,7 @@ begin
   FSegmentPaths := TStringList.Create;
   FHotIndex := -1;
   FKeyboardIndex := -1;
+  FFirstVisibleIndex := 0;
   FPressedIndex := -1;
   FHotRefresh := False;
   FPressedRefresh := False;
@@ -274,6 +276,9 @@ begin
     Dec(TotalWidth, Canvas.TextWidth(FSegmentTexts[FirstVisible]) + ChevronWidth);
     Inc(FirstVisible);
   end;
+  FFirstVisibleIndex := FirstVisible;
+  if Focused and (FKeyboardIndex < FirstVisible) then
+    FKeyboardIndex := FirstVisible;
 
   if FirstVisible > 0 then
   begin
@@ -373,7 +378,7 @@ end;
 procedure TFluentBreadcrumb.DoEnter;
 begin
   inherited DoEnter;
-  FKeyboardIndex := 0;
+  FKeyboardIndex := FFirstVisibleIndex;
   Invalidate;
 end;
 
@@ -386,27 +391,45 @@ end;
 
 procedure TFluentBreadcrumb.KeyDown(var Key: Word; Shift: TShiftState);
 var
+  I: Integer;
   LastIndex: Integer;
 begin
   LastIndex := FSegmentTexts.Count;
   case Key of
     VK_LEFT:
       begin
-        if FKeyboardIndex < 0 then FKeyboardIndex := LastIndex;
-        if FKeyboardIndex > 0 then Dec(FKeyboardIndex);
+        if FKeyboardIndex = LastIndex then
+          FKeyboardIndex := LastIndex - 1
+        else
+          for I := FKeyboardIndex - 1 downto FFirstVisibleIndex do
+            if (I >= 0) and (I < Length(FSegmentRects)) and
+               (FSegmentRects[I].Right > FSegmentRects[I].Left) then
+            begin
+              FKeyboardIndex := I;
+              Break;
+            end;
+        if FKeyboardIndex < FFirstVisibleIndex then
+          FKeyboardIndex := FFirstVisibleIndex;
         Invalidate;
         Key := 0;
       end;
     VK_RIGHT:
       begin
-        if FKeyboardIndex < 0 then FKeyboardIndex := 0
-        else if FKeyboardIndex < LastIndex then Inc(FKeyboardIndex);
+        I := Max(FKeyboardIndex + 1, FFirstVisibleIndex);
+        while (I < LastIndex) and
+              ((I >= Length(FSegmentRects)) or
+               (FSegmentRects[I].Right <= FSegmentRects[I].Left)) do
+          Inc(I);
+        if I < LastIndex then
+          FKeyboardIndex := I
+        else
+          FKeyboardIndex := LastIndex;
         Invalidate;
         Key := 0;
       end;
     VK_HOME:
       begin
-        FKeyboardIndex := 0;
+        FKeyboardIndex := FFirstVisibleIndex;
         Invalidate;
         Key := 0;
       end;
@@ -418,12 +441,13 @@ begin
       end;
     VK_RETURN, VK_SPACE:
       begin
-        if FKeyboardIndex < 0 then FKeyboardIndex := 0;
         if FKeyboardIndex = LastIndex then
         begin
           if Assigned(FOnRefreshClick) then FOnRefreshClick(Self);
         end
-        else if (FKeyboardIndex >= 0) and (FKeyboardIndex < FSegmentPaths.Count) then
+        else if (FKeyboardIndex >= FFirstVisibleIndex) and
+                (FKeyboardIndex >= 0) and
+                (FKeyboardIndex < FSegmentPaths.Count) then
         begin
           if Assigned(FOnSegmentClick) then
             FOnSegmentClick(Self, FSegmentPaths[FKeyboardIndex]);

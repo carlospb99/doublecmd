@@ -509,3 +509,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   handle grid, fixed header, and action buttons. Handle selection, unlock and
   process-termination actions, and the existing column-sizing behavior remain
   unchanged.
+
+
+- The packed-file information dialog applies Fluent window, panel, metadata
+  field, label, and action-button styling after archive metadata is populated.
+  Packer details, file attributes, size/compression calculations, and unpack
+  or execute actions remain unchanged.

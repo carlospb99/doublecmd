@@ -307,6 +307,14 @@ begin
     FluentApplyFont(TCustomEditButton(AControl).Font, ffrSecondary);
     TCustomEditButton(AControl).Font.Color := FluentCurrentPalette.Text;
   end
+  else if AControl is TFloatSpinEditEx then
+  begin
+    TFloatSpinEditEx(AControl).ParentColor := False;
+    TFloatSpinEditEx(AControl).Color := FluentCurrentPalette.Button;
+    TFloatSpinEditEx(AControl).ParentFont := False;
+    FluentApplyFont(TFloatSpinEditEx(AControl).Font, ffrSecondary);
+    TFloatSpinEditEx(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
   else if AControl is TSpinEditEx then
   begin
     TSpinEditEx(AControl).ParentColor := False;

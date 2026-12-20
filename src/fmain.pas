@@ -7009,6 +7009,10 @@ begin
 
   if not gFluentStyleEnabled then
   begin
+    // The main form itself is assigned an explicit Fluent surface color above.
+    // Restore the native LCL window color when returning to the classic UI.
+    ParentColor := True;
+    Color := clBtnFace;
     RestoreClassicControlTheme(Self);
     pnlFluentStatus.ParentColor := True;
     if Assigned(FOperationsPanel) then

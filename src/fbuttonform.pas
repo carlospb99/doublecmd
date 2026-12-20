@@ -51,7 +51,8 @@ var
 implementation
 
 uses
-  LCLStrConsts, DCStrUtils, uFileSourceProperty, uHotkeyManager, uGlobs;
+  LCLStrConsts, DCStrUtils, uFileSourceProperty, uHotkeyManager, uGlobs,
+  uFluentTheme, uFluentStyle;
 
 {$R *.lfm}
 
@@ -117,6 +118,28 @@ begin
 end;
 
 constructor TfrmButtonForm.Create(TheOwner: TComponent; FileSource: IFileSource);
+
+  procedure ApplyFluentDialogTheme(AControl: TControl);
+  var
+    ChildIndex: Integer;
+  begin
+    if AControl is TPanel then
+    begin
+      TPanel(AControl).ParentColor := False;
+      TPanel(AControl).Color := FluentCurrentPalette.Background;
+    end
+    else if AControl is TBitBtn then
+    begin
+      TBitBtn(AControl).ParentFont := False;
+      FluentApplyFont(TBitBtn(AControl).Font, ffrSecondary);
+      TBitBtn(AControl).Font.Color := FluentCurrentPalette.Text;
+    end;
+
+    if AControl is TWinControl then
+      for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentDialogTheme(TWinControl(AControl).Controls[ChildIndex]);
+  end;
+
 var
   HMForm: THMForm;
   Hotkey: THotkey;
@@ -124,6 +147,13 @@ begin
   FCommands := TFormCommands.Create(Self);
 
   inherited Create(TheOwner);
+
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentDialogTheme(Self);
+  end;
 
   if FQueueIdentifier <= FreeOperationsQueueId then FQueueIdentifier:= SingleQueueId;
   btnAddToQueue.Caption:= btnAddToQueue.Caption + ' #' + IntToStr(FQueueIdentifier);

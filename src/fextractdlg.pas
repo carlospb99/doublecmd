@@ -28,7 +28,7 @@ interface
 uses
   Classes, SysUtils, Forms, Controls, StdCtrls, EditBtn, ExtCtrls, Buttons,
   Menus, DividerBevel, uFile, uFileSource, uArchiveFileSource, fButtonForm,
-  uOperationsManager, uFluentTheme, uFluentStyle, uGlobs;
+  uOperationsManager;
 
 type
 
@@ -82,7 +82,7 @@ uses
   uWcxArchiveCopyOutOperation,
   uFileSourceOperationOptions,
   uArchiveCopyOperation,
-  uMasks;
+  uMasks, uFluentTheme, uFluentStyle;
 
 function GetTargetPath(FileSource: IArchiveFileSource; const TargetPath: String): String;
 begin

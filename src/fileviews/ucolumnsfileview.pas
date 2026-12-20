@@ -1550,7 +1550,7 @@ begin
     Dec(aRect.Right, FluentSizes.ColumnHeaderHorizontalPadding);
     FluentApplyFont(Canvas.Font, ffrSecondary);
     Canvas.Font.Color := FluentColors.SecondaryText;
-    if SortingDirection <> sdNone then
+    if (ACol = 0) or (SortingDirection <> sdNone) then
     begin
       Canvas.Font.Color := FluentColors.Accent;
       Canvas.Font.Style := Canvas.Font.Style + [fsBold];

@@ -230,3 +230,5 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - En filas Fluent, la primera columna conserva el color principal y las
   columnas de metadatos usan SecondaryText. Las filas seleccionadas o con
   foco elevan todas sus columnas al color principal, como en la maqueta.
+- La primera cabecera de columna queda resaltada en Accent y negrita incluso
+  cuando no es la columna de ordenación; las demás solo se resaltan al ordenar.

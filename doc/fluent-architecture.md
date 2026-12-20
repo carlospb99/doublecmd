@@ -407,3 +407,12 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   surface and gutter, and resolves neutral log headings against the current
   text color. Existing success/error log colors, keyboard handling, and
   verification-result generation are preserved.
+
+
+- The Open With dialog applies Fluent window/panel surfaces, field and button
+  typography, and a dark-aware application tree surface. Application discovery,
+  category ordering, icons, custom command handling, and association actions
+  remain unchanged.
+- The hard-link dialog applies Fluent window, edit-field, label, and button
+  colors/typography without changing path resolution, privilege elevation,
+  logging, or hard-link creation behavior.

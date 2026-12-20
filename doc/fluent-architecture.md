@@ -59,12 +59,17 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   conservar alojamiento, alineación, eventos y tab-order. La superficie
   redondeada no implica clipping automático de los controles hijos. La
   composición principal aplica 12 px de margen exterior y separación entre
-  paneles en Fluent; al desactivarlo, restaura el espaciado clásico.
+  paneles en Fluent; al desactivarlo, restaura el espaciado clásico. Los hosts
+  `TPanel` usan el color de fondo de ventana, mientras que `TFluentPanel`
+  pinta su superficie con el color semántico Panel; así las esquinas revelan
+  el fondo del contenedor y no una segunda superficie rectangular.
 - `TfrmMain.UpdateFluentPresentation` centraliza la geometría de las barras
   principales: toolbar superior de 48 px con botones de 36 px, zona de comando
   de 44 px con campo de 32 px y barra inferior de funciones de 42 px. En Fluent
   se presentan F3–F8 y se ocultan F9–F10; el modo clásico restaura las
-  dimensiones, visibilidad y distribución originales.
+  dimensiones, visibilidad y distribución originales. La toolbar principal y
+  la intermedia aplican botones flat, transparentes y tipografía Fluent sin
+  modificar sus acciones ni sus elementos configurables.
 - `TFileViewWithPanels` aplica una pie de panel de 26 px, tipografía
   secundaria y colores semánticos; la altura y fuente clásicas se restauran al
   desactivar Fluent.
@@ -84,10 +89,13 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - `TColumnsFileView` conserva la cuadrícula y el motor de archivos. El dibujo
   Fluent de filas consume métricas compartidas para radios, márgenes, foco y
   casilla de selección, y utiliza primitivas comunes para el indicador de foco
-  y la casilla. La representación todavía vive dentro de `DrawCell`; su
-  extracción completa debe aislarse del cálculo de propiedades, selección,
-  virtualización, navegación y ordenación. No se reemplazará la cuadrícula por
-  un control que duplique el almacenamiento de archivos.
+  y la casilla. La cabecera fija Fluent usa el color semántico Header, tipografía
+  secundaria, indicador de ordenación y un único separador inferior, evitando
+  el bordeado clásico por celda. La representación de filas todavía vive dentro
+  de `DrawCell`; su extracción completa debe aislarse del cálculo de
+  propiedades, selección, virtualización, navegación y ordenación. No se
+  reemplazará la cuadrícula por un control que duplique el almacenamiento de
+  archivos.
 - `TFileViewHeader`, `TFileViewFixedHeader` y `TPathLabel` contienen lógica
   de edición de ruta, navegación por directorios padre, historial, ordenación,
   tooltips y redimensionamiento. Los nuevos controles deben delegar esas
@@ -112,9 +120,11 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 2. Renderer: las superficies, bordes, esquinas, indicadores, casillas y
    chevrons están centralizados. Siguen pendientes el clipping real de hijos,
    sombras compatibles con los widgetsets y su validación visual.
-3. Extraer controles autónomos: pestañas, breadcrumb, búsqueda y botón de tema
-   implementados; faltan botones F3–F8 con etiqueta de tecla separada, campos
-   redondeados y cabeceras autónomas.
+3. Extraer controles autónomos: pestañas, breadcrumb, búsqueda, botón de tema
+   y controles F3–F8 implementados; la cabecera de la cuadrícula ya tiene una
+   ruta de dibujo Fluent. Siguen pendientes la sustitución de los campos
+   nativos por superficies editables redondeadas y la extracción de las
+   cabeceras a controles autónomos.
 4. Reconstruir composición de paneles, barras y ventana.
 5. Integrar adaptadores funcionales y preservar el camino clásico. Los
    adaptadores de pestañas y breadcrumb ya están conectados.
@@ -143,3 +153,17 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   etiquetas del menú de tema se muestran en español.
 - Esta auditoría es estática. No se ha ejecutado `lazbuild` ni se han
   realizado pruebas visuales o multiplataforma.
+
+
+## Auditoría estática — 2026-12-20 (continuación)
+
+- Los paneles de composición usan `Palette.Background`; las superficies
+  redondeadas usan `Palette.Panel`. Se corrigió la asignación uniforme de
+  `Palette.Panel` a todos los `TPanel`, que hacía desaparecer el contraste
+  de las esquinas.
+- La cabecera fija de la cuadrícula dibuja el indicador de ordenación mediante
+  el renderer existente y evita la ruta de dibujo clásica de celdas fijas.
+- Las toolbars superior e intermedia aplican tipografía y estados flat/
+  transparentes a sus botones existentes, conservando el modelo de acciones.
+- No se ha ejecutado compilación ni CI; la validación de runtime y de los
+  widgetsets sigue pendiente.

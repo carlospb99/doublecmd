@@ -245,6 +245,22 @@ begin
     TListView(AControl).Color := FluentCurrentPalette.BackgroundSecondary;
     TListView(AControl).Font.Color := FluentCurrentPalette.Text;
   end
+  else if AControl is TNotebook then
+  begin
+    TNotebook(AControl).ParentColor := False;
+    TNotebook(AControl).Color := FluentCurrentPalette.Background;
+    TNotebook(AControl).ParentFont := False;
+    FluentApplyFont(TNotebook(AControl).Font, ffrSecondary);
+    TNotebook(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TPage then
+  begin
+    TPage(AControl).ParentColor := False;
+    TPage(AControl).Color := FluentCurrentPalette.Background;
+    TPage(AControl).ParentFont := False;
+    FluentApplyFont(TPage(AControl).Font, ffrSecondary);
+    TPage(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
   else if AControl is TPageControl then
   begin
     TPageControl(AControl).ParentColor := False;

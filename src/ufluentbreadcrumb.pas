@@ -205,6 +205,10 @@ var
   I, FirstVisible, X, Y, TextHeight, TextWidth, AvailableWidth: Integer;
   SegmentWidth, ChevronWidth, TotalWidth: Integer;
   TextRect, ChevronRect: TRect;
+  OldFont: TFont;
+  OldPenColor: TColor;
+  OldPenWidth: Integer;
+  OldPenStyle: TPenStyle;
   OldFontStyle: TFontStyles;
   OldBrushStyle: TBrushStyle;
   OldBrushColor: TColor;
@@ -214,7 +218,13 @@ begin
   Metrics := FluentMetrics;
   OldBrushStyle := Canvas.Brush.Style;
   OldBrushColor := Canvas.Brush.Color;
-  Canvas.Brush.Style := bsSolid;
+  OldPenColor := Canvas.Pen.Color;
+  OldPenWidth := Canvas.Pen.Width;
+  OldPenStyle := Canvas.Pen.Style;
+  OldFont := TFont.Create;
+  OldFont.Assign(Canvas.Font);
+  try
+    Canvas.Brush.Style := bsSolid;
   // The breadcrumb sits inside a file panel, so its rounded corners
   // must reveal the panel surface rather than the window background.
   Canvas.Brush.Color := Palette.Panel;
@@ -309,8 +319,15 @@ begin
     (FRefreshRect.Width - Canvas.TextWidth('↻')) div 2,
     FRefreshRect.Top + (FRefreshRect.Height - Canvas.TextHeight('↻')) div 2, '↻');
   Canvas.Font.Assign(Font);
-  Canvas.Brush.Color := OldBrushColor;
-  Canvas.Brush.Style := OldBrushStyle;
+  finally
+    Canvas.Font.Assign(OldFont);
+    OldFont.Free;
+    Canvas.Pen.Color := OldPenColor;
+    Canvas.Pen.Width := OldPenWidth;
+    Canvas.Pen.Style := OldPenStyle;
+    Canvas.Brush.Color := OldBrushColor;
+    Canvas.Brush.Style := OldBrushStyle;
+  end;
 end;
 
 function TFluentBreadcrumb.IndexOfSegmentAt(const APoint: TPoint): Integer;

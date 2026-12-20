@@ -13,10 +13,13 @@ type
   private
     FDark: Boolean;
     FHover: Boolean;
+    FPressed: Boolean;
   protected
     procedure Paint; override;
     procedure MouseEnter; override;
     procedure MouseLeave; override;
+    procedure MouseDown(Button: TMouseButton; Shift: TShiftState; X, Y: Integer); override;
+    procedure MouseUp(Button: TMouseButton; Shift: TShiftState; X, Y: Integer); override;
   public
     constructor Create(AOwner: TComponent); override;
     procedure UpdateTheme;
@@ -64,6 +67,26 @@ procedure TFluentThemeButton.MouseLeave;
 begin
   inherited MouseLeave;
   FHover := False;
+  FPressed := False;
+  Invalidate;
+end;
+
+procedure TFluentThemeButton.MouseDown(Button: TMouseButton; Shift: TShiftState;
+  X, Y: Integer);
+begin
+  inherited MouseDown(Button, Shift, X, Y);
+  if Button = mbLeft then
+  begin
+    FPressed := True;
+    Invalidate;
+  end;
+end;
+
+procedure TFluentThemeButton.MouseUp(Button: TMouseButton; Shift: TShiftState;
+  X, Y: Integer);
+begin
+  inherited MouseUp(Button, Shift, X, Y);
+  FPressed := False;
   Invalidate;
 end;
 
@@ -89,8 +112,14 @@ begin
   Canvas.Brush.Color := Palette.Background;
   Canvas.FillRect(ClientRect);
 
-  if FHover then SurfaceColor := Palette.Hover
-  else SurfaceColor := Palette.Button;
+  if not Enabled then
+    SurfaceColor := Palette.BackgroundSecondary
+  else if FPressed then
+    SurfaceColor := Palette.Selection
+  else if FHover then
+    SurfaceColor := Palette.Hover
+  else
+    SurfaceColor := Palette.Button;
   ButtonRect := Rect((ClientWidth - Metrics.ThemeButtonWidth) div 2,
     (ClientHeight - Metrics.ThemeButtonHeight) div 2,
     (ClientWidth + Metrics.ThemeButtonWidth) div 2,

@@ -6671,6 +6671,16 @@ var
       TPanel(AControl).ParentColor := False;
       TPanel(AControl).Color := Palette.Background;
     end
+    else if AControl is TSynEdit then
+    begin
+      // Keep the log editor native while synchronizing both its text area
+      // and gutter with the active Fluent surface.
+      TSynEdit(AControl).ParentColor := False;
+      TSynEdit(AControl).Color := Palette.BackgroundSecondary;
+      TSynEdit(AControl).Font.Color := Palette.Text;
+      TSynEdit(AControl).Gutter.Color := Palette.Background;
+      TSynEdit(AControl).Gutter.Font.Color := Palette.SecondaryText;
+    end
     else if AControl is TComboBox then
     begin
       // Preserve the native combo-box interaction/history while aligning
@@ -6872,6 +6882,12 @@ begin
   if not gFluentStyleEnabled then
   begin
     pnlFluentStatus.ParentColor := True;
+    // Restore the native log editor colors when returning to the classic UI.
+    seLogWindow.ParentColor := False;
+    seLogWindow.Color := clWindow;
+    FontOptionsToFont(gFonts[dcfLog], seLogWindow.Font);
+    seLogWindow.Gutter.Color := clBtnFace;
+    seLogWindow.Gutter.Font.Color := clWindowText;
     // Restore the streamed host inheritance after Fluent has assigned its
     // explicit surface color.
     pnlDisk.ParentColor := True;

@@ -201,3 +201,7 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - El botón de tema distingue estados normal, hover, pulsado y deshabilitado.
   El estado pulsado usa Selection; los demás colores proceden de la paleta
   semántica.
+
+- Los botones F3–F8 mantienen ahora una superficie transparente en estado
+  normal, con borde y texto semánticos; hover y pulsado aplican Hover y
+  Selection respectivamente, según la maqueta.

@@ -29,7 +29,8 @@ uses
   SysUtils, Classes, Forms, Controls, Dialogs, StdCtrls, EditBtn, ExtCtrls,
   Buttons, Menus, DividerBevel, fButtonForm,
   uWcxArchiveFileSource, uArchiveFileSource, uFile,
-  uFileSource, uFileSourceManager, uFileSourceOperation;
+  uFileSource, uFileSourceManager, uFileSourceOperation,
+  uFluentTheme, uFluentStyle;
 
 type
 
@@ -101,7 +102,7 @@ uses
   uOperationsManager, uArchiveFileSourceUtil, uMultiArchiveFileSource,
   uWcxArchiveCopyInOperation, uMultiArchiveCopyInOperation, uMasks,
   DCStrUtils, uMultiArc, uWcxModule, uTempFileSystemFileSource,
-  uFileSourceCopyOperation, uShowForm, uShowMsg, uGlobsPaths;
+  uFileSourceCopyOperation, uShowForm, uShowMsg, uGlobsPaths, uGlobs;
 
 procedure ShowPackDlg(const TheOwner: TComponent;
                       var params: TFileSourceConsultParams;
@@ -176,6 +177,62 @@ procedure TfrmPackDlg.FormShow(Sender: TObject);
 var
  I, J : Integer;
  sExt : String;
+  procedure ApplyFluentPackTheme(AControl: TControl);
+  var
+    K: Integer;
+  begin
+    if AControl is TPanel then
+    begin
+      TPanel(AControl).ParentColor:= False;
+      TPanel(AControl).Color:= FluentCurrentPalette.Background;
+    end
+    else if AControl is TLabel then
+    begin
+      TLabel(AControl).ParentFont:= False;
+      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+      TLabel(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TEdit then
+    begin
+      TEdit(AControl).ParentColor:= False;
+      TEdit(AControl).Color:= FluentCurrentPalette.Button;
+      TEdit(AControl).ParentFont:= False;
+      FluentApplyFont(TEdit(AControl).Font, ffrSecondary);
+      TEdit(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TComboBox then
+    begin
+      TComboBox(AControl).ParentColor:= False;
+      TComboBox(AControl).Color:= FluentCurrentPalette.Button;
+      TComboBox(AControl).ParentFont:= False;
+      FluentApplyFont(TComboBox(AControl).Font, ffrSecondary);
+      TComboBox(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TCheckBox then
+    begin
+      TCheckBox(AControl).ParentFont:= False;
+      FluentApplyFont(TCheckBox(AControl).Font, ffrSecondary);
+      TCheckBox(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TRadioGroup then
+    begin
+      TRadioGroup(AControl).ParentColor:= False;
+      TRadioGroup(AControl).Color:= FluentCurrentPalette.Background;
+      TRadioGroup(AControl).ParentFont:= False;
+      FluentApplyFont(TRadioGroup(AControl).Font, ffrSecondary);
+      TRadioGroup(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TButton then
+    begin
+      TButton(AControl).ParentFont:= False;
+      FluentApplyFont(TButton(AControl).Font, ffrSecondary);
+      TButton(AControl).Font.Color:= FluentCurrentPalette.Text;
+      TButton(AControl).Color:= FluentCurrentPalette.Button;
+    end;
+    if AControl is TWinControl then
+      for K:= 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentPackTheme(TWinControl(AControl).Controls[K]);
+  end;
 begin
   FArchiveTypeCount := 0;
   FExistsArchive := (FArchiveType <> 'none');
@@ -219,6 +276,12 @@ begin
       end
     else
       btnConfig.AnchorToCompanion(akTop, 6, rgPacker);
+  if gFluentStyleEnabled then
+  begin
+    ParentColor:= False;
+    Color:= FluentCurrentPalette.Background;
+    ApplyFluentPackTheme(Self);
+  end;
 end;
 
 procedure TfrmPackDlg.btnConfigClick(Sender: TObject);

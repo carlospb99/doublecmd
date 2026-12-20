@@ -214,7 +214,15 @@ procedure TfrmOptions.ApplyFluentOptionsChrome(AControl: TControl);
 var
   ChildIndex: Integer;
 begin
-  if AControl is TPanel then
+  if AControl is TToolBar then
+  begin
+    TToolBar(AControl).ParentColor := False;
+    TToolBar(AControl).Color := FluentCurrentPalette.Background;
+    TToolBar(AControl).ParentFont := False;
+    FluentApplyFont(TToolBar(AControl).Font, ffrSecondary);
+    TToolBar(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TPanel then
   begin
     TPanel(AControl).ParentColor := False;
     TPanel(AControl).Color := FluentCurrentPalette.Background;

@@ -433,11 +433,20 @@ begin
 end;
 
 procedure TFileViewHeader.UpdateFluentPresentation;
+var
+  Metrics: TFluentMetrics;
 begin
+  Metrics := FluentMetrics;
   FFluentBreadcrumb.Visible := gFluentStyleEnabled;
   FPathLabel.Visible := not gFluentStyleEnabled;
   if FFluentBreadcrumb.Visible then
-    FFluentBreadcrumb.Height := FluentMetrics.PathHeight;
+  begin
+    FFluentBreadcrumb.Height := Metrics.PathHeight;
+    FFluentBreadcrumb.BorderSpacing.Left := Metrics.PathMarginHorizontal;
+    FFluentBreadcrumb.BorderSpacing.Right := Metrics.PathMarginHorizontal;
+    FFluentBreadcrumb.BorderSpacing.Top := Metrics.PathMarginVertical;
+    FFluentBreadcrumb.BorderSpacing.Bottom := Metrics.PathMarginVertical;
+  end;
   UpdatePathLabel;
 end;
 

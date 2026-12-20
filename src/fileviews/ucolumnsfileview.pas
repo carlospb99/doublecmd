@@ -1766,7 +1766,10 @@ var
       else
         BackgroundColor := FluentColors.Panel;
 
-      TextColor := FluentColors.Text;
+      if (ACol = 0) or AFile.Selected or IsFluentCursor then
+        TextColor := FluentColors.Text
+      else
+        TextColor := FluentColors.SecondaryText;
       Canvas.Brush.Style := bsSolid;
       Canvas.Brush.Color := BackgroundColor;
       Canvas.Pen.Color := BackgroundColor;

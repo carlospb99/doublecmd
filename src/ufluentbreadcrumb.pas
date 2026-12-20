@@ -222,8 +222,8 @@ begin
   OldPenWidth := Canvas.Pen.Width;
   OldPenStyle := Canvas.Pen.Style;
   OldFont := TFont.Create;
-  OldFont.Assign(Canvas.Font);
   try
+    OldFont.Assign(Canvas.Font);
     Canvas.Brush.Style := bsSolid;
   // The breadcrumb sits inside a file panel, so its rounded corners
   // must reveal the panel surface rather than the window background.

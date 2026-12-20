@@ -746,3 +746,6 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   confirmation, and the multi-rename path/text range selectors. Their existing
   controls and operation-specific behavior are retained; the recursive styling
   helpers are reused rather than rebuilding dialog state.
+- The external-file execution wait window now reapplies its Fluent palette
+  on runtime theme changes. Its wait-data completion and temporary file-source
+  lifetime remain unchanged.

@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, FileUtil, Forms, Controls, Graphics, Dialogs, StdCtrls,
-  ExtCtrls, ButtonPanel, LMessages, uGlobs, uFluentTheme, uFluentStyle;
+  ExtCtrls, Buttons, ButtonPanel, LMessages, uGlobs, uFluentTheme, uFluentStyle;
 
 type
 
@@ -78,6 +78,12 @@ begin
     FluentApplyFont(TButton(AControl).Font, ffrSecondary);
     TButton(AControl).Font.Color := FluentCurrentPalette.Text;
     TButton(AControl).Color := FluentCurrentPalette.Button;
+  end
+  else if AControl is TBitBtn then
+  begin
+    TBitBtn(AControl).ParentFont := False;
+    FluentApplyFont(TBitBtn(AControl).Font, ffrSecondary);
+    TBitBtn(AControl).Font.Color := FluentCurrentPalette.Text;
   end;
   if AControl is TWinControl then
     for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do

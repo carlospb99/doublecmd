@@ -211,53 +211,117 @@ end;
 { TfrmOptions }
 
 procedure TfrmOptions.ApplyFluentOptionsChrome(AControl: TControl);
-  var
-    ChildIndex: Integer;
+var
+  ChildIndex: Integer;
+begin
+  if AControl is TPanel then
   begin
-    if AControl is TPanel then
-    begin
-      TPanel(AControl).ParentColor := False;
-      TPanel(AControl).Color := FluentCurrentPalette.Background;
-    end
-    else if AControl is TScrollBox then
-    begin
-      TScrollBox(AControl).ParentColor := False;
-      TScrollBox(AControl).Color := FluentCurrentPalette.Background;
-    end
-    else if AControl is TTreeView then
-    begin
-      TTreeView(AControl).ParentColor := False;
-      TTreeView(AControl).Color := FluentCurrentPalette.BackgroundSecondary;
-      TTreeView(AControl).ParentFont := False;
-      FluentApplyFont(TTreeView(AControl).Font, ffrSecondary);
-      TTreeView(AControl).Font.Color := FluentCurrentPalette.Text;
-    end
-    else if AControl is TCustomEdit then
-    begin
-      TCustomEdit(AControl).ParentColor := False;
-      TCustomEdit(AControl).Color := FluentCurrentPalette.Button;
-      TCustomEdit(AControl).ParentFont := False;
-      FluentApplyFont(TCustomEdit(AControl).Font, ffrSecondary);
-      TCustomEdit(AControl).Font.Color := FluentCurrentPalette.Text;
-    end
-    else if AControl is TLabel then
-    begin
-      TLabel(AControl).ParentFont := False;
-      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
-      TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
-    end
-    else if AControl is TButton then
-    begin
-      TButton(AControl).ParentFont := False;
-      FluentApplyFont(TButton(AControl).Font, ffrSecondary);
-      TButton(AControl).Font.Color := FluentCurrentPalette.Text;
-      TButton(AControl).Color := FluentCurrentPalette.Button;
-    end;
-
-    if AControl is TWinControl then
-      for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
-        ApplyFluentOptionsChrome(TWinControl(AControl).Controls[ChildIndex]);
+    TPanel(AControl).ParentColor := False;
+    TPanel(AControl).Color := FluentCurrentPalette.Background;
+  end
+  else if AControl is TScrollBox then
+  begin
+    TScrollBox(AControl).ParentColor := False;
+    TScrollBox(AControl).Color := FluentCurrentPalette.Background;
+  end
+  else if AControl is TGroupBox then
+  begin
+    TGroupBox(AControl).ParentColor := False;
+    TGroupBox(AControl).Color := FluentCurrentPalette.Background;
+    TGroupBox(AControl).ParentFont := False;
+    FluentApplyFont(TGroupBox(AControl).Font, ffrSecondary);
+    TGroupBox(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TTreeView then
+  begin
+    TTreeView(AControl).ParentColor := False;
+    TTreeView(AControl).Color := FluentCurrentPalette.BackgroundSecondary;
+    TTreeView(AControl).ParentFont := False;
+    FluentApplyFont(TTreeView(AControl).Font, ffrSecondary);
+    TTreeView(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TListView then
+  begin
+    TListView(AControl).Color := FluentCurrentPalette.BackgroundSecondary;
+    TListView(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TPageControl then
+  begin
+    TPageControl(AControl).ParentColor := False;
+    TPageControl(AControl).Color := FluentCurrentPalette.Background;
+    TPageControl(AControl).ParentFont := False;
+    FluentApplyFont(TPageControl(AControl).Font, ffrSecondary);
+    TPageControl(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TTabSheet then
+  begin
+    TTabSheet(AControl).ParentColor := False;
+    TTabSheet(AControl).Color := FluentCurrentPalette.Background;
+    TTabSheet(AControl).ParentFont := False;
+    FluentApplyFont(TTabSheet(AControl).Font, ffrSecondary);
+    TTabSheet(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TCustomEdit then
+  begin
+    TCustomEdit(AControl).ParentColor := False;
+    TCustomEdit(AControl).Color := FluentCurrentPalette.Button;
+    TCustomEdit(AControl).ParentFont := False;
+    FluentApplyFont(TCustomEdit(AControl).Font, ffrSecondary);
+    TCustomEdit(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TComboBox then
+  begin
+    TComboBox(AControl).ParentColor := False;
+    TComboBox(AControl).Color := FluentCurrentPalette.Button;
+    TComboBox(AControl).ParentFont := False;
+    FluentApplyFont(TComboBox(AControl).Font, ffrSecondary);
+    TComboBox(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TListBox then
+  begin
+    TListBox(AControl).ParentColor := False;
+    TListBox(AControl).Color := FluentCurrentPalette.BackgroundSecondary;
+    TListBox(AControl).ParentFont := False;
+    FluentApplyFont(TListBox(AControl).Font, ffrSecondary);
+    TListBox(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TCheckBox then
+  begin
+    TCheckBox(AControl).ParentFont := False;
+    FluentApplyFont(TCheckBox(AControl).Font, ffrSecondary);
+    TCheckBox(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TLabel then
+  begin
+    TLabel(AControl).ParentFont := False;
+    FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+    TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TBitBtn then
+  begin
+    TBitBtn(AControl).ParentFont := False;
+    FluentApplyFont(TBitBtn(AControl).Font, ffrSecondary);
+    TBitBtn(AControl).Font.Color := FluentCurrentPalette.Text;
+    TBitBtn(AControl).Color := FluentCurrentPalette.Button;
+  end
+  else if AControl is TButton then
+  begin
+    TButton(AControl).ParentFont := False;
+    FluentApplyFont(TButton(AControl).Font, ffrSecondary);
+    TButton(AControl).Font.Color := FluentCurrentPalette.Text;
+    TButton(AControl).Color := FluentCurrentPalette.Button;
+  end
+  else if AControl is TSpeedButton then
+  begin
+    TSpeedButton(AControl).ParentFont := False;
+    FluentApplyFont(TSpeedButton(AControl).Font, ffrSecondary);
+    TSpeedButton(AControl).Font.Color := FluentCurrentPalette.Text;
   end;
+
+  if AControl is TWinControl then
+    for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+      ApplyFluentOptionsChrome(TWinControl(AControl).Controls[ChildIndex]);
+end;
 
 procedure TfrmOptions.FormCreate(Sender: TObject);
 

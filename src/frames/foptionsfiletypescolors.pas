@@ -83,7 +83,8 @@ implementation
 {$R *.lfm}
 
 uses
-  Graphics, CRC, uLng, uGlobs, uColorExt, fMaskInputDlg, uSearchTemplate;
+  Graphics, CRC, uLng, uGlobs, uColorExt, fMaskInputDlg, uSearchTemplate,
+  uFluentTheme, uFluentStyle;
 
 { TfrmOptionsFileTypesColors }
 
@@ -204,8 +205,16 @@ begin
        end
      else
        begin
-         Canvas.Brush.Color:= CursorColor;
-         Canvas.Font.Color:= CursorText;
+         if gFluentStyleEnabled then
+         begin
+           Canvas.Brush.Color:= FluentCurrentPalette.Selection;
+           Canvas.Font.Color:= FluentCurrentPalette.Text;
+         end
+         else
+         begin
+           Canvas.Brush.Color:= CursorColor;
+           Canvas.Font.Color:= CursorText;
+         end;
        end;
 
      Canvas.FillRect(ARect);

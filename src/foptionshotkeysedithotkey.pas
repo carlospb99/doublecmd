@@ -29,7 +29,7 @@ interface
 
 uses
   Classes, SysUtils, FileUtil, Forms, Controls, Graphics, Dialogs, StdCtrls,
-  ExtCtrls, Buttons, Menus, uHotkeyManager, DCBasicTypes;
+  ExtCtrls, Buttons, Menus, uHotkeyManager, DCBasicTypes, LMessages;
 
 type
 
@@ -92,6 +92,10 @@ type
     procedure SetHotkey(Hotkey: THotkey);
     procedure SetParameters(const NewParameters: TDynamicStringArray);
     procedure SetShortcuts(const NewShortcuts: TDynamicStringArray);
+    procedure ApplyFluentHotkeyTheme(AControl: TControl);
+  protected
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
+
   public
     destructor Destroy; override;
     function Execute(EditMode: Boolean;
@@ -535,8 +539,7 @@ begin
   end;
 end;
 
-procedure TfrmEditHotkey.FormCreate(Sender: TObject);
-  procedure ApplyFluentHotkeyTheme(AControl: TControl);
+procedure TfrmEditHotkey.ApplyFluentHotkeyTheme(AControl: TControl);
   var
     ChildIndex: Integer;
   begin
@@ -598,12 +601,27 @@ procedure TfrmEditHotkey.FormCreate(Sender: TObject);
       for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
         ApplyFluentHotkeyTheme(TWinControl(AControl).Controls[ChildIndex]);
   end;
+
+procedure TfrmEditHotkey.FormCreate(Sender: TObject);
+
 begin
   FForms := TStringList.Create;
   FFormsTranslated := TStringList.Create;
   TFormCommands.GetCategoriesList(FForms, FFormsTranslated);
 
   AddShortcutEditor;
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentHotkeyTheme(Self);
+  end;
+end;
+
+
+procedure TfrmEditHotkey.CMThemeChanged(var Message: TLMessage);
+begin
+  inherited;
   if gFluentStyleEnabled then
   begin
     ParentColor := False;

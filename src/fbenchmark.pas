@@ -7,7 +7,7 @@ interface
 uses
   Classes, SysUtils, FileUtil, Forms, Controls, Graphics, Dialogs,
   Grids, Contnrs, ButtonPanel, StdCtrls, uFile, uFileSourceOperation, uOSForms,
-  uFileSourceCalcChecksumOperation;
+  uFileSourceCalcChecksumOperation, LMessages;
 
 type
 
@@ -19,6 +19,10 @@ type
     stgResult: TStringGrid;
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure FormCreate(Sender: TObject);
+  private
+    procedure ApplyFluentTheme;
+  protected
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
   end;
 
   { TBenchmarkResult }
@@ -69,32 +73,40 @@ end;
 
 { TfrmBenchmark }
 
-procedure TfrmBenchmark.FormCreate(Sender: TObject);
+procedure TfrmBenchmark.ApplyFluentTheme;
 var
   I: Integer;
 begin
-  if gFluentStyleEnabled then
-  begin
-    ParentColor := False;
-    Color := FluentCurrentPalette.Background;
-    lblBenchmarkSize.ParentFont := False;
-    FluentApplyFont(lblBenchmarkSize.Font, ffrSecondary);
-    lblBenchmarkSize.Font.Color := FluentCurrentPalette.Text;
-    stgResult.ParentColor := False;
-    stgResult.Color := FluentCurrentPalette.BackgroundSecondary;
-    stgResult.FixedColor := FluentCurrentPalette.Background;
-    stgResult.ParentFont := False;
-    FluentApplyFont(stgResult.Font, ffrSecondary);
-    stgResult.Font.Color := FluentCurrentPalette.Text;
-    stgResult.FixedFont.Assign(stgResult.Font);
-    for I := 0 to ButtonPanel.ControlCount - 1 do
-      if ButtonPanel.Controls[I] is TBitBtn then
-      begin
-        TBitBtn(ButtonPanel.Controls[I]).ParentFont := False;
-        FluentApplyFont(TBitBtn(ButtonPanel.Controls[I]).Font, ffrSecondary);
-        TBitBtn(ButtonPanel.Controls[I]).Font.Color := FluentCurrentPalette.Text;
-      end;
-  end;
+  if not gFluentStyleEnabled then Exit;
+  ParentColor := False;
+  Color := FluentCurrentPalette.Background;
+  lblBenchmarkSize.ParentFont := False;
+  FluentApplyFont(lblBenchmarkSize.Font, ffrSecondary);
+  lblBenchmarkSize.Font.Color := FluentCurrentPalette.Text;
+  stgResult.ParentColor := False;
+  stgResult.Color := FluentCurrentPalette.BackgroundSecondary;
+  stgResult.FixedColor := FluentCurrentPalette.Background;
+  stgResult.ParentFont := False;
+  FluentApplyFont(stgResult.Font, ffrSecondary);
+  stgResult.Font.Color := FluentCurrentPalette.Text;
+  stgResult.FixedFont.Assign(stgResult.Font);
+  for I := 0 to ButtonPanel.ControlCount - 1 do
+    if ButtonPanel.Controls[I] is TBitBtn then
+    begin
+      TBitBtn(ButtonPanel.Controls[I]).ParentFont := False;
+      FluentApplyFont(TBitBtn(ButtonPanel.Controls[I]).Font, ffrSecondary);
+      TBitBtn(ButtonPanel.Controls[I]).Font.Color := FluentCurrentPalette.Text;
+    end;
+end;
+
+procedure TfrmBenchmark.CMThemeChanged(var Message: TLMessage);
+begin
+  ApplyFluentTheme;
+end;
+
+procedure TfrmBenchmark.FormCreate(Sender: TObject);
+begin
+  ApplyFluentTheme;
 end;
 
 procedure TfrmBenchmark.FormClose(Sender: TObject; var CloseAction: TCloseAction);

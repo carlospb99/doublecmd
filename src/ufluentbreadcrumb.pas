@@ -25,6 +25,7 @@ type
     FSegmentPaths: TStringList;
     FSegmentRects: array of TRect;
     FHotIndex: Integer;
+    FKeyboardIndex: Integer;
     FPressedIndex: Integer;
     FRefreshRect: TRect;
     FHotRefresh: Boolean;
@@ -39,6 +40,9 @@ type
     function IndexOfSegmentAt(const APoint: TPoint): Integer;
   protected
     procedure Paint; override;
+    procedure DoEnter; override;
+    procedure DoExit; override;
+    procedure KeyDown(var Key: Word; Shift: TShiftState); override;
     procedure MouseMove(Shift: TShiftState; X, Y: Integer); override;
     procedure MouseLeave; override;
     procedure MouseDown(Button: TMouseButton; Shift: TShiftState;
@@ -93,10 +97,12 @@ begin
   FSegmentTexts := TStringList.Create;
   FSegmentPaths := TStringList.Create;
   FHotIndex := -1;
+  FKeyboardIndex := -1;
   FPressedIndex := -1;
   FHotRefresh := False;
   FPressedRefresh := False;
   FActive := True;
+  TabStop := True;
   FluentApplyFont(Font, ffrPrimary);
 end;
 
@@ -198,6 +204,9 @@ begin
     FSegmentRects[P] := Rect(0, 0, 0, 0);
   FHotIndex := -1;
   FPressedIndex := -1;
+  if FKeyboardIndex > FSegmentTexts.Count then
+    FKeyboardIndex := FSegmentTexts.Count;
+  Invalidate;
 end;
 
 procedure TFluentBreadcrumb.Paint;
@@ -215,6 +224,7 @@ var
   OldBrushStyle: TBrushStyle;
   OldBrushColor: TColor;
   EllipsisWidth: Integer;
+  FocusRect: TRect;
 begin
   Palette := FluentCurrentPalette;
   Metrics := FluentMetrics;
@@ -303,6 +313,15 @@ begin
       Canvas.Font.Color := Palette.Text;
 
     Canvas.TextRect(TextRect, TextRect.Left, TextRect.Top, FSegmentTexts[I]);
+    if Focused and (FKeyboardIndex = I) then
+    begin
+      FocusRect := Rect(TextRect.Left - FluentScaleX(4), TextRect.Top - FluentScaleY(3),
+        TextRect.Right + FluentScaleX(4), TextRect.Bottom + FluentScaleY(3));
+      Canvas.Brush.Style := bsClear;
+      Canvas.Pen.Color := Palette.Accent;
+      Canvas.Pen.Width := Max(1, Metrics.BorderWidth);
+      Canvas.Rectangle(FocusRect);
+    end;
     Inc(X, SegmentWidth);
     if I < FSegmentTexts.Count - 1 then
     begin
@@ -325,6 +344,15 @@ begin
       Rect(FRefreshRect.Left + FluentScaleX(2), FRefreshRect.Top + FluentScaleY(2),
            FRefreshRect.Right - FluentScaleX(2), FRefreshRect.Bottom - FluentScaleY(2)),
       Palette.Hover, Palette.Hover, FluentScaleX(5), FluentScaleY(5), 0);
+  if Focused and (FKeyboardIndex = FSegmentTexts.Count) then
+  begin
+    FocusRect := Rect(FRefreshRect.Left + FluentScaleX(2), FRefreshRect.Top + FluentScaleY(2),
+      FRefreshRect.Right - FluentScaleX(2), FRefreshRect.Bottom - FluentScaleY(2));
+    Canvas.Brush.Style := bsClear;
+    Canvas.Pen.Color := Palette.Accent;
+    Canvas.Pen.Width := Max(1, Metrics.BorderWidth);
+    Canvas.Rectangle(FocusRect);
+  end;
   Canvas.Font.Color := Palette.Accent;
   Canvas.Font.Size := Metrics.SecondaryFontSize;
   Canvas.TextOut(FRefreshRect.Left +
@@ -340,6 +368,70 @@ begin
     Canvas.Brush.Color := OldBrushColor;
     Canvas.Brush.Style := OldBrushStyle;
   end;
+end;
+
+procedure TFluentBreadcrumb.DoEnter;
+begin
+  inherited DoEnter;
+  FKeyboardIndex := 0;
+  Invalidate;
+end;
+
+procedure TFluentBreadcrumb.DoExit;
+begin
+  FKeyboardIndex := -1;
+  Invalidate;
+  inherited DoExit;
+end;
+
+procedure TFluentBreadcrumb.KeyDown(var Key: Word; Shift: TShiftState);
+var
+  LastIndex: Integer;
+begin
+  LastIndex := FSegmentTexts.Count;
+  case Key of
+    VK_LEFT:
+      begin
+        if FKeyboardIndex < 0 then FKeyboardIndex := LastIndex;
+        if FKeyboardIndex > 0 then Dec(FKeyboardIndex);
+        Invalidate;
+        Key := 0;
+      end;
+    VK_RIGHT:
+      begin
+        if FKeyboardIndex < 0 then FKeyboardIndex := 0
+        else if FKeyboardIndex < LastIndex then Inc(FKeyboardIndex);
+        Invalidate;
+        Key := 0;
+      end;
+    VK_HOME:
+      begin
+        FKeyboardIndex := 0;
+        Invalidate;
+        Key := 0;
+      end;
+    VK_END:
+      begin
+        FKeyboardIndex := LastIndex;
+        Invalidate;
+        Key := 0;
+      end;
+    VK_RETURN, VK_SPACE:
+      begin
+        if FKeyboardIndex < 0 then FKeyboardIndex := 0;
+        if FKeyboardIndex = LastIndex then
+        begin
+          if Assigned(FOnRefreshClick) then FOnRefreshClick(Self);
+        end
+        else if (FKeyboardIndex >= 0) and (FKeyboardIndex < FSegmentPaths.Count) then
+        begin
+          if Assigned(FOnSegmentClick) then
+            FOnSegmentClick(Self, FSegmentPaths[FKeyboardIndex]);
+        end;
+        Key := 0;
+      end;
+  end;
+  if Key <> 0 then inherited KeyDown(Key, Shift);
 end;
 
 function TFluentBreadcrumb.IndexOfSegmentAt(const APoint: TPoint): Integer;

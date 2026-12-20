@@ -108,7 +108,7 @@ var
   Metrics: TFluentMetrics;
   I, X, TabsRight, RightEdge, TabWidth, TabTop, TextY, TextHeight, MaxTabWidth: Integer;
   TabRect, TextRect: TRect;
-  AccentPoints: array[0..10] of TPoint;
+  AccentPoints: array[0..20] of TPoint;
   AccentRadiusX, AccentRadiusY: Integer;
   J: Integer;
   Angle: Double;
@@ -151,7 +151,7 @@ begin
       OverflowRight := True;
       Break;
     end;
-    Inc(X, TabWidth + FluentScaleX(2));
+    Inc(X, TabWidth + Metrics.TabGap);
   end;
 
   HasOverflow := OverflowRight or (FFirstVisibleIndex > 0);
@@ -171,7 +171,7 @@ begin
         OverflowRight := True;
         Break;
       end;
-      Inc(X, TabWidth + FluentScaleX(2));
+      Inc(X, TabWidth + Metrics.TabGap);
     end;
   end;
 
@@ -195,18 +195,18 @@ begin
         (TabRect.Right - TabRect.Left) div 2);
       AccentRadiusY := Min(Metrics.TabRadiusY,
         (TabRect.Bottom - TabRect.Top) div 2);
-      for J := 0 to 4 do
+      for J := 0 to 10 do
       begin
-        Angle := (180 + J * 22.5) * Pi / 180;
+        Angle := (180 + J * 9) * Pi / 180;
         AccentPoints[J] := Point(
           TabRect.Left + AccentRadiusX + Round(Cos(Angle) * AccentRadiusX),
           TabRect.Top + AccentRadiusY + 1 +
             Round(Sin(Angle) * AccentRadiusY));
       end;
-      for J := 0 to 5 do
+      for J := 1 to 10 do
       begin
-        Angle := (270 + J * 18) * Pi / 180;
-        AccentPoints[5 + J] := Point(
+        Angle := (270 + J * 9) * Pi / 180;
+        AccentPoints[10 + J] := Point(
           TabRect.Right - AccentRadiusX +
             Round(Cos(Angle) * AccentRadiusX),
           TabRect.Top + AccentRadiusY + 1 +
@@ -228,7 +228,7 @@ begin
     TextRect := Rect(TabRect.Left + Metrics.TabHorizontalPadding, TabRect.Top,
       TabRect.Right - Metrics.TabTextRightPadding, TabRect.Bottom);
     Canvas.TextRect(TextRect, TextRect.Left, TextY, FTabCaptions[I]);
-    Inc(X, TabWidth + FluentScaleX(2));
+    Inc(X, TabWidth + Metrics.TabGap);
   end;
 
   { The add button follows the last visible tab, matching the reference layout. }

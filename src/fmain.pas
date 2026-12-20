@@ -4513,13 +4513,13 @@ end;
 
 procedure TfrmMain.pnlLeftRightDblClick(Sender: TObject);
 var
-  APanel: TPanel;
+  APanel: TFluentPanel;
   APoint: TPoint;
   FileViewNotebook: TFileViewNotebook;
 begin
-  if Sender is TPanel then
+  if Sender is TFluentPanel then
   begin
-    APanel := Sender as TPanel;
+    APanel := Sender as TFluentPanel;
     if APanel = pnlLeft then
       begin
         APoint := FrameLeft.ClientToScreen(Classes.Point(0, FrameLeft.Top));

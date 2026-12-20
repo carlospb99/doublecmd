@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Buttons, StdCtrls,
-  ExtCtrls, KASComboBox, KASButtonPanel, uFileView;
+  ExtCtrls, KASComboBox, KASButtonPanel, uFileView, LMessages;
 
 type
 
@@ -34,8 +34,72 @@ type
     procedure chkLeaveUnselectedChange(Sender: TObject);
     procedure cmbFirstMethodChange(Sender: TObject);
   private
+    procedure ApplyFluentSelectionDialogTheme(AControl: TControl);
+  protected
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
     FFileView: TFileView;
   end;
+
+procedure TfrmSelectDuplicates.ApplyFluentSelectionDialogTheme(AControl: TControl);
+var
+  ChildIndex: Integer;
+begin
+  if AControl is TPanel then
+  begin
+    TPanel(AControl).ParentColor := False;
+    TPanel(AControl).Color := FluentCurrentPalette.Background;
+  end
+  else if AControl is TLabel then
+  begin
+    TLabel(AControl).ParentFont := False;
+    FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+    TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TEdit then
+  begin
+    TEdit(AControl).ParentColor := False;
+    TEdit(AControl).Color := FluentCurrentPalette.Button;
+    TEdit(AControl).ParentFont := False;
+    FluentApplyFont(TEdit(AControl).Font, ffrSecondary);
+    TEdit(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TComboBox then
+  begin
+    TComboBox(AControl).ParentColor := False;
+    TComboBox(AControl).Color := FluentCurrentPalette.Button;
+    TComboBox(AControl).ParentFont := False;
+    FluentApplyFont(TComboBox(AControl).Font, ffrSecondary);
+    TComboBox(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TCheckBox then
+  begin
+    TCheckBox(AControl).ParentFont := False;
+    FluentApplyFont(TCheckBox(AControl).Font, ffrSecondary);
+    TCheckBox(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TButton then
+  begin
+    TButton(AControl).ParentFont := False;
+    FluentApplyFont(TButton(AControl).Font, ffrSecondary);
+    TButton(AControl).Font.Color := FluentCurrentPalette.Text;
+    TButton(AControl).Color := FluentCurrentPalette.Button;
+  end;
+
+  if AControl is TWinControl then
+    for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+      ApplyFluentSelectionDialogTheme(TWinControl(AControl).Controls[ChildIndex]);
+end;
+
+
+procedure TfrmSelectDuplicates.CMThemeChanged(var Message: TLMessage);
+begin
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentSelectionDialogTheme(Self);
+  end;
+end;
 
 procedure ShowSelectDuplicates(TheOwner: TCustomForm; AFileView: TFileView);
 
@@ -49,56 +113,6 @@ uses
 
 procedure ShowSelectDuplicates(TheOwner: TCustomForm; AFileView: TFileView);
   
-  procedure ApplyFluentSelectionDialogTheme(AControl: TControl);
-  var
-    ChildIndex: Integer;
-  begin
-    if AControl is TPanel then
-    begin
-      TPanel(AControl).ParentColor := False;
-      TPanel(AControl).Color := FluentCurrentPalette.Background;
-    end
-    else if AControl is TLabel then
-    begin
-      TLabel(AControl).ParentFont := False;
-      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
-      TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
-    end
-    else if AControl is TEdit then
-    begin
-      TEdit(AControl).ParentColor := False;
-      TEdit(AControl).Color := FluentCurrentPalette.Button;
-      TEdit(AControl).ParentFont := False;
-      FluentApplyFont(TEdit(AControl).Font, ffrSecondary);
-      TEdit(AControl).Font.Color := FluentCurrentPalette.Text;
-    end
-    else if AControl is TComboBox then
-    begin
-      TComboBox(AControl).ParentColor := False;
-      TComboBox(AControl).Color := FluentCurrentPalette.Button;
-      TComboBox(AControl).ParentFont := False;
-      FluentApplyFont(TComboBox(AControl).Font, ffrSecondary);
-      TComboBox(AControl).Font.Color := FluentCurrentPalette.Text;
-    end
-    else if AControl is TCheckBox then
-    begin
-      TCheckBox(AControl).ParentFont := False;
-      FluentApplyFont(TCheckBox(AControl).Font, ffrSecondary);
-      TCheckBox(AControl).Font.Color := FluentCurrentPalette.Text;
-    end
-    else if AControl is TButton then
-    begin
-      TButton(AControl).ParentFont := False;
-      FluentApplyFont(TButton(AControl).Font, ffrSecondary);
-      TButton(AControl).Font.Color := FluentCurrentPalette.Text;
-      TButton(AControl).Color := FluentCurrentPalette.Button;
-    end;
-
-    if AControl is TWinControl then
-      for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
-        ApplyFluentSelectionDialogTheme(TWinControl(AControl).Controls[ChildIndex]);
-  end;
-
 begin
   with TfrmSelectDuplicates.Create(TheOwner) do
   begin

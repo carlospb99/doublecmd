@@ -195,31 +195,49 @@ end;
 
 procedure TfrmOptionsFileTypesColors.lbCategoriesDrawItem(Control: TWinControl;
   Index: Integer; ARect: TRect; State: TOwnerDrawState);
+var
+  ListBox: TListBox;
+  OldBrushColor: TColor;
+  OldBrushStyle: TBrushStyle;
+  OldFontColor: TColor;
+  IsSelected: Boolean;
 begin
-  with (Control as TListBox), gColors.FilePanel^ do
-   begin
-     if (not Selected[Index]) and Assigned(Items.Objects[Index]) then
-       begin
-         Canvas.Brush.Color:= BackColor;
-         Canvas.Font.Color:= TMaskItem(Items.Objects[Index]).cColor;
-       end
-     else
-       begin
-         if gFluentStyleEnabled then
-         begin
-           Canvas.Brush.Color:= FluentCurrentPalette.Selection;
-           Canvas.Font.Color:= FluentCurrentPalette.Text;
-         end
-         else
-         begin
-           Canvas.Brush.Color:= CursorColor;
-           Canvas.Font.Color:= CursorText;
-         end;
-       end;
+  ListBox := Control as TListBox;
+  OldBrushColor := ListBox.Canvas.Brush.Color;
+  OldBrushStyle := ListBox.Canvas.Brush.Style;
+  OldFontColor := ListBox.Canvas.Font.Color;
+  try
+    IsSelected := odSelected in State;
+    if not IsSelected and Assigned(ListBox.Items.Objects[Index]) then
+    begin
+      // File-type colors are user data; keep their configured colors.
+      ListBox.Canvas.Brush.Color := gColors.FilePanel^.BackColor;
+      ListBox.Canvas.Font.Color :=
+        TMaskItem(ListBox.Items.Objects[Index]).cColor;
+    end
+    else if gFluentStyleEnabled then
+    begin
+      ListBox.Canvas.Brush.Color := FluentCurrentPalette.Selection;
+      ListBox.Canvas.Font.Color := FluentCurrentPalette.Text;
+    end
+    else
+    begin
+      ListBox.Canvas.Brush.Color := gColors.FilePanel^.CursorColor;
+      ListBox.Canvas.Font.Color := gColors.FilePanel^.CursorText;
+    end;
 
-     Canvas.FillRect(ARect);
-     Canvas.TextOut(ARect.Left+2,ARect.Top,Items[Index]);
-   end;
+    ListBox.Canvas.Brush.Style := bsSolid;
+    ListBox.Canvas.FillRect(ARect);
+    ListBox.Canvas.TextRect(ARect, ARect.Left + 2, ARect.Top,
+      ListBox.Items[Index]);
+
+    if IsSelected and (odFocused in State) then
+      ListBox.Canvas.DrawFocusRect(ARect);
+  finally
+    ListBox.Canvas.Brush.Color := OldBrushColor;
+    ListBox.Canvas.Brush.Style := OldBrushStyle;
+    ListBox.Canvas.Font.Color := OldFontColor;
+  end;
 end;
 
 procedure TfrmOptionsFileTypesColors.lbCategoriesSelectionChange(

@@ -5334,6 +5334,19 @@ begin
       ShellTreeView.SelectionColor := CursorColor;
     end;
     FontOptionsToFont(gFonts[dcfMain], ShellTreeView.Font);
+
+    // Keep the tree's native navigation and custom sorting, but let Fluent
+    // own its colors after legacy panel preferences have been applied.
+    if gFluentStyleEnabled then
+    begin
+      ShellTreeView.ParentColor := False;
+      ShellTreeView.Color := FluentCurrentPalette.Panel;
+      ShellTreeView.BackgroundColor := FluentCurrentPalette.Panel;
+      ShellTreeView.SelectionColor := FluentCurrentPalette.Selection;
+      ShellTreeView.ParentFont := False;
+      FluentApplyFont(ShellTreeView.Font, ffrSecondary);
+      ShellTreeView.Font.Color := FluentCurrentPalette.Text;
+    end;
   end;
 end;
 
@@ -6707,6 +6720,20 @@ begin
     ParentColor := False;
     Color := Palette.Background;
     ApplyFluentControlTheme(Self);
+
+    // The separate shell tree applies legacy file-panel colors in its own
+    // refresh routine. Reassert the Fluent semantic colors afterwards so
+    // theme changes also update its background and selection surfaces.
+    if gSeparateTree and Assigned(ShellTreeView) then
+    begin
+      ShellTreeView.ParentColor := False;
+      ShellTreeView.Color := Palette.Panel;
+      ShellTreeView.BackgroundColor := Palette.Panel;
+      ShellTreeView.SelectionColor := Palette.Selection;
+      ShellTreeView.ParentFont := False;
+      FluentApplyFont(ShellTreeView.Font, ffrSecondary);
+      ShellTreeView.Font.Color := Palette.Text;
+    end;
   end;
   case gFluentThemePreference of
     1: mnuConfigFluentTheme.Caption := 'Tema Fluent: Claro';

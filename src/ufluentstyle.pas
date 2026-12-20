@@ -230,7 +230,7 @@ begin
   Result.SearchIconSize := FluentScaleX(12);
   Result.SearchIconLeftPadding := FluentScaleX(12);
   Result.SearchTextGap := FluentScaleX(8);
-  Result.SearchTextRightPadding := FluentScaleX(10);
+  Result.SearchTextRightPadding := FluentScaleX(12);
   Result.SearchEditHeight := FluentScaleY(24);
   Result.ThemeButtonWidth := FluentScaleX(30);
   Result.ThemeButtonHeight := FluentScaleY(26);

@@ -278,3 +278,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   keeps row geometry on the common renderer path and ensures brush/pen state
   is restored around the rounded surface; the adjacent cell fills still join
   the rounded ends into one continuous multi-column row.
+
+
+- The joins between the rounded first/last file cells and their square
+  interior now derive their fill overlap from `FileRowRadiusX * 2` instead of
+  a fixed 12-pixel literal. This keeps the multi-column row continuous when
+  DPI scaling or the shared row-radius metric changes.

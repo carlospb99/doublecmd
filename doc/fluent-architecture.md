@@ -645,3 +645,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - Owner-drawn frame-style and frame-edge previews in the editor color options
   now use Fluent surfaces and foreground colors, including the selected-row
   state. The line patterns and configured edge-color preview remain intact.
+
+- The main-command selector dialog now applies the Fluent palette to its
+  window, panels, labels, filters, lists, and native buttons. Its owner-drawn
+  command list uses Fluent category, selection, secondary-hint, and accent
+  colors while preserving command icons, sorting, filtering, hotkeys, keyboard
+  navigation, and the classic rendering path.

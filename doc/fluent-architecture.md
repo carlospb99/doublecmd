@@ -650,7 +650,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 
 - Owner-drawn frame-style and frame-edge previews in the editor color options
   now use Fluent surfaces and foreground colors, including the selected-row
-  state. The line patterns and configured edge-color preview remain intact.
+  state. Their drawing handlers restore brush, pen, font, and pen-cap state
+  after painting. The line patterns and configured edge-color preview remain
+  intact.
 
 - The main-command selector dialog now applies the Fluent palette to its
   window, panels, labels, filters, lists, and native buttons. Its owner-drawn

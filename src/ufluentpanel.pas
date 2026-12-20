@@ -20,11 +20,22 @@ type
     property FluentActive: Boolean read FFluentActive write SetFluentActive;
   published
     property Align;
+    property Anchors;
     property ClientHeight;
     property ClientWidth;
+    property Color;
+    property Constraints;
+    property Enabled;
+    property ParentColor;
+    property ParentFont;
+    property PopupMenu;
+    property ShowHint;
     property TabOrder;
-    property OnResize;
+    property Visible;
+    property OnClick;
     property OnDblClick;
+    property OnMouseDown;
+    property OnResize;
   end;
 
 implementation

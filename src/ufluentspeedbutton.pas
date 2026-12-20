@@ -108,7 +108,8 @@ begin
 
   ButtonRect := Rect(0, 0, ClientWidth, ClientHeight);
   FluentDrawRoundedSurface(Canvas, ButtonRect, SurfaceColor, Palette.Border,
-    Metrics.FunctionButtonRadius, Metrics.BorderWidth);
+    Metrics.FunctionButtonRadius, Metrics.FunctionButtonRadius,
+    Metrics.BorderWidth);
 
   CaptionText := StringReplace(Caption, '&', '', [rfReplaceAll]);
   Canvas.Font.Assign(Font);

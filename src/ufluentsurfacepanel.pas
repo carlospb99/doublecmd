@@ -25,6 +25,7 @@ type
     property BorderSpacing;
     property ClientHeight;
     property ClientWidth;
+    property ChildSizing;
     property Color;
     property Constraints;
     property Enabled;

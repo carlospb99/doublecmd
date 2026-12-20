@@ -35,7 +35,8 @@ implementation
 {$R *.lfm}
 
 uses
-  LazFileUtils, uLng, uGlobs, uLog, uShowMsg, DCStrUtils, DCOSUtils, uAdministrator;
+  LazFileUtils, uLng, uGlobs, uLog, uShowMsg, DCStrUtils, DCOSUtils, uAdministrator,
+  uFluentTheme, uFluentStyle;
 
 function ShowSymLinkForm(TheOwner: TComponent; const sExistingFile, sLinkToCreate, CurrentPath: String): Boolean;
 begin
@@ -53,9 +54,49 @@ end;
 
 constructor TfrmSymLink.Create(TheOwner: TComponent;
                                CurrentPath: String);
+  procedure ApplyFluentSymLinkTheme(AControl: TControl);
+  var
+    I: Integer;
+  begin
+    if AControl is TLabel then
+    begin
+      TLabel(AControl).ParentFont:= False;
+      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+      TLabel(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TEdit then
+    begin
+      TEdit(AControl).ParentColor:= False;
+      TEdit(AControl).Color:= FluentCurrentPalette.Button;
+      TEdit(AControl).ParentFont:= False;
+      FluentApplyFont(TEdit(AControl).Font, ffrSecondary);
+      TEdit(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TCheckBox then
+    begin
+      TCheckBox(AControl).ParentFont:= False;
+      FluentApplyFont(TCheckBox(AControl).Font, ffrSecondary);
+      TCheckBox(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TBitBtn then
+    begin
+      TBitBtn(AControl).ParentFont:= False;
+      FluentApplyFont(TBitBtn(AControl).Font, ffrSecondary);
+      TBitBtn(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end;
+    if AControl is TWinControl then
+      for I:= 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentSymLinkTheme(TWinControl(AControl).Controls[I]);
+  end;
 begin
   inherited Create(TheOwner);
   FCurrentPath := CurrentPath;
+  if gFluentStyleEnabled then
+  begin
+    ParentColor:= False;
+    Color:= FluentCurrentPalette.Background;
+    ApplyFluentSymLinkTheme(Self);
+  end;
 end;
 
 procedure TfrmSymLink.btnOKClick(Sender: TObject);

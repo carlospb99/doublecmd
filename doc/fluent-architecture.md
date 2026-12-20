@@ -380,3 +380,10 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   panels, labels, edit fields, combo boxes, checkboxes, and standard buttons.
   The rename preview grid keeps its existing custom drawing and selection
   colors; preset, mask, preview, and rename actions are unchanged.
+- The duplicate-selection dialog applies Fluent window and form-control
+  surfaces/typography without changing its file-marking, sorting, or selection
+  algorithms.
+- The Options window receives Fluent window, panel, label, and standard-button
+  chrome. Individual option-editor widgets, the options tree, and their
+  specialized rendering/settings are deliberately left under their own
+  implementations.

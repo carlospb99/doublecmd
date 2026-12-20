@@ -23,6 +23,8 @@ type
     property ClientHeight;
     property ClientWidth;
     property TabOrder;
+    property OnResize;
+    property OnDblClick;
   end;
 
 implementation

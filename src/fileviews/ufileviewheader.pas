@@ -446,7 +446,12 @@ begin
     FFluentBreadcrumb.BorderSpacing.Right := Metrics.PathMarginHorizontal;
     FFluentBreadcrumb.BorderSpacing.Top := Metrics.PathMarginVertical;
     FFluentBreadcrumb.BorderSpacing.Bottom := Metrics.PathMarginVertical;
-  end;
+    // The breadcrumb is a native Fluent control: do not inherit a legacy
+    // user-configured path font while the Fluent presentation is active.
+    FluentApplyFont(FFluentBreadcrumb.Font, ffrSecondary);
+  end
+  else
+    FFluentBreadcrumb.Font.Assign(FPathLabel.Font);
   UpdatePathLabel;
   FFluentBreadcrumb.Invalidate;
 end;
@@ -463,7 +468,10 @@ begin
   FontOptionsToFont(gFonts[dcfPathEdit], FAddressLabel.Font);
   FontOptionsToFont(gFonts[dcfPathEdit], FPathLabel.Font);
   FontOptionsToFont(gFonts[dcfPathEdit], FPathEdit.Font);
-  FFluentBreadcrumb.Font.Assign(FPathLabel.Font);
+  if gFluentStyleEnabled then
+    FluentApplyFont(FFluentBreadcrumb.Font, ffrSecondary)
+  else
+    FFluentBreadcrumb.Font.Assign(FPathLabel.Font);
   FFluentBreadcrumb.Invalidate;
 end;
 

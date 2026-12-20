@@ -114,13 +114,13 @@ begin
   end;
 
   OldFont := TFont.Create;
-  OldFont.Assign(Canvas.Font);
   OldBrushColor := Canvas.Brush.Color;
   OldBrushStyle := Canvas.Brush.Style;
   OldPenColor := Canvas.Pen.Color;
   OldPenStyle := Canvas.Pen.Style;
   OldPenWidth := Canvas.Pen.Width;
   try
+    OldFont.Assign(Canvas.Font);
     ButtonRect := Rect(0, 0, ClientWidth, ClientHeight);
     FluentDrawRoundedSurface(Canvas, ButtonRect, SurfaceColor, SurfaceBorderColor,
       Metrics.FunctionButtonRadius, Metrics.FunctionButtonRadius,

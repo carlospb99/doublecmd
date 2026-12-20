@@ -116,7 +116,8 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 ## Secuencia de reconstrucción
 
 1. Consolidar tema, paleta, tipografía y métricas DPI. (Base implementada;
-   falta persistir y exponer la preferencia manual de tema.)
+   falta validar preferencia manual y detección del tema del sistema en los
+   widgetsets objetivo.)
 2. Renderer: las superficies, bordes, esquinas, indicadores, casillas y
    chevrons están centralizados. Siguen pendientes el clipping real de hijos,
    sombras compatibles con los widgetsets y su validación visual.

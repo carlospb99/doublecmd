@@ -6550,6 +6550,8 @@ var
 
 begin
   FluentSetThemePreference(TFluentThemePreference(gFluentThemePreference));
+  Metrics := FluentMetrics;
+  Palette := FluentCurrentPalette;
   case gFluentThemePreference of
     1: mnuConfigFluentTheme.Caption := 'Fluent theme: Light';
     2: mnuConfigFluentTheme.Caption := 'Fluent theme: Dark';
@@ -6557,8 +6559,65 @@ begin
     mnuConfigFluentTheme.Caption := 'Fluent theme: System';
   end;
 
+  if not Assigned(pnlFluentStatus) then
+  begin
+    pnlFluentStatus := TPanel.Create(Self);
+    pnlFluentStatus.Parent := Self;
+    pnlFluentStatus.Align := alBottom;
+    pnlFluentStatus.Height := Metrics.StatusBarHeight;
+    pnlFluentStatus.BevelOuter := bvNone;
+    pnlFluentStatus.AutoSize := False;
+
+    shpFluentStatusBorder := TShape.Create(pnlFluentStatus);
+    shpFluentStatusBorder.Parent := pnlFluentStatus;
+    shpFluentStatusBorder.Align := alTop;
+    shpFluentStatusBorder.Height := 1;
+    shpFluentStatusBorder.Pen.Style := psClear;
+
+    lblFluentStatusLeft := TLabel.Create(pnlFluentStatus);
+    lblFluentStatusLeft.Parent := pnlFluentStatus;
+    lblFluentStatusLeft.Align := alLeft;
+    lblFluentStatusLeft.AutoSize := False;
+    lblFluentStatusLeft.Width := FluentScaleX(220);
+    lblFluentStatusLeft.Layout := tlCenter;
+    lblFluentStatusLeft.Transparent := True;
+    lblFluentStatusLeft.BorderSpacing.Left := FluentScaleX(14);
+
+    lblFluentStatusRight := TLabel.Create(pnlFluentStatus);
+    lblFluentStatusRight.Parent := pnlFluentStatus;
+    lblFluentStatusRight.Align := alRight;
+    lblFluentStatusRight.AutoSize := False;
+    lblFluentStatusRight.Width := FluentScaleX(260);
+    lblFluentStatusRight.Alignment := taRightJustify;
+    lblFluentStatusRight.Layout := tlCenter;
+    lblFluentStatusRight.Transparent := True;
+    lblFluentStatusRight.BorderSpacing.Right := FluentScaleX(14);
+  end;
+
+  pnlFluentStatus.Visible := gFluentStyleEnabled;
+  if gFluentStyleEnabled then
+  begin
+    pnlFluentStatus.Height := Metrics.StatusBarHeight;
+    pnlFluentStatus.ParentColor := False;
+    pnlFluentStatus.Color := Palette.Panel;
+    shpFluentStatusBorder.Brush.Color := Palette.Border;
+    lblFluentStatusLeft.Caption := 'Listo';
+    if FluentCurrentThemeMode = ftmDark then
+      lblFluentStatusRight.Caption := 'Tema oscuro · Fluent suave'
+    else
+      lblFluentStatusRight.Caption := 'Tema claro · Fluent suave';
+    lblFluentStatusLeft.ParentFont := False;
+    lblFluentStatusRight.ParentFont := False;
+    FluentApplyFont(lblFluentStatusLeft.Font, ffrSecondary);
+    FluentApplyFont(lblFluentStatusRight.Font, ffrSecondary);
+    lblFluentStatusLeft.Font.Color := Palette.SecondaryText;
+    lblFluentStatusRight.Font.Color := Palette.SecondaryText;
+    pnlFluentStatus.Invalidate;
+  end;
+
   if not gFluentStyleEnabled then
   begin
+    pnlFluentStatus.ParentColor := True;
     MainToolbar.Align := alNone;
     MainToolbar.AutoSize := True;
     MainToolbar.Top := 0;
@@ -6621,8 +6680,6 @@ begin
   end
   else
   begin
-    Metrics := FluentMetrics;
-    Palette := FluentCurrentPalette;
     MainToolbar.Align := alTop;
     MainToolbar.AutoSize := False;
     MainToolbar.Height := Metrics.ToolbarHeight;

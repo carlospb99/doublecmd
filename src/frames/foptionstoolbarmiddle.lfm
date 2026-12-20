@@ -1,3 +1,0 @@
-inherited frmOptionsToolbarMiddle: TfrmOptionsToolbarMiddle
-  HelpKeyword = '/configuration.html#ConfigToolbar'
-end

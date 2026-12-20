@@ -1,4 +1,0 @@
-*.sh		text eol=lf
-*.bat		-text
-
-language/*.po	text eol=lf

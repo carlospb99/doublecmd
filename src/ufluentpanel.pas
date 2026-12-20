@@ -18,6 +18,8 @@ type
   public
     constructor Create(TheOwner: TComponent); override;
     property FluentActive: Boolean read FFluentActive write SetFluentActive;
+  published
+    property Align;
   end;
 
 implementation

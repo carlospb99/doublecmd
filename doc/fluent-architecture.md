@@ -792,3 +792,11 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   no se incorpora a la migración porque su constructor
   y la carga de conexiones están actualmente comentados. El formulario
   `TfrmHackForm` es un contenedor vacío sin interfaz funcional.
+
+
+- La auditoría de la composición principal detectó que el recorrido recursivo
+  aplicaba el color Fluent a las etiquetas y botones nativos, pero conservaba
+  parte de la tipografía heredada. Ahora los `TLabel`, `TSpeedButton` y
+  `TButton` de la ventana principal usan el rol tipográfico secundario común,
+  manteniendo los overrides semánticos posteriores (como las teclas de función),
+  los glyphs, las acciones y el comportamiento clásico.

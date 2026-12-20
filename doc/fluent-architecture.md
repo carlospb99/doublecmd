@@ -228,9 +228,10 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   (12 px). Las medidas de referencia siguen centralizadas en
   `TFluentMetrics`.
 
-- Se igualó el color Focus oscuro al valor exacto `#35516B` de la maqueta.
-  El botón de tema también quedó sin borde y transparente en reposo, con
-  superficie Hover al pasar el puntero y Selection al pulsarlo.
+- La primera comparación de Focus oscuro dejó una discrepancia con el CSS
+  aprobado; la paleta usa ahora el valor exacto `#3A526B` de la maqueta.
+  El botón de tema conserva la superficie transparente y sin borde en reposo,
+  y usa el color SecondaryText para su icono, como el control de referencia.
 
 - El breadcrumb rellena explícitamente las esquinas exteriores con
   `Palette.Panel`, que es la superficie contenedora en la maqueta, y restaura
@@ -820,3 +821,17 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   anchos de columnas, pero actualiza las métricas Fluent, la altura de filas y
   la altura de cabecera ante `lapAutoAdjustForDPI`. Esto evita mantener
   dimensiones de la escala anterior al mover la ventana entre monitores.
+
+
+### Auditoría de contraste y estados de color
+
+- Se compararon los tokens de las paletas Light/Dark con las variables CSS de
+  la maqueta. Los colores de texto principal, texto secundario, acento y
+  etiquetas semánticas se mantienen; no se modificaron por preferencia estética.
+- Se corrigió el token Focus oscuro a `#3A526B`, que es el valor aprobado.
+  El botón de cambio de tema usa `SecondaryText` en lugar de `Accent`, igual
+  que el icono heredado del color secundario de la barra de título en la maqueta.
+- Los estados hover y pressed siguen usando `Hover` y `Selection`; el estado
+  disabled conserva `SecondaryText`. No se alteraron los colores semánticos
+  de archivos, iconos ni operaciones.
+- Auditoría estática: no se ejecutó compilación, CI ni prueba visual.

@@ -6544,7 +6544,7 @@ var
 
     GlyphWidth := 0;
     if not AButton.Glyph.Empty then
-      GlyphWidth := Metrics.ToolbarIconSize;
+      GlyphWidth := AButton.Glyph.Width;
     CaptionText := StringReplace(AButton.Caption, '&', '', [rfReplaceAll]);
     MeasureBitmap.Canvas.Font.Assign(AButton.Font);
     TextWidth := MeasureBitmap.Canvas.TextWidth(CaptionText);

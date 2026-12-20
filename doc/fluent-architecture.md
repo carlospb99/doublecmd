@@ -430,3 +430,16 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - The symbolic-link dialog applies Fluent surfaces and typography to its
   fields, labels, checkbox, and buttons. Relative-path handling, elevation,
   logging, and symbolic-link creation remain unchanged.
+
+
+- The archive-packing dialog applies Fluent surfaces and typography after its
+  archive/plugin controls are populated. Packer selection, WCX/MultiArc option
+  negotiation, archive naming, encryption, and volume settings are unchanged.
+- The archive-extraction dialog applies Fluent surfaces and typography to its
+  destination, password, mask, and extraction options. Archive capability
+  checks, overwrite preferences, extraction masks, and operation queueing are
+  unchanged.
+- The directory-synchronization dialog applies Fluent window/panel surfaces and
+  typography to standard controls. The custom-drawn comparison grid, configured
+  synchronization status colors, progress-bar rendering, and synchronization
+  model/actions are intentionally left under their existing renderers.

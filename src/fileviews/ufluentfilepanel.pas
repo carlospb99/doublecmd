@@ -20,6 +20,8 @@ type
     class procedure DrawSelectionCheck(ACanvas: TCanvas; const ARect: TRect;
       AAccentColor, ACheckColor: TColor; ACornerX, ACornerY,
       AStrokeWidth: Integer); static;
+    class procedure DrawHeaderSurface(ACanvas: TCanvas; const ARect: TRect;
+      AHeaderColor, ABorderColor: TColor; ABorderWidth: Integer); static;
   end;
 
 implementation
@@ -82,6 +84,25 @@ begin
       SurfaceRect.Bottom - ACornerY);
     ACanvas.Brush.Color := AAccentColor;
     ACanvas.FillRect(AccentRect);
+  end;
+end;
+
+class procedure TFluentFilePanelPainter.DrawHeaderSurface(ACanvas: TCanvas;
+  const ARect: TRect; AHeaderColor, ABorderColor: TColor;
+  ABorderWidth: Integer);
+begin
+  ACanvas.Brush.Style := bsSolid;
+  ACanvas.Brush.Color := AHeaderColor;
+  ACanvas.Pen.Style := psClear;
+  ACanvas.FillRect(ARect);
+
+  if ABorderWidth > 0 then
+  begin
+    ACanvas.Pen.Style := psSolid;
+    ACanvas.Pen.Width := ABorderWidth;
+    ACanvas.Pen.Color := ABorderColor;
+    ACanvas.Line(ARect.Left, ARect.Bottom - 1,
+      ARect.Right, ARect.Bottom - 1);
   end;
 end;
 

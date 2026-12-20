@@ -972,3 +972,30 @@ tamaño visible del botón. Su ubicación continúa en el host de toolbar, no en
 el área no cliente de la barra de título nativa de Windows. No se alteró esa
 integración en esta revisión para evitar introducir una barra de título
 personalizada o interferir con los controles de ventana del sistema.
+### Auditoría de estados interactivos de controles Fluent
+
+Se compararon los estados hover, pressed, disabled, selección y foco de los
+controles propios con la maqueta aprobada.
+
+Se corrigió un defecto en TFluentBreadcrumb: la zona de actualización no
+mantenía un estado hover independiente del segmento de ruta. Esto impedía
+actualizar de forma fiable el cursor al entrar en el botón de actualizar y
+no proporcionaba una superficie hover/pressed coherente con el resto de
+controles.
+
+Ahora el control:
+- Mantiene FHotRefresh separado de FHotIndex.
+- Cambia el cursor a mano al entrar en el botón de actualización, incluso
+  cuando no cambia el segmento bajo el puntero.
+- Dibuja Palette.Hover al pasar el ratón por la zona de actualización.
+- Dibuja Palette.Selection mientras se mantiene pulsado el botón izquierdo.
+- Limpia ambos estados hover al abandonar el control y restaura el cursor.
+- Conserva el callback OnRefreshClick y solo lo ejecuta si la liberación
+  ocurre dentro de la zona que se pulsó.
+
+Los controles TFluentSpeedButton, TFluentThemeButton y TFluentSearchBox
+mantienen sus estados hover/pressed/foco mediante sus propios eventos y
+usan la paleta compartida. Las pestañas no definen un estado hover individual
+en la maqueta; por tanto, no se añadió uno que alterase la referencia.
+Los estados de selección y foco de filas siguen gestionados por el renderer
+de filas, conservando la selección de archivos y el cursor activo/inactivo.

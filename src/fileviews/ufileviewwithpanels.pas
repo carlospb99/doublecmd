@@ -155,6 +155,7 @@ procedure TFileViewWithPanels.DoUpdateView;
 begin
   inherited DoUpdateView;
   pnlHeader.Visible := gCurDir;     // Current directory
+  pnlHeader.UpdateFluentPresentation;
   pnlFooter.Visible := gStatusBar;  // Status bar
   pnlHeader.UpdateFont;
   pnlHeader.UpdateAddressLabel;

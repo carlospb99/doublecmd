@@ -1,0 +1,345 @@
+{
+  Double Commander
+  -------------------------------------------------------------------------
+  Fluent breadcrumb control. Presentation and hit-testing are independent
+  from the file source; navigation is delegated through OnSegmentClick.
+}
+
+unit uFluentBreadcrumb;
+
+{$mode objfpc}{$H+}
+
+interface
+
+uses
+  Classes, SysUtils, Types, Graphics, Controls, uFluentTheme, uFluentStyle;
+
+type
+  TFluentBreadcrumbSegmentClick = procedure(Sender: TObject;
+    const APath: String) of object;
+
+  TFluentBreadcrumb = class(TCustomControl)
+  private
+    FPath: String;
+    FSegmentTexts: TStringList;
+    FSegmentPaths: TStringList;
+    FSegmentRects: array of TRect;
+    FHotIndex: Integer;
+    FPressedIndex: Integer;
+    FActive: Boolean;
+    FOnSegmentClick: TFluentBreadcrumbSegmentClick;
+    procedure SetPath(const AValue: String);
+    procedure SetActive(AValue: Boolean);
+    procedure RebuildSegments;
+    function IndexOfSegmentAt(const APoint: TPoint): Integer;
+  protected
+    procedure Paint; override;
+    procedure MouseMove(Shift: TShiftState; X, Y: Integer); override;
+    procedure MouseLeave; override;
+    procedure MouseDown(Button: TMouseButton; Shift: TShiftState;
+      X, Y: Integer); override;
+    procedure MouseUp(Button: TMouseButton; Shift: TShiftState;
+      X, Y: Integer); override;
+  public
+    constructor Create(AOwner: TComponent); override;
+    destructor Destroy; override;
+    property Path: String read FPath write SetPath;
+    property Active: Boolean read FActive write SetActive;
+  published
+    property OnSegmentClick: TFluentBreadcrumbSegmentClick
+      read FOnSegmentClick write FOnSegmentClick;
+    property OnClick;
+    property OnDblClick;
+    property OnMouseDown;
+    property OnMouseMove;
+    property OnMouseUp;
+    property OnMouseWheel;
+    property OnMouseWheelUp;
+    property OnMouseWheelDown;
+    property OnShowHint;
+    property ShowHint;
+    property Visible;
+    property Enabled;
+    property Align;
+    property Anchors;
+    property Constraints;
+    property Font;
+    property ParentFont;
+    property PopupMenu;
+    property TabOrder;
+    property TabStop;
+  end;
+
+implementation
+
+uses
+  Math;
+
+constructor TFluentBreadcrumb.Create(AOwner: TComponent);
+begin
+  inherited Create(AOwner);
+  ControlStyle := ControlStyle + [csOpaque];
+  DoubleBuffered := True;
+  Height := FluentMetrics.PathHeight;
+  FSegmentTexts := TStringList.Create;
+  FSegmentPaths := TStringList.Create;
+  FHotIndex := -1;
+  FPressedIndex := -1;
+  FActive := True;
+  FluentApplyFont(Font, ffrPrimary);
+end;
+
+destructor TFluentBreadcrumb.Destroy;
+begin
+  FreeAndNil(FSegmentPaths);
+  FreeAndNil(FSegmentTexts);
+  inherited Destroy;
+end;
+
+procedure TFluentBreadcrumb.SetPath(const AValue: String);
+begin
+  if FPath = AValue then Exit;
+  FPath := AValue;
+  RebuildSegments;
+  Invalidate;
+end;
+
+procedure TFluentBreadcrumb.SetActive(AValue: Boolean);
+begin
+  if FActive = AValue then Exit;
+  FActive := AValue;
+  Invalidate;
+end;
+
+procedure TFluentBreadcrumb.RebuildSegments;
+var
+  Parts: TStringList;
+  NormalizedPath: String;
+  RootPath: String;
+  RemainingPath: String;
+  CurrentPath: String;
+  Part: String;
+  P: Integer;
+  I: Integer;
+begin
+  FSegmentTexts.BeginUpdate;
+  FSegmentPaths.BeginUpdate;
+  try
+    FSegmentTexts.Clear;
+    FSegmentPaths.Clear;
+    NormalizedPath := ExcludeTrailingPathDelimiter(FPath);
+    if (NormalizedPath = '') and (FPath <> '') then
+      NormalizedPath := FPath;
+    RootPath := ExtractFileDrive(NormalizedPath);
+    if RootPath <> '' then
+    begin
+      RemainingPath := Copy(NormalizedPath, Length(RootPath) + 1, MaxInt);
+      RootPath := IncludeTrailingPathDelimiter(RootPath);
+    end
+    else if (NormalizedPath <> '') and (NormalizedPath[1] = PathDelim) then
+    begin
+      RootPath := PathDelim;
+      RemainingPath := Copy(NormalizedPath, 2, MaxInt);
+    end
+    else
+    begin
+      RootPath := '';
+      RemainingPath := NormalizedPath;
+    end;
+
+    CurrentPath := RootPath;
+    if RootPath <> '' then
+    begin
+      FSegmentTexts.Add(RootPath);
+      FSegmentPaths.Add(RootPath);
+    end;
+
+    Parts := TStringList.Create;
+    try
+      ExtractStrings([PathDelim], [], PChar(RemainingPath), Parts);
+      for I := 0 to Parts.Count - 1 do
+      begin
+        Part := Parts[I];
+        if Part = '' then Continue;
+        if CurrentPath = '' then
+          CurrentPath := Part
+        else
+          CurrentPath := IncludeTrailingPathDelimiter(CurrentPath) + Part;
+        FSegmentTexts.Add(Part);
+        FSegmentPaths.Add(CurrentPath);
+      end;
+    finally
+      Parts.Free;
+    end;
+
+    if (FSegmentTexts.Count = 0) and (FPath <> '') then
+    begin
+      FSegmentTexts.Add(FPath);
+      FSegmentPaths.Add(FPath);
+    end;
+  finally
+    FSegmentPaths.EndUpdate;
+    FSegmentTexts.EndUpdate;
+  end;
+  SetLength(FSegmentRects, FSegmentTexts.Count);
+  for P := 0 to High(FSegmentRects) do
+    FSegmentRects[P] := Rect(0, 0, 0, 0);
+  FHotIndex := -1;
+  FPressedIndex := -1;
+end;
+
+procedure TFluentBreadcrumb.Paint;
+var
+  Palette: TFluentPalette;
+  Metrics: TFluentMetrics;
+  I, FirstVisible, X, Y, TextHeight, TextWidth, AvailableWidth: Integer;
+  SegmentWidth, ChevronWidth, TotalWidth: Integer;
+  TextRect, ChevronRect: TRect;
+  OldFontStyle: TFontStyles;
+  EllipsisWidth: Integer;
+begin
+  Palette := FluentCurrentPalette;
+  Metrics := FluentMetrics;
+  FluentDrawRoundedSurface(Canvas, ClientRect, Palette.Button,
+    Palette.Border, Metrics.PathRadiusX, Metrics.PathRadiusY,
+    Metrics.BorderWidth);
+
+  SetLength(FSegmentRects, FSegmentTexts.Count);
+  for I := 0 to High(FSegmentRects) do
+    FSegmentRects[I] := Rect(0, 0, 0, 0);
+
+  Canvas.Font.Assign(Font);
+  Canvas.Font.Color := Palette.Text;
+  TextHeight := Canvas.TextHeight('Ag');
+  Y := (ClientHeight - TextHeight) div 2;
+  X := Metrics.PathPaddingLeft;
+  AvailableWidth := Max(0, ClientWidth - X - FluentScaleX(8));
+  ChevronWidth := Metrics.PathChevronSize + Metrics.PathSegmentGap * 2;
+
+  FirstVisible := 0;
+  TotalWidth := 0;
+  for I := 0 to FSegmentTexts.Count - 1 do
+    Inc(TotalWidth, Canvas.TextWidth(FSegmentTexts[I]) +
+      IfThen(I < FSegmentTexts.Count - 1, ChevronWidth, 0));
+  while (FirstVisible < FSegmentTexts.Count - 1) and
+        (TotalWidth > AvailableWidth) do
+  begin
+    Dec(TotalWidth, Canvas.TextWidth(FSegmentTexts[FirstVisible]) + ChevronWidth);
+    Inc(FirstVisible);
+  end;
+
+  if FirstVisible > 0 then
+  begin
+    Canvas.Font.Color := Palette.SecondaryText;
+    EllipsisWidth := Canvas.TextWidth('…');
+    TextRect := Rect(X, Y, Min(ClientWidth, X + EllipsisWidth), Y + TextHeight);
+    Canvas.TextRect(TextRect, TextRect.Left, TextRect.Top, '…');
+    Inc(X, EllipsisWidth + Metrics.PathSegmentGap);
+    Canvas.Font.Color := Palette.Text;
+  end;
+
+  OldFontStyle := Canvas.Font.Style;
+  for I := FirstVisible to FSegmentTexts.Count - 1 do
+  begin
+    TextWidth := Canvas.TextWidth(FSegmentTexts[I]);
+    SegmentWidth := Min(TextWidth, Max(0, ClientWidth - X - FluentScaleX(8)));
+    TextRect := Rect(X, Y, X + SegmentWidth, Y + TextHeight);
+    FSegmentRects[I] := TextRect;
+
+    if I = FSegmentTexts.Count - 1 then
+      Canvas.Font.Style := OldFontStyle + [fsBold]
+    else
+      Canvas.Font.Style := OldFontStyle;
+
+    if I = FHotIndex then
+    begin
+      FluentDrawRoundedSurface(Canvas,
+        Rect(TextRect.Left - FluentScaleX(3), TextRect.Top - FluentScaleY(3),
+             TextRect.Right + FluentScaleX(3), TextRect.Bottom + FluentScaleY(3)),
+        Palette.Hover, Palette.Hover, FluentScaleX(4), FluentScaleY(4), 0);
+      if FActive then Canvas.Font.Color := Palette.Accent
+      else Canvas.Font.Color := Palette.SecondaryText;
+    end
+    else if not FActive then
+      Canvas.Font.Color := Palette.SecondaryText
+    else
+      Canvas.Font.Color := Palette.Text;
+
+    Canvas.TextRect(TextRect, TextRect.Left, TextRect.Top, FSegmentTexts[I]);
+    Inc(X, SegmentWidth);
+    if I < FSegmentTexts.Count - 1 then
+    begin
+      Inc(X, Metrics.PathSegmentGap);
+      ChevronRect := Rect(X, Y + (TextHeight - Metrics.PathChevronSize) div 2,
+        X + Metrics.PathChevronSize, Y + (TextHeight + Metrics.PathChevronSize) div 2);
+      FluentDrawChevron(Canvas, ChevronRect, Palette.SecondaryText,
+        Max(1, FluentScaleX(1)));
+      Inc(X, Metrics.PathChevronSize + Metrics.PathSegmentGap);
+    end;
+  end;
+  Canvas.Font.Style := OldFontStyle;
+end;
+
+function TFluentBreadcrumb.IndexOfSegmentAt(const APoint: TPoint): Integer;
+var
+  I: Integer;
+begin
+  Result := -1;
+  for I := 0 to High(FSegmentRects) do
+    if (FSegmentRects[I].Right > FSegmentRects[I].Left) and
+       PtInRect(FSegmentRects[I], APoint) then
+      Exit(I);
+end;
+
+procedure TFluentBreadcrumb.MouseMove(Shift: TShiftState; X, Y: Integer);
+var
+  NewHotIndex: Integer;
+begin
+  inherited MouseMove(Shift, X, Y);
+  NewHotIndex := IndexOfSegmentAt(Point(X, Y));
+  if FHotIndex <> NewHotIndex then
+  begin
+    FHotIndex := NewHotIndex;
+    if FHotIndex >= 0 then Cursor := crHandPoint
+    else Cursor := crDefault;
+    Invalidate;
+  end;
+end;
+
+procedure TFluentBreadcrumb.MouseLeave;
+begin
+  inherited MouseLeave;
+  if FHotIndex <> -1 then
+  begin
+    FHotIndex := -1;
+    Cursor := crDefault;
+    Invalidate;
+  end;
+end;
+
+procedure TFluentBreadcrumb.MouseDown(Button: TMouseButton;
+  Shift: TShiftState; X, Y: Integer);
+begin
+  FPressedIndex := IndexOfSegmentAt(Point(X, Y));
+  inherited MouseDown(Button, Shift, X, Y);
+end;
+
+procedure TFluentBreadcrumb.MouseUp(Button: TMouseButton;
+  Shift: TShiftState; X, Y: Integer);
+var
+  ReleasedIndex: Integer;
+begin
+  ReleasedIndex := IndexOfSegmentAt(Point(X, Y));
+  inherited MouseUp(Button, Shift, X, Y);
+  if (Button = mbLeft) and (ReleasedIndex >= 0) and
+     (ReleasedIndex = FPressedIndex) then
+  begin
+    if Assigned(FOnSegmentClick) then
+      FOnSegmentClick(Self, FSegmentPaths[ReleasedIndex]);
+  end
+  else if (Button = mbLeft) and (ReleasedIndex < 0) then
+    Click;
+  FPressedIndex := -1;
+end;
+
+end.

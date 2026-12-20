@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, Controls, ExtCtrls, ComCtrls, ShellCtrls, LCLVersion,
-  uPathLabel, uFileView, KASPathEdit, uFileSorting;
+  uPathLabel, uFileView, KASPathEdit, uFileSorting, uFluentBreadcrumb;
 
 type
 
@@ -20,12 +20,14 @@ type
     FFileView: TFileView;
     FAddressLabel: TPathLabel;
     FPathLabel: TPathLabel;
+    FFluentBreadcrumb: TFluentBreadcrumb;
     FPathEdit: TKASPathEdit;
     procedure HeaderResize(Sender: TObject);
     procedure PathEditExit(Sender: TObject);
     procedure onKeyESCAPE(Sender: TObject);
     procedure onKeyRETURN(Sender: TObject);
     procedure PathLabelClick(Sender: TObject);
+    procedure FluentBreadcrumbSegmentClick(Sender: TObject; const APath: String);
     procedure PathLabelMouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
     procedure AddressLabelClick(Sender: TObject);
     procedure AddressLabelMouseEnter(Sender: TObject);
@@ -52,6 +54,7 @@ type
 
     procedure UpdateAddressLabel;
     procedure UpdatePathLabel;
+    procedure UpdateFluentPresentation;
     procedure UpdateColor;
     procedure UpdateFont;
 
@@ -99,6 +102,7 @@ implementation
 uses
   LCLType, Graphics, uDCUtils, DCOSUtils, DCStrUtils, uKeyboard,
   fMain, uFileSourceUtil, uGlobs, uPixMapManager, uLng, uFileFunctions,
+  uFluentStyle,
   uFileSource, uArchiveFileSource, uFileViewWithPanels, uVfsModule;
 
 const
@@ -137,6 +141,29 @@ begin
   end
   else
     tmViewHistoryMenu.Enabled:=TRUE; //Let's start timer. If it's a double-click, we'll abort timer otherwise we'll show history as before but 250ms later.
+end;
+
+procedure TFileViewHeader.FluentBreadcrumbSegmentClick(Sender: TObject;
+  const APath: String);
+var
+  walkPath, dirNameToSelect: String;
+begin
+  FFileView.SetFocus;
+  if ExcludeTrailingPathDelimiter(APath) =
+     ExcludeTrailingPathDelimiter(FFileView.CurrentPath) then
+  begin
+    tmViewHistoryMenu.Enabled := True;
+    Exit;
+  end;
+
+  walkPath := FFileView.CurrentPath;
+  dirNameToSelect := EmptyStr;
+  while (Length(walkPath) > Length(APath) + 1) do
+  begin
+    dirNameToSelect := ExtractFileName(ExcludeTrailingPathDelimiter(walkPath));
+    walkPath := FFileView.FileSource.GetParentDir(walkPath);
+  end;
+  FFileView.SetCurrentPathInNewThread(APath, dirNameToSelect);
 end;
 
 procedure TFileViewHeader.tmViewHistoryMenuTimer(Sender: TObject);
@@ -285,11 +312,27 @@ begin
   FPathLabel := TPathLabel.Create(Self, True);
   FPathLabel.Parent := Self;
 
+  FFluentBreadcrumb := TFluentBreadcrumb.Create(Self);
+  FFluentBreadcrumb.Parent := Self;
+  FFluentBreadcrumb.Align := alTop;
+  FFluentBreadcrumb.Height := FluentMetrics.PathHeight;
+  FFluentBreadcrumb.BorderSpacing.Left := FluentMetrics.PathMarginHorizontal;
+  FFluentBreadcrumb.BorderSpacing.Right := FluentMetrics.PathMarginHorizontal;
+  FFluentBreadcrumb.BorderSpacing.Top := FluentMetrics.PathMarginVertical;
+  FFluentBreadcrumb.OnSegmentClick := @FluentBreadcrumbSegmentClick;
+  FFluentBreadcrumb.OnClick := @PathLabelClick;
+  FFluentBreadcrumb.OnDblClick := @PathLabelDblClick;
+  FFluentBreadcrumb.OnMouseUp := @PathLabelMouseUp;
+  FFluentBreadcrumb.OnMouseWheelDown := @PathLabelMouseWheelDown;
+  FFluentBreadcrumb.OnMouseWheelUp := @PathLabelMouseWheelUp;
+  FFluentBreadcrumb.OnShowHint := @HeaderShowHint;
+
   UpdateColor;
 
   // Display path below address.
   // For correct alignment, first put path at the top, then address at the top.
   FPathLabel.Align := alTop;
+  FFluentBreadcrumb.Align := alTop;
   FAddressLabel.Align := alTop;
 
   FPathEdit:= TKASPathEdit.Create(FPathLabel);
@@ -327,6 +370,7 @@ begin
   tmViewHistoryMenu.OnTimer  := @tmViewHistoryMenuTimer;
 
   UpdateFont;
+  UpdateFluentPresentation;
 end;
 
 procedure TFileViewHeader.HeaderResize(Sender: TObject);
@@ -366,6 +410,16 @@ end;
 procedure TFileViewHeader.UpdatePathLabel;
 begin
   FPathLabel.Caption := MinimizeFilePath(FFileView.CurrentPath, FPathLabel.Canvas, FPathLabel.Width);
+  FFluentBreadcrumb.Path := FFileView.CurrentPath;
+end;
+
+procedure TFileViewHeader.UpdateFluentPresentation;
+begin
+  FFluentBreadcrumb.Visible := gFluentStyleEnabled;
+  FPathLabel.Visible := not gFluentStyleEnabled;
+  if FFluentBreadcrumb.Visible then
+    FFluentBreadcrumb.Height := FluentMetrics.PathHeight;
+  UpdatePathLabel;
 end;
 
 procedure TFileViewHeader.UpdateColor;
@@ -379,23 +433,26 @@ begin
   FontOptionsToFont(gFonts[dcfPathEdit], FAddressLabel.Font);
   FontOptionsToFont(gFonts[dcfPathEdit], FPathLabel.Font);
   FontOptionsToFont(gFonts[dcfPathEdit], FPathEdit.Font);
+  FFluentBreadcrumb.Font.Assign(FPathLabel.Font);
 end;
 
 procedure TFileViewHeader.ShowPathEdit;
+var
+  Target: TControl;
 begin
-  with FPathLabel do
-  begin
-    FPathEdit.SetBounds(Left, Top, Width, Height);
-    FPathEdit.Text := FFileView.CurrentPath;
-    FPathEdit.Visible := True;
-    FPathEdit.SetFocus;
-  end;
+  if FFluentBreadcrumb.Visible then Target := FFluentBreadcrumb
+  else Target := FPathLabel;
+  FPathEdit.SetBounds(Target.Left, Target.Top, Target.Width, Target.Height);
+  FPathEdit.Text := FFileView.CurrentPath;
+  FPathEdit.Visible := True;
+  FPathEdit.SetFocus;
 end;
 
 procedure TFileViewHeader.SetActive(bActive: Boolean);
 begin
   FAddressLabel.SetActive(bActive);
   FPathLabel.SetActive(bActive);
+  FFluentBreadcrumb.Active := bActive;
 end;
 
 { TFileViewFixedHeader }

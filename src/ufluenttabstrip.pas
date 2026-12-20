@@ -14,11 +14,16 @@ uses
   Classes, SysUtils, Types, Graphics, Controls, uFluentTheme, uFluentStyle, uFluentRenderer;
 
 type
-  TFluentTabActivateEvent = procedure(Sender: TObject; AIndex: Integer) of object;\n\n  TFluentTabStrip = class(TCustomControl)
+  TFluentTabActivateEvent = procedure(Sender: TObject; AIndex: Integer) of object;
+
+  TFluentTabStrip = class(TCustomControl)
   private
     FTabCaptions: TStringList;
     FTabRects: array of TRect;
-    FActiveIndex: Integer;\n    FKeyboardIndex: Integer;\n    FOnTabActivate: TFluentTabActivateEvent;\n    FOnAddTab: TNotifyEvent;
+    FActiveIndex: Integer;
+    FKeyboardIndex: Integer;
+    FOnTabActivate: TFluentTabActivateEvent;
+    FOnAddTab: TNotifyEvent;
     FAddButtonRect: TRect;
     FScrollLeftRect: TRect;
     FScrollRightRect: TRect;
@@ -29,6 +34,9 @@ type
     function GetPalette: TFluentPalette;
   protected
     procedure Paint; override;
+    procedure DoEnter; override;
+    procedure DoExit; override;
+    procedure KeyDown(var Key: Word; Shift: TShiftState); override;
   public
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
@@ -36,9 +44,13 @@ type
     function IsAddButtonAt(const APoint: TPoint): Boolean;
     function ScrollAt(const APoint: TPoint): Boolean;
     property TabCaptions: TStringList read FTabCaptions;
-    property ActiveIndex: Integer read FActiveIndex write SetActiveIndex;\n    property OnTabActivate: TFluentTabActivateEvent read FOnTabActivate write FOnTabActivate;\n    property OnAddTab: TNotifyEvent read FOnAddTab write FOnAddTab;
+    property ActiveIndex: Integer read FActiveIndex write SetActiveIndex;
+    property OnTabActivate: TFluentTabActivateEvent read FOnTabActivate write FOnTabActivate;
+    property OnAddTab: TNotifyEvent read FOnAddTab write FOnAddTab;
   published
-    property TabOrder;\n    property TabStop;\n    property OnMouseDown;
+    property TabOrder;
+    property TabStop;
+    property OnMouseDown;
     property OnMouseMove;
     property OnMouseUp;
     property OnMouseWheel;
@@ -49,7 +61,7 @@ type
 implementation
 
 uses
-  Math, LCLIntf;
+  Math, LCLIntf, LCLType;
 
 constructor TFluentTabStrip.Create(AOwner: TComponent);
 begin
@@ -57,7 +69,9 @@ begin
   ControlStyle := ControlStyle + [csOpaque];
   DoubleBuffered := True;
   Height := FluentMetrics.TabHeight;
-  FActiveIndex := -1;\n  FKeyboardIndex := -1;\n  TabStop := True;
+  FActiveIndex := -1;
+  FKeyboardIndex := -1;
+  TabStop := True;
   FFirstVisibleIndex := 0;
   FTabCaptions := TStringList.Create;
   FTabCaptions.OnChange := @CaptionsChanged;
@@ -110,7 +124,8 @@ var
   OldBrushStyle: TBrushStyle;
   OldPenStyle: TPenStyle;
   OldPenWidth: Integer;
-  OverflowRight, HasOverflow: Boolean;\n  FocusRect: TRect;
+  OverflowRight, HasOverflow: Boolean;
+  FocusRect: TRect;
 begin
   OldFont := TFont.Create;
   OldBrushColor := Canvas.Brush.Color;

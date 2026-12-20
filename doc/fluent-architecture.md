@@ -361,3 +361,7 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - The tree-view menu popup adopts Fluent window, toolbar, label, and search
   field surfaces when Fluent mode is enabled. Its tree item colors remain under
   the existing user-configurable tree-menu color preferences.
+- Dynamically assembled message dialogs apply Fluent window, panel, label,
+  edit, combo-box, and standard-button colors at creation time. Their button
+  actions, keyboard navigation, sizing, and clipboard-copy behavior are
+  unchanged; classic dialogs retain inherited widget colors.

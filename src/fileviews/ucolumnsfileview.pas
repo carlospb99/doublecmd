@@ -2142,7 +2142,10 @@ begin
     // brush fake padding for last row
     if aRow = RowCount - 1 then
     begin
-      Canvas.Brush.Color := Self.Color;
+      if gFluentStyleEnabled then
+        Canvas.Brush.Color := FluentColors.Panel
+      else
+        Canvas.Brush.Color := Self.Color;
       aRect.Top := aRect.Bottom;
       Inc(aRect.Bottom, CELL_PADDING);
       Canvas.FillRect(aRect);
@@ -2150,7 +2153,10 @@ begin
   end
   else
   begin
-    Canvas.Brush.Color := Self.Color;
+    if gFluentStyleEnabled then
+      Canvas.Brush.Color := FluentColors.Panel
+    else
+      Canvas.Brush.Color := Self.Color;
     Canvas.FillRect(aRect);
   end;
 end;

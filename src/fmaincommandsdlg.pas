@@ -256,22 +256,18 @@ var
   sCategory: string = '';
   FlagCategoryTitle: boolean = False;
   Bitmap: TBitmap = nil;
-  SavedFont: TFont;
-  SavedBrush: TBrush;
-  SavedPen: TPen;
+  SavedFontColor: TColor;
+  SavedFontStyle: TFontStyles;
+  SavedBrushColor: TColor;
 begin
   lbCommandsItemHeight := ARect.Height;
   with Control as TListbox do
   begin
-    SavedFont := TFont.Create;
-    SavedBrush := TBrush.Create;
-    SavedPen := TPen.Create;
+    SavedFontColor := Canvas.Font.Color;
+    SavedFontStyle := Canvas.Font.Style;
+    SavedBrushColor := Canvas.Brush.Color;
     try
-      SavedFont.Assign(Canvas.Font);
-      SavedBrush.Assign(Canvas.Brush);
-      SavedPen.Assign(Canvas.Pen);
-      try
-        FFormCommands.ExtractCommandFields(Items.Strings[Index], sCategory, sCommand, sHint, sHotKey, FlagCategoryTitle);
+      FFormCommands.ExtractCommandFields(Items.Strings[Index], sCategory, sCommand, sHint, sHotKey, FlagCategoryTitle);
 
         if gFluentStyleEnabled then
         begin
@@ -363,15 +359,10 @@ begin
             imgCommandIcon.Picture.Bitmap.Clear;
           end;
         end;
-      finally
-        Canvas.Font.Assign(SavedFont);
-        Canvas.Brush.Assign(SavedBrush);
-        Canvas.Pen.Assign(SavedPen);
-      end;
     finally
-      SavedPen.Free;
-      SavedBrush.Free;
-      SavedFont.Free;
+      Canvas.Font.Color := SavedFontColor;
+      Canvas.Font.Style := SavedFontStyle;
+      Canvas.Brush.Color := SavedBrushColor;
     end;
   end;
 end;

@@ -256,101 +256,122 @@ var
   sCategory: string = '';
   FlagCategoryTitle: boolean = False;
   Bitmap: TBitmap = nil;
+  SavedFont: TFont;
+  SavedBrush: TBrush;
+  SavedPen: TPen;
 begin
   lbCommandsItemHeight := ARect.Height;
   with Control as TListbox do
   begin
-    FFormCommands.ExtractCommandFields(Items.Strings[Index], sCategory, sCommand, sHint, sHotKey, FlagCategoryTitle);
+    SavedFont := TFont.Create;
+    SavedBrush := TBrush.Create;
+    SavedPen := TPen.Create;
+    try
+      SavedFont.Assign(Canvas.Font);
+      SavedBrush.Assign(Canvas.Brush);
+      SavedPen.Assign(Canvas.Pen);
+      try
+        FFormCommands.ExtractCommandFields(Items.Strings[Index], sCategory, sCommand, sHint, sHotKey, FlagCategoryTitle);
 
-    if gFluentStyleEnabled then
-    begin
-      Canvas.Font.Style := [];
-      if FlagCategoryTitle then
-      begin
-        if odSelected in State then
+        if gFluentStyleEnabled then
         begin
-          Canvas.Brush.Color := FluentCurrentPalette.Selection;
-          Canvas.Font.Color := FluentCurrentPalette.Text;
+          Canvas.Font.Style := [];
+          if FlagCategoryTitle then
+          begin
+            if odSelected in State then
+            begin
+              Canvas.Brush.Color := FluentCurrentPalette.Selection;
+              Canvas.Font.Color := FluentCurrentPalette.Text;
+            end
+            else
+            begin
+              Canvas.Brush.Color := FluentCurrentPalette.Background;
+              Canvas.Font.Color := FluentCurrentPalette.SecondaryText;
+            end;
+            Canvas.FillRect(ARect);
+            Canvas.Font.Style := [fsItalic, fsBold];
+            Canvas.TextOut(ARect.Left, ARect.Top, '       ' + rsSimpleWordCategory + ': ' + sCommand);
+          end
+          else
+          begin
+            if odSelected in State then
+            begin
+              Canvas.Brush.Color := FluentCurrentPalette.Selection;
+              Canvas.Font.Color := FluentCurrentPalette.Text;
+            end
+            else
+            begin
+              Canvas.Brush.Color := FluentCurrentPalette.BackgroundSecondary;
+              Canvas.Font.Color := FluentCurrentPalette.Text;
+            end;
+            Canvas.FillRect(ARect);
+            Canvas.Font.Style := [];
+            Canvas.TextOut(ARect.Left, ARect.Top, sCommand);
+            Canvas.Font.Color := FluentCurrentPalette.SecondaryText;
+            Canvas.TextOut(ARect.Left + OffsetForHint, ARect.Top, sHint);
+            Canvas.Font.Color := FluentCurrentPalette.Accent;
+            Canvas.TextOut(ARect.Left + OffsetForHotKey, ARect.Top, sHotKey);
+          end;
+        end
+        else if FlagCategoryTitle then
+        begin
+          Canvas.Brush.Color := clBtnFace;
+          Canvas.FillRect(ARect);
+          Canvas.Font.Style := [fsItalic, fsBold];
+          if (odSelected in State) then
+            Canvas.Font.Color := clBlack;
+          Canvas.TextOut(ARect.Left, ARect.Top, '       ' + rsSimpleWordCategory + ': ' + sCommand); //A little offset to the right, it's prettier.
         end
         else
         begin
-          Canvas.Brush.Color := FluentCurrentPalette.Background;
-          Canvas.Font.Color := FluentCurrentPalette.SecondaryText;
+          Canvas.FillRect(ARect);
+          Canvas.TextOut(ARect.Left, ARect.Top, sCommand);
+          Canvas.TextOut(ARect.Left + OffsetForHint, ARect.Top, sHint);
+          if not (odSelected in State) then
+            Canvas.Font.Color := clRed;
+          Canvas.TextOut(ARect.Left + OffsetForHotKey, ARect.Top, sHotKey);
         end;
-        Canvas.FillRect(ARect);
-        Canvas.Font.Style := [fsItalic, fsBold];
-        Canvas.TextOut(ARect.Left, ARect.Top, '       ' + rsSimpleWordCategory + ': ' + sCommand);
-      end
-      else
-      begin
+
         if odSelected in State then
         begin
-          Canvas.Brush.Color := FluentCurrentPalette.Selection;
-          Canvas.Font.Color := FluentCurrentPalette.Text;
-        end
-        else
-        begin
-          Canvas.Brush.Color := FluentCurrentPalette.BackgroundSecondary;
-          Canvas.Font.Color := FluentCurrentPalette.Text;
-        end;
-        Canvas.FillRect(ARect);
-        Canvas.Font.Style := [];
-        Canvas.TextOut(ARect.Left, ARect.Top, sCommand);
-        Canvas.Font.Color := FluentCurrentPalette.SecondaryText;
-        Canvas.TextOut(ARect.Left + OffsetForHint, ARect.Top, sHint);
-        Canvas.Font.Color := FluentCurrentPalette.Accent;
-        Canvas.TextOut(ARect.Left + OffsetForHotKey, ARect.Top, sHotKey);
-      end;
-    end
-    else if FlagCategoryTitle then
-    begin
-      Canvas.Brush.Color := clBtnFace;
-      Canvas.FillRect(ARect);
-      Canvas.Font.Style := [fsItalic, fsBold];
-      if (odSelected in State) then
-        Canvas.Font.Color := clBlack;
-      Canvas.TextOut(ARect.Left, ARect.Top, '       ' + rsSimpleWordCategory + ': ' + sCommand); //A little offset to the right, it's prettier.
-    end
-    else
-    begin
-      Canvas.FillRect(ARect);
-      Canvas.TextOut(ARect.Left, ARect.Top, sCommand);
-      Canvas.TextOut(ARect.Left + OffsetForHint, ARect.Top, sHint);
-      if not (odSelected in State) then
-        Canvas.Font.Color := clRed;
-      Canvas.TextOut(ARect.Left + OffsetForHotKey, ARect.Top, sHotKey);
-    end;
+          if not FlagCategoryTitle then
+          begin
+            lblSelectedCommand.Caption := sCommand;
+            if sHotKey <> '' then
+              lblSelectedCommandHotkey.Caption := '(' + sHotKey + ')'
+            else
+              lblSelectedCommandHotkey.Caption := '';
+            if sCategory <> '' then
+              lblSelectedCommandCategory.Caption := rsSimpleWordCategory + ': ' + sCategory + ' -'
+            else
+              lblSelectedCommandCategory.Caption := '';
 
-    if odSelected in State then
-    begin
-      if not FlagCategoryTitle then
-      begin
-        lblSelectedCommand.Caption := sCommand;
-        if sHotKey <> '' then
-          lblSelectedCommandHotkey.Caption := '(' + sHotKey + ')'
-        else
-          lblSelectedCommandHotkey.Caption := '';
-        if sCategory <> '' then
-          lblSelectedCommandCategory.Caption := rsSimpleWordCategory + ': ' + sCategory + ' -'
-        else
-          lblSelectedCommandCategory.Caption := '';
-
-        lblSelectedCommandHint.Caption := sHint;
-        try
-          Bitmap := PixMapManager.LoadBitmapEnhanced(LowerCase(sCommand), 32, True, clDefault, nil);
-          imgCommandIcon.Picture.Bitmap.Assign(Bitmap);
-        finally
-          Bitmap.Free;
+            lblSelectedCommandHint.Caption := sHint;
+            try
+              Bitmap := PixMapManager.LoadBitmapEnhanced(LowerCase(sCommand), 32, True, clDefault, nil);
+              imgCommandIcon.Picture.Bitmap.Assign(Bitmap);
+            finally
+              Bitmap.Free;
+            end;
+          end
+          else
+          begin
+            lblSelectedCommand.Caption := '';
+            lblSelectedCommandHotkey.Caption := '';
+            lblSelectedCommandHint.Caption := '';
+            lblSelectedCommandCategory.Caption := '';
+            imgCommandIcon.Picture.Bitmap.Clear;
+          end;
         end;
-      end
-      else
-      begin
-        lblSelectedCommand.Caption := '';
-        lblSelectedCommandHotkey.Caption := '';
-        lblSelectedCommandHint.Caption := '';
-        lblSelectedCommandCategory.Caption := '';
-        imgCommandIcon.Picture.Bitmap.Clear;
+      finally
+        Canvas.Font.Assign(SavedFont);
+        Canvas.Brush.Assign(SavedBrush);
+        Canvas.Pen.Assign(SavedPen);
       end;
+    finally
+      SavedPen.Free;
+      SavedBrush.Free;
+      SavedFont.Free;
     end;
   end;
 end;

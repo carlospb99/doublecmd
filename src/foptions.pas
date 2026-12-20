@@ -110,7 +110,8 @@ implementation
 
 uses
   HelpIntfs, LCLProc, LCLVersion, LazUTF8, LResources, Menus, Translations, Graphics,
-  DCStrUtils, uTranslator, uLng, uGlobsPaths, fMain;
+  DCStrUtils, uTranslator, uLng, uGlobsPaths, fMain,
+  uGlobs, uFluentTheme, uFluentStyle;
 
 var
   LastOpenedEditor: TOptionsEditorClass = nil;
@@ -209,10 +210,46 @@ end;
 { TfrmOptions }
 
 procedure TfrmOptions.FormCreate(Sender: TObject);
+
+  procedure ApplyFluentOptionsChrome(AControl: TControl);
+  var
+    ChildIndex: Integer;
+  begin
+    if AControl is TPanel then
+    begin
+      TPanel(AControl).ParentColor := False;
+      TPanel(AControl).Color := FluentCurrentPalette.Background;
+    end
+    else if AControl is TLabel then
+    begin
+      TLabel(AControl).ParentFont := False;
+      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+      TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TButton then
+    begin
+      TButton(AControl).ParentFont := False;
+      FluentApplyFont(TButton(AControl).Font, ffrSecondary);
+      TButton(AControl).Font.Color := FluentCurrentPalette.Text;
+      TButton(AControl).Color := FluentCurrentPalette.Button;
+    end;
+
+    if AControl is TWinControl then
+      for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentOptionsChrome(TWinControl(AControl).Controls[ChildIndex]);
+  end;
+
 begin
   // Initialize property storage
   InitPropStorage(Self);
   TreeFilterEdit.Visible:= (OptionsSearchCache.Count > 0);
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentOptionsChrome(Self);
+    // Option editor controls retain their native classes and specialized settings.
+  end;
 {$IFDEF DARWIN}
   self.BorderIcons:= self.BorderIcons - [biMinimize];
 {$ENDIF}

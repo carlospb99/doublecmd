@@ -214,3 +214,7 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   separación entre pestañas (2 px, no 6 px) y el padding derecho del buscador
   (12 px). Las medidas de referencia siguen centralizadas en
   `TFluentMetrics`.
+
+- Se igualó el color Focus oscuro al valor exacto `#35516B` de la maqueta.
+  El botón de tema también quedó sin borde y transparente en reposo, con
+  superficie Hover al pasar el puntero y Selection al pulsarlo.

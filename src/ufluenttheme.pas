@@ -107,7 +107,7 @@ begin
     Result.Track := RGBToColor($45, $4A, $57);
     Result.Panel := RGBToColor($29, $2B, $33);
     Result.Header := RGBToColor($29, $2B, $33);
-    Result.Focus := RGBToColor($3A, $52, $6B);
+    Result.Focus := RGBToColor($35, $51, $6B);
     Result.TagRedBackground := RGBToColor($5A, $2A, $2A);
     Result.TagRedText := RGBToColor($FF, $B4, $AB);
     Result.TagBlueBackground := RGBToColor($1F, $3F, $5C);

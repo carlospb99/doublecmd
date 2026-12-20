@@ -233,6 +233,8 @@ uses
   uKeyboard,
   uFileFunctions,
   uFileViewNotebook,
+  uFluentTheme,
+  uOSForms,
   fOptionsCustomColumns;
 
 const
@@ -1552,6 +1554,8 @@ var
   FileSourceDirectAccess: Boolean;
   ColumnsSet: TPanelColumnsClass;
   params: TFileSourceUIParams;
+  FluentColors: TFluentPalette;
+  IsFluentCursor: Boolean;
 
   //------------------------------------------------------
   // begin subprocedures
@@ -1672,6 +1676,61 @@ var
   //---------------------
   begin
     SetCanvasColumnFont(ACol);
+
+    if gFluentStyleEnabled then
+    begin
+      FluentColors := FluentPalette(
+        IfThen(DarkStyle, ftmDark, ftmLight));
+      IsFluentCursor := (gdSelected in aState) and ColumnsView.Active;
+      if IsFluentCursor then
+        BackgroundColor := FluentColors.Focus
+      else if AFile.Selected then
+        BackgroundColor := FluentColors.Selection
+      else
+        BackgroundColor := FluentColors.Panel;
+
+      TextColor := FluentColors.Text;
+      Canvas.Brush.Style := bsSolid;
+      Canvas.Brush.Color := BackgroundColor;
+      Canvas.Pen.Color := BackgroundColor;
+
+      // The first and last columns form the rounded outer edges of a single
+      // visual row. Middle columns remain square so the row has no seams.
+      if (ColCount = 1) then
+      begin
+        Canvas.RoundRect(aRect.Left + 6, aRect.Top + 1,
+                         aRect.Right - 6, aRect.Bottom - 1, 6, 6);
+      end
+      else if ACol = 0 then
+      begin
+        Canvas.RoundRect(aRect.Left + 6, aRect.Top + 1,
+                         aRect.Right, aRect.Bottom - 1, 6, 6);
+        Canvas.FillRect(Rect(aRect.Left + 12, aRect.Top + 1,
+                             aRect.Right, aRect.Bottom - 1));
+      end
+      else if ACol = ColCount - 1 then
+      begin
+        Canvas.RoundRect(aRect.Left, aRect.Top + 1,
+                         aRect.Right - 6, aRect.Bottom - 1, 6, 6);
+        Canvas.FillRect(Rect(aRect.Left, aRect.Top + 1,
+                             aRect.Right - 12, aRect.Bottom - 1));
+      end
+      else
+        Canvas.FillRect(Rect(aRect.Left, aRect.Top + 1,
+                             aRect.Right, aRect.Bottom - 1));
+
+      if IsFluentCursor and (ACol = 0) then
+      begin
+        Canvas.Brush.Color := FluentColors.Accent;
+        Canvas.Pen.Color := FluentColors.Accent;
+        Canvas.FillRect(Rect(aRect.Left + 6, aRect.Top + 1,
+                             aRect.Left + 9, aRect.Bottom - 1));
+      end;
+
+      Canvas.Font.Color := TextColor;
+      Canvas.Brush.Style := bsClear;
+      Exit;
+    end;
 
     IsCursor := (gdSelected in aState) and ColumnsView.Active and (not ColumnsSet.UseFrameCursor);
     IsCursorInactive := (gdSelected in aState) and (not ColumnsView.Active) and (not ColumnsSet.UseFrameCursor);
@@ -2008,8 +2067,11 @@ begin
 
     self.doCellEnhancedDraw( params );
 
-    DrawCellGrid(aCol,aRow,aRect,aState);
-    DrawLines;
+    if not gFluentStyleEnabled then
+    begin
+      DrawCellGrid(aCol,aRow,aRect,aState);
+      DrawLines;
+    end;
 
     // brush fake padding for last row
     if aRow = RowCount - 1 then

@@ -382,6 +382,7 @@ var
   gColumnsLongInStatus : Boolean;
   gColumnsAutoSaveWidth: Boolean;
   gColumnsTitleStyle: TTitleStyle;
+  gFluentStyleEnabled: Boolean;
   gCustomColumnsChangeAllColumns: Boolean;
   
   gSpecialDirList:TSpecialDirList=nil;
@@ -1903,6 +1904,7 @@ begin
   gColumnsLongInStatus := False;
   gColumnsAutoSaveWidth := True;
   gColumnsTitleStyle := tsNative;
+  gFluentStyleEnabled := False;
   gCustomColumnsChangeAllColumns := False;
   gDateTimeFormat := DefaultDateTimeFormat;
   gColumnsTitleLikeValues := False;
@@ -2888,6 +2890,7 @@ begin
       gAutoSizeColumn := GetValue(Node, 'AutoSizeColumn', gAutoSizeColumn);
       gDateTimeFormat := GetValidDateTimeFormat(GetValue(Node, 'DateTimeFormat', gDateTimeFormat), DefaultDateTimeFormat);
       gColumnsTitleLikeValues := GetValue(Node, 'ColumnsTitleLikeValues', gColumnsTitleLikeValues);
+      gFluentStyleEnabled := GetValue(Node, 'FluentStyleEnabled', gFluentStyleEnabled);
       gCutTextToColWidth := GetValue(Node, 'CutTextToColumnWidth', gCutTextToColWidth);
       gExtendCellWidth := GetValue(Node, 'ExtendCellWidth', gExtendCellWidth);
       gShowSystemFiles := GetValue(Node, 'ShowSystemFiles', gShowSystemFiles);
@@ -3648,6 +3651,7 @@ begin
     SetValue(Node, 'BriefViewFileExtAligned', gBriefViewFileExtAligned);
     SetValue(Node, 'DateTimeFormat', gDateTimeFormat);
     SetValue(Node, 'ColumnsTitleLikeValues', gColumnsTitleLikeValues);
+    SetValue(Node, 'FluentStyleEnabled', gFluentStyleEnabled);
     SetValue(Node, 'CutTextToColumnWidth', gCutTextToColWidth);
     SetValue(Node, 'ExtendCellWidth', gExtendCellWidth);
     SetValue(Node, 'ShowSystemFiles', gShowSystemFiles);

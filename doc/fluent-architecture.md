@@ -167,3 +167,10 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   transparentes a sus botones existentes, conservando el modelo de acciones.
 - No se ha ejecutado compilación ni CI; la validación de runtime y de los
   widgetsets sigue pendiente.
+
+- Se añadió un punto de extensión de dibujo a `TKASToolBar`: el adaptador de
+  la ventana dibuja superficies redondeadas para hover y pulsado con
+  `uFluentRenderer`. El componente KAS sigue siendo independiente del tema
+  Fluent y el callback queda inactivo en modo clásico.
+- Se centralizó el radio de los botones de la toolbar en
+  `TFluentMetrics.ToolbarButtonRadius`.

@@ -488,3 +488,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - The external-file execution dialog applies Fluent window and label/button
   typography while retaining its size workaround, temporary file-source
   lifecycle, and wait/close behavior.
+
+
+- The copy/move dialog applies Fluent window, panel, group-box, label, path-edit,
+  checkbox, and button styling after its operation-specific option controls are
+  created. Destination autocomplete, queue selection, operation options,
+  hotkeys, and copy/move execution remain unchanged.

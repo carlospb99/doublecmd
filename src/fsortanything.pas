@@ -62,7 +62,7 @@ uses
   //Lazarus, Free-Pascal, etc.
 
   //DC
-  uGlobs;
+  uGlobs, uFluentTheme, uFluentStyle;
 
 { TfrmSortAnything }
 

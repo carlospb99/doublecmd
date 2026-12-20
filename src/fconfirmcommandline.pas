@@ -56,7 +56,7 @@ implementation
 {$R *.lfm}
 
 uses
-  uLng,uGlobs;
+  uLng,uGlobs, uFluentTheme, uFluentStyle;
 
 function ConfirmCommandLine(var sCommandLine: string; var sParameter:string; var sStartPath:string):boolean;
 begin

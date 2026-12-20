@@ -15,7 +15,7 @@ unit uFluentStyle;
 interface
 
 uses
-  Graphics, Controls, LCLIntf;
+  Graphics, Controls, LCLIntf, Math;
 
 function FluentScaleX(AValue: Integer): Integer; inline;
 function FluentScaleY(AValue: Integer): Integer; inline;

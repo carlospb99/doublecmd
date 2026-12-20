@@ -58,7 +58,7 @@ begin
   else
     BorderColor := FluentColors.Border;
 
-  FluentDrawRoundedSurface(Canvas, Rect(0, 0, ClientWidth, ClientHeight),
+  FluentDrawRoundedSurface(Canvas, Rect(0, 0, ClientWidth - 1, ClientHeight - 1),
     FluentColors.Panel, BorderColor, FluentScaleX(10), FluentScaleY(10),
     FluentScaleX(1));
 end;

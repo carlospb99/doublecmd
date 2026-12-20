@@ -1235,13 +1235,25 @@ begin
   // Fluent card surfaces are presentation-only; the notebook and file-view
   // controls remain the original Double Commander instances.
   FluentColors := FluentPalette(ftmLight);
+  Color := FluentColors.WindowBackground;
+  pnlMain.ParentColor := False;
+  pnlMain.Color := FluentColors.WindowBackground;
+  pnlNotebooks.ParentColor := False;
   pnlNotebooks.Color := FluentColors.WindowBackground;
+  MainToolbar.ParentColor := False;
+  MainToolbar.Color := FluentColors.WindowBackground;
+  pnlCommand.ParentColor := False;
+  pnlCommand.Color := FluentColors.WindowBackground;
+  pnlKeys.ParentColor := False;
+  pnlKeys.Color := FluentColors.WindowBackground;
   pnlLeft.ApplyPalette(FluentColors);
   pnlRight.ApplyPalette(FluentColors);
   pnlLeft.Active := True;
   pnlRight.Active := False;
-  nbLeft.BorderSpacing.Around := 6;
-  nbRight.BorderSpacing.Around := 6;
+  // The notebook is inset inside the rounded card so its rectangular client
+  // area cannot paint over the card corners.
+  nbLeft.BorderSpacing.Around := ScaleX(6, 96);
+  nbRight.BorderSpacing.Around := ScaleX(6, 96);
 
   FDrivesListPopup := TDrivesListPopup.Create(Self, Self);
   FDrivesListPopup.OnDriveSelected := @DriveListDriveSelected;

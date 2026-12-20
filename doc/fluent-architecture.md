@@ -632,6 +632,11 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   colors. Memo editing, grid cell data, selection, and existing plugin
   configuration behavior remain unchanged.
 
+- Static-text controls in dynamically created option frames now receive the
+  Fluent background and secondary typography, including labels implemented
+  with `TStaticText`. Their text content, alignment, and native interaction
+  remain unchanged.
+
 - The favorite-tabs options tree now uses Fluent selection and foreground
   colors while focused, and the Fluent hover surface while unfocused. Its
   original system highlight colors are retained in classic mode; tree editing,

@@ -244,6 +244,9 @@ begin
   begin
     TTreeView(AControl).ParentColor := False;
     TTreeView(AControl).Color := FluentCurrentPalette.BackgroundSecondary;
+    TTreeView(AControl).BackgroundColor := FluentCurrentPalette.BackgroundSecondary;
+    TTreeView(AControl).SelectionColor := FluentCurrentPalette.Selection;
+    TTreeView(AControl).SelectionTextColor := FluentCurrentPalette.Text;
     TTreeView(AControl).ParentFont := False;
     FluentApplyFont(TTreeView(AControl).Font, ffrSecondary);
     TTreeView(AControl).Font.Color := FluentCurrentPalette.Text;

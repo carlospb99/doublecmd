@@ -55,6 +55,10 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - La pintura de `TFluentTabStrip` restaura fuente, pincel y lápiz en un
   bloque `try..finally`, de modo que un error durante el dibujo no contamina
   el estado gráfico del siguiente control que comparta el canvas.
+- Los controles que toman una copia temporal de la fuente del canvas
+  realizan esa copia dentro del bloque protegido. Si falla la captura, el
+  objeto temporal también se libera y no queda una asignación parcial fuera
+  del ciclo de restauración.
 
 ### Controles existentes y migración requerida
 

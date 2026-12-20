@@ -6777,8 +6777,11 @@ var
     end
     else if AControl is TSpeedButton then
     begin
+      // Native navigation and directory-hotlist buttons retain their glyphs
+      // and actions while using the flat interaction model of Fluent chrome.
       TSpeedButton(AControl).ParentFont := False;
       TSpeedButton(AControl).Font.Color := Palette.Text;
+      TSpeedButton(AControl).Flat := True;
     end
     else if AControl is TButton then
     begin
@@ -6969,6 +6972,14 @@ begin
     MainToolbar.BorderSpacing.Top := 0;
     MainToolbar.BorderSpacing.Bottom := 0;
     MainToolbar.ParentColor := True;
+    dskLeft.OnToolButtonDrawSurface := nil;
+    dskRight.OnToolButtonDrawSurface := nil;
+    dskLeft.ParentColor := True;
+    dskRight.ParentColor := True;
+    for i := 0 to dskLeft.ButtonCount - 1 do
+      dskLeft.Buttons[i].ParentFont := True;
+    for i := 0 to dskRight.ButtonCount - 1 do
+      dskRight.Buttons[i].ParentFont := True;
     MiddleToolbar.AutoSize := True;
     MiddleToolbar.ButtonWidth := 23;
     MiddleToolbar.ButtonHeight := 22;
@@ -7047,6 +7058,19 @@ begin
     MainToolbar.Color := Palette.Background;
     MainToolbar.OnToolButtonDrawSurface := @MainToolBarDrawFluentSurface;
     ConfigureToolbarButtons(MainToolbar);
+
+    // Disk-selection toolbars use the same native KAS controls and actions
+    // as the main toolbar, so share its Fluent hover/pressed surface renderer.
+    dskLeft.ParentColor := False;
+    dskLeft.Color := Palette.Background;
+    dskLeft.Flat := True;
+    dskLeft.OnToolButtonDrawSurface := @MainToolBarDrawFluentSurface;
+    ConfigureToolbarButtons(dskLeft);
+    dskRight.ParentColor := False;
+    dskRight.Color := Palette.Background;
+    dskRight.Flat := True;
+    dskRight.OnToolButtonDrawSurface := @MainToolBarDrawFluentSurface;
+    ConfigureToolbarButtons(dskRight);
 
     MiddleToolbar.AutoSize := True;
     MiddleToolbar.ButtonWidth := Metrics.ToolbarButtonSize;

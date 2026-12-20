@@ -79,7 +79,7 @@ uses
   LCLType,
   LCLVersion,
   {$ENDIF}
-  uDCUtils, uFileSourceOperationTypes;
+  uDCUtils, uFileSourceOperationTypes, uGlobs, uFluentTheme, uFluentStyle;
 
 function ShowPackInfoDlg(aFileSource: IArchiveFileSource; aFile: TFile): TFileSourceExecuteOperationResult;
 begin
@@ -116,6 +116,49 @@ var
   i: Integer;
   foundDividingControl: Boolean = False;
   upperInfoControls: array[0..4] of TControl;
+  procedure ApplyFluentPackInfoTheme(AControl: TControl);
+  var
+    ChildIndex: Integer;
+  begin
+    if AControl is TPanel then
+    begin
+      TPanel(AControl).ParentColor := False;
+      TPanel(AControl).Color := FluentCurrentPalette.Background;
+    end
+    else if AControl is TKASCDEdit then
+    begin
+      TKASCDEdit(AControl).ParentColor := False;
+      TKASCDEdit(AControl).Color := FluentCurrentPalette.BackgroundSecondary;
+      TKASCDEdit(AControl).ParentFont := False;
+      FluentApplyFont(TKASCDEdit(AControl).Font, ffrSecondary);
+      TKASCDEdit(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TEdit then
+    begin
+      TEdit(AControl).ParentColor := False;
+      TEdit(AControl).Color := FluentCurrentPalette.Button;
+      TEdit(AControl).ParentFont := False;
+      FluentApplyFont(TEdit(AControl).Font, ffrSecondary);
+      TEdit(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TLabel then
+    begin
+      TLabel(AControl).ParentFont := False;
+      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+      TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TButton then
+    begin
+      TButton(AControl).ParentFont := False;
+      FluentApplyFont(TButton(AControl).Font, ffrSecondary);
+      TButton(AControl).Font.Color := FluentCurrentPalette.Text;
+      TButton(AControl).Color := FluentCurrentPalette.Button;
+    end;
+    if AControl is TWinControl then
+      for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentPackInfoTheme(TWinControl(AControl).Controls[ChildIndex]);
+  end;
+
 begin
   inherited Create(TheOwner);
 
@@ -180,6 +223,12 @@ begin
       foundDividingControl := True;
       upperInfoControls[i].BorderSpacing.Bottom := 12;
     end;
+  end;
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentPackInfoTheme(Self);
   end;
 end;
 

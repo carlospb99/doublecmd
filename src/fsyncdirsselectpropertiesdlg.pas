@@ -5,7 +5,7 @@ unit fSyncDirsSelectPropertiesDlg;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ButtonPanel,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Buttons, ButtonPanel,
   fSelectFileProperties, LMessages, uGlobs, uFluentTheme, uFluentStyle;
 
 type

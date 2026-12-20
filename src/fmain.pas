@@ -5447,7 +5447,7 @@ var
   I: Integer;
   ARect: TRect;
   AFactor: Double;
-  ABitmap: TBitmap;
+  ABitmap: Graphics.TBitmap;
   FillPercentage: PtrInt;
   AColor, AColor2: TColor;
   pbxDrive: TPaintBox absolute Sender;
@@ -5455,7 +5455,7 @@ begin
   FillPercentage:= pbxDrive.Tag;
   if FillPercentage < 0 then Exit;
 
-  ABitmap:= TBitmap.Create;
+  ABitmap:= Graphics.TBitmap.Create;
   try
     ARect:= pbxDrive.ClientRect;
     AFactor:= pbxDrive.GetCanvasScaleFactor;

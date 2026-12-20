@@ -6781,7 +6781,6 @@ var
       // and actions while using the flat interaction model of Fluent chrome.
       TSpeedButton(AControl).ParentFont := False;
       TSpeedButton(AControl).Font.Color := Palette.Text;
-      TSpeedButton(AControl).Flat := True;
     end
     else if AControl is TButton then
     begin

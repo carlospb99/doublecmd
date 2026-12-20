@@ -31,6 +31,7 @@ type
     FActive: Boolean;
     FOnSegmentClick: TFluentBreadcrumbSegmentClick;
     FOnRefreshClick: TNotifyEvent;
+    FOnBlankClick: TNotifyEvent;
     procedure SetPath(const AValue: String);
     procedure SetActive(AValue: Boolean);
     procedure RebuildSegments;
@@ -53,6 +54,8 @@ type
       read FOnSegmentClick write FOnSegmentClick;
     property OnRefreshClick: TNotifyEvent
       read FOnRefreshClick write FOnRefreshClick;
+    property OnBlankClick: TNotifyEvent
+      read FOnBlankClick write FOnBlankClick;
     property OnClick;
     property OnDblClick;
     property OnMouseDown;
@@ -359,8 +362,11 @@ begin
     if Assigned(FOnSegmentClick) then
       FOnSegmentClick(Self, FSegmentPaths[ReleasedIndex]);
   end
-  else if (Button = mbLeft) and (ReleasedIndex < 0) then
-    Click;
+  else if (Button = mbLeft) and (ReleasedIndex < 0) and
+          (not PtInRect(FRefreshRect, Point(X, Y))) then
+  begin
+    if Assigned(FOnBlankClick) then FOnBlankClick(Self);
+  end;
   FPressedIndex := -1;
   FPressedRefresh := False;
 end;

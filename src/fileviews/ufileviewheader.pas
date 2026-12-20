@@ -327,7 +327,7 @@ begin
   FFluentBreadcrumb.BorderSpacing.Top := FluentMetrics.PathMarginVertical;
   FFluentBreadcrumb.OnSegmentClick := @FluentBreadcrumbSegmentClick;
   FFluentBreadcrumb.OnRefreshClick := @FluentBreadcrumbRefreshClick;
-  FFluentBreadcrumb.OnClick := @PathLabelClick;
+  FFluentBreadcrumb.OnBlankClick := @PathLabelClick;
   FFluentBreadcrumb.OnDblClick := @PathLabelDblClick;
   FFluentBreadcrumb.OnMouseUp := @PathLabelMouseUp;
   FFluentBreadcrumb.OnMouseWheelDown := @PathLabelMouseWheelDown;

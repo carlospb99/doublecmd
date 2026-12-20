@@ -61,9 +61,7 @@ begin
   FFirstVisibleIndex := 0;
   FTabCaptions := TStringList.Create;
   FTabCaptions.OnChange := @CaptionsChanged;
-  Font.Name := 'Segoe UI Variable';
-  Font.Size := 10;
-  Font.Style := [];
+  FluentApplyFont(Font, ffrPrimary);
 end;
 
 destructor TFluentTabStrip.Destroy;
@@ -237,7 +235,7 @@ begin
     X + Metrics.TabAddButtonGap + Metrics.TabAddButtonWidth,
     Metrics.TabAddButtonInset + Metrics.TabAddButtonHeight);
   Canvas.Font.Color := Palette.SecondaryText;
-  Canvas.Font.Size := 10;
+  Canvas.Font.Size := Metrics.SecondaryFontSize;
   Canvas.TextOut(FAddButtonRect.Left +
     (Metrics.TabAddButtonWidth - Canvas.TextWidth('+')) div 2,
     FAddButtonRect.Top +

@@ -43,8 +43,32 @@ type
   end;
 
 function FluentPalette(AMode: TFluentThemeMode): TFluentPalette;
+function FluentCurrentThemeMode: TFluentThemeMode;
+function FluentCurrentPalette: TFluentPalette;
 
 implementation
+
+{$IF DEFINED(LCLWIN32) and DEFINED(DARKWIN)}
+uses
+  uDarkStyle;
+{$ENDIF}
+
+function FluentCurrentThemeMode: TFluentThemeMode;
+begin
+  {$IF DEFINED(LCLWIN32) and DEFINED(DARKWIN)}
+  if g_darkModeEnabled then
+    Result := ftmDark
+  else
+    Result := ftmLight;
+  {$ELSE}
+  Result := ftmLight;
+  {$ENDIF}
+end;
+
+function FluentCurrentPalette: TFluentPalette;
+begin
+  Result := FluentPalette(FluentCurrentThemeMode);
+end;
 
 function FluentPalette(AMode: TFluentThemeMode): TFluentPalette;
 begin

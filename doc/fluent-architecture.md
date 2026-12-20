@@ -1,102 +1,99 @@
 # Arquitectura de la capa visual Fluent
 
-Este documento define la dirección de la reconstrucción visual. La maqueta
-`doc/maqueta/double-commander-fluent.html` sigue siendo la referencia de
-geometría, color, tipografía y estados.
+Este documento define la arquitectura objetivo de la reconstrucción visual.
+La maqueta `doc/maqueta/double-commander-fluent.html` es la fuente de verdad
+para geometría, color, tipografía y estados. Las instrucciones del proyecto y
+este documento no pueden introducir medidas que contradigan el CSS aprobado.
 
-## Principio de separación
+## Principios
 
-La capa visual no debe depender del dibujo interno de controles nativos para
-conseguir la apariencia Fluent. Los controles nativos pueden seguir alojando
-la lógica de navegación y las vistas existentes durante la migración, pero
-su presentación debe quedar bajo control de componentes visuales propios.
+- La presentación Fluent se separa de la lógica de navegación, fuentes de
+  archivos, selección, ordenación, operaciones e historial.
+- El estilo clásico conserva su camino de ejecución y sigue siendo el modo
+  predeterminado mientras no se valide toda la migración.
+- Los controles nativos pueden actuar temporalmente como adaptadores
+  funcionales; no se debe superponer un segundo renderizador mientras el
+  control nativo siga pintando la misma superficie.
+- Cada familia de controles se migra de forma coherente, no mediante ajustes
+  aislados que compitan por geometría o eventos.
+- No se declara una fase terminada sin compilación y prueba visual en los
+  widgetsets objetivo.
 
-No se modifica el motor de archivos, las fuentes de archivos, las operaciones,
-el historial ni la lógica de navegación para resolver problemas de apariencia.
+## Capas y contratos
 
-## Capas
+1. **Tema:** resuelve modo Light/Dark y proporciona una paleta semántica
+   inmutable para cada repintado. Los controles no consultan directamente
+   APIs del sistema operativo.
+2. **Métricas:** centraliza todas las medidas de la maqueta y el escalado DPI.
+   Los controles no deben volver a codificar radios, márgenes, alturas ni gaps.
+3. **Renderer:** contiene primitivas sin estado para superficies, bordes,
+   esquinas, indicadores, selección y texto. Cada rutina restaura el estado
+   del canvas que modifica.
+4. **Controles:** separan modelo/estado, hit-testing, eventos y pintura.
+5. **Composición:** organiza paneles, cabeceras, barras y zonas de trabajo.
+6. **Adaptadores:** conectan controles nuevos con los contratos funcionales
+   existentes de Double Commander.
 
-1. **Fundación:** paleta, métricas DPI y primitivas de dibujo compartidas.
-2. **Controles:** superficies, botones, pestañas, rutas, campos y cabeceras.
-3. **Composición:** paneles, barras y distribución de la ventana.
-4. **Adaptadores funcionales:** conectan los nuevos controles con las acciones
-   y eventos existentes.
-5. **Compatibilidad:** el estilo original permanece disponible y Fluent sigue
-   siendo opt-in hasta completar y validar la migración.
+## Estado de la implementación
 
-## Reglas de implementación
+### Fundación
 
-- No duplicar radios, escalado, bordes o geometría en cada control.
-- Los radios representan radios reales; las primitivas convierten a los
-  diámetros requeridos por la API de dibujo.
-- No dibujar controles Fluent encima de una superficie nativa que siga
-  pintándose de forma independiente.
-- La selección, activación, arrastre, cierre, teclado y accesibilidad deben
-  conservar contratos funcionales explícitos.
-- Migrar una familia de controles completa antes de pasar a la siguiente.
-- Validar Windows y mantener compilabilidad en los demás widgetsets.
-- No declarar una fase terminada sin compilación y prueba visual del usuario.
+- `uFluentTheme.pas` es el único punto de resolución del tema actual y de la
+  paleta. La consulta de modo oscuro de Windows queda aislada en esta unidad.
+- `uFluentStyle.pas` es propietario de las métricas DPI y de las primitivas
+  de dibujo. Las métricas incluyen dimensiones de ventana, barras, paneles,
+  pestañas, rutas, cabeceras, filas, etiquetas, campos y botones de función.
+- `TFluentPanel` y `TFluentTabStrip` consumen el mismo resolver de paleta;
+  no duplican comprobaciones de plataforma para elegir Light/Dark.
 
-## Fundación visual: métricas compartidas
+### Controles existentes y migración requerida
 
-La unidad `src/ufluentstyle.pas` es la propietaria de las métricas geométricas
-Fluent. `TFluentMetrics` y `FluentMetrics` centralizan dimensiones de paneles,
-pestañas, rutas, cabeceras, filas y barras a partir de las medidas de la maqueta
-a escala del 100 %. Los controles no deben volver a codificar esos valores ni
-aplicar su propio escalado.
+- `TFluentPanel` es un contenedor propio derivado de `TCustomControl`. Debe
+  conservar alojamiento, alineación, eventos y tab-order. La superficie
+  redondeada no implica clipping automático de los controles hijos.
+- `TFluentTabStrip` es una banda visual independiente. No posee páginas ni
+  vistas. `TFileViewNotebook` mantiene páginas, clonación, activación, cierre,
+  persistencia y drag-and-drop; en Fluent solo oculta su banda nativa.
+- `TFileViewNotebook` sigue derivando de `TPageControl`. Su sustitución
+  completa no es segura hasta extraer los contratos de páginas, terminales,
+  vistas, notificaciones y drag-and-drop.
+- `TColumnsFileView` conserva la cuadrícula y el motor de archivos. La
+  representación de filas debe aislarse del cálculo de propiedades, selección,
+  virtualización, navegación y ordenación. No se reemplazará la cuadrícula por
+  un control que duplique el almacenamiento de archivos.
+- `TFileViewHeader`, `TFileViewFixedHeader` y `TPathLabel` contienen lógica
+  de edición de ruta, navegación por directorios padre, historial, ordenación,
+  tooltips y redimensionamiento. Los nuevos controles deben delegar esas
+  acciones mediante adaptadores explícitos.
 
-- Las dimensiones horizontales se escalan con `FluentScaleX`; las verticales,
-  con `FluentScaleY`.
-- Los radios son radios, no diámetros; las primitivas de dibujo realizan la
-  conversión requerida por la API gráfica.
-- Los valores se mantienen en una sola estructura para que una futura
-  sustitución de controles no cambie la geometría visual.
-- La paleta continúa separada en `src/ufluenttheme.pas`; las métricas no
-  contienen colores ni estado de tema.
-- La primera integración de estas métricas se limita al panel Fluent y al
-  renderizador actual de pestañas. No implica que el renderizador nativo de
-  pestañas sea la arquitectura final.
+## Política de DPI y tipografía
 
-## Auditoría de los componentes existentes
+- Las medidas de la maqueta se expresan a 100 % (96 DPI).
+- Las medidas horizontales usan `FluentScaleX`; las verticales, `FluentScaleY`.
+- `TFont.Size` usa puntos: 13 px de la maqueta se representan como 10 pt y
+  12 px como 9 pt a 96 DPI. No convertir tamaños de fuente como si fueran
+  dimensiones de control.
+- Los radios almacenados son radios; las primitivas convierten a diámetros
+  cuando la API de dibujo lo requiere.
+- Cualquier métrica nueva se incorpora a `TFluentMetrics`, no al control que
+  la necesita.
 
-- `TFluentPanel` ya es un contenedor propio derivado de `TCustomControl`,
-  conserva el alojamiento de controles hijos y los eventos usados por el
-  formulario. Su geometría debe depender de la fundación compartida.
-- `TFileViewNotebook` sigue derivando de `TPageControl`. La lógica de páginas,
-  clonación de vistas, activación, cierre, reordenamiento y drag-and-drop está
-  entrelazada con ese control. El dibujo Fluent actual está condicionado a
-  Windows y se ejecuta después del pintado nativo. Por tanto, no es todavía
-  una separación limpia entre presentación y comportamiento.
-- `TColumnsFileView` mantiene el motor de listado y la interacción de archivos
-  en la cuadrícula existente. Su dibujo de filas debe migrarse como una familia
-  completa, sin sustituir la selección, ordenación, navegación ni virtualización.
-- `TFileViewHeader`, `TFileViewFixedHeader` y `TPathLabel` contienen
-  comportamiento de navegación, edición de ruta, historial, ordenación y
-  redimensionamiento. No deben reemplazarse hasta definir adaptadores que
-  preserven esos contratos.
-- La reconstrucción debe seguir por familias: primero fundación y primitivas,
-  después controles visuales autónomos, luego composición y finalmente
-  adaptadores funcionales. El modo clásico debe continuar usando el camino
-  original sin cambios visuales.
+## Secuencia de reconstrucción
 
-## Banda de pestañas independiente
+1. Consolidar tema, paleta, tipografía y métricas DPI.
+2. Completar el renderer: clipping, superficies, bordes, estados y sombras
+   compatibles con los widgetsets soportados.
+3. Extraer controles autónomos: pestañas, breadcrumb, botones, campos y
+   cabeceras.
+4. Reconstruir composición de paneles, barras y ventana.
+5. Integrar adaptadores funcionales y preservar el camino clásico.
+6. Validar visualmente Light/Dark, 100/125/150 % y resolución 1024×600.
 
-`TFluentTabStrip` es un control visual autónomo. Se aloja como hermano superior
-de `TFileViewNotebook`, no como dibujo superpuesto a su área nativa.
+## Restricciones de validación
 
-- En modo Fluent, `TFileViewNotebook` conserva la propiedad de las páginas,
-  pero oculta las pestañas nativas. La banda independiente presenta los títulos
-  y el estado activo.
-- Los clics, doble clic, menú contextual, cierre con botón central, selección,
-  creación de pestañas y arrastre se delegan al notebook existente.
-- La banda no posee páginas ni vistas, no clona vistas y no altera la
-  persistencia de pestañas.
-- En modo clásico, la banda se oculta y se restaura la presentación nativa.
-- La navegación por desbordamiento aparece cuando el número o longitud de
-  pestañas excede el espacio disponible.
-- `TFileViewPage` continúa siendo el propietario funcional de cada vista.
-
-Esta primera integración requiere validación de compilación y de interacción
-en Lazarus/Windows antes de considerarse terminada. Deben probarse el
-drag-and-drop entre paneles, el menú contextual, el doble clic, el botón de
-pestaña nueva y el cambio Fluent/clásico.
+- No introducir dependencias externas.
+- No usar APIs exclusivas de Windows fuera de unidades o bloques condicionados.
+- No cambiar el motor de archivos ni la semántica de operaciones.
+- No ejecutar CI automáticamente para esta rama.
+- No declarar compilación, pruebas o compatibilidad multiplataforma sin
+  resultados reales de compilación y ejecución.

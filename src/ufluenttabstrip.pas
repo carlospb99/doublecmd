@@ -49,8 +49,7 @@ type
 implementation
 
 uses
-  Math, LCLIntf
-  {$IF DEFINED(LCLWIN32) and DEFINED(DARKWIN)}, uDarkStyle {$ENDIF};
+  Math, LCLIntf;
 
 constructor TFluentTabStrip.Create(AOwner: TComponent);
 begin
@@ -75,12 +74,7 @@ end;
 
 function TFluentTabStrip.GetPalette: TFluentPalette;
 begin
-  {$IF DEFINED(LCLWIN32) and DEFINED(DARKWIN)}
-  if DarkStyle then Result := FluentPalette(ftmDark)
-  else Result := FluentPalette(ftmLight);
-  {$ELSE}
-  Result := FluentPalette(ftmLight);
-  {$ENDIF}
+  Result := FluentCurrentPalette;
 end;
 
 procedure TFluentTabStrip.CaptionsChanged(Sender: TObject);

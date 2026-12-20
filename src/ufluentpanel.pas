@@ -5,8 +5,7 @@ unit uFluentPanel;
 interface
 
 uses
-  Classes, Graphics, Controls, LCLIntf, uGlobs, uFluentTheme, uFluentStyle
-  {$IF DEFINED(DARKWIN)}, uDarkStyle {$ENDIF};
+  Classes, Graphics, Controls, LCLIntf, uGlobs, uFluentTheme, uFluentStyle;
 
 type
   TFluentPanel = class(TCustomControl)
@@ -69,14 +68,7 @@ begin
     Exit;
   end;
 
-  {$IF DEFINED(DARKWIN)}
-  if DarkStyle then
-    FluentColors := FluentPalette(ftmDark)
-  else
-    FluentColors := FluentPalette(ftmLight);
-  {$ELSE}
-  FluentColors := FluentPalette(ftmLight);
-  {$ENDIF}
+  FluentColors := FluentCurrentPalette;
 
   Canvas.Brush.Style := bsSolid;
   Canvas.Brush.Color := FluentColors.Background;

@@ -19,6 +19,17 @@ uses
 
 type
   TFluentMetrics = record
+    WindowRadiusX: Integer;
+    WindowRadiusY: Integer;
+    WindowBorderWidth: Integer;
+    TitleBarHeight: Integer;
+    MenuBarHeight: Integer;
+    ToolbarHeight: Integer;
+    ToolbarButtonSize: Integer;
+    ToolbarIconSize: Integer;
+    ToolbarSeparatorHeight: Integer;
+    PanelOuterPadding: Integer;
+    PanelGap: Integer;
     BorderWidth: Integer;
     PanelRadiusX: Integer;
     PanelRadiusY: Integer;
@@ -33,21 +44,42 @@ type
     TabAddButtonHeight: Integer;
     TabAddButtonGap: Integer;
     TabAddButtonInset: Integer;
+    PathMarginHorizontal: Integer;
+    PathMarginVertical: Integer;
     PathHeight: Integer;
     PathRadiusX: Integer;
     PathRadiusY: Integer;
+    PathPaddingLeft: Integer;
+    PathSegmentGap: Integer;
+    PathChevronSize: Integer;
     ColumnHeaderHeight: Integer;
+    ColumnHeaderHorizontalPadding: Integer;
     FileRowHeight: Integer;
     FileRowRadiusX: Integer;
     FileRowRadiusY: Integer;
     FileRowHorizontalMargin: Integer;
+    FileRowHorizontalPadding: Integer;
+    FileIconSize: Integer;
     FileRowFocusIndicatorWidth: Integer;
+    TagFontSize: Integer;
+    TagHorizontalPadding: Integer;
+    TagVerticalPadding: Integer;
+    TagRadius: Integer;
     PanelFooterHeight: Integer;
+    CommandLineAreaHeight: Integer;
     CommandLineHeight: Integer;
+    CommandLineRadius: Integer;
     FunctionBarHeight: Integer;
     FunctionButtonHeight: Integer;
     FunctionButtonRadius: Integer;
+    FunctionButtonHorizontalPadding: Integer;
+    FunctionButtonGap: Integer;
     StatusBarHeight: Integer;
+    SearchFieldWidth: Integer;
+    SearchFieldHeight: Integer;
+    SearchFieldRadius: Integer;
+    BaseFontSize: Integer;
+    SecondaryFontSize: Integer;
   end;
 
 function FluentScaleX(AValue: Integer): Integer; inline;
@@ -76,7 +108,19 @@ end;
 
 function FluentMetrics: TFluentMetrics;
 begin
-  { Values are the 100% dimensions from the approved HTML reference. }
+  { Values are the 100% dimensions from the approved HTML reference.
+    Font sizes are expressed in points because TFont.Size uses points. }
+  Result.WindowRadiusX := FluentScaleX(10);
+  Result.WindowRadiusY := FluentScaleY(10);
+  Result.WindowBorderWidth := FluentScaleX(1);
+  Result.TitleBarHeight := FluentScaleY(36);
+  Result.MenuBarHeight := FluentScaleY(30);
+  Result.ToolbarHeight := FluentScaleY(48);
+  Result.ToolbarButtonSize := FluentScaleX(36);
+  Result.ToolbarIconSize := FluentScaleX(16);
+  Result.ToolbarSeparatorHeight := FluentScaleY(22);
+  Result.PanelOuterPadding := FluentScaleX(12);
+  Result.PanelGap := FluentScaleX(12);
   Result.BorderWidth := FluentScaleX(1);
   Result.PanelRadiusX := FluentScaleX(10);
   Result.PanelRadiusY := FluentScaleY(10);
@@ -91,21 +135,42 @@ begin
   Result.TabAddButtonHeight := FluentScaleY(30);
   Result.TabAddButtonGap := FluentScaleX(2);
   Result.TabAddButtonInset := FluentScaleY(4);
+  Result.PathMarginHorizontal := FluentScaleX(10);
+  Result.PathMarginVertical := FluentScaleY(8);
   Result.PathHeight := FluentScaleY(32);
   Result.PathRadiusX := FluentScaleX(8);
   Result.PathRadiusY := FluentScaleY(8);
+  Result.PathPaddingLeft := FluentScaleX(12);
+  Result.PathSegmentGap := FluentScaleX(4);
+  Result.PathChevronSize := FluentScaleX(12);
   Result.ColumnHeaderHeight := FluentScaleY(28);
+  Result.ColumnHeaderHorizontalPadding := FluentScaleX(14);
   Result.FileRowHeight := FluentScaleY(35);
   Result.FileRowRadiusX := FluentScaleX(6);
   Result.FileRowRadiusY := FluentScaleY(6);
   Result.FileRowHorizontalMargin := FluentScaleX(6);
+  Result.FileRowHorizontalPadding := FluentScaleX(8);
+  Result.FileIconSize := FluentScaleX(20);
   Result.FileRowFocusIndicatorWidth := FluentScaleX(3);
+  Result.TagFontSize := 8;
+  Result.TagHorizontalPadding := FluentScaleX(8);
+  Result.TagVerticalPadding := FluentScaleY(2);
+  Result.TagRadius := FluentScaleY(10);
   Result.PanelFooterHeight := FluentScaleY(26);
+  Result.CommandLineAreaHeight := FluentScaleY(44);
   Result.CommandLineHeight := FluentScaleY(32);
+  Result.CommandLineRadius := FluentScaleY(8);
   Result.FunctionBarHeight := FluentScaleY(42);
   Result.FunctionButtonHeight := FluentScaleY(30);
   Result.FunctionButtonRadius := FluentScaleY(6);
+  Result.FunctionButtonHorizontalPadding := FluentScaleX(14);
+  Result.FunctionButtonGap := FluentScaleX(8);
   Result.StatusBarHeight := FluentScaleY(28);
+  Result.SearchFieldWidth := FluentScaleX(260);
+  Result.SearchFieldHeight := FluentScaleY(32);
+  Result.SearchFieldRadius := FluentScaleY(16);
+  Result.BaseFontSize := 10;
+  Result.SecondaryFontSize := 9;
 end;
 
 procedure FluentDrawRoundedSurface(ACanvas: TCanvas; const ARect: TRect;

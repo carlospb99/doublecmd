@@ -199,7 +199,7 @@ uses
 
   //DC
   uVariableMenuSupport, DCStrUtils, uOSForms, fMain, uFile, uPixMapManager,
-  uLng, uDCUtils, DCOSUtils, uShowMsg, uSpecialDir;
+  uLng, uDCUtils, DCOSUtils, uShowMsg, uSpecialDir, uFluentTheme;
 
 const
   ACTUAL_ADD_ACTION = 1;
@@ -550,7 +550,12 @@ begin
   begin
     if (odSelected in State) then
     begin
-      if focused then
+      if gFluentStyleEnabled then
+      begin
+        Canvas.Font.Color := FluentCurrentPalette.Text;
+        Canvas.Brush.Color := FluentCurrentPalette.Selection;
+      end
+      else if focused then
       begin
         Canvas.Font.Color := clHighlightText;
         Canvas.Brush.Color := clHighlight;
@@ -633,7 +638,12 @@ begin
   begin
     if odSelected in State then
     begin
-      if focused then
+      if gFluentStyleEnabled then
+      begin
+        Canvas.Font.Color := FluentCurrentPalette.Text;
+        Canvas.Brush.Color := FluentCurrentPalette.Selection;
+      end
+      else if focused then
       begin
         Canvas.Font.Color := clHighlightText;
         Canvas.Brush.Color := clHighlight;

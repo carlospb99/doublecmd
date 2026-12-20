@@ -6772,20 +6772,25 @@ var
     end
     else if AControl is TLabel then
     begin
+      // Labels use the shared Fluent secondary role; controls with semantic
+      // emphasis (for example the function-key accents) override it later.
       TLabel(AControl).ParentFont := False;
+      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
       TLabel(AControl).Font.Color := Palette.Text;
     end
     else if AControl is TSpeedButton then
     begin
       // Native navigation and directory-hotlist buttons retain their glyphs
-      // and actions while using the flat interaction model of Fluent chrome.
+      // and actions while sharing Fluent typography and interaction colors.
       TSpeedButton(AControl).ParentFont := False;
+      FluentApplyFont(TSpeedButton(AControl).Font, ffrSecondary);
       TSpeedButton(AControl).Font.Color := Palette.Text;
     end
     else if AControl is TButton then
     begin
       TButton(AControl).ParentFont := False;
       TButton(AControl).Color := Palette.Button;
+      FluentApplyFont(TButton(AControl).Font, ffrSecondary);
       TButton(AControl).Font.Color := Palette.Text;
     end;
 

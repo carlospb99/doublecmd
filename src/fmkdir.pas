@@ -5,7 +5,8 @@ unit fMkDir;
 interface
 
 uses
-  SysUtils, Classes, Controls, Forms, StdCtrls, Buttons, ExtCtrls, ButtonPanel;
+  SysUtils, Classes, Controls, Forms, StdCtrls, Buttons, ExtCtrls, ButtonPanel,
+  uFluentTheme, uFluentStyle, uGlobs;
 
 type
 
@@ -90,8 +91,47 @@ begin
 end;
 
 procedure TfrmMkDir.FormCreate(Sender: TObject);
+  procedure ApplyFluentMkDirTheme(AControl: TControl);
+  var
+    I: Integer;
+  begin
+    if AControl is TPanel then
+    begin
+      TPanel(AControl).ParentColor:= False;
+      TPanel(AControl).Color:= FluentCurrentPalette.Background;
+    end
+    else if AControl is TLabel then
+    begin
+      TLabel(AControl).ParentFont:= False;
+      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+      TLabel(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TComboBox then
+    begin
+      TComboBox(AControl).ParentColor:= False;
+      TComboBox(AControl).Color:= FluentCurrentPalette.Button;
+      TComboBox(AControl).ParentFont:= False;
+      FluentApplyFont(TComboBox(AControl).Font, ffrSecondary);
+      TComboBox(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TCheckBox then
+    begin
+      TCheckBox(AControl).ParentFont:= False;
+      FluentApplyFont(TCheckBox(AControl).Font, ffrSecondary);
+      TCheckBox(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end;
+    if AControl is TWinControl then
+      for I:= 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentMkDirTheme(TWinControl(AControl).Controls[I]);
+  end;
 begin
   InitPropStorage(Self).IniSection:= ClassName;
+  if gFluentStyleEnabled then
+  begin
+    ParentColor:= False;
+    Color:= FluentCurrentPalette.Background;
+    ApplyFluentMkDirTheme(Self);
+  end;
 end;
 
 procedure TfrmMkDir.cbExtendedChange(Sender: TObject);

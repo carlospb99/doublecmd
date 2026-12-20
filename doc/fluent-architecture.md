@@ -468,3 +468,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - The advanced change-file-properties loader applies Fluent surfaces and
   typography to its source selector, attribute options, and dialog buttons.
   Source selection and the selected property-copy options remain unchanged.
+
+
+- The image-modification dialog applies Fluent window, panel, label, edit,
+  spin-edit, radio-button, checkbox, and button styling. Image dimensions,
+  aspect-ratio locking, JPEG quality, remembered destination paths, and
+  copy/move destination selection retain their existing behavior.

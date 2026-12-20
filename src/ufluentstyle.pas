@@ -15,7 +15,7 @@ unit uFluentStyle;
 interface
 
 uses
-  Classes, Types, Graphics, Controls, LCLIntf, Math;
+  Classes, Types, Graphics, Controls, LCLIntf;
 
 type
   TFluentFontRole = (ffrPrimary, ffrSecondary, ffrTag);
@@ -116,18 +116,6 @@ function FluentMetrics: TFluentMetrics;
 function FluentTypography: TFluentTypography;
 procedure FluentApplyFont(AFont: TFont; ARole: TFluentFontRole);
 
-procedure FluentDrawRoundedSurface(ACanvas: TCanvas; const ARect: TRect;
-  AFillColor, ABorderColor: TColor; ARadiusX, ARadiusY: Integer;
-  ABorderWidth: Integer = 1);
-
-procedure FluentDrawTopRoundedSurface(ACanvas: TCanvas; const ARect: TRect;
-  AFillColor, ABorderColor: TColor; ARadiusX, ARadiusY: Integer;
-  ABorderWidth: Integer = 1);
-
-procedure FluentDrawFocusIndicator(ACanvas: TCanvas; const ARect: TRect;
-  AColor: TColor; AWidth: Integer);
-procedure FluentDrawChevron(ACanvas: TCanvas; const ARect: TRect;
-  AColor: TColor; AStrokeWidth: Integer = 1);
 
 implementation
 
@@ -151,60 +139,6 @@ begin
     ffrPrimary: AFont.Size := Typography.PrimarySize;
     ffrSecondary: AFont.Size := Typography.SecondarySize;
     ffrTag: AFont.Size := Typography.TagSize;
-  end;
-end;
-
-procedure FluentDrawFocusIndicator(ACanvas: TCanvas; const ARect: TRect;
-  AColor: TColor; AWidth: Integer);
-var
-  OldBrushStyle: TBrushStyle;
-  OldBrushColor: TColor;
-  OldPenStyle: TPenStyle;
-begin
-  if (not Assigned(ACanvas)) or (AWidth <= 0) or
-     (ARect.Right <= ARect.Left) or (ARect.Bottom <= ARect.Top) then Exit;
-  OldBrushStyle := ACanvas.Brush.Style;
-  OldBrushColor := ACanvas.Brush.Color;
-  OldPenStyle := ACanvas.Pen.Style;
-  try
-    ACanvas.Brush.Style := bsSolid;
-    ACanvas.Brush.Color := AColor;
-    ACanvas.Pen.Style := psClear;
-    ACanvas.FillRect(Rect(ARect.Left, ARect.Top,
-      Min(ARect.Right, ARect.Left + AWidth), ARect.Bottom));
-  finally
-    ACanvas.Brush.Style := OldBrushStyle;
-    ACanvas.Brush.Color := OldBrushColor;
-    ACanvas.Pen.Style := OldPenStyle;
-  end;
-end;
-
-procedure FluentDrawChevron(ACanvas: TCanvas; const ARect: TRect;
-  AColor: TColor; AStrokeWidth: Integer);
-var
-  OldPenStyle: TPenStyle;
-  OldPenColor: TColor;
-  OldPenWidth: Integer;
-  MidY: Integer;
-  MidX: Integer;
-begin
-  if (not Assigned(ACanvas)) or (ARect.Right <= ARect.Left) or
-     (ARect.Bottom <= ARect.Top) then Exit;
-  OldPenStyle := ACanvas.Pen.Style;
-  OldPenColor := ACanvas.Pen.Color;
-  OldPenWidth := ACanvas.Pen.Width;
-  try
-    ACanvas.Pen.Style := psSolid;
-    ACanvas.Pen.Color := AColor;
-    ACanvas.Pen.Width := Max(1, AStrokeWidth);
-    MidY := (ARect.Top + ARect.Bottom) div 2;
-    MidX := (ARect.Left + ARect.Right) div 2;
-    ACanvas.Line(ARect.Left, ARect.Top, MidX, MidY);
-    ACanvas.Line(MidX, MidY, ARect.Left, ARect.Bottom);
-  finally
-    ACanvas.Pen.Style := OldPenStyle;
-    ACanvas.Pen.Color := OldPenColor;
-    ACanvas.Pen.Width := OldPenWidth;
   end;
 end;
 
@@ -303,111 +237,4 @@ begin
   Result.BaseFontSize := 10;
   Result.SecondaryFontSize := 9;
 end;
-procedure FluentDrawRoundedSurface(ACanvas: TCanvas; const ARect: TRect;
-  AFillColor, ABorderColor: TColor; ARadiusX, ARadiusY: Integer;
-  ABorderWidth: Integer);
-var
-  OldBrushStyle: TBrushStyle;
-  OldBrushColor: TColor;
-  OldPenStyle: TPenStyle;
-  OldPenColor: TColor;
-  OldPenWidth: Integer;
-  RadiusX, RadiusY: Integer;
-begin
-  if (ARect.Right <= ARect.Left) or (ARect.Bottom <= ARect.Top) then
-    Exit;
-
-  RadiusX := Min(Max(0, ARadiusX), (ARect.Right - ARect.Left) div 2);
-  RadiusY := Min(Max(0, ARadiusY), (ARect.Bottom - ARect.Top) div 2);
-
-  OldBrushStyle := ACanvas.Brush.Style;
-  OldBrushColor := ACanvas.Brush.Color;
-  OldPenStyle := ACanvas.Pen.Style;
-  OldPenColor := ACanvas.Pen.Color;
-  OldPenWidth := ACanvas.Pen.Width;
-  try
-    ACanvas.Brush.Style := bsSolid;
-    ACanvas.Brush.Color := AFillColor;
-    if ABorderWidth > 0 then
-    begin
-      ACanvas.Pen.Style := psSolid;
-      ACanvas.Pen.Color := ABorderColor;
-      ACanvas.Pen.Width := ABorderWidth;
-    end
-    else
-      ACanvas.Pen.Style := psClear;
-
-    ACanvas.RoundRect(ARect.Left, ARect.Top, ARect.Right, ARect.Bottom,
-      RadiusX * 2, RadiusY * 2);
-  finally
-    ACanvas.Brush.Style := OldBrushStyle;
-    ACanvas.Brush.Color := OldBrushColor;
-    ACanvas.Pen.Style := OldPenStyle;
-    ACanvas.Pen.Color := OldPenColor;
-    ACanvas.Pen.Width := OldPenWidth;
-  end;
-end;
-procedure FluentDrawTopRoundedSurface(ACanvas: TCanvas; const ARect: TRect;
-  AFillColor, ABorderColor: TColor; ARadiusX, ARadiusY: Integer;
-  ABorderWidth: Integer);
-var
-  OldBrushStyle: TBrushStyle;
-  OldBrushColor: TColor;
-  OldPenStyle: TPenStyle;
-  OldPenColor: TColor;
-  OldPenWidth: Integer;
-  RadiusX, RadiusY: Integer;
-begin
-  if (ARect.Right <= ARect.Left) or (ARect.Bottom <= ARect.Top) then
-    Exit;
-
-  RadiusX := Min(Max(0, ARadiusX), (ARect.Right - ARect.Left) div 2);
-  RadiusY := Min(Max(0, ARadiusY), (ARect.Bottom - ARect.Top) div 2);
-
-  OldBrushStyle := ACanvas.Brush.Style;
-  OldBrushColor := ACanvas.Brush.Color;
-  OldPenStyle := ACanvas.Pen.Style;
-  OldPenColor := ACanvas.Pen.Color;
-  OldPenWidth := ACanvas.Pen.Width;
-  try
-    ACanvas.Brush.Style := bsSolid;
-    ACanvas.Brush.Color := AFillColor;
-    if ABorderWidth > 0 then
-    begin
-      ACanvas.Pen.Style := psSolid;
-      ACanvas.Pen.Color := ABorderColor;
-      ACanvas.Pen.Width := ABorderWidth;
-    end
-    else
-      ACanvas.Pen.Style := psClear;
-
-    ACanvas.RoundRect(ARect.Left, ARect.Top, ARect.Right, ARect.Bottom,
-      RadiusX * 2, RadiusY * 2);
-
-    { Flatten only the lower corners; keep the upper corner geometry intact. }
-    ACanvas.Pen.Style := psClear;
-    ACanvas.FillRect(Rect(ARect.Left, ARect.Top + RadiusY,
-      ARect.Right, ARect.Bottom));
-
-    if ABorderWidth > 0 then
-    begin
-      ACanvas.Pen.Style := psSolid;
-      ACanvas.Pen.Color := ABorderColor;
-      ACanvas.Pen.Width := ABorderWidth;
-      ACanvas.Line(ARect.Left, ARect.Top + RadiusY,
-        ARect.Left, ARect.Bottom);
-      ACanvas.Line(ARect.Right - 1, ARect.Top + RadiusY,
-        ARect.Right - 1, ARect.Bottom);
-      ACanvas.Line(ARect.Left, ARect.Bottom - 1,
-        ARect.Right, ARect.Bottom - 1);
-    end;
-  finally
-    ACanvas.Brush.Style := OldBrushStyle;
-    ACanvas.Brush.Color := OldBrushColor;
-    ACanvas.Pen.Style := OldPenStyle;
-    ACanvas.Pen.Color := OldPenColor;
-    ACanvas.Pen.Width := OldPenWidth;
-  end;
-end;
-
 end.

@@ -358,7 +358,10 @@ begin
     Canvas.Pen.Width := Max(1, Metrics.BorderWidth);
     Canvas.Rectangle(FocusRect);
   end;
-  Canvas.Font.Color := Palette.Accent;
+  if Enabled and FActive then
+    Canvas.Font.Color := Palette.Accent
+  else
+    Canvas.Font.Color := Palette.SecondaryText;
   Canvas.Font.Size := Metrics.SecondaryFontSize;
   Canvas.TextOut(FRefreshRect.Left +
     (FRefreshRect.Width - Canvas.TextWidth('↻')) div 2,

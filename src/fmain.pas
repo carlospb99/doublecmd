@@ -6628,6 +6628,46 @@ var
       TPanel(AControl).ParentColor := False;
       TPanel(AControl).Color := Palette.Background;
     end
+    else if AControl is TComboBox then
+    begin
+      TComboBox(AControl).ParentColor := False;
+      TComboBox(AControl).Color := Palette.Button;
+      TComboBox(AControl).ParentFont := False;
+      FluentApplyFont(TComboBox(AControl).Font, ffrSecondary);
+      TComboBox(AControl).Font.Color := Palette.Text;
+    end
+    else if AControl is TMemo then
+    begin
+      TMemo(AControl).ParentColor := False;
+      TMemo(AControl).Color := Palette.Button;
+      TMemo(AControl).ParentFont := False;
+      FluentApplyFont(TMemo(AControl).Font, ffrSecondary);
+      TMemo(AControl).Font.Color := Palette.Text;
+    end
+    else if AControl is TListBox then
+    begin
+      TListBox(AControl).ParentColor := False;
+      TListBox(AControl).Color := Palette.Panel;
+      TListBox(AControl).ParentFont := False;
+      FluentApplyFont(TListBox(AControl).Font, ffrSecondary);
+      TListBox(AControl).Font.Color := Palette.Text;
+    end
+    else if AControl is TCheckBox then
+    begin
+      TCheckBox(AControl).ParentColor := False;
+      TCheckBox(AControl).Color := Palette.Background;
+      TCheckBox(AControl).ParentFont := False;
+      FluentApplyFont(TCheckBox(AControl).Font, ffrSecondary);
+      TCheckBox(AControl).Font.Color := Palette.Text;
+    end
+    else if AControl is TRadioButton then
+    begin
+      TRadioButton(AControl).ParentColor := False;
+      TRadioButton(AControl).Color := Palette.Background;
+      TRadioButton(AControl).ParentFont := False;
+      FluentApplyFont(TRadioButton(AControl).Font, ffrSecondary);
+      TRadioButton(AControl).Font.Color := Palette.Text;
+    end
     else if AControl is TEdit then
     begin
       TEdit(AControl).ParentColor := False;

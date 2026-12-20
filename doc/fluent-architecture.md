@@ -232,3 +232,27 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   foco elevan todas sus columnas al color principal, como en la maqueta.
 - La primera cabecera de columna queda resaltada en Accent y negrita incluso
   cuando no es la columna de ordenación; las demás solo se resaltan al ordenar.
+
+
+### Integración nativa desde el diseño Figma
+
+- El diseño editable **Double Commander — Fluent Native UI** se usa como
+  referencia de composición para las superficies de ventana, barras, paneles,
+  pestañas, rutas, cabeceras, filas y barra de funciones. Sus coordenadas
+  absolutas no se trasladan literalmente: la implementación LCL conserva
+  alineación, anclajes, tamaños mínimos y comportamiento adaptable.
+- `TFluentSurfacePanel` (`uFluentSurfacePanel.pas`) es un
+  `TCustomControl` nativo con `csAcceptsControls` y
+  `csOpaque`. Sustituye los hosts `TPanel` creados en
+  tiempo de ejecución para la barra superior y la barra de estado. Pinta
+  únicamente la superficie de fondo y deja que los controles hijos mantengan
+  sus propias interacciones y renderizado.
+- La toolbar original `TKASToolBar` y sus `TKASToolItem`
+  siguen siendo responsables de configuración, personalización, arrastre,
+  atajos y ejecución de comandos. El nuevo host no reemplaza ni duplica esas
+  acciones.
+- El prototipo de Figma utiliza Inter como sustituto visual; la aplicación
+  mantiene la tipografía de plataforma definida por `FluentTypography`
+  (Segoe UI Variable en Windows).
+- Esta migración no se considera validada hasta compilar con FPC/Lazarus y
+  comprobar la presentación en los widgetsets soportados.

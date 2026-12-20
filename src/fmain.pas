@@ -956,6 +956,7 @@ type
     procedure UpdateFluentPresentation;
     procedure ToggleFluentTheme(Sender: TObject);
     procedure FluentSearchBoxSearch(Sender: TObject; const AText: String);
+    procedure FluentThemeButtonClick(Sender: TObject);
     procedure ToggleFullscreenConsole;
     procedure GetOrCreateTabTerminal(Page: TFileViewPage; AParent: TWinControl);
     procedure SwitchTabTerminal(Notebook: TFileViewNotebook);
@@ -6579,6 +6580,11 @@ begin
       shpFluentToolbarBorder.Height := 1;
       shpFluentToolbarBorder.Pen.Style := psClear;
 
+      FFluentThemeButton := TFluentThemeButton.Create(pnlFluentToolbarHost);
+      FFluentThemeButton.Parent := pnlFluentToolbarHost;
+      FFluentThemeButton.Align := alRight;
+      FFluentThemeButton.OnClick := @FluentThemeButtonClick;
+
       FFluentSearchBox := TFluentSearchBox.Create(pnlFluentToolbarHost);
       FFluentSearchBox.Parent := pnlFluentToolbarHost;
       FFluentSearchBox.Align := alRight;
@@ -6590,11 +6596,18 @@ begin
     MainToolbar.Align := alClient;
     FFluentSearchBox.Parent := pnlFluentToolbarHost;
     FFluentSearchBox.Align := alRight;
+    FFluentThemeButton.Parent := pnlFluentToolbarHost;
+    FFluentThemeButton.Align := alRight;
     pnlFluentToolbarHost.Height := Metrics.ToolbarHeight;
     pnlFluentToolbarHost.ParentColor := False;
     pnlFluentToolbarHost.Color := Palette.Background;
     shpFluentToolbarBorder.Visible := True;
     shpFluentToolbarBorder.Brush.Color := Palette.Border;
+    FFluentThemeButton.Visible := True;
+    FFluentThemeButton.Width := Metrics.ThemeButtonWidth;
+    FFluentThemeButton.Height := Metrics.ToolbarHeight;
+    FFluentThemeButton.BorderSpacing.Right := Metrics.ThemeButtonGap;
+    FFluentThemeButton.UpdateTheme;
     FFluentSearchBox.Visible := True;
     FFluentSearchBox.Width := Metrics.SearchFieldWidth;
     FFluentSearchBox.Height := Metrics.ToolbarHeight;
@@ -6607,6 +6620,7 @@ begin
     MainToolbar.Align := alNone;
     MainToolbar.Top := 0;
     FFluentSearchBox.Visible := False;
+    FFluentThemeButton.Visible := False;
     pnlFluentToolbarHost.Visible := False;
   end;
 
@@ -6820,6 +6834,15 @@ procedure TfrmMain.FluentSearchBoxSearch(Sender: TObject; const AText: String);
 begin
   if Assigned(FCommands) and (AText <> '') then
     FCommands.cm_QuickSearch([AText]);
+end;
+
+procedure TfrmMain.FluentThemeButtonClick(Sender: TObject);
+begin
+  if FluentCurrentThemeMode = ftmDark then
+    gFluentThemePreference := 1
+  else
+    gFluentThemePreference := 2;
+  UpdateFluentPresentation;
 end;
 
 procedure TfrmMain.ToggleFluentTheme(Sender: TObject);

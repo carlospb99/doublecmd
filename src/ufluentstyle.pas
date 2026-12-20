@@ -100,6 +100,10 @@ type
     SearchTextGap: Integer;
     SearchTextRightPadding: Integer;
     SearchEditHeight: Integer;
+    ThemeButtonWidth: Integer;
+    ThemeButtonHeight: Integer;
+    ThemeButtonRadius: Integer;
+    ThemeButtonGap: Integer;
     BaseFontSize: Integer;
     SecondaryFontSize: Integer;
   end;

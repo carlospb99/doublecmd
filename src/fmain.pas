@@ -6678,6 +6678,8 @@ begin
     MainToolbar.ButtonHeight := 22;
     MainToolbar.GlyphSize := 16;
     MainToolbar.Indent := 0;
+    MainToolbar.BorderSpacing.Top := 0;
+    MainToolbar.BorderSpacing.Bottom := 0;
     MainToolbar.ParentColor := True;
     MiddleToolbar.AutoSize := True;
     MiddleToolbar.ButtonWidth := 23;
@@ -6741,6 +6743,10 @@ begin
     MainToolbar.ButtonHeight := Metrics.ToolbarButtonSize;
     MainToolbar.GlyphSize := Metrics.ToolbarIconSize;
     MainToolbar.Indent := Metrics.PanelOuterPadding;
+    MainToolbar.BorderSpacing.Top := FluentScaleY(5);
+    MainToolbar.BorderSpacing.Bottom := FluentScaleY(6);
+    MainToolbar.BorderSpacing.Left := 0;
+    MainToolbar.BorderSpacing.Right := 0;
     MainToolbar.Flat := True;
     MainToolbar.ParentColor := False;
     MainToolbar.Color := Palette.Background;

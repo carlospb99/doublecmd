@@ -771,3 +771,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   editor continues to style shortcut fields as they are created dynamically;
   sorting drag-and-drop, image paths, dimensions, quality controls, and shortcut
   editing behavior remain unchanged.
+
+- The synchronization execution-options dialog and synchronization property-selection
+  dialog now apply and refresh the Fluent palette, including the embedded file-property
+  frame and generated button-panel controls. The plugin configuration dialog also
+  refreshes its nested controls while preserving plugin paths, capability flags,
+  extension lists, and existing plugin configuration actions.

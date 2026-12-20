@@ -641,3 +641,7 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   each preview toolbar is created. This covers toolbars added after the options
   dialog has already been themed, rather than relying only on the initial
   recursive theme pass.
+
+- Owner-drawn frame-style and frame-edge previews in the editor color options
+  now use Fluent surfaces and foreground colors, including the selected-row
+  state. The line patterns and configured edge-color preview remain intact.

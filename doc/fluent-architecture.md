@@ -358,3 +358,6 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - Native drive, directory-hotlist, and panel-navigation buttons retain their
   original widget classes, glyphs, actions, and configured flat behavior while
   receiving the Fluent foreground color.
+- The tree-view menu popup adopts Fluent window, toolbar, label, and search
+  field surfaces when Fluent mode is enabled. Its tree item colors remain under
+  the existing user-configurable tree-menu color preferences.

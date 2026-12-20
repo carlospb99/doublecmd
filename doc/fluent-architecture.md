@@ -553,4 +553,5 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   field, and editor host. Newly instantiated option-editor frames are themed
   recursively after initialization, so controls created lazily on first
   selection receive the active palette too. The editors retain their native
-  control classes, configuration logic, and specialized drawing behavior.
+  control classes, configuration logic, and specialized drawing behavior. The options window also
+  reapplies the current palette when it receives a system-theme change.

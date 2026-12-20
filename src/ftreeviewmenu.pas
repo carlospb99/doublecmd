@@ -248,6 +248,8 @@ var
   local_ShortcutColor: TColor;
   local_SecondaryTextColor: TColor;
   local_FoundTextColor: TColor;
+  SavedFont: TFont;
+  SavedBrush: TBrush;
 begin
   if TCustomTreeView(Sender).BackgroundColor <> BackgroundColor then
     TCustomTreeView(Sender).BackgroundColor := BackgroundColor;
@@ -258,7 +260,13 @@ begin
   begin
     if Node <> nil then
     begin
-      NodeRect := Node.DisplayRect(True);
+      SavedFont := TFont.Create;
+      SavedBrush := TBrush.Create;
+      try
+        SavedFont.Assign(TTreeView(Sender).Canvas.Font);
+        SavedBrush.Assign(TTreeView(Sender).Canvas.Brush);
+        try
+          NodeRect := Node.DisplayRect(True);
 
       iTotalWidth := ((TCustomTreeView(Sender).Width - Node.DisplayTextLeft) - 25);
       NodeRect.Right := NodeRect.Left + iTotalWidth;
@@ -355,7 +363,15 @@ begin
         TTreeView(Sender).Canvas.Font.Style := TTreeView(Sender).Canvas.Font.Style - [fsItalic];
       end;
 
-      DefaultDraw := False;
+          DefaultDraw := False;
+        finally
+          TTreeView(Sender).Canvas.Font.Assign(SavedFont);
+          TTreeView(Sender).Canvas.Brush.Assign(SavedBrush);
+        end;
+      finally
+        SavedBrush.Free;
+        SavedFont.Free;
+      end;
     end;
   end;
 end;

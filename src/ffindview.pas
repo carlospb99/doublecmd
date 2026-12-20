@@ -19,7 +19,7 @@ interface
 
 uses
   SysUtils, Classes, Controls, Forms, StdCtrls, Buttons, KASButtonPanel,
-  uOSForms;
+  uOSForms, LMessages;
 
 type
 
@@ -44,6 +44,9 @@ type
       Shift: TShiftState);
   private
     function GetTextSearchOptions: UIntPtr;
+    procedure ApplyFluentFindViewTheme(AControl: TControl);
+  protected
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
   public
     { Public declarations }
   end;
@@ -56,8 +59,7 @@ implementation
 uses
   LCLProc, LCLType, uFindFiles, uDCUtils, uGlobs, uFluentTheme, uFluentStyle;
 
-procedure TfrmFindView.FormShow(Sender: TObject);
-  procedure ApplyFluentFindViewTheme(AControl: TControl);
+procedure TfrmFindView.ApplyFluentFindViewTheme(AControl: TControl);
   var
     ChildIndex: Integer;
   begin
@@ -91,6 +93,8 @@ procedure TfrmFindView.FormShow(Sender: TObject);
       for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
         ApplyFluentFindViewTheme(TWinControl(AControl).Controls[ChildIndex]);
   end;
+
+procedure TfrmFindView.FormShow(Sender: TObject);
 begin
   if cbDataToFind.Text = EmptyStr then
     begin
@@ -98,6 +102,17 @@ begin
         cbDataToFind.Text:= cbDataToFind.Items[0];
     end;
   cbDataToFind.SelectAll;
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentFindViewTheme(Self);
+  end;
+end;
+
+procedure TfrmFindView.CMThemeChanged(var Message: TLMessage);
+begin
+  inherited;
   if gFluentStyleEnabled then
   begin
     ParentColor := False;

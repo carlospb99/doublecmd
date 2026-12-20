@@ -242,7 +242,10 @@ begin
   end
   else if AControl is TListView then
   begin
+    TListView(AControl).ParentColor := False;
     TListView(AControl).Color := FluentCurrentPalette.BackgroundSecondary;
+    TListView(AControl).ParentFont := False;
+    FluentApplyFont(TListView(AControl).Font, ffrSecondary);
     TListView(AControl).Font.Color := FluentCurrentPalette.Text;
   end
   else if AControl is TNotebook then

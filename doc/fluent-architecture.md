@@ -693,3 +693,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   labels, static text, checkboxes, radio buttons, and standard buttons without
   changing dialog callbacks, control names, message routing, or classic mode.
 
+
+- The main-command selector's owner-drawn list now saves and restores the
+  canvas font, brush, and pen around each item draw. This prevents Fluent
+  category/selection/hint/hotkey colors and styles from leaking into later
+  list items or other controls; command metadata, icons, selection updates,
+  and the classic drawing path are unchanged.

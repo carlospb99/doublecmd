@@ -74,7 +74,7 @@ begin
   FPlaceholder.Transparent := True;
   FPlaceholder.ParentFont := False;
   FPlaceholder.Cursor := crIBeam;
-  FPlaceholder.Caption := 'Buscar en archivos';
+  FPlaceholder.Caption := 'Buscar en esta carpeta';
   FPlaceholder.OnClick := @PlaceholderClick;
 
   UpdateTheme;

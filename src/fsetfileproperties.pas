@@ -305,6 +305,14 @@ var
       FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
       TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
     end
+    else if AControl is TDateTimePicker then
+    begin
+      TDateTimePicker(AControl).ParentColor := False;
+      TDateTimePicker(AControl).Color := FluentCurrentPalette.Button;
+      TDateTimePicker(AControl).ParentFont := False;
+      FluentApplyFont(TDateTimePicker(AControl).Font, ffrSecondary);
+      TDateTimePicker(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
     else if AControl is TEdit then
     begin
       TEdit(AControl).ParentColor := False;

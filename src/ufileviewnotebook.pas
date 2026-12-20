@@ -882,7 +882,9 @@ var
 begin
   NotebookPoint := FluentTabPointToNotebook(Classes.Point(X, Y));
   DragOver(Source, NotebookPoint.X, NotebookPoint.Y, State, Accept);
-  if Assigned(OnDragOver) then
+  { The notebook handles notebook-to-notebook tab moves itself.
+    The form-level handler is reserved for file-view drag targets. }
+  if (not (Source is TFileViewNotebook)) and Assigned(OnDragOver) then
     OnDragOver(Self, Source, NotebookPoint.X, NotebookPoint.Y, State, Accept);
 end;
 
@@ -892,7 +894,7 @@ var
 begin
   NotebookPoint := FluentTabPointToNotebook(Classes.Point(X, Y));
   DragDrop(Source, NotebookPoint.X, NotebookPoint.Y);
-  if Assigned(OnDragDrop) then
+  if (not (Source is TFileViewNotebook)) and Assigned(OnDragDrop) then
     OnDragDrop(Self, Source, NotebookPoint.X, NotebookPoint.Y);
 end;
 

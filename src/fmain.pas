@@ -6811,12 +6811,12 @@ begin
     pnlMain.Align := alClient;
     pnlDisk.Align := alTop;
     pnlNotebooks.Align := alClient;
-    pnlCommand.AutoSize := False;
+    // Keep the command/terminal container autosized so the integrated
+    // terminal can still expand and collapse without clipping.
+    pnlCommand.AutoSize := True;
+    pnlCmdLine.AutoSize := False;
     pnlCmdLine.Height := ScaleY(44, 96);
     edtCommand.Height := ScaleY(32, 96);
-    pnlCommand.Height := pnlCmdLine.Height;
-    if nbConsole.Visible then
-      pnlCommand.Height := pnlCommand.Height + nbConsole.Height;
     pnlKeys.Height := ScaleY(42, 96);
     btnF3.Height := ScaleY(30, 96);
     btnF4.Height := ScaleY(30, 96);

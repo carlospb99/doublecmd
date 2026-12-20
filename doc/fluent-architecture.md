@@ -41,8 +41,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - `uFluentTheme.pas` es el único punto de resolución del tema actual y de la
   paleta. La consulta del modo oscuro del sistema en Windows queda aislada en
   esta unidad. Existe una preferencia explícita System/Light/Dark para que la
-  futura opción de usuario no requiera cambios en los controles; su persistencia
-  y la interfaz de selección todavía deben integrarse.
+  futura opción de usuario no requiera cambios en los controles. La preferencia
+  System/Light/Dark ya se guarda en la configuración y se puede ciclar desde
+  Configuration > Fluent theme; el cambio invalida las superficies y vistas.
 - `uFluentStyle.pas` es propietario de la tipografía, las métricas DPI y las
   primitivas de dibujo. Las métricas incluyen dimensiones de ventana, barras,
   paneles, pestañas, rutas, cabeceras, filas, selección, etiquetas, campos y

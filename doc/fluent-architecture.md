@@ -851,3 +851,16 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   4.5:1): Light, texto principal 16.10:1, secundario 6.05:1 y Accent
   5.67:1 sobre Panel; Dark, 12.61:1, 7.51:1 y 7.85:1 respectivamente.
   Las etiquetas semánticas también superan 5.5:1 en sus pares de fondo/texto.
+
+### Restauración del tema clásico
+
+- Al salir de Fluent, la ventana principal recupera el color nativo `clBtnFace`.
+- Los paneles, editores, combos, etiquetas y botones nativos vuelven a heredar
+  colores y fuentes de sus contenedores, deshaciendo las asignaciones explícitas
+  aplicadas por la presentación Fluent.
+- El árbol de directorios separado recupera los colores del panel de archivos
+  (`ForeColor`, `BackColor` y `CursorColor`) y la fuente configurada en
+  `gFonts[dcfMain]`. El registro SynEdit conserva su ruta específica de
+  restauración y las operaciones mantienen su restauración propia.
+- Los controles Fluent que permanecen ocultos en modo clásico se actualizan
+  nuevamente al activar Fluent; no se sustituyen acciones ni controles nativos.

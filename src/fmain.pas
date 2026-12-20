@@ -6611,12 +6611,9 @@ var
     for ButtonIndex := 0 to AToolBar.ButtonCount - 1 do
     begin
       ToolButton := AToolBar.Buttons[ButtonIndex];
-      ToolButton.Flat := True;
-      ToolButton.Transparent := True;
       ToolButton.ParentFont := False;
       FluentApplyFont(ToolButton.Font, ffrSecondary);
       ToolButton.Font.Color := Palette.Text;
-      ToolButton.Margin := -1;
     end;
   end;
 
@@ -6809,6 +6806,10 @@ begin
     MainToolbar.ButtonWidth := 23;
     MainToolbar.ButtonHeight := 22;
     MainToolbar.GlyphSize := 16;
+    for i := 0 to MainToolbar.ButtonCount - 1 do
+      MainToolbar.Buttons[i].ParentFont := True;
+    for i := 0 to MiddleToolbar.ButtonCount - 1 do
+      MiddleToolbar.Buttons[i].ParentFont := True;
     MainToolbar.Indent := 0;
     MainToolbar.BorderSpacing.Top := 0;
     MainToolbar.BorderSpacing.Bottom := 0;

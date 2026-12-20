@@ -1060,3 +1060,8 @@ Integración y foco del sistema de pestañas:
 - Se eliminaron declaraciones duplicadas de los callbacks de activación y creación de pestañas en `TFileViewNotebook`; las implementaciones y asignaciones de eventos se mantienen únicas.
 - Al desplazar la tira de pestañas con sus controles de desbordamiento, el índice de foco por teclado se sincroniza con el primer elemento visible para que el indicador no quede fuera del área presentada.
 - El redimensionamiento de la barra F3–F8 continúa conectado al evento `OnResize` de su contenedor y recalcula posiciones de etiquetas y botones.
+
+Auditoría de activación de teclas de función Fluent:
+- Se detectó que la etiqueta visual F8 intentaba ejecutar `btnF8.Action`, pero el botón original no tiene una `Action` asignada: su operación está conectada mediante `OnClick` a `btnF8Click`.
+- La etiqueta F8 ahora invoca ese mismo handler, conservando la lógica existente de borrado y la distinción de Shift para el comportamiento de papelera. F3–F7 continúan delegando en sus acciones originales.
+- La corrección es estática; no se ejecutaron compilación, CI ni pruebas de interacción.

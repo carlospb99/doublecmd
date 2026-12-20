@@ -1433,7 +1433,7 @@ procedure TDrawGridEx.UpdateView;
     FreeAndNil(NewFont);
 
     if gFluentStyleEnabled then
-      Result := Round(35 * Font.PixelsPerInch / 96)
+      Result := FluentMetrics.FileRowHeight
     else
       Result := MaxFontHeight + gExtraLineSpan;
   end;
@@ -1447,7 +1447,7 @@ procedure TDrawGridEx.UpdateView;
     SetCanvasFont(GetColumnFont(0, True));
     Result      := self.calcTextHeight;
     if gFluentStyleEnabled then
-      Result := Round(28 * Font.PixelsPerInch / 96);
+      Result := FluentMetrics.ColumnHeaderHeight;
     Canvas.Font := OldFont;
   end;
 
@@ -1473,11 +1473,16 @@ begin
 
     FixedRows := 1;
 
-    TabHeaderHeight := Max(gIconsSize, CalculateTabHeaderHeight);
-    TabHeaderHeight := TabHeaderHeight + 2; // for borders
-    if not gInterfaceFlat then
+    if gFluentStyleEnabled then
+      TabHeaderHeight := FluentMetrics.ColumnHeaderHeight
+    else
     begin
-      TabHeaderHeight := TabHeaderHeight + 2; // additional borders if not flat
+      TabHeaderHeight := Max(gIconsSize, CalculateTabHeaderHeight);
+      TabHeaderHeight := TabHeaderHeight + 2; // for borders
+      if not gInterfaceFlat then
+      begin
+        TabHeaderHeight := TabHeaderHeight + 2; // additional borders if not flat
+      end;
     end;
     RowHeights[0] := TabHeaderHeight;
   end
@@ -1529,6 +1534,7 @@ begin
   if gFluentStyleEnabled then
   begin
     FluentColors := FluentCurrentPalette;
+    FluentApplyFont(Canvas.Font, ffrSecondary);
     Canvas.Font.Color := FluentColors.SecondaryText;
     if SortingDirection <> sdNone then
     begin

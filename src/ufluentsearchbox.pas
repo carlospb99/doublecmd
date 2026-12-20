@@ -54,6 +54,7 @@ begin
   Height := FluentMetrics.ToolbarHeight;
 
   FEdit := TEdit.Create(Self);
+  FEdit.AutoSize := False;
   FEdit.Parent := Self;
   FEdit.BorderStyle := bsNone;
   FEdit.ParentColor := False;

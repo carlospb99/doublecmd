@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, FileUtil, Forms, Controls, Graphics, Dialogs, ExtCtrls,
-  Buttons, Menus, uOperationsManager, uFileSource, uFormCommands;
+  Buttons, Menus, uOperationsManager, uFileSource, uFormCommands, LMessages;
 
 type
 
@@ -117,32 +117,42 @@ begin
   Create(TheOwner, nil);
 end;
 
+procedure TfrmButtonForm.ApplyFluentDialogTheme(AControl: TControl);
+var
+  ChildIndex: Integer;
+begin
+  if AControl is TPanel then
+  begin
+    TPanel(AControl).ParentColor := False;
+    TPanel(AControl).Color := FluentCurrentPalette.Background;
+  end
+  else if AControl is TBitBtn then
+  begin
+    TBitBtn(AControl).ParentFont := False;
+    FluentApplyFont(TBitBtn(AControl).Font, ffrSecondary);
+    TBitBtn(AControl).Font.Color := FluentCurrentPalette.Text;
+  end;
+
+  if AControl is TWinControl then
+    for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+      ApplyFluentDialogTheme(TWinControl(AControl).Controls[ChildIndex]);
+end;
+
+procedure TfrmButtonForm.CMThemeChanged(var Message: TLMessage);
+begin
+  inherited;
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentDialogTheme(Self);
+  end;
+end;
+
 constructor TfrmButtonForm.Create(TheOwner: TComponent; FileSource: IFileSource);
 var
   HMForm: THMForm;
   Hotkey: THotkey;
-
-  procedure ApplyFluentDialogTheme(AControl: TControl);
-  var
-    ChildIndex: Integer;
-  begin
-    if AControl is TPanel then
-    begin
-      TPanel(AControl).ParentColor := False;
-      TPanel(AControl).Color := FluentCurrentPalette.Background;
-    end
-    else if AControl is TBitBtn then
-    begin
-      TBitBtn(AControl).ParentFont := False;
-      FluentApplyFont(TBitBtn(AControl).Font, ffrSecondary);
-      TBitBtn(AControl).Font.Color := FluentCurrentPalette.Text;
-    end;
-
-    if AControl is TWinControl then
-      for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
-        ApplyFluentDialogTheme(TWinControl(AControl).Controls[ChildIndex]);
-  end;
-
 begin
   FCommands := TFormCommands.Create(Self);
 

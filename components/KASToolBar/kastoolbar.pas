@@ -44,6 +44,8 @@ type
   TOnToolButtonDragDrop = procedure(Sender, Source: TObject; X, Y: Integer) of object;
   TOnToolButtonEndDrag = procedure(Sender, Target: TObject; X,Y: Integer) of object;
   TOnLoadButtonGlyph = function (ToolItem: TKASToolItem; iIconSize: Integer; clBackColor: TColor): TBitmap of object;
+  TOnToolButtonDrawSurface = procedure (Sender: TObject; ACanvas: TCanvas;
+    const ARect: TRect; AState: TButtonState) of object;
   TOnToolItemExecute = procedure (ToolItem: TKASToolItem) of object;
   TOnConfigLoadItem = function (Config: TXmlConfig; Node: TXmlNode): TKASToolItem of object;
   TOnToolItemShortcutsHint = function (Sender: TObject; ToolItem: TKASNormalItem): String of object;
@@ -120,6 +122,7 @@ type
     FOnToolButtonMouseDown: TOnToolButtonMouseUpDown;
     FOnToolButtonMouseUp: TOnToolButtonMouseUpDown;
     FOnToolButtonMouseMove: TOnToolButtonMouseMove;
+    FOnToolButtonDrawSurface: TOnToolButtonDrawSurface;
     FOnToolButtonDragOver: TOnToolButtonDragOver;
     FOnToolButtonDragDrop: TOnToolButtonDragDrop;
     FOnToolButtonEndDrag: TOnToolButtonEndDrag;
@@ -203,6 +206,7 @@ type
     property OnToolButtonMouseDown: TOnToolButtonMouseUpDown read FOnToolButtonMouseDown write FOnToolButtonMouseDown;
     property OnToolButtonMouseUp: TOnToolButtonMouseUpDown read FOnToolButtonMouseUp write FOnToolButtonMouseUp;
     property OnToolButtonMouseMove: TOnToolButtonMouseMove read FOnToolButtonMouseMove write FOnToolButtonMouseMove;
+    property OnToolButtonDrawSurface: TOnToolButtonDrawSurface read FOnToolButtonDrawSurface write FOnToolButtonDrawSurface;
     property OnToolButtonDragDrop: TOnToolButtonDragDrop read FOnToolButtonDragDrop write FOnToolButtonDragDrop;
     property OnToolButtonEndDrag: TOnToolButtonEndDrag read FOnToolButtonEndDrag write FOnToolButtonEndDrag;
     property OnToolButtonDragOver: TOnToolButtonDragOver read FOnToolButtonDragOver write FOnToolButtonDragOver;
@@ -1142,6 +1146,8 @@ function TKASToolButton.DrawGlyph(ACanvas: TCanvas; const AClient: TRect;
 var
   ARect: TRect;
 begin
+  if Assigned(ToolBar.FOnToolButtonDrawSurface) then
+    ToolBar.FOnToolButtonDrawSurface(Self, ACanvas, AClient, AState);
   Result := inherited DrawGlyph(ACanvas, AClient, AOffset, AState, ATransparent, BiDiFlags);
   if Assigned(FOverlay) then
   begin

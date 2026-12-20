@@ -38,7 +38,8 @@ implementation
 {$R *.lfm}
 
 uses
-  Windows, Math, LCLStrConsts, DCConvertEncoding, fMain, uMyWindows, uLng;
+  Windows, Math, LCLStrConsts, DCConvertEncoding, fMain, uMyWindows, uLng,
+  uGlobs, uFluentTheme, uFluentStyle;
 
 function ShowUnlockForm(ProcessInfo: TProcessInfoArray): Boolean;
 var
@@ -92,6 +93,28 @@ procedure TfrmFileUnlock.FormShow(Sender: TObject);
 var
   Index: Integer;
 begin
+
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    stgFileHandles.ParentColor := False;
+    stgFileHandles.Color := FluentCurrentPalette.BackgroundSecondary;
+    stgFileHandles.FixedColor := FluentCurrentPalette.Background;
+    stgFileHandles.ParentFont := False;
+    FluentApplyFont(stgFileHandles.Font, ffrSecondary);
+    stgFileHandles.Font.Color := FluentCurrentPalette.Text;
+    stgFileHandles.FixedFont.Assign(stgFileHandles.Font);
+    for Index := 0 to ControlCount - 1 do
+      if Controls[Index] is TButton then
+      begin
+        TButton(Controls[Index]).ParentFont := False;
+        FluentApplyFont(TButton(Controls[Index]).Font, ffrSecondary);
+        TButton(Controls[Index]).Font.Color := FluentCurrentPalette.Text;
+        TButton(Controls[Index]).Color := FluentCurrentPalette.Button;
+      end;
+  end;
+
   for Index:= 0 to stgFileHandles.Columns.Count - 1 do
   begin
     stgFileHandles.Columns[Index].Width:= stgFileHandles.Canvas.TextWidth(stgFileHandles.Columns[Index].Title.Caption + 'W');

@@ -729,6 +729,7 @@ type
   private
     { Private declarations }
     { Runtime-created Fluent toolbar and status controls. }
+    FFunctionKeyLabels: array[0..5] of TLabel;
     pnlFluentToolbarHost: TPanel;
     shpFluentToolbarBorder: TShape;
     FFluentThemeButton: TFluentThemeButton;

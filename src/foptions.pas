@@ -78,6 +78,7 @@ type
                                       out Done: Boolean): Boolean;
     procedure tvTreeViewChange(Sender: TObject; Node: TTreeNode);
   private
+    procedure ApplyFluentOptionsChrome(AControl: TControl);
     FOptionsEditorList: TOptionsEditorViews;
     FOldEditor: TOptionsEditorView;
     function CreateEditor(EditorClass: TOptionsEditorClass): TOptionsEditor;
@@ -209,9 +210,7 @@ end;
 
 { TfrmOptions }
 
-procedure TfrmOptions.FormCreate(Sender: TObject);
-
-  procedure ApplyFluentOptionsChrome(AControl: TControl);
+procedure TfrmOptions.ApplyFluentOptionsChrome(AControl: TControl);
   var
     ChildIndex: Integer;
   begin
@@ -238,6 +237,8 @@ procedure TfrmOptions.FormCreate(Sender: TObject);
       for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
         ApplyFluentOptionsChrome(TWinControl(AControl).Controls[ChildIndex]);
   end;
+
+procedure TfrmOptions.FormCreate(Sender: TObject);
 
 begin
   // Initialize property storage
@@ -543,6 +544,8 @@ begin
     Result.Align   := alClient;
     Result.Visible := False;
     Result.Init(sboxOptionsEditor, Self, [oeifLoad]);
+    if gFluentStyleEnabled then
+      ApplyFluentOptionsChrome(Result);
   end
   else
     Result := nil;

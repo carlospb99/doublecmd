@@ -6612,6 +6612,8 @@ begin
     pnlFluentStatus.ParentColor := False;
     pnlFluentStatus.Color := Palette.Background;
     shpFluentStatusBorder.Brush.Color := Palette.Border;
+    lblFluentStatusLeft.BorderSpacing.Left := Metrics.StatusBarHorizontalPadding;
+    lblFluentStatusRight.BorderSpacing.Right := Metrics.StatusBarHorizontalPadding;
     lblFluentStatusLeft.Caption := 'Listo';
     if FluentCurrentThemeMode = ftmDark then
       lblFluentStatusRight.Caption := 'Tema oscuro · Fluent suave'

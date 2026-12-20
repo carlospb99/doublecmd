@@ -123,6 +123,54 @@ begin
 end;
 
 procedure TfrmOpenWith.FormCreate(Sender: TObject);
+  procedure ApplyFluentOpenWithTheme(AControl: TControl);
+  var
+    I: Integer;
+  begin
+    if AControl is TPanel then
+    begin
+      TPanel(AControl).ParentColor:= False;
+      TPanel(AControl).Color:= FluentCurrentPalette.Background;
+    end
+    else if AControl is TLabel then
+    begin
+      TLabel(AControl).ParentFont:= False;
+      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+      TLabel(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TEdit then
+    begin
+      TEdit(AControl).ParentColor:= False;
+      TEdit(AControl).Color:= FluentCurrentPalette.Button;
+      TEdit(AControl).ParentFont:= False;
+      FluentApplyFont(TEdit(AControl).Font, ffrSecondary);
+      TEdit(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TCheckBox then
+    begin
+      TCheckBox(AControl).ParentFont:= False;
+      FluentApplyFont(TCheckBox(AControl).Font, ffrSecondary);
+      TCheckBox(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TButton then
+    begin
+      TButton(AControl).ParentFont:= False;
+      FluentApplyFont(TButton(AControl).Font, ffrSecondary);
+      TButton(AControl).Font.Color:= FluentCurrentPalette.Text;
+      TButton(AControl).Color:= FluentCurrentPalette.Button;
+    end
+    else if AControl is TTreeView then
+    begin
+      TTreeView(AControl).ParentColor:= False;
+      TTreeView(AControl).Color:= FluentCurrentPalette.BackgroundSecondary;
+      TTreeView(AControl).ParentFont:= False;
+      FluentApplyFont(TTreeView(AControl).Font, ffrSecondary);
+      TTreeView(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end;
+    if AControl is TWinControl then
+      for I:= 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentOpenWithTheme(TWinControl(AControl).Controls[I]);
+  end;
 begin
   ImageList.Clear;
   ImageList.Width:= gIconsSize;
@@ -149,6 +197,12 @@ begin
   end;
   LoadApplicationList;
   tvApplications.CustomSort(@TreeNodeCompare);
+  if gFluentStyleEnabled then
+  begin
+    ParentColor:= False;
+    Color:= FluentCurrentPalette.Background;
+    ApplyFluentOpenWithTheme(Self);
+  end;
 end;
 
 procedure TfrmOpenWith.chkCustomCommandChange(Sender: TObject);

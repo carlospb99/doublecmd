@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls,
-  ButtonPanel, Buttons, fSelectFileProperties;
+  ButtonPanel, Buttons, fSelectFileProperties, LMessages;
 
 type
 
@@ -18,6 +18,10 @@ type
     gbLoadAttributes: TGroupBox;
     rgLoadFrom: TRadioGroup;
     procedure FormCreate(Sender: TObject);
+  private
+    procedure ApplyFluentLoadTheme(AControl: TControl);
+  protected
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
   end;
 
 var
@@ -30,8 +34,7 @@ implementation
 uses
   uFluentTheme, uFluentStyle, uGlobs;
 
-procedure TfrmSetFilePropertiesAdvLoad.FormCreate(Sender: TObject);
-  procedure ApplyFluentLoadTheme(AControl: TControl);
+procedure TfrmSetFilePropertiesAdvLoad.ApplyFluentLoadTheme(AControl: TControl);
   var
     ChildIndex: Integer;
   begin
@@ -86,6 +89,8 @@ procedure TfrmSetFilePropertiesAdvLoad.FormCreate(Sender: TObject);
       for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
         ApplyFluentLoadTheme(TWinControl(AControl).Controls[ChildIndex]);
   end;
+
+procedure TfrmSetFilePropertiesAdvLoad.FormCreate(Sender: TObject);
 begin
   if gFluentStyleEnabled then
   begin
@@ -94,6 +99,18 @@ begin
     ApplyFluentLoadTheme(Self);
   end;
 end;
+
+procedure TfrmSetFilePropertiesAdvLoad.CMThemeChanged(var Message: TLMessage);
+begin
+  inherited;
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentLoadTheme(Self);
+  end;
+end;
+
 
 end.
 

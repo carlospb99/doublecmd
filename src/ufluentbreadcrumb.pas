@@ -136,7 +136,7 @@ begin
   try
     FSegmentTexts.Clear;
     FSegmentPaths.Clear;
-    NormalizedPath := StringReplace(FPath, AltPathDelim, PathDelim, [rfReplaceAll]);
+    NormalizedPath := StringReplace(FPath, '/', PathDelim, [rfReplaceAll]);
     NormalizedPath := ExcludeTrailingPathDelimiter(NormalizedPath);
     if (NormalizedPath = '') and (FPath <> '') then
       NormalizedPath := FPath;

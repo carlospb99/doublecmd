@@ -650,10 +650,14 @@ begin
   inherited PaintWindow(DC);
   if gFluentStyleEnabled and (PageIndex > -1) then
   begin
+    {$IF DEFINED(DARKWIN)}
     if DarkStyle then
       FluentColors := FluentPalette(ftmDark)
     else
       FluentColors := FluentPalette(ftmLight);
+    {$ELSE}
+    FluentColors := FluentPalette(ftmLight);
+    {$ENDIF}
 
     ARect := TabRect(PageIndex);
     ARect.Bottom := ARect.Top + ScaleY(2, 96);

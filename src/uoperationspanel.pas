@@ -405,6 +405,10 @@ var
   Item: POperationPanelItem;
   i: Integer;
   AProgress: Double;
+  OriginalFontColor, OriginalPenColor, OriginalBrushColor: TColor;
+  OriginalPenStyle: TPenStyle;
+  OriginalPenWidth: Integer;
+  OriginalBrushStyle: TBrushStyle;
 
   procedure DrawString(s: String);
   begin
@@ -435,84 +439,99 @@ var
 begin
   inherited Paint;
 
-  ItemRect := ClientRect;
-  Canvas.Font.Color := FFluentTextColor;
+  OriginalFontColor := Canvas.Font.Color;
+  OriginalPenColor := Canvas.Pen.Color;
+  OriginalPenStyle := Canvas.Pen.Style;
+  OriginalPenWidth := Canvas.Pen.Width;
+  OriginalBrushColor := Canvas.Brush.Color;
+  OriginalBrushStyle := Canvas.Brush.Style;
+  try
 
-  Canvas.Pen.Color:= FFluentBorderColor;
-  Canvas.Rectangle(ItemRect);
+    Canvas.Font.Color := FFluentTextColor;
 
-  InflateRect(ItemRect, -PanelBorderWidth, -PanelBorderWidth);
-  Canvas.GradientFill(ItemRect, LightColor(FFluentBackgroundColor, 20),
-    FFluentBackgroundColor, gdVertical);
+    Canvas.Pen.Color:= FFluentBorderColor;
+    Canvas.Rectangle(ItemRect);
 
-  ItemRect.Right := ItemRect.Left - HorizontalSpaceBetween;
+    InflateRect(ItemRect, -PanelBorderWidth, -PanelBorderWidth);
+    Canvas.GradientFill(ItemRect, LightColor(FFluentBackgroundColor, 20),
+      FFluentBackgroundColor, gdVertical);
 
-  i := 0;
-  while i < FQueues.Count do
-  begin
-    Item := FQueues[i];
-    Queue := OperationsManager.QueueByIdentifier[Item^.QueueId];
-    if Assigned(Queue) and (Queue.Count > 0) then
+    ItemRect.Right := ItemRect.Left - HorizontalSpaceBetween;
+
+    i := 0;
+    while i < FQueues.Count do
     begin
-      OpManItem := Queue.Items[0];
-      if Assigned(OpManItem) then
+      Item := FQueues[i];
+      Queue := OperationsManager.QueueByIdentifier[Item^.QueueId];
+      if Assigned(Queue) and (Queue.Count > 0) then
       begin
-        ItemRect.Left  := ItemRect.Right + HorizontalSpaceBetween;
-        ItemRect.Right := ItemRect.Left + Item^.Width;
+        OpManItem := Queue.Items[0];
+        if Assigned(OpManItem) then
+        begin
+          ItemRect.Left  := ItemRect.Right + HorizontalSpaceBetween;
+          ItemRect.Right := ItemRect.Left + Item^.Width;
 
-        // Draw border
-        Canvas.Pen.Color := LightColor(FFluentBorderColor, 25);
-        Canvas.Pen.Style := psSolid;
-        Canvas.Rectangle(ItemRect);
+          // Draw border
+          Canvas.Pen.Color := LightColor(FFluentBorderColor, 25);
+          Canvas.Pen.Style := psSolid;
+          Canvas.Rectangle(ItemRect);
 
-        AProgress := OpManItem.Operation.Progress;
-        DrawProgress(OpManItem.Operation.State, AProgress);
-        DrawString(Queue.GetDescription(True) + LineEnding +
-                   OpManItem.Operation.GetDescription(fsoddJob) + ' - ' +
-                   GetProgressString(AProgress));
-        Inc(i);
+          AProgress := OpManItem.Operation.Progress;
+          DrawProgress(OpManItem.Operation.State, AProgress);
+          DrawString(Queue.GetDescription(True) + LineEnding +
+                     OpManItem.Operation.GetDescription(fsoddJob) + ' - ' +
+                     GetProgressString(AProgress));
+          Inc(i);
+        end
+        else
+          DeleteItem(FQueues, i);
       end
       else
         DeleteItem(FQueues, i);
-    end
-    else
-      DeleteItem(FQueues, i);
-  end;
+    end;
 
-  i := 0;
-  while i < FOperations.Count do
-  begin
-    Item := FOperations[i];
-    Queue := OperationsManager.QueueByIdentifier[Item^.QueueId];
-    if Assigned(Queue) and (Queue.Count > 0) then
+    i := 0;
+    while i < FOperations.Count do
     begin
-      OpManItem := Queue.ItemByHandle[Item^.OperationHandle];
-      if Assigned(OpManItem) then
+      Item := FOperations[i];
+      Queue := OperationsManager.QueueByIdentifier[Item^.QueueId];
+      if Assigned(Queue) and (Queue.Count > 0) then
       begin
-        ItemRect.Left  := ItemRect.Right + HorizontalSpaceBetween;
-        ItemRect.Right := ItemRect.Left + Item^.Width;
+        OpManItem := Queue.ItemByHandle[Item^.OperationHandle];
+        if Assigned(OpManItem) then
+        begin
+          ItemRect.Left  := ItemRect.Right + HorizontalSpaceBetween;
+          ItemRect.Right := ItemRect.Left + Item^.Width;
 
-        if TfrmFileOp.IsOpenedFor(OpManItem.Handle) then
-          Canvas.Pen.Color := clMenuHighlight
+          if TfrmFileOp.IsOpenedFor(OpManItem.Handle) then
+            Canvas.Pen.Color := clMenuHighlight
+          else
+            Canvas.Pen.Color := LightColor(FFluentBorderColor, 40);
+
+          // Draw border
+          Canvas.Pen.Style := psSolid;
+          Canvas.Rectangle(ItemRect);
+
+          AProgress := OpManItem.Operation.Progress;
+          DrawProgress(OpManItem.Operation.State, AProgress);
+          DrawString(IntToStr(OpManItem.Handle) + ': ' +
+                     OpManItem.Operation.GetDescription(fsoddJob) + ' - ' +
+                     GetProgressString(AProgress));
+          Inc(i);
+        end
         else
-          Canvas.Pen.Color := LightColor(FFluentBorderColor, 40);
-
-        // Draw border
-        Canvas.Pen.Style := psSolid;
-        Canvas.Rectangle(ItemRect);
-
-        AProgress := OpManItem.Operation.Progress;
-        DrawProgress(OpManItem.Operation.State, AProgress);
-        DrawString(IntToStr(OpManItem.Handle) + ': ' +
-                   OpManItem.Operation.GetDescription(fsoddJob) + ' - ' +
-                   GetProgressString(AProgress));
-        Inc(i);
+          DeleteItem(FOperations, i);
       end
       else
         DeleteItem(FOperations, i);
-    end
-    else
-      DeleteItem(FOperations, i);
+    end;
+  finally
+    Canvas.Font.Color := OriginalFontColor;
+    Canvas.Pen.Color := OriginalPenColor;
+    Canvas.Pen.Style := OriginalPenStyle;
+    Canvas.Pen.Width := OriginalPenWidth;
+    Canvas.Brush.Color := OriginalBrushColor;
+    Canvas.Brush.Style := OriginalBrushStyle;
   end;
 end;
 

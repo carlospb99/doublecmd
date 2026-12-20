@@ -234,6 +234,7 @@ uses
   uKeyboard,
   uFileFunctions,
   uFileViewNotebook,
+  uFluentFilePanel,
   fOptionsCustomColumns;
 
 const
@@ -1674,25 +1675,10 @@ var
           aRect.Top + (aRect.Height - CheckBoxSize) div 2,
           aRect.Left + ScaleX(14, 96) + CheckBoxSize,
           aRect.Top + (aRect.Height + CheckBoxSize) div 2);
-        Canvas.Brush.Style := bsSolid;
-        Canvas.Brush.Color := gColors.Fluent^.AccentColor;
-        Canvas.Pen.Style := psSolid;
-        Canvas.Pen.Width := 1;
-        Canvas.Pen.Color := gColors.Fluent^.AccentColor;
-        Canvas.RoundRect(CheckBoxRect, ScaleX(8, 96), ScaleY(8, 96));
-        Canvas.Pen.Width := 2;
-        Canvas.Pen.Color := clWhite;
-        Canvas.Line(
-          CheckBoxRect.Left + ScaleX(4, 96),
-          CheckBoxRect.Top + ScaleY(8, 96),
-          CheckBoxRect.Left + ScaleX(6, 96),
-          CheckBoxRect.Top + ScaleY(10, 96));
-        Canvas.Line(
-          CheckBoxRect.Left + ScaleX(6, 96),
-          CheckBoxRect.Top + ScaleY(10, 96),
-          CheckBoxRect.Left + ScaleX(12, 96),
-          CheckBoxRect.Top + ScaleY(5, 96));
-        Canvas.Brush.Style := bsClear;
+        TFluentFilePanelPainter.DrawSelectionCheck(
+          Canvas, CheckBoxRect, gColors.Fluent^.AccentColor,
+          clWhite, ScaleX(8, 96), ScaleY(8, 96),
+          ScaleX(2, 96));
       end;
     end;
 
@@ -1791,24 +1777,7 @@ var
 
     procedure DrawBackground;
     var
-      BackgroundRect: TRect;
       RadiusX, RadiusY, MarginX, MarginY: Integer;
-
-      procedure DrawFocusAccent;
-      var
-        AccentRect: TRect;
-      begin
-        if IsFocusedRow then
-        begin
-          AccentRect := Rect(
-            aRect.Left + MarginX,
-            BackgroundRect.Top + RadiusY,
-            aRect.Left + MarginX + ScaleX(3, 96),
-            BackgroundRect.Bottom - RadiusY);
-          Canvas.Brush.Color := gColors.Fluent^.AccentColor;
-          Canvas.FillRect(AccentRect);
-        end;
-      end;
     begin
       if not gFluentStyleActive then
       begin
@@ -1820,46 +1789,11 @@ var
       RadiusY := Min(ScaleY(6, 96), (aRect.Height - 1) div 2);
       MarginX := Min(ScaleX(6, 96), (aRect.Width - 1) div 2);
       MarginY := ScaleY(1, 96);
-      if (RadiusX <= 0) or (RadiusY <= 0) or
-         (aRect.Height <= 2 * MarginY) then
-      begin
-        Canvas.FillRect(aRect);
-        Exit;
-      end;
 
-      Canvas.Brush.Style := bsSolid;
-      Canvas.Brush.Color := BackgroundColor;
-      Canvas.Pen.Style := psSolid;
-      Canvas.Pen.Width := 1;
-      Canvas.Pen.Color := BackgroundColor;
-
-      BackgroundRect := aRect;
-      Inc(BackgroundRect.Top, MarginY);
-      Dec(BackgroundRect.Bottom, MarginY);
-      if ColCount = 1 then
-      begin
-        Inc(BackgroundRect.Left, MarginX);
-        Dec(BackgroundRect.Right, MarginX);
-        Canvas.RoundRect(BackgroundRect, RadiusX * 2, RadiusY * 2);
-        DrawFocusAccent;
-      end
-      else if ACol = 0 then
-      begin
-        Inc(BackgroundRect.Left, MarginX);
-        Canvas.RoundRect(BackgroundRect, RadiusX * 2, RadiusY * 2);
-        Canvas.FillRect(Rect(aRect.Right - RadiusX, BackgroundRect.Top,
-          aRect.Right, BackgroundRect.Bottom));
-        DrawFocusAccent;
-      end
-      else if ACol = ColCount - 1 then
-      begin
-        Dec(BackgroundRect.Right, MarginX);
-        Canvas.RoundRect(BackgroundRect, RadiusX * 2, RadiusY * 2);
-        Canvas.FillRect(Rect(aRect.Left, BackgroundRect.Top,
-          aRect.Left + RadiusX, BackgroundRect.Bottom));
-      end
-      else
-        Canvas.FillRect(BackgroundRect);
+      TFluentFilePanelPainter.DrawCellSurface(
+        Canvas, aRect, BackgroundColor, gColors.Fluent^.AccentColor,
+        ACol, ColCount, RadiusX, RadiusY, MarginX, MarginY,
+        ScaleX(3, 96), IsFocusedRow);
     end;
   //---------------------
   begin

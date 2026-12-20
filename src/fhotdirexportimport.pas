@@ -39,9 +39,42 @@ uses
 { Tfrmhotdirexportimport }
 
 procedure Tfrmhotdirexportimport.FormCreate(Sender: TObject);
+  procedure ApplyFluentHotlistTheme(AControl: TControl);
+  var
+    ChildIndex: Integer;
+  begin
+    if AControl is TTreeView then
+    begin
+      TTreeView(AControl).ParentColor := False;
+      TTreeView(AControl).Color := FluentCurrentPalette.BackgroundSecondary;
+      TTreeView(AControl).ParentFont := False;
+      FluentApplyFont(TTreeView(AControl).Font, ffrSecondary);
+      TTreeView(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TLabel then
+    begin
+      TLabel(AControl).ParentFont := False;
+      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+      TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TBitBtn then
+    begin
+      TBitBtn(AControl).ParentFont := False;
+      FluentApplyFont(TBitBtn(AControl).Font, ffrSecondary);
+      TBitBtn(AControl).Font.Color := FluentCurrentPalette.Text;
+    end;
+    if AControl is TWinControl then
+      for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentHotlistTheme(TWinControl(AControl).Controls[ChildIndex]);
+  end;
 begin
-  // Initialize property storage
   InitPropStorage(Self);
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentHotlistTheme(Self);
+  end;
 end;
 
 end.

@@ -139,7 +139,8 @@ implementation
 {$R *.lfm}
 
 uses
-  LCLType, LCLIntf, SynEditTypes, SynUniHighlighter, GraphUtil, uLng, uGlobs;
+  LCLType, LCLIntf, SynEditTypes, SynUniHighlighter, GraphUtil, uLng, uGlobs,
+  uFluentTheme, uFluentStyle;
 
 const
   COLOR_NODE_PREFIX = ' abc  ';
@@ -376,11 +377,27 @@ begin
   // Draw node background and name
   if cdsSelected in State then
   begin
-    ColorElementTree.Canvas.Brush.Color := ColorElementTree.SelectionColor;
-    ColorElementTree.Canvas.Font.Color := InvertColor(ColorElementTree.SelectionColor);
+    if gFluentStyleEnabled then
+    begin
+      ColorElementTree.Canvas.Brush.Color := FluentCurrentPalette.Selection;
+      ColorElementTree.Canvas.Font.Color := FluentCurrentPalette.Text;
+    end
+    else
+    begin
+      ColorElementTree.Canvas.Brush.Color := ColorElementTree.SelectionColor;
+      ColorElementTree.Canvas.Font.Color := InvertColor(ColorElementTree.SelectionColor);
+    end;
   end else begin
-    ColorElementTree.Canvas.Brush.Color := ColorElementTree.Color;
-    ColorElementTree.Canvas.Font.Color := Font.Color;
+    if gFluentStyleEnabled then
+    begin
+      ColorElementTree.Canvas.Brush.Color := FluentCurrentPalette.BackgroundSecondary;
+      ColorElementTree.Canvas.Font.Color := FluentCurrentPalette.Text;
+    end
+    else
+    begin
+      ColorElementTree.Canvas.Brush.Color := ColorElementTree.Color;
+      ColorElementTree.Canvas.Font.Color := Font.Color;
+    end;
   end;
   NodeRect := Node.DisplayRect(True);
   FullAbcWidth := ColorElementTree.Canvas.TextExtent(COLOR_NODE_PREFIX).cx;

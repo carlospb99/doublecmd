@@ -1647,7 +1647,16 @@ var
     TextStyle: TTextStyle;
   begin
     SetCanvasFont(GetColumnFont(aCol, True));
-    Canvas.Brush.Color := GetColumnColor(ACol, True);
+
+    if gFluentStyleActive then
+    begin
+      TFluentFilePanelPainter.DrawHeaderSurface(
+        Canvas, aRect, gColors.Fluent^.HeaderColor,
+        gColors.Fluent^.BorderColor, ScaleY(1, 96));
+      Canvas.Font.Color := gColors.Fluent^.SecondaryTextColor;
+    end
+    else
+      Canvas.Brush.Color := GetColumnColor(ACol, True);
 
     TextStyle := Canvas.TextStyle;
     TextStyle.Layout := tlCenter;

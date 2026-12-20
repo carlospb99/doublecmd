@@ -7299,7 +7299,9 @@ begin
   else if Sender = FFunctionKeyLabels[4] then
   begin if btnF7.Enabled and Assigned(btnF7.Action) then btnF7.Action.Execute; end
   else if Sender = FFunctionKeyLabels[5] then
-  begin if btnF8.Enabled and Assigned(btnF8.Action) then btnF8.Action.Execute; end;
+  begin
+    if btnF8.Enabled then btnF8Click(btnF8);
+  end;
 end;
 
 procedure TfrmMain.FluentSearchBoxSearch(Sender: TObject; const AText: String);

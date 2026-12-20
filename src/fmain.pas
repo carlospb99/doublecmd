@@ -6630,7 +6630,17 @@ var
   var
     ChildIndex: Integer;
   begin
-    if AControl is TPanel then
+    if AControl is TFluentSurfacePanel then
+    begin
+      // Native Fluent hosts own their surface and must not inherit a stale
+      // color from the form when the system or application theme changes.
+      TFluentSurfacePanel(AControl).ParentColor := False;
+      TFluentSurfacePanel(AControl).Color := Palette.Background;
+      TFluentSurfacePanel(AControl).ParentFont := False;
+      FluentApplyFont(TFluentSurfacePanel(AControl).Font, ffrSecondary);
+      TFluentSurfacePanel(AControl).Font.Color := Palette.Text;
+    end
+    else if AControl is TPanel then
     begin
       // Ordinary panels are layout hosts, not Fluent content surfaces.
       // Keep them on the window background so rounded TFluentPanel corners

@@ -622,9 +622,10 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   are unchanged.
 
 - Grouped file-name edits and extended spin edits in the options dialog now
-  receive explicit Fluent surface and typography settings. The file chooser
-  button, numeric buddy controls, validation, value ranges, and existing event
-  handlers remain native and unchanged.
+  receive explicit Fluent surface and typography settings, including
+  floating-point spin editors. The file chooser button, numeric buddy controls,
+  validation, value ranges, and existing event handlers remain native and
+  unchanged.
 
 - The favorite-tabs options tree now uses Fluent selection and foreground
   colors while focused, and the Fluent hover surface while unfocused. Its

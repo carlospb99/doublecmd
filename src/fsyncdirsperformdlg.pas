@@ -30,8 +30,6 @@ type
     procedure ApplyFluentSyncPerformTheme(AControl: TControl);
   protected
     procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
-  private
-    { private declarations }
   public
     { public declarations }
   end;

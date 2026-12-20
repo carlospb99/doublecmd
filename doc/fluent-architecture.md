@@ -586,3 +586,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - The shared options chrome now applies Fluent typography to radio buttons,
   including choices in legacy option frames. Their native radio indicators,
   checked state, keyboard navigation, and event handlers remain unchanged.
+
+- Native list-view controls in option frames now explicitly detach their surface
+  and font from parent inheritance before applying the Fluent secondary
+  typography and palette. This keeps list backgrounds and text consistent
+  when frames are created lazily or the application theme changes; list-view
+  columns, sorting, selection, and item data are unchanged.

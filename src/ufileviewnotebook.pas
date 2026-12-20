@@ -139,6 +139,7 @@ type
     FHintPos: TPoint;
     FLastMouseDownTime: TDateTime;
     FLastMouseDownPageIndex: Integer;
+    FAddTabRect: TRect;
 
     function GetActivePage: TFileViewPage;
     function GetActiveView: TFileView;
@@ -474,6 +475,7 @@ begin
   FHintPageIndex := -1;
   FNotebookSide := NotebookSide;
   FStartDrag := False;
+  FAddTabRect := Classes.Rect(0, 0, 0, 0);
 
   OnShowHint := @TabShowHint;
   UpdateFluentTabHeight;
@@ -643,12 +645,15 @@ end;
 {$IF DEFINED(LCLWIN32)}
 procedure TFileViewNotebook.PaintWindow(DC: HDC);
 var
-  ARect: TRect;
+  ARect, ATextRect, ALastTabRect: TRect;
   TabCanvas: TCanvas;
   FluentColors: TFluentPalette;
+  I, TextY, TabRadius, TabPadding: Integer;
 begin
   inherited PaintWindow(DC);
-  if gFluentStyleEnabled and (PageIndex > -1) then
+  FAddTabRect := Classes.Rect(0, 0, 0, 0);
+
+  if gFluentStyleEnabled and ShowTabs then
   begin
     {$IF DEFINED(DARKWIN)}
     if DarkStyle then
@@ -659,13 +664,81 @@ begin
     FluentColors := FluentPalette(ftmLight);
     {$ENDIF}
 
-    ARect := TabRect(PageIndex);
-    ARect.Bottom := ARect.Top + ScaleY(2, 96);
     TabCanvas := TCanvas.Create;
     try
       TabCanvas.Handle := DC;
-      TabCanvas.Brush.Color := FluentColors.Accent;
-      TabCanvas.FillRect(ARect);
+      TabRadius := ScaleX(8, 96);
+      TabPadding := ScaleX(14, 96);
+      TabCanvas.Font.Name := 'Segoe UI';
+      TabCanvas.Font.Size := 9;
+      TabCanvas.Font.Style := [];
+
+      for I := 0 to PageCount - 1 do
+      begin
+        ARect := TabRect(I);
+        if (ARect.Right <= ARect.Left) or (ARect.Bottom <= ARect.Top) then
+          Continue;
+
+        if I = PageIndex then
+        begin
+          TabCanvas.Brush.Color := FluentColors.Panel;
+          TabCanvas.Font.Color := FluentColors.Text;
+        end
+        else
+        begin
+          TabCanvas.Brush.Color := FluentColors.Header;
+          TabCanvas.Font.Color := FluentColors.SecondaryText;
+        end;
+
+        TabCanvas.Pen.Color := FluentColors.Border;
+        TabCanvas.Pen.Style := psSolid;
+        TabCanvas.RoundRect(ARect.Left, ARect.Top, ARect.Right, ARect.Bottom,
+                            TabRadius, TabRadius);
+
+        { Square the lower corners while retaining the rounded upper corners. }
+        TabCanvas.Pen.Style := psClear;
+        TabCanvas.FillRect(Classes.Rect(ARect.Left, ARect.Top + TabRadius,
+                                        ARect.Right, ARect.Bottom));
+        TabCanvas.Pen.Style := psSolid;
+        TabCanvas.Pen.Color := FluentColors.Border;
+        TabCanvas.Line(ARect.Left, ARect.Top + TabRadius, ARect.Left, ARect.Bottom);
+        TabCanvas.Line(ARect.Right - 1, ARect.Top + TabRadius,
+                       ARect.Right - 1, ARect.Bottom);
+        TabCanvas.Line(ARect.Left, ARect.Bottom - 1, ARect.Right, ARect.Bottom - 1);
+
+        if I = PageIndex then
+        begin
+          ATextRect := Classes.Rect(ARect.Left, ARect.Top,
+                                    ARect.Right, ARect.Top + ScaleY(2, 96));
+          TabCanvas.Brush.Color := FluentColors.Accent;
+          TabCanvas.FillRect(ATextRect);
+        end;
+
+        ATextRect := Classes.Rect(ARect.Left + TabPadding, ARect.Top,
+                                  ARect.Right - ScaleX(8, 96), ARect.Bottom);
+        TextY := ARect.Top + (ARect.Bottom - ARect.Top - TabCanvas.TextHeight('Ag')) div 2;
+        TabCanvas.TextRect(ATextRect, ATextRect.Left, TextY, Page[I].Caption);
+      end;
+
+      if PageCount > 0 then
+      begin
+        ALastTabRect := TabRect(PageCount - 1);
+        if ALastTabRect.Right + ScaleX(32, 96) < ClientWidth then
+        begin
+          FAddTabRect := Classes.Rect(ALastTabRect.Right + ScaleX(4, 96),
+                                      ScaleY(4, 96),
+                                      ALastTabRect.Right + ScaleX(30, 96),
+                                      ScaleY(30, 96));
+          TabCanvas.Font.Size := 14;
+          TabCanvas.Font.Color := FluentColors.SecondaryText;
+          TabCanvas.TextOut(FAddTabRect.Left +
+                            (FAddTabRect.Right - FAddTabRect.Left -
+                             TabCanvas.TextWidth('+')) div 2,
+                            FAddTabRect.Top +
+                            (FAddTabRect.Bottom - FAddTabRect.Top -
+                             TabCanvas.TextHeight('+')) div 2, '+');
+        end;
+      end;
     finally
       TabCanvas.Handle := 0;
       TabCanvas.Free;
@@ -786,6 +859,22 @@ var
 {$ENDIF}
 begin
   inherited;
+
+{$IF DEFINED(LCLWIN32)}
+  if (Button = mbLeft) and gFluentStyleEnabled and
+     not IsRectEmpty(FAddTabRect) and PtInRect(FAddTabRect, Classes.Point(X, Y)) then
+  begin
+    if Assigned(ActivePage) then
+      Page[PageCount - 1].MakeActive;
+    if Assigned(ActivePage) then
+      NewPage(ActivePage).MakeActive
+    else
+      NewEmptyPage;
+    FStartDrag := False;
+    Invalidate;
+    Exit;
+  end;
+{$ENDIF}
 
   if Button = mbLeft then
   begin

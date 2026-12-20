@@ -1159,6 +1159,7 @@ procedure TfrmMain.FormCreate(Sender: TObject);
 
 var
   HMMainForm: THMForm;
+  FluentColors: TFluentPalette;
   I: Integer;
 begin
   Application.OnException := @AppException;
@@ -1230,6 +1231,17 @@ begin
 
   nbLeft := CreateNotebook(pnlLeft, fpLeft);
   nbRight := CreateNotebook(pnlRight, fpRight);
+
+  // Fluent card surfaces are presentation-only; the notebook and file-view
+  // controls remain the original Double Commander instances.
+  FluentColors := FluentPalette(ftmLight);
+  pnlNotebooks.Color := FluentColors.WindowBackground;
+  pnlLeft.ApplyPalette(FluentColors);
+  pnlRight.ApplyPalette(FluentColors);
+  pnlLeft.Active := True;
+  pnlRight.Active := False;
+  nbLeft.BorderSpacing.Around := 6;
+  nbRight.BorderSpacing.Around := 6;
 
   FDrivesListPopup := TDrivesListPopup.Create(Self, Self);
   FDrivesListPopup.OnDriveSelected := @DriveListDriveSelected;
@@ -5087,6 +5099,10 @@ begin
       UpdateFreeSpace(Page.Notebook.Side, False);
     end;
   UpdateFileView;
+
+  // Keep the Fluent active-panel accent synchronized with the real notebook.
+  pnlLeft.Active := Page.Notebook = nbLeft;
+  pnlRight.Active := Page.Notebook = nbRight;
 
   // Sync terminal on tab change when in Panel→Terminal mode
   if gTermWindow and (gTermWindowMode >= twmPerPanel) and

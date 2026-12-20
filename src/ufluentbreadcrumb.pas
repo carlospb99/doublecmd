@@ -27,6 +27,7 @@ type
     FHotIndex: Integer;
     FPressedIndex: Integer;
     FRefreshRect: TRect;
+    FHotRefresh: Boolean;
     FPressedRefresh: Boolean;
     FActive: Boolean;
     FOnSegmentClick: TFluentBreadcrumbSegmentClick;
@@ -93,6 +94,7 @@ begin
   FSegmentPaths := TStringList.Create;
   FHotIndex := -1;
   FPressedIndex := -1;
+  FHotRefresh := False;
   FPressedRefresh := False;
   FActive := True;
   FluentApplyFont(Font, ffrPrimary);
@@ -313,6 +315,16 @@ begin
     end;
   end;
   Canvas.Font.Style := OldFontStyle;
+  if FPressedRefresh then
+    FluentDrawRoundedSurface(Canvas,
+      Rect(FRefreshRect.Left + FluentScaleX(2), FRefreshRect.Top + FluentScaleY(2),
+           FRefreshRect.Right - FluentScaleX(2), FRefreshRect.Bottom - FluentScaleY(2)),
+      Palette.Selection, Palette.Selection, FluentScaleX(5), FluentScaleY(5), 0)
+  else if FHotRefresh then
+    FluentDrawRoundedSurface(Canvas,
+      Rect(FRefreshRect.Left + FluentScaleX(2), FRefreshRect.Top + FluentScaleY(2),
+           FRefreshRect.Right - FluentScaleX(2), FRefreshRect.Bottom - FluentScaleY(2)),
+      Palette.Hover, Palette.Hover, FluentScaleX(5), FluentScaleY(5), 0);
   Canvas.Font.Color := Palette.Accent;
   Canvas.Font.Size := Metrics.SecondaryFontSize;
   Canvas.TextOut(FRefreshRect.Left +
@@ -344,13 +356,16 @@ end;
 procedure TFluentBreadcrumb.MouseMove(Shift: TShiftState; X, Y: Integer);
 var
   NewHotIndex: Integer;
+  NewHotRefresh: Boolean;
 begin
   inherited MouseMove(Shift, X, Y);
   NewHotIndex := IndexOfSegmentAt(Point(X, Y));
-  if FHotIndex <> NewHotIndex then
+  NewHotRefresh := PtInRect(FRefreshRect, Point(X, Y));
+  if (FHotIndex <> NewHotIndex) or (FHotRefresh <> NewHotRefresh) then
   begin
     FHotIndex := NewHotIndex;
-    if (FHotIndex >= 0) or PtInRect(FRefreshRect, Point(X, Y)) then
+    FHotRefresh := NewHotRefresh;
+    if (FHotIndex >= 0) or FHotRefresh then
       Cursor := crHandPoint
     else
       Cursor := crDefault;
@@ -361,9 +376,10 @@ end;
 procedure TFluentBreadcrumb.MouseLeave;
 begin
   inherited MouseLeave;
-  if FHotIndex <> -1 then
+  if (FHotIndex <> -1) or FHotRefresh then
   begin
     FHotIndex := -1;
+    FHotRefresh := False;
     Cursor := crDefault;
     Invalidate;
   end;
@@ -372,9 +388,10 @@ end;
 procedure TFluentBreadcrumb.MouseDown(Button: TMouseButton;
   Shift: TShiftState; X, Y: Integer);
 begin
-  FPressedRefresh := PtInRect(FRefreshRect, Point(X, Y));
+  FPressedRefresh := (Button = mbLeft) and PtInRect(FRefreshRect, Point(X, Y));
   FPressedIndex := IndexOfSegmentAt(Point(X, Y));
   inherited MouseDown(Button, Shift, X, Y);
+  if FPressedRefresh then Invalidate;
 end;
 
 procedure TFluentBreadcrumb.MouseUp(Button: TMouseButton;
@@ -403,6 +420,7 @@ begin
   end;
   FPressedIndex := -1;
   FPressedRefresh := False;
+  Invalidate;
 end;
 
 end.

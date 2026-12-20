@@ -261,7 +261,7 @@ uses
   Clipbrd, Dialogs, dmCommonData, dmHigh, SynEditTypes, LCLType, LConvEncoding,
   uLng, uShowMsg, uGlobs, fOptions, DCClassesUtf8, uAdministrator, uHighlighters,
   uOSUtils, uConvEncoding, fOptionsToolsEditor, uDCUtils, uClipboard, uFindFiles,
-  DCOSUtils
+  DCOSUtils, uFluentTheme, uFluentStyle
 {$if lcl_fullversion >= 4990000}
   , SynEditWrappedView
 {$endif}
@@ -386,6 +386,16 @@ begin
   FCommands := TFormCommands.Create(Self, ActListEdit);
 
   FMultiCaret := TSynPluginMultiCaret.Create(Editor);
+
+  if gFluentStyleEnabled then
+  begin
+    Color:= FluentCurrentPalette.Background;
+    Editor.ParentColor:= False;
+    Editor.Color:= FluentCurrentPalette.BackgroundSecondary;
+    Editor.Font.Color:= FluentCurrentPalette.Text;
+    StatusBar.Color:= FluentCurrentPalette.Background;
+    StatusBar.Font.Color:= FluentCurrentPalette.SecondaryText;
+  end;
 
 {$IFDEF DARWIN}
   self.BorderIcons:= self.BorderIcons - [biMinimize];

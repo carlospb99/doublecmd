@@ -426,6 +426,7 @@ procedure TFileViewHeader.UpdateColor;
 begin
   PathLabelSetColor(FPathLabel);
   PathLabelSetColor(FAddressLabel);
+  FFluentBreadcrumb.Invalidate;
 end;
 
 procedure TFileViewHeader.UpdateFont;
@@ -434,6 +435,7 @@ begin
   FontOptionsToFont(gFonts[dcfPathEdit], FPathLabel.Font);
   FontOptionsToFont(gFonts[dcfPathEdit], FPathEdit.Font);
   FFluentBreadcrumb.Font.Assign(FPathLabel.Font);
+  FFluentBreadcrumb.Invalidate;
 end;
 
 procedure TFileViewHeader.ShowPathEdit;

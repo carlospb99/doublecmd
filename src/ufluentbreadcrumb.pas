@@ -127,7 +127,8 @@ begin
   try
     FSegmentTexts.Clear;
     FSegmentPaths.Clear;
-    NormalizedPath := ExcludeTrailingPathDelimiter(FPath);
+    NormalizedPath := StringReplace(FPath, AltPathDelim, PathDelim, [rfReplaceAll]);
+    NormalizedPath := ExcludeTrailingPathDelimiter(NormalizedPath);
     if (NormalizedPath = '') and (FPath <> '') then
       NormalizedPath := FPath;
     RootPath := ExtractFileDrive(NormalizedPath);

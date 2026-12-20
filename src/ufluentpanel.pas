@@ -92,11 +92,10 @@ begin
 
   FluentColors := FluentCurrentPalette;
 
-  // The parent container uses the Fluent panel surface color too.
-  // Paint the rounded corners with that same color so the control's
-  // rectangular background does not show through around the rounded surface.
+  // Expose the window background in the corners outside the rounded
+  // panel surface. The parent host must use the same background palette.
   Canvas.Brush.Style := bsSolid;
-  Canvas.Brush.Color := FluentColors.Panel;
+  Canvas.Brush.Color := FluentColors.Background;
   Canvas.FillRect(ClientRect);
 
   if FFluentActive then

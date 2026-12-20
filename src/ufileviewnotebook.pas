@@ -231,6 +231,7 @@ uses
   uGlobs,
   uThreadCoordinator,
   uColumnsFileView,
+  uFileViewWithPanels,
   uFileSource,
   uFluentStyle
   {$IF DEFINED(LCLGTK2)}

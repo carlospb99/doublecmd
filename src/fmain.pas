@@ -6520,6 +6520,7 @@ var
   Metrics: TFluentMetrics;
   Palette: TFluentPalette;
   MeasureBitmap: TBitmap;
+  I: Integer;
 
   procedure ConfigureFunctionButton(AButton: TSpeedButton; AVisible: Boolean);
   var

@@ -31,7 +31,7 @@ interface
 
 uses
   ActnList, SysUtils, Classes, Controls, Forms, Dialogs, ExtCtrls, ComCtrls,
-  Buttons, StdCtrls, LMessages, TreeFilterEdit, KASButtonPanel, fgl, uGlobs,
+  Buttons, StdCtrls, LMessages, TreeFilterEdit, KASButtonPanel, SpinEx, fgl, uGlobs,
   fOptionsFrame, uDCUtils, EditBtn;
 
 type
@@ -290,6 +290,22 @@ begin
     TTabSheet(AControl).ParentFont := False;
     FluentApplyFont(TTabSheet(AControl).Font, ffrSecondary);
     TTabSheet(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TFileNameEdit then
+  begin
+    TFileNameEdit(AControl).ParentColor := False;
+    TFileNameEdit(AControl).Color := FluentCurrentPalette.Button;
+    TFileNameEdit(AControl).ParentFont := False;
+    FluentApplyFont(TFileNameEdit(AControl).Font, ffrSecondary);
+    TFileNameEdit(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TSpinEditEx then
+  begin
+    TSpinEditEx(AControl).ParentColor := False;
+    TSpinEditEx(AControl).Color := FluentCurrentPalette.Button;
+    TSpinEditEx(AControl).ParentFont := False;
+    FluentApplyFont(TSpinEditEx(AControl).Font, ffrSecondary);
+    TSpinEditEx(AControl).Font.Color := FluentCurrentPalette.Text;
   end
   else if AControl is TCustomEdit then
   begin

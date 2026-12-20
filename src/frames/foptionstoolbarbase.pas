@@ -604,7 +604,8 @@ procedure TfrmOptionsToolbarBase.PreviewToolbarDrawSurface(
 var
   Palette: TFluentPalette;
   Metrics: TFluentMetrics;
-  SurfaceColor: TColor;
+  SurfaceColor, OldBrushColor: TColor;
+  OldBrushStyle: TBrushStyle;
   SurfaceRect: TRect;
 begin
   if not gFluentStyleEnabled then Exit;
@@ -616,6 +617,19 @@ begin
     SurfaceColor := Palette.Selection
   else
     SurfaceColor := Palette.Hover;
+
+  // Remove the native square hot fill before drawing the rounded Fluent
+  // surface, matching the main toolbar and avoiding pixels outside its corners.
+  OldBrushColor := ACanvas.Brush.Color;
+  OldBrushStyle := ACanvas.Brush.Style;
+  try
+    ACanvas.Brush.Style := bsSolid;
+    ACanvas.Brush.Color := Palette.Background;
+    ACanvas.FillRect(ARect);
+  finally
+    ACanvas.Brush.Color := OldBrushColor;
+    ACanvas.Brush.Style := OldBrushStyle;
+  end;
 
   SurfaceRect := ARect;
   FluentDrawRoundedSurface(ACanvas, SurfaceRect, SurfaceColor, SurfaceColor,

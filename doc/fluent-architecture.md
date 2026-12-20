@@ -262,3 +262,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   explicitly during recursive theme propagation. Native toolbar/status hosts
   receive the active Fluent background and typography when the theme changes,
   rather than relying only on one-time assignments at construction.
+
+
+- `TFluentPanel.AdjustClientRect` reserves horizontal corner clearance
+  only. The Figma composition intentionally keeps the tab strip flush with
+  the panel top and the footer flush with its bottom; applying the corner
+  radius as a vertical inset displaced both and reduced the usable height.

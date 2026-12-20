@@ -28,7 +28,7 @@ interface
 uses
   Classes, SysUtils, Forms, Controls, StdCtrls, EditBtn, ExtCtrls, Buttons,
   Menus, DividerBevel, uFile, uFileSource, uArchiveFileSource, fButtonForm,
-  uOperationsManager;
+  uOperationsManager, uFluentTheme, uFluentStyle, uGlobs;
 
 type
 
@@ -209,9 +209,56 @@ end;
 { TfrmExtractDlg }
 
 procedure TfrmExtractDlg.FormCreate(Sender: TObject);
+  procedure ApplyFluentExtractTheme(AControl: TControl);
+  var
+    I: Integer;
+  begin
+    if AControl is TPanel then
+    begin
+      TPanel(AControl).ParentColor:= False;
+      TPanel(AControl).Color:= FluentCurrentPalette.Background;
+    end
+    else if AControl is TLabel then
+    begin
+      TLabel(AControl).ParentFont:= False;
+      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+      TLabel(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TEdit then
+    begin
+      TEdit(AControl).ParentColor:= False;
+      TEdit(AControl).Color:= FluentCurrentPalette.Button;
+      TEdit(AControl).ParentFont:= False;
+      FluentApplyFont(TEdit(AControl).Font, ffrSecondary);
+      TEdit(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TComboBox then
+    begin
+      TComboBox(AControl).ParentColor:= False;
+      TComboBox(AControl).Color:= FluentCurrentPalette.Button;
+      TComboBox(AControl).ParentFont:= False;
+      FluentApplyFont(TComboBox(AControl).Font, ffrSecondary);
+      TComboBox(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end
+    else if AControl is TCheckBox then
+    begin
+      TCheckBox(AControl).ParentFont:= False;
+      FluentApplyFont(TCheckBox(AControl).Font, ffrSecondary);
+      TCheckBox(AControl).Font.Color:= FluentCurrentPalette.Text;
+    end;
+    if AControl is TWinControl then
+      for I:= 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentExtractTheme(TWinControl(AControl).Controls[I]);
+  end;
 begin
   InitPropStorage(Self);
   cbOverwrite.Checked := gExtractOverwrite;
+  if gFluentStyleEnabled then
+  begin
+    ParentColor:= False;
+    Color:= FluentCurrentPalette.Background;
+    ApplyFluentExtractTheme(Self);
+  end;
 end;
 
 procedure TfrmExtractDlg.cbExtractPathChange(Sender: TObject);

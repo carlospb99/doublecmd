@@ -120,7 +120,8 @@ begin
   OldPenStyle := Canvas.Pen.Style;
   OldPenWidth := Canvas.Pen.Width;
 
-  Palette := GetPalette;
+  try
+    Palette := GetPalette;
   Metrics := FluentMetrics;
   Canvas.Brush.Style := bsSolid;
   Canvas.Brush.Color := Palette.Panel;
@@ -273,13 +274,15 @@ begin
         FScrollRightRect.Top + Metrics.TabScrollGlyphVerticalInset, '>');
   end;
 
-  Canvas.Font.Assign(OldFont);
-  Canvas.Brush.Color := OldBrushColor;
-  Canvas.Brush.Style := OldBrushStyle;
-  Canvas.Pen.Color := OldPenColor;
-  Canvas.Pen.Style := OldPenStyle;
-  Canvas.Pen.Width := OldPenWidth;
-  OldFont.Free;
+  finally
+    Canvas.Font.Assign(OldFont);
+    Canvas.Brush.Color := OldBrushColor;
+    Canvas.Brush.Style := OldBrushStyle;
+    Canvas.Pen.Color := OldPenColor;
+    Canvas.Pen.Style := OldPenStyle;
+    Canvas.Pen.Width := OldPenWidth;
+    OldFont.Free;
+  end;
 end;
 
 function TFluentTabStrip.IndexOfTabAt(const APoint: TPoint): Integer;

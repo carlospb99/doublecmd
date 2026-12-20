@@ -728,6 +728,15 @@ type
     procedure doFileSourceBackupView(const objParam: TObject);
   private
     { Private declarations }
+    { Runtime-created Fluent toolbar and status controls. }
+    pnlFluentToolbarHost: TPanel;
+    shpFluentToolbarBorder: TShape;
+    FFluentThemeButton: TFluentThemeButton;
+    FFluentSearchBox: TFluentSearchBox;
+    pnlFluentStatus: TPanel;
+    shpFluentStatusBorder: TShape;
+    lblFluentStatusLeft: TLabel;
+    lblFluentStatusRight: TLabel;
     FMainSplitterPos: Double;
     PanelSelected: TFilePanelSelect;
     DrivesList : TDrivesList;

@@ -79,7 +79,8 @@ uses
   StrUtils, LCLProc, Forms, Dialogs,
 
   //DC
-  udcutils, uLng, uShowMsg, fTweakPlugin, uDefaultPlugins;
+  udcutils, uLng, uShowMsg, fTweakPlugin, uDefaultPlugins,
+  uFluentTheme, uFluentStyle;
 
 { TfrmOptionsPluginsBase }
 
@@ -92,6 +93,17 @@ begin
   stgPlugins.Columns.Items[2].Title.Caption := rsOptPluginsRegisteredFor;
   stgPlugins.Columns.Items[3].Title.Caption := rsOptPluginsFileName;
   stgPlugins.OnSelection := @stgPluginsOnSelection;
+
+  if gFluentStyleEnabled then
+  begin
+    stgPlugins.ParentColor := False;
+    stgPlugins.Color := FluentCurrentPalette.BackgroundSecondary;
+    stgPlugins.FixedColor := FluentCurrentPalette.Background;
+    stgPlugins.ParentFont := False;
+    FluentApplyFont(stgPlugins.Font, ffrSecondary);
+    stgPlugins.Font.Color := FluentCurrentPalette.Text;
+    stgPlugins.FixedFont.Assign(stgPlugins.Font);
+  end;
 end;
 
 { TfrmOptionsPluginsBase }

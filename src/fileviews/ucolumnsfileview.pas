@@ -1567,7 +1567,14 @@ var
     TextStyle: TTextStyle;
   begin
     SetCanvasFont(GetColumnFont(aCol, True));
-    Canvas.Brush.Color := GetColumnColor(ACol, True);
+    if gFluentStyleEnabled then
+    begin
+      Canvas.Brush.Color := FluentColors.Header;
+      Canvas.Font.Color := FluentColors.SecondaryText;
+      Canvas.FillRect(aRect);
+    end
+    else
+      Canvas.Brush.Color := GetColumnColor(ACol, True);
 
     TextStyle := Canvas.TextStyle;
     TextStyle.Layout := tlCenter;
@@ -1580,53 +1587,74 @@ var
   procedure DrawIconCell;
   //------------------------------------------------------
   var
-    targetWidth: Integer;
+    targetWidth, IconLeft, TextLeft: Integer;
+    CheckRect: TRect;
   begin
+    IconLeft := aRect.Left + CELL_PADDING;
+    TextLeft := aRect.Left + CELL_PADDING;
+
+    if gFluentStyleEnabled then
+    begin
+      // The mockup reserves a 16 px selection slot before the file icon.
+      IconLeft := aRect.Left + 32;
+      TextLeft := IconLeft;
+
+      if AFile.Selected then
+      begin
+        CheckRect := Rect(aRect.Left + 8,
+                          aRect.Top + (aRect.Height - 16) div 2,
+                          aRect.Left + 24,
+                          aRect.Top + (aRect.Height + 16) div 2);
+        Canvas.Brush.Style := bsSolid;
+        Canvas.Brush.Color := FluentColors.Accent;
+        Canvas.Pen.Color := FluentColors.Accent;
+        Canvas.RoundRect(CheckRect.Left, CheckRect.Top,
+                         CheckRect.Right, CheckRect.Bottom, 4, 4);
+        Canvas.Pen.Color := clWhite;
+        Canvas.Pen.Width := 2;
+        Canvas.Line(CheckRect.Left + 4, CheckRect.Top + 8,
+                    CheckRect.Left + 7, CheckRect.Top + 11);
+        Canvas.Line(CheckRect.Left + 7, CheckRect.Top + 11,
+                    CheckRect.Left + 12, CheckRect.Top + 5);
+        Canvas.Pen.Width := 1;
+        Canvas.Brush.Style := bsClear;
+      end;
+    end;
+
     if (gShowIcons <> sim_none) then
     begin
-      // center icon vertically
-      params.iconRect.Left:= aRect.Left + CELL_PADDING;
-      params.iconRect.Top:= aRect.Top + (aRect.Height - gIconsSize) div 2;
-      params.iconRect.Width:= gIconsSize;
-      params.iconRect.Height:= gIconsSize;
+      // Center icon vertically.
+      params.iconRect.Left := IconLeft;
+      params.iconRect.Top := aRect.Top + (aRect.Height - gIconsSize) div 2;
+      params.iconRect.Width := gIconsSize;
+      params.iconRect.Height := gIconsSize;
 
       if gShowHiddenDimmed and ColumnsView.FileSource.isHiddenFile(AFile.FSFile) then
-        PixMapManager.DrawBitmapAlpha(AFile,
-                                      Canvas,
+        PixMapManager.DrawBitmapAlpha(AFile, Canvas,
                                       params.iconRect.Left,
-                                      params.iconRect.Top
-                                     )
+                                      params.iconRect.Top)
       else
-        // Draw icon for a file
-        PixMapManager.DrawBitmap(AFile,
-                                 Canvas,
+        PixMapManager.DrawBitmap(AFile, Canvas,
                                  params.iconRect.Left,
-                                 params.iconRect.Top
-                                );
+                                 params.iconRect.Top);
 
-      // Draw overlay icon for a file if needed
-      PixMapManager.DrawBitmapOverlay(AFile,
-                                      FileSourceDirectAccess,
-                                      Canvas,
+      PixMapManager.DrawBitmapOverlay(AFile, FileSourceDirectAccess, Canvas,
                                       params.iconRect.Left,
-                                      params.iconRect.Top
-                                      );
-
-    end;
+                                      params.iconRect.Top);
+      TextLeft := IconLeft + gIconsSize + 8;
+    end
+    else if gFluentStyleEnabled then
+      TextLeft := IconLeft + 8;
 
     s := AFile.DisplayStrings.Strings[ACol];
 
     if gCutTextToColWidth then
     begin
-      targetWidth:= (aRect.Width) - 2*CELL_PADDING;
-      if (gShowIcons <> sim_none) then targetWidth:= targetWidth - gIconsSize - 2;
-      s:= FitFileName(s, Canvas, AFile.FSFile, targetWidth);
+      targetWidth := aRect.Right - TextLeft - CELL_PADDING;
+      s := FitFileName(s, Canvas, AFile.FSFile, targetWidth);
     end;
 
-    if (gShowIcons <> sim_none) then
-      Canvas.TextOut(aRect.Left + CELL_PADDING + gIconsSize + 2, iTextTop, s)
-    else
-      Canvas.TextOut(aRect.Left + CELL_PADDING, iTextTop, s);
+    Canvas.TextOut(TextLeft, iTextTop, s);
   end; //of DrawIconCell
   //------------------------------------------------------
 
@@ -2029,10 +2057,19 @@ var
 begin
   ColumnsSet := ColumnsView.GetColumnsClass;
 
+  if gFluentStyleEnabled then
+  begin
+    if DarkStyle then
+      FluentColors := FluentPalette(ftmDark)
+    else
+      FluentColors := FluentPalette(ftmLight);
+  end;
+
   if gdFixed in aState then
   begin
     DrawFixed; // Draw column headers
-    if TitleStyle <> tsNative then DrawCellGrid(aCol, aRow, aRect, aState);
+    if (TitleStyle <> tsNative) and (not gFluentStyleEnabled) then
+      DrawCellGrid(aCol, aRow, aRect, aState);
   end
   else if ColumnsView.IsFileIndexInRange(ARow - FixedRows) then
   begin

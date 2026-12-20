@@ -38,6 +38,9 @@ type
   TOperationsPanel = class(TScrollBox)
   private
     FMaximumItemWidth: Integer;
+    FFluentBackgroundColor: TColor;
+    FFluentTextColor: TColor;
+    FFluentBorderColor: TColor;
     FUserInterface: TFileSourceOperationUI;
     FOperations, FQueues: TFPList;
     FParentWidth: Integer;
@@ -59,6 +62,8 @@ type
     procedure MouseDown(Button: TMouseButton; Shift: TShiftState; X, Y: Integer); override;
     procedure Paint; override;
     procedure ParentResized(Sender: TObject);
+    procedure SetFluentTheme(AEnabled: Boolean; ABackground, AText,
+      ABorder: TColor);
     procedure UpdateView;
   end;
 
@@ -287,6 +292,9 @@ end;
 constructor TOperationsPanel.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
+  FFluentBackgroundColor := clBtnFace;
+  FFluentTextColor := clWindowText;
+  FFluentBorderColor := cl3DDkShadow;
   FOperations := TFPList.Create;
   FQueues := TFPList.Create;
   FMaximumItemWidth := MaximumItemWidth;
@@ -428,12 +436,14 @@ begin
   inherited Paint;
 
   ItemRect := ClientRect;
+  Canvas.Font.Color := FFluentTextColor;
 
-  Canvas.Pen.Color:= cl3DDkShadow;
+  Canvas.Pen.Color:= FFluentBorderColor;
   Canvas.Rectangle(ItemRect);
 
   InflateRect(ItemRect, -PanelBorderWidth, -PanelBorderWidth);
-  Canvas.GradientFill(ItemRect, LightColor(clBtnHiLight, 20), clBtnFace, gdVertical);
+  Canvas.GradientFill(ItemRect, LightColor(FFluentBackgroundColor, 20),
+    FFluentBackgroundColor, gdVertical);
 
   ItemRect.Right := ItemRect.Left - HorizontalSpaceBetween;
 
@@ -451,7 +461,7 @@ begin
         ItemRect.Right := ItemRect.Left + Item^.Width;
 
         // Draw border
-        Canvas.Pen.Color := LightColor(cl3DDkShadow, 25);
+        Canvas.Pen.Color := LightColor(FFluentBorderColor, 25);
         Canvas.Pen.Style := psSolid;
         Canvas.Rectangle(ItemRect);
 
@@ -485,7 +495,7 @@ begin
         if TfrmFileOp.IsOpenedFor(OpManItem.Handle) then
           Canvas.Pen.Color := clMenuHighlight
         else
-          Canvas.Pen.Color := LightColor(cl3DDkShadow, 40);
+          Canvas.Pen.Color := LightColor(FFluentBorderColor, 40);
 
         // Draw border
         Canvas.Pen.Style := psSolid;
@@ -504,6 +514,25 @@ begin
     else
       DeleteItem(FOperations, i);
   end;
+end;
+
+procedure TOperationsPanel.SetFluentTheme(AEnabled: Boolean;
+  ABackground, AText, ABorder: TColor);
+begin
+  if AEnabled then
+  begin
+    FFluentBackgroundColor := ABackground;
+    FFluentTextColor := AText;
+    FFluentBorderColor := ABorder;
+  end
+  else
+  begin
+    FFluentBackgroundColor := clBtnFace;
+    FFluentTextColor := clWindowText;
+    FFluentBorderColor := cl3DDkShadow;
+  end;
+  Color := FFluentBackgroundColor;
+  Invalidate;
 end;
 
 procedure TOperationsPanel.UpdateView;

@@ -469,6 +469,7 @@ type
     procedure ImagePaintBackground(ASender: TObject; ACanvas: TCanvas; ARect: TRect);
     procedure CreatePreview(FullPathToFile:string; index:integer; delete: boolean = false);
     procedure showLCLToolBar( newVisibility: Boolean );
+    procedure ApplyFluentTheme;
 
     property Commands: TFormCommands read FCommands implements IFormCommands;
 
@@ -1666,10 +1667,26 @@ begin
   if bPlugin then FWlxModule.SetFocus;
 end;
 
+procedure TfrmViewer.ApplyFluentTheme;
+begin
+  if not gFluentStyleEnabled then
+    Exit;
+
+  Color:= FluentCurrentPalette.Background;
+  pnlText.Color:= FluentCurrentPalette.Background;
+  ViewerControl.Color:= FluentCurrentPalette.BackgroundSecondary;
+  ViewerControl.Font.Color:= FluentCurrentPalette.Text;
+  memFolder.Color:= FluentCurrentPalette.BackgroundSecondary;
+  memFolder.Font.Color:= FluentCurrentPalette.Text;
+  Status.Color:= FluentCurrentPalette.Background;
+  Status.Font.Color:= FluentCurrentPalette.SecondaryText;
+end;
+
 procedure TfrmViewer.CMThemeChanged(var Message: TLMessage);
 var
   Highlighter: TSynCustomHighlighter;
 begin
+  ApplyFluentTheme;
   if miCode.Checked then
   begin
     Highlighter:= TSynCustomHighlighter(dmHighl.SynHighlighterHashList.Data[SynEdit.Highlighter.LanguageName]);
@@ -2721,17 +2738,7 @@ begin
                              GraphicFilter(TIcon) + '|' +
                              GraphicFilter(TPortableAnyMapGraphic);
 
-  if gFluentStyleEnabled then
-  begin
-    Color:= FluentCurrentPalette.Background;
-    pnlText.Color:= FluentCurrentPalette.Background;
-    ViewerControl.Color:= FluentCurrentPalette.BackgroundSecondary;
-    ViewerControl.Font.Color:= FluentCurrentPalette.Text;
-    memFolder.Color:= FluentCurrentPalette.BackgroundSecondary;
-    memFolder.Font.Color:= FluentCurrentPalette.Text;
-    Status.Color:= FluentCurrentPalette.Background;
-    Status.Font.Color:= FluentCurrentPalette.SecondaryText;
-  end;
+  ApplyFluentTheme;
 
 {$IFDEF DARWIN}
   self.BorderIcons:= self.BorderIcons - [biMinimize];

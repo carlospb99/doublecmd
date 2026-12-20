@@ -5,7 +5,7 @@ unit uFluentSearchBox;
 interface
 
 uses
-  Classes, SysUtils, Controls, StdCtrls, Graphics, LCLType,
+  Classes, SysUtils, Math, Controls, StdCtrls, Graphics, LCLType,
   uFluentStyle, uFluentTheme;
 
 type
@@ -134,10 +134,8 @@ end;
 procedure TFluentSearchBox.UpdateTheme;
 var
   Palette: TFluentPalette;
-  Metrics: TFluentMetrics;
 begin
   Palette := FluentCurrentPalette;
-  Metrics := FluentMetrics;
   FEdit.Color := Palette.Button;
   FluentApplyFont(FEdit.Font, ffrSecondary);
   FEdit.Font.Color := Palette.Text;

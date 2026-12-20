@@ -64,8 +64,11 @@ begin
   if not gFluentStyleEnabled then Exit;
 
   Metrics := FluentMetrics;
+  // The mockup places the tab strip flush with the panel's top edge and
+  // the footer flush with its bottom edge. Only horizontal content needs
+  // clearance from the rounded side corners.
   InsetX := Metrics.PanelRadiusX;
-  InsetY := Metrics.PanelRadiusY;
+  InsetY := 0;
   Inc(ARect.Left, InsetX);
   Inc(ARect.Top, InsetY);
   Dec(ARect.Right, InsetX);

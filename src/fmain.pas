@@ -952,6 +952,7 @@ type
     procedure UpdateFreeSpace(Panel: TFilePanelSelect; Clear: Boolean);
     procedure ReLoadTabs(ANoteBook: TFileViewNotebook);
     procedure ShowOptionsLayout(Data: PtrInt);
+    procedure UpdateFluentPresentation;
     procedure ToggleFullscreenConsole;
     procedure GetOrCreateTabTerminal(Page: TFileViewPage; AParent: TWinControl);
     procedure SwitchTabTerminal(Notebook: TFileViewNotebook);
@@ -1232,7 +1233,7 @@ begin
 
   nbLeft := CreateNotebook(pnlLeft, fpLeft);
   nbRight := CreateNotebook(pnlRight, fpRight);
-  pnlNotebooksResize(pnlNotebooks);
+  UpdateFluentPresentation;
 
   FDrivesListPopup := TDrivesListPopup.Create(Self, Self);
   FDrivesListPopup.OnDriveSelected := @DriveListDriveSelected;
@@ -6508,14 +6509,168 @@ begin
   end;
 end;
 
+procedure TfrmMain.UpdateFluentPresentation;
+var
+  Metrics: TFluentMetrics;
+  Palette: TFluentPalette;
+  MeasureBitmap: TBitmap;
+
+  procedure ConfigureFunctionButton(AButton: TSpeedButton; AVisible: Boolean);
+  var
+    GlyphWidth: Integer;
+    TextWidth: Integer;
+    CaptionText: String;
+  begin
+    AButton.Visible := AVisible;
+    if not AVisible then Exit;
+
+    AButton.ParentFont := False;
+    FluentApplyFont(AButton.Font, ffrSecondary);
+    AButton.Font.Color := Palette.Text;
+    AButton.Flat := True;
+    AButton.Transparent := True;
+    AButton.Layout := blGlyphLeft;
+    AButton.Margin := Metrics.FunctionButtonHorizontalPadding;
+    AButton.Spacing := Metrics.FunctionButtonGap;
+    AButton.Height := Metrics.FunctionButtonHeight;
+
+    GlyphWidth := 0;
+    if not AButton.Glyph.Empty then
+      GlyphWidth := Metrics.ToolbarIconSize;
+    CaptionText := StringReplace(AButton.Caption, '&', '', [rfReplaceAll]);
+    MeasureBitmap.Canvas.Font.Assign(AButton.Font);
+    TextWidth := MeasureBitmap.Canvas.TextWidth(CaptionText);
+    AButton.Width := Max(48, Metrics.FunctionButtonHorizontalPadding * 2 +
+      TextWidth + GlyphWidth);
+    if GlyphWidth > 0 then
+      Inc(AButton.Width, Metrics.FunctionButtonGap);
+  end;
+
+begin
+  if not gFluentStyleEnabled then
+  begin
+    MainToolbar.AutoSize := True;
+    MainToolbar.ButtonWidth := 23;
+    MainToolbar.ButtonHeight := 22;
+    MainToolbar.GlyphSize := 16;
+    MiddleToolbar.AutoSize := True;
+    MiddleToolbar.ButtonWidth := 23;
+    MiddleToolbar.ButtonHeight := 22;
+    MiddleToolbar.GlyphSize := 16;
+
+    pnlCmdLine.AutoSize := True;
+    pnlCmdLine.Height := 27;
+    pnlCmdLine.BorderSpacing.Left := 0;
+    pnlCmdLine.BorderSpacing.Right := 0;
+    pnlCmdLine.ChildSizing.TopBottomSpacing := 2;
+    edtCommand.Height := 23;
+    edtCommand.Top := 2;
+    edtCommand.BorderSpacing.Left := 2;
+    edtCommand.BorderSpacing.Right := 2;
+    edtCommand.ParentFont := True;
+    edtCommand.ParentColor := True;
+    lblCommandPath.ParentFont := True;
+
+    pnlKeys.Height := 20;
+    pnlKeys.BorderSpacing.Left := 0;
+    pnlKeys.BorderSpacing.Right := 0;
+    pnlKeys.BorderSpacing.Bottom := 0;
+    pnlKeys.ChildSizing.Layout := cclTopToBottomThenLeftToRight;
+    pnlKeys.ChildSizing.EnlargeHorizontal := crsHomogenousChildResize;
+    pnlKeys.ChildSizing.ShrinkHorizontal := crsHomogenousChildResize;
+    pnlKeys.ChildSizing.HorizontalSpacing := 0;
+    pnlKeys.ChildSizing.LeftRightSpacing := 0;
+    pnlKeys.ChildSizing.TopBottomSpacing := 0;
+    pnlKeys.ParentColor := True;
+
+    btnF3.Width := 89; btnF4.Width := 84; btnF5.Width := 92;
+    btnF6.Width := 94; btnF7.Width := 112; btnF8.Width := 97;
+    btnF9.Width := 110; btnF10.Width := 82;
+    btnF3.Height := 20; btnF4.Height := 20; btnF5.Height := 20;
+    btnF6.Height := 20; btnF7.Height := 20; btnF8.Height := 20;
+    btnF9.Height := 20; btnF10.Height := 20;
+    btnF3.Visible := True; btnF4.Visible := True; btnF5.Visible := True;
+    btnF6.Visible := True; btnF7.Visible := True; btnF8.Visible := True;
+    btnF9.Visible := True; btnF10.Visible := True;
+  end
+  else
+  begin
+    Metrics := FluentMetrics;
+    Palette := FluentCurrentPalette;
+    MainToolbar.AutoSize := False;
+    MainToolbar.Height := Metrics.ToolbarHeight;
+    MainToolbar.ButtonWidth := Metrics.ToolbarButtonSize;
+    MainToolbar.ButtonHeight := Metrics.ToolbarButtonSize;
+    MainToolbar.GlyphSize := Metrics.ToolbarIconSize;
+    MainToolbar.Flat := True;
+    MainToolbar.ParentColor := False;
+    MainToolbar.Color := Palette.Background;
+
+    MiddleToolbar.AutoSize := False;
+    MiddleToolbar.Height := Metrics.ToolbarHeight;
+    MiddleToolbar.ButtonWidth := Metrics.ToolbarButtonSize;
+    MiddleToolbar.ButtonHeight := Metrics.ToolbarButtonSize;
+    MiddleToolbar.GlyphSize := Metrics.ToolbarIconSize;
+    MiddleToolbar.Flat := True;
+    MiddleToolbar.ParentColor := False;
+    MiddleToolbar.Color := Palette.Background;
+
+    pnlCmdLine.AutoSize := False;
+    pnlCmdLine.Height := Metrics.CommandLineAreaHeight;
+    pnlCmdLine.BorderSpacing.Left := Metrics.PanelOuterPadding;
+    pnlCmdLine.BorderSpacing.Right := Metrics.PanelOuterPadding;
+    pnlCmdLine.ChildSizing.TopBottomSpacing := FluentScaleY(6);
+    pnlCmdLine.ParentColor := False;
+    pnlCmdLine.Color := Palette.Background;
+    edtCommand.Height := Metrics.CommandLineHeight;
+    edtCommand.Top := FluentScaleY(6);
+    edtCommand.BorderSpacing.Left := FluentScaleX(8);
+    edtCommand.BorderSpacing.Right := FluentScaleX(8);
+    edtCommand.ParentFont := False;
+    FluentApplyFont(edtCommand.Font, ffrSecondary);
+    edtCommand.ParentColor := False;
+    edtCommand.Color := Palette.Button;
+    lblCommandPath.ParentFont := False;
+    FluentApplyFont(lblCommandPath.Font, ffrSecondary);
+    lblCommandPath.Font.Color := Palette.SecondaryText;
+
+    MeasureBitmap := TBitmap.Create;
+    try
+      pnlKeys.Height := Metrics.FunctionBarHeight - Metrics.FunctionBarBottomPadding;
+      pnlKeys.BorderSpacing.Left := Metrics.PanelOuterPadding;
+      pnlKeys.BorderSpacing.Right := Metrics.PanelOuterPadding;
+      pnlKeys.BorderSpacing.Bottom := Metrics.FunctionBarBottomPadding;
+      pnlKeys.ChildSizing.Layout := cclLeftToRightThenTopToBottom;
+      pnlKeys.ChildSizing.EnlargeHorizontal := crsHomogenousSpaceResize;
+      pnlKeys.ChildSizing.ShrinkHorizontal := crsScaleChilds;
+      pnlKeys.ChildSizing.HorizontalSpacing := Metrics.FunctionButtonGap;
+      pnlKeys.ChildSizing.LeftRightSpacing := 0;
+      pnlKeys.ChildSizing.TopBottomSpacing := FluentScaleY(2);
+      pnlKeys.ParentColor := False;
+      pnlKeys.Color := Palette.Background;
+
+      ConfigureFunctionButton(btnF3, True);
+      ConfigureFunctionButton(btnF4, True);
+      ConfigureFunctionButton(btnF5, True);
+      ConfigureFunctionButton(btnF6, True);
+      ConfigureFunctionButton(btnF7, True);
+      ConfigureFunctionButton(btnF8, True);
+      ConfigureFunctionButton(btnF9, False);
+      ConfigureFunctionButton(btnF10, False);
+    finally
+      MeasureBitmap.Free;
+    end;
+  end;
+
+  if Assigned(nbLeft) then nbLeft.UpdateFluentPresentation;
+  if Assigned(nbRight) then nbRight.UpdateFluentPresentation;
+  pnlNotebooksResize(pnlNotebooks);
+end;
+
 procedure TfrmMain.ShowOptionsLayout(Data: PtrInt);
 begin
   ShowOptions('TfrmOptionsLayout');
-  if Assigned(nbLeft) then
-    nbLeft.UpdateFluentPresentation;
-  if Assigned(nbRight) then
-    nbRight.UpdateFluentPresentation;
-  pnlNotebooksResize(pnlNotebooks);
+  UpdateFluentPresentation;
 end;
 
 procedure TfrmMain.ToggleFullscreenConsole;

@@ -83,6 +83,7 @@ type
     CommandLineHeight: Integer;
     CommandLineRadius: Integer;
     FunctionBarHeight: Integer;
+    FunctionBarBottomPadding: Integer;
     FunctionButtonHeight: Integer;
     FunctionButtonRadius: Integer;
     FunctionButtonHorizontalPadding: Integer;
@@ -262,6 +263,7 @@ begin
   Result.CommandLineHeight := FluentScaleY(32);
   Result.CommandLineRadius := FluentScaleY(8);
   Result.FunctionBarHeight := FluentScaleY(42);
+  Result.FunctionBarBottomPadding := FluentScaleY(8);
   Result.FunctionButtonHeight := FluentScaleY(30);
   Result.FunctionButtonRadius := FluentScaleY(6);
   Result.FunctionButtonHorizontalPadding := FluentScaleX(14);

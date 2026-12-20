@@ -12,6 +12,7 @@ object frmMasterKey: TfrmMasterKey
   ClientWidth = 480
   Constraints.MinWidth = 480
   Position = poMainFormCenter
+  OnCreate = FormCreate
   LCLVersion = '4.3.0.0'
   object gbMasterKey: TGroupBox
     AnchorSideLeft.Control = Owner

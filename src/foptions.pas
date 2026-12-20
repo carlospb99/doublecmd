@@ -219,6 +219,27 @@ procedure TfrmOptions.ApplyFluentOptionsChrome(AControl: TControl);
       TPanel(AControl).ParentColor := False;
       TPanel(AControl).Color := FluentCurrentPalette.Background;
     end
+    else if AControl is TScrollBox then
+    begin
+      TScrollBox(AControl).ParentColor := False;
+      TScrollBox(AControl).Color := FluentCurrentPalette.Background;
+    end
+    else if AControl is TTreeView then
+    begin
+      TTreeView(AControl).ParentColor := False;
+      TTreeView(AControl).Color := FluentCurrentPalette.BackgroundSecondary;
+      TTreeView(AControl).ParentFont := False;
+      FluentApplyFont(TTreeView(AControl).Font, ffrSecondary);
+      TTreeView(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TCustomEdit then
+    begin
+      TCustomEdit(AControl).ParentColor := False;
+      TCustomEdit(AControl).Color := FluentCurrentPalette.Button;
+      TCustomEdit(AControl).ParentFont := False;
+      FluentApplyFont(TCustomEdit(AControl).Font, ffrSecondary);
+      TCustomEdit(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
     else if AControl is TLabel then
     begin
       TLabel(AControl).ParentFont := False;

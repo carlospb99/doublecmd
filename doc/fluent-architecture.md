@@ -835,6 +835,17 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   disabled conserva `SecondaryText`. No se alteraron los colores semánticos
   de archivos, iconos ni operaciones.
 - Auditoría estática: no se ejecutó compilación, CI ni prueba visual.
+- Se amplió la comprobación a los estados que realmente se pintan: el cursor
+  activo usa Text sobre Focus (12.77:1 Light; 7.22:1 Dark), las filas
+  seleccionadas no enfocadas usan SecondaryText sobre Selection (5.24:1;
+  5.14:1), y las filas normales usan SecondaryText sobre Panel (6.05:1;
+  7.51:1). Los tres pares superan WCAG AA para texto normal.
+- La cabecera de archivos y las pestañas inactivas usan SecondaryText sobre
+  Header/Panel; las cabeceras destacadas usan Accent sobre Header/Panel.
+  Los pares revisados superan 4.5:1 en ambos temas. Las etiquetas de estado
+  rojo y azul también superan AA sobre sus fondos correspondientes.
+- No se cambió ningún color: la revisión de los estados efectivos no encontró
+  una combinación de texto que requiera alterar la maqueta aprobada.
 
 - Contraste calculado con la fórmula WCAG para texto normal (referencia AA:
   4.5:1): Light, texto principal 16.10:1, secundario 6.05:1 y Accent

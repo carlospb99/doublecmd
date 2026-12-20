@@ -851,8 +851,10 @@ begin
 end;
 
 procedure TFileViewNotebook.MouseDown(Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
-{$IF DEFINED(LCLGTK2)}
 var
+  ANewPage: TFileViewPage;
+{$IF DEFINED(LCLGTK2)}
+
   ArrowWidth: Integer;
   arrow_spacing: gint = 0;
   scroll_arrow_hlength: gint = 16;
@@ -865,9 +867,11 @@ begin
      not IsRectEmpty(FAddTabRect) and PtInRect(FAddTabRect, Classes.Point(X, Y)) then
   begin
     if Assigned(ActivePage) then
-      Page[PageCount - 1].MakeActive;
-    if Assigned(ActivePage) then
-      NewPage(ActivePage).MakeActive
+    begin
+      ANewPage := NewPage(ActivePage);
+      if Assigned(ANewPage) then
+        ANewPage.MakeActive;
+    end
     else
       NewEmptyPage;
     FStartDrag := False;

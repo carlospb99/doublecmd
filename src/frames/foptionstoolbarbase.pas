@@ -257,6 +257,8 @@ type
     procedure DisplayAppropriateControls(EnableNormal, EnableCommand, EnableProgram: boolean);
     class function GetNode: String; virtual;
   protected
+    procedure PreviewToolbarDrawSurface(Sender: TObject; ACanvas: TCanvas;
+      const ARect: TRect; AState: TButtonState);
     procedure Init; override;
   public
     property TopToolbar: TKASToolBar read GetTopToolbar;
@@ -287,7 +289,7 @@ uses
   uVariableMenuSupport, uComponentsSignature, fEditSearch, fMainCommandsDlg,
   uFileProcs, uDebug, DCOSUtils, uShowMsg, DCStrUtils, uLng, uOSForms, uDCUtils,
   uPixMapManager, uKASToolItemsExtended, fMain, uSpecialDir, dmHelpManager,
-  uGlobsPaths;
+  uGlobsPaths, uFluentRenderer;
 
 const
   cHotKeyCommand = 'cm_ExecuteToolbarItem';
@@ -597,6 +599,29 @@ begin
     edtIconFileName.Text := GetToolbarFilenameToSave(tpmeIcon, sFileName);
 end;
 
+procedure TfrmOptionsToolbarBase.PreviewToolbarDrawSurface(
+  Sender: TObject; ACanvas: TCanvas; const ARect: TRect; AState: TButtonState);
+var
+  Palette: TFluentPalette;
+  Metrics: TFluentMetrics;
+  SurfaceColor: TColor;
+  SurfaceRect: TRect;
+begin
+  if not gFluentStyleEnabled then Exit;
+  if not (AState in [bsHot, bsDown, bsExclusive]) then Exit;
+
+  Palette := FluentCurrentPalette;
+  Metrics := FluentMetrics;
+  if AState in [bsDown, bsExclusive] then
+    SurfaceColor := Palette.Selection
+  else
+    SurfaceColor := Palette.Hover;
+
+  SurfaceRect := ARect;
+  FluentDrawRoundedSurface(ACanvas, SurfaceRect, SurfaceColor, SurfaceColor,
+    Metrics.ToolbarButtonRadius, Metrics.ToolbarButtonRadius, 0);
+end;
+
 function TfrmOptionsToolbarBase.CreateToolbar(Items: TKASToolBarItems): TKASToolBar;
 begin
   Result := TKASToolBar.Create(pnToolbars);
@@ -620,6 +645,7 @@ begin
   Result.OnDragDrop              := @ToolbarDragDrop;
   Result.OnLoadButtonGlyph       := @ToolbarLoadButtonGlyph;
   Result.OnToolButtonClick       := @ToolbarToolButtonClick;
+  Result.OnToolButtonDrawSurface := @PreviewToolbarDrawSurface;
   Result.OnLoadButtonOverlay     := @ToolbarLoadButtonOverlay;
   Result.OnToolButtonMouseDown   := @ToolbarToolButtonMouseDown;
   Result.OnToolButtonMouseUp     := @ToolbarToolButtonMouseUp;

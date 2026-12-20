@@ -1729,10 +1729,7 @@ var
 
     if gFluentStyleEnabled then
     begin
-      if DarkStyle then
-        FluentColors := FluentPalette(ftmDark)
-      else
-        FluentColors := FluentPalette(ftmLight);
+      FluentColors := FluentCurrentPalette;
       IsFluentCursor := (gdSelected in aState) and ColumnsView.Active;
       if IsFluentCursor then
         BackgroundColor := FluentColors.Focus

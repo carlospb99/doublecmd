@@ -6586,7 +6586,6 @@ var
     FluentApplyFont(AButton.Font, ffrSecondary);
     AButton.Font.Color := Palette.Text;
     AButton.Flat := True;
-    AButton.Transparent := True;
     AButton.Layout := blGlyphLeft;
     AButton.Margin := Metrics.FunctionButtonHorizontalPadding;
     AButton.Spacing := Metrics.FunctionButtonIconLabelGap +

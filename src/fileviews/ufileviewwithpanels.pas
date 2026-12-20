@@ -72,7 +72,7 @@ type
 implementation
 
 uses
-  DCStrUtils, uFile, uGlobs, uLng, uFileProperty, uFileViewWorker, uDCUtils,
+  Graphics, DCStrUtils, uFile, uGlobs, uLng, uFileProperty, uFileViewWorker, uDCUtils,
   uFluentStyle, uFluentTheme;
 
 { TFileViewWithPanels }

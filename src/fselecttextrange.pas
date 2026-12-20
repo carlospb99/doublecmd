@@ -74,7 +74,7 @@ uses
   //Lazarus, Free-Pascal, etc.
 
   //DC
-  uGlobs;
+  uGlobs, uFluentTheme, uFluentStyle;
 
 function ShowSelectTextRangeDlg(TheOwner: TCustomForm; const ACaption, AText, sPrefix: string; var sResultingMaskValue: string): boolean;
 begin
@@ -122,8 +122,63 @@ begin
 end;
 
 procedure TfrmSelectTextRange.FormCreate(Sender: TObject);
+
+  procedure ApplyFluentRangeDialogTheme(AControl: TControl);
+  var
+    ChildIndex: Integer;
+  begin
+    if AControl is TPanel then
+    begin
+      TPanel(AControl).ParentColor := False;
+      TPanel(AControl).Color := FluentCurrentPalette.Background;
+    end
+    else if AControl is TLabel then
+    begin
+      TLabel(AControl).ParentFont := False;
+      FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+      TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TEdit then
+    begin
+      TEdit(AControl).ParentColor := False;
+      TEdit(AControl).Color := FluentCurrentPalette.Button;
+      TEdit(AControl).ParentFont := False;
+      FluentApplyFont(TEdit(AControl).Font, ffrSecondary);
+      TEdit(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TRadioButton then
+    begin
+      TRadioButton(AControl).ParentFont := False;
+      FluentApplyFont(TRadioButton(AControl).Font, ffrSecondary);
+      TRadioButton(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TCheckBox then
+    begin
+      TCheckBox(AControl).ParentFont := False;
+      FluentApplyFont(TCheckBox(AControl).Font, ffrSecondary);
+      TCheckBox(AControl).Font.Color := FluentCurrentPalette.Text;
+    end
+    else if AControl is TButton then
+    begin
+      TButton(AControl).ParentFont := False;
+      FluentApplyFont(TButton(AControl).Font, ffrSecondary);
+      TButton(AControl).Font.Color := FluentCurrentPalette.Text;
+      TButton(AControl).Color := FluentCurrentPalette.Button;
+    end;
+
+    if AControl is TWinControl then
+      for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+        ApplyFluentRangeDialogTheme(TWinControl(AControl).Controls[ChildIndex]);
+  end;
+
 begin
   InitPropStorage(Self);
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentRangeDialogTheme(Self);
+  end;
 
   // TEdit "edtSelectText" does not have Canvas.
   // We will use "FCanvaForAutosize" to determine the required width to hold the whole text.

@@ -111,8 +111,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
    falta persistir y exponer la preferencia manual de tema.)
 2. Completar el renderer: clipping, superficies, bordes, estados y sombras
    compatibles con los widgetsets soportados.
-3. Extraer controles autónomos: pestañas, breadcrumb y búsqueda implementados;
-   faltan botones Fluent completos, campos redondeados y cabeceras autónomas.
+3. Extraer controles autónomos: pestañas, breadcrumb, búsqueda y botón de tema
+   implementados; faltan botones F3–F8 con etiqueta de tecla separada, campos
+   redondeados y cabeceras autónomas.
 4. Reconstruir composición de paneles, barras y ventana.
 5. Integrar adaptadores funcionales y preservar el camino clásico. Los
    adaptadores de pestañas y breadcrumb ya están conectados.

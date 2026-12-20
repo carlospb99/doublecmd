@@ -443,3 +443,15 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   typography to standard controls. The custom-drawn comparison grid, configured
   synchronization status colors, progress-bar rendering, and synchronization
   model/actions are intentionally left under their existing renderers.
+
+
+- The text editor applies the Fluent window, editor surface/text, and status-bar
+  palette after loading its existing editor preferences. Syntax highlighting,
+  encoding, line endings, search/replace, multi-caret editing, and file I/O are
+  unchanged; configured editor font and editing options remain authoritative.
+- The differ applies Fluent surfaces to its comparison panes and status bar.
+  Text-difference highlighting, binary-difference colors, synchronized scrolling,
+  comparison options, and custom diff renderers remain unchanged.
+- The viewer applies Fluent surfaces to its text and folder-list areas and its
+  status bar. Image backgrounds, image processing, WLX plugin rendering,
+  transparency, and image-editing preferences remain unchanged.

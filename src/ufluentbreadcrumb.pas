@@ -206,6 +206,7 @@ var
   SegmentWidth, ChevronWidth, TotalWidth: Integer;
   TextRect, ChevronRect: TRect;
   OldFontStyle: TFontStyles;
+  OldBrushStyle: TBrushStyle;
   EllipsisWidth: Integer;
 begin
   Palette := FluentCurrentPalette;
@@ -218,6 +219,8 @@ begin
   for I := 0 to High(FSegmentRects) do
     FSegmentRects[I] := Rect(0, 0, 0, 0);
 
+  OldBrushStyle := Canvas.Brush.Style;
+  Canvas.Brush.Style := bsClear;
   Canvas.Font.Assign(Font);
   Canvas.Font.Color := Palette.Text;
   TextHeight := Canvas.TextHeight('Ag');

@@ -215,6 +215,7 @@ type
     procedure UpDownXChanging(Sender: TObject; var {%H-}AllowChange: boolean);
 
   private
+    procedure ApplyFluentGridTheme;
     ColPrm: TColPrm;
     ColumnClass: TPanelColumnsClass;
     PreviewLeftPanel: TColumnsFileView;
@@ -256,7 +257,7 @@ uses
   //DC
   DCStrUtils, fOptions, uShowMsg, uDebug, uFileFunctions, DCOSUtils,
   uFileSystemFileSource, uDCUtils, uGlobs, uLng, fMain,
-  fOptionsFilePanelsColors;
+  fOptionsFilePanelsColors, uFluentTheme, uFluentStyle;
 
 { TfrmOptionsCustomColumns }
 
@@ -321,6 +322,7 @@ begin
 
   //8. Local action
   cbApplyChangeForAllColumns.Checked := gCustomColumnsChangeAllColumns;
+  ApplyFluentGridTheme;
 end;
 
 { TfrmOptionsCustomColumns.Save }
@@ -356,8 +358,24 @@ begin
   end;
 end;
 
+procedure TfrmOptionsCustomColumns.ApplyFluentGridTheme;
+var
+  Palette: TFluentPalette;
+begin
+  if not gFluentStyleEnabled then Exit;
+  Palette := FluentCurrentPalette;
+  stgColumns.ParentColor := False;
+  stgColumns.Color := Palette.BackgroundSecondary;
+  stgColumns.FixedColor := Palette.Background;
+  stgColumns.ParentFont := False;
+  FluentApplyFont(stgColumns.Font, ffrSecondary);
+  stgColumns.Font.Color := Palette.Text;
+  stgColumns.FixedFont.Assign(stgColumns.Font);
+end;
+
 procedure TfrmOptionsCustomColumns.CMThemeChanged(var Message: TLMessage);
 begin
+  ApplyFluentGridTheme;
   cbConfigColumnsChange(cbConfigColumns);
 end;
 

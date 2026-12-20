@@ -169,7 +169,7 @@ begin
   FieldRect := Rect(0, (ClientHeight - Metrics.SearchFieldHeight) div 2,
     ClientWidth, (ClientHeight + Metrics.SearchFieldHeight) div 2);
   FluentDrawRoundedSurface(Canvas, FieldRect, Palette.Button, Palette.Border,
-    Metrics.SearchFieldRadius, FluentScaleX(1));
+    Metrics.SearchFieldRadius, Metrics.SearchFieldRadius, FluentScaleX(1));
 
   OldPenColor := Canvas.Pen.Color;
   OldPenWidth := Canvas.Pen.Width;

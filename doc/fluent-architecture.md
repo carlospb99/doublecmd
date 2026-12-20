@@ -1049,3 +1049,8 @@ Auditoría de teclado de pestañas Fluent:
 - El foco se representa con un contorno Accent, independiente del estado de pestaña activa.
 - La activación se delega a TFileViewNotebook; no se cambia la gestión de páginas ni los atajos globales.
 - Auditoría estática: no se ejecutaron compilación, CI ni pruebas visuales.
+
+
+Ajuste de superficies de la barra F3–F8:
+- El estado normal y deshabilitado de los botones usa el color de superficie del panel, no el fondo exterior de la ventana.
+- Se conserva el borde semántico, el hover, la selección al pulsar y la jerarquía de texto; esto reproduce el fondo transparente de la maqueta sobre la superficie real del pie del panel.

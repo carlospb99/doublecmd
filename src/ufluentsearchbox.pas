@@ -156,9 +156,14 @@ var
   OldPenColor: TColor;
   OldPenWidth: Integer;
   OldBrushStyle: TBrushStyle;
+  OldBrushColor: TColor;
 begin
   Metrics := FluentMetrics;
   Palette := FluentCurrentPalette;
+  OldBrushColor := Canvas.Brush.Color;
+  Canvas.Brush.Style := bsSolid;
+  Canvas.Brush.Color := Palette.Background;
+  Canvas.FillRect(ClientRect);
   FieldRect := Rect(0, (ClientHeight - Metrics.SearchFieldHeight) div 2,
     ClientWidth, (ClientHeight + Metrics.SearchFieldHeight) div 2);
   FluentDrawRoundedSurface(Canvas, FieldRect, Palette.Button, Palette.Border,
@@ -180,6 +185,7 @@ begin
   Canvas.Pen.Color := OldPenColor;
   Canvas.Pen.Width := OldPenWidth;
   Canvas.Brush.Style := OldBrushStyle;
+  Canvas.Brush.Color := OldBrushColor;
 end;
 
 end.

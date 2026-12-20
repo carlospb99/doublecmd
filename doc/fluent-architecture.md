@@ -880,3 +880,22 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   modo sistema usa la paleta clara.
 - El formulario de opciones y sus editores reciben `CM_THEMECHANGED` para
   actualizar los controles que implementan su propia presentación.
+
+### DPI y escalado
+
+- Las métricas geométricas Fluent se centralizan en `uFluentStyle` y parten
+  de dimensiones de referencia a 96 DPI mediante `ScaleX` y `ScaleY`.
+- La aplicación tiene `Scaled=True` y el manifiesto Windows declara
+  `dpiAware=true`: la configuración actual es consciente del DPI del sistema,
+  pero no declara `PerMonitorV2`.
+- Tras `lapAutoAdjustForDPI`, la ventana principal vuelve a aplicar sus
+  métricas y ambos `TFileViewNotebook` recalculan la altura de la tira de
+  pestañas y la presentación de las cabeceras de cada vista.
+- `TFluentSearchBox` recalcula las posiciones de su editor y placeholder
+  durante `Resize`; las dimensiones de la barra Fluent y sus controles
+  superiores se vuelven a asignar desde `UpdateFluentPresentation`.
+- La implementación no debe describirse como compatible con DPI distinto
+  por monitor: `ScaleX`/`ScaleY` usan el PPI global de pantalla y el manifiesto
+  no solicita conciencia `PerMonitorV2`. La compatibilidad por monitor
+  requiere una revisión independiente de la política DPI de Lazarus y de
+  todos los diálogos/controles nativos antes de cambiar el manifiesto.

@@ -1065,3 +1065,11 @@ Auditoría de activación de teclas de función Fluent:
 - Se detectó que la etiqueta visual F8 intentaba ejecutar `btnF8.Action`, pero el botón original no tiene una `Action` asignada: su operación está conectada mediante `OnClick` a `btnF8Click`.
 - La etiqueta F8 ahora invoca ese mismo handler, conservando la lógica existente de borrado y la distinción de Shift para el comportamiento de papelera. F3–F7 continúan delegando en sus acciones originales.
 - La corrección es estática; no se ejecutaron compilación, CI ni pruebas de interacción.
+
+Auditoría de estados interactivos Fluent (hover, pressed, disabled y foco):
+- `TFluentTabStrip` ahora representa hover y pressed en pestañas inactivas, botón de añadir y controles de desbordamiento; actualiza el cursor y limpia los estados transitorios al salir del control. La pestaña activa conserva su superficie de selección y acento.
+- Las etiquetas F3–F8 reflejan el estado `Enabled` de sus botones: acento cuando la acción está disponible y texto secundario cuando está deshabilitada. La etiqueta se deshabilita también para no interceptar la interacción de un botón inactivo.
+- El icono de actualización del breadcrumb deja de usar el acento cuando el panel no está activo o el control está deshabilitado.
+- El selector de tema admite foco por teclado, activación con Enter/Espacio y contorno de foco Accent. Los controles de búsqueda, breadcrumb y pestañas mantienen sus mecanismos de foco existentes.
+- F3–F8 siguen siendo `TSpeedButton`: no reciben foco de tabulación deliberadamente; sus acciones se mantienen accesibles mediante los atajos de teclado originales.
+- No se ejecutaron compilación, CI ni pruebas visuales. La comprobación de runtime y la actualización de estados de acciones durante cambios asíncronos siguen pendientes de validación local.

@@ -304,3 +304,8 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 
 - The tab baseline now uses the shared vertical inset metric instead of
   deriving the same four-pixel offset from a hard-coded 30-pixel height.
+
+- `TFluentSpeedButton.Paint` now snapshots and restores the canvas font,
+  brush, and pen in a `try..finally` block. The shared rounded-surface renderer,
+  glyph, and caption therefore cannot leak drawing state into later controls,
+  including when painting exits through an exception.

@@ -6868,6 +6868,7 @@ begin
       FluentApplyFont(ShellTreeView.Font, ffrSecondary);
       ShellTreeView.Font.Color := Palette.Text;
     end;
+  end
   else if gSeparateTree and Assigned(ShellTreeView) then
   begin
     // Restore the user's legacy file-panel colors and configured tree font
@@ -6881,7 +6882,6 @@ begin
       ShellTreeView.SelectionColor := CursorColor;
     end;
     FontOptionsToFont(gFonts[dcfMain], ShellTreeView.Font);
-  end;
   end;
   case gFluentThemePreference of
     1: mnuConfigFluentTheme.Caption := 'Tema Fluent: Claro';

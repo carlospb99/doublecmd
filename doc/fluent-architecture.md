@@ -556,3 +556,13 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   lazily on first selection receive the active palette too. The editors retain their native
   control classes, configuration logic, and specialized drawing behavior. The options window also
   reapplies the current palette when it receives a system-theme change.
+
+
+- Plugin option pages now style their native string grids with Fluent body and
+  fixed-header surfaces/fonts. Plugin rows, activation state, drag-and-drop,
+  and plugin-specific data remain unchanged.
+- The syntax-highlighter options tree uses Fluent selected and unselected
+  surfaces while retaining the per-language foreground, background, and frame
+  color swatches drawn beside each syntax element.
+- The shared options chrome now also themes notebook controls and their pages,
+  covering legacy option frames that use TNotebook rather than page controls.

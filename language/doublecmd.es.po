@@ -6878,6 +6878,10 @@ msgstr "&Mostrar la ventana de registro"
 msgid "Show panel of operation in background"
 msgstr "Mostrar el panel de operaciones en seg&undo plano"
 
+#: tfrmoptionslayout.cbfluentstyle.caption
+msgid "Enable &Fluent style"
+msgstr "Activar el estilo &Fluent"
+
 #: tfrmoptionslayout.cbproginmenubar.caption
 msgid "Show common progress in menu bar"
 msgstr "Mostrar el progreso com&ún en la barra de menús"

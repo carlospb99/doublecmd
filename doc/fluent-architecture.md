@@ -313,3 +313,8 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - `TFluentSearchBox.Paint` also restores pen and brush state through
   `try..finally`, including the pen style used by its search glyph. This keeps
   custom drawing isolated from the embedded editor and subsequent LCL paints.
+
+- The theme toggle and breadcrumb now protect their complete paint routines
+  with `try..finally`. They restore pen style as well as color/width, brush
+  state, and (for the breadcrumb) the original canvas font, even if drawing
+  raises an exception.

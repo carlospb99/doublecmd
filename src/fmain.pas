@@ -711,6 +711,7 @@ type
     procedure AllProgressOnUpdateTimer(Sender: TObject);
     procedure OperationManagerNotify(Item: TOperationsManagerItem;
                                      Event: TOperationManagerEvent);
+    procedure ToggleFluentTheme(Sender: TObject);
 {$IF (DEFINED(LCLQT) or DEFINED(LCLQT5) or DEFINED(LCLQT6)) and not DEFINED(MSWINDOWS)}
   private
     QEventHook: QObject_hookH;
@@ -966,7 +967,6 @@ type
     procedure UpdateFluentPresentation;
     procedure FluentSearchBoxSearch(Sender: TObject; const AText: String);
     procedure FluentThemeButtonClick(Sender: TObject);
-    procedure ToggleFluentTheme(Sender: TObject);
     procedure UpdateFluentFunctionKeyLayout(Sender: TObject);
     procedure FluentFunctionKeyLabelClick(Sender: TObject);
     procedure ToggleFullscreenConsole;

@@ -90,7 +90,19 @@ end;
 class procedure TFluentFilePanelPainter.DrawHeaderSurface(ACanvas: TCanvas;
   const ARect: TRect; AHeaderColor, ABorderColor: TColor;
   ABorderWidth: Integer);
+var
+  SavedBrushStyle: TBrushStyle;
+  SavedBrushColor: TColor;
+  SavedPenStyle: TPenStyle;
+  SavedPenColor: TColor;
+  SavedPenWidth: Integer;
 begin
+  SavedBrushStyle := ACanvas.Brush.Style;
+  SavedBrushColor := ACanvas.Brush.Color;
+  SavedPenStyle := ACanvas.Pen.Style;
+  SavedPenColor := ACanvas.Pen.Color;
+  SavedPenWidth := ACanvas.Pen.Width;
+
   ACanvas.Brush.Style := bsSolid;
   ACanvas.Brush.Color := AHeaderColor;
   ACanvas.Pen.Style := psClear;
@@ -104,6 +116,12 @@ begin
     ACanvas.Line(ARect.Left, ARect.Bottom - 1,
       ARect.Right, ARect.Bottom - 1);
   end;
+
+  ACanvas.Brush.Style := SavedBrushStyle;
+  ACanvas.Brush.Color := SavedBrushColor;
+  ACanvas.Pen.Style := SavedPenStyle;
+  ACanvas.Pen.Color := SavedPenColor;
+  ACanvas.Pen.Width := SavedPenWidth;
 end;
 
 class procedure TFluentFilePanelPainter.DrawSelectionCheck(ACanvas: TCanvas;

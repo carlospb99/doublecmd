@@ -105,8 +105,21 @@ var
   J: Integer;
   Angle: Double;
   OldAntialiasingMode: TAntialiasingMode;
+  OldFont: TFont;
+  OldBrushColor, OldPenColor: TColor;
+  OldBrushStyle: TBrushStyle;
+  OldPenStyle: TPenStyle;
+  OldPenWidth: Integer;
   OverflowRight, HasOverflow: Boolean;
 begin
+  OldFont := TFont.Create;
+  OldFont.Assign(Canvas.Font);
+  OldBrushColor := Canvas.Brush.Color;
+  OldBrushStyle := Canvas.Brush.Style;
+  OldPenColor := Canvas.Pen.Color;
+  OldPenStyle := Canvas.Pen.Style;
+  OldPenWidth := Canvas.Pen.Width;
+
   Palette := GetPalette;
   Metrics := FluentMetrics;
   Canvas.Brush.Style := bsSolid;
@@ -255,6 +268,14 @@ begin
       Canvas.TextOut(FScrollRightRect.Left + FluentScaleX(6),
         FScrollRightRect.Top + FluentScaleY(4), '>');
   end;
+
+  Canvas.Font.Assign(OldFont);
+  Canvas.Brush.Color := OldBrushColor;
+  Canvas.Brush.Style := OldBrushStyle;
+  Canvas.Pen.Color := OldPenColor;
+  Canvas.Pen.Style := OldPenStyle;
+  Canvas.Pen.Width := OldPenWidth;
+  OldFont.Free;
 end;
 
 function TFluentTabStrip.IndexOfTabAt(const APoint: TPoint): Integer;

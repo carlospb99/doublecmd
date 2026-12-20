@@ -28,7 +28,7 @@ interface
 uses
   //Lazarus, Free-Pascal, etc.
   SysUtils, Classes, Controls, Forms, Dialogs, StdCtrls, Buttons, Menus,
-  EditBtn, ExtCtrls,
+  EditBtn, ExtCtrls, LMessages,
   //DC
   fButtonForm, uFileSource, uFile, KASComboBox;
 
@@ -63,6 +63,9 @@ type
     MyModalResult: integer;
     iVolumeNumber: Integer;
     function StrConvert(sExpression: String): Int64;
+    procedure ApplyFluentSplitterTheme(AControl: TControl);
+  protected
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
   public
     { Public declarations }
   end;
@@ -80,7 +83,8 @@ uses
   LazUTF8, LCLType, LCLProc,
   //DC
   uTypes, DCStrUtils, uLng, uFileProcs, uOperationsManager,
-  uFileSourceSplitOperation, uShowMsg, DCOSUtils, uGlobs, uSpecialDir, uDCUtils;
+  uFileSourceSplitOperation, uShowMsg, DCOSUtils, uGlobs, uSpecialDir, uDCUtils,
+  uFluentTheme, uFluentStyle;
 
 
 { ShowSplitterFileForm:
@@ -233,12 +237,87 @@ begin
 end;
 
 { TfrmSplitter.FormCreate }
+procedure TfrmSplitter.ApplyFluentSplitterTheme(AControl: TControl);
+var
+  ChildIndex: Integer;
+begin
+  if AControl is TGroupBox then
+  begin
+    TGroupBox(AControl).ParentColor := False;
+    TGroupBox(AControl).Color := FluentCurrentPalette.Background;
+    TGroupBox(AControl).ParentFont := False;
+    FluentApplyFont(TGroupBox(AControl).Font, ffrSecondary);
+    TGroupBox(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TEdit then
+  begin
+    TEdit(AControl).ParentColor := False;
+    TEdit(AControl).Color := FluentCurrentPalette.Button;
+    TEdit(AControl).ParentFont := False;
+    FluentApplyFont(TEdit(AControl).Font, ffrSecondary);
+    TEdit(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TComboBox then
+  begin
+    TComboBox(AControl).ParentColor := False;
+    TComboBox(AControl).Color := FluentCurrentPalette.Button;
+    TComboBox(AControl).ParentFont := False;
+    FluentApplyFont(TComboBox(AControl).Font, ffrSecondary);
+    TComboBox(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TLabel then
+  begin
+    TLabel(AControl).ParentFont := False;
+    FluentApplyFont(TLabel(AControl).Font, ffrSecondary);
+    TLabel(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TRadioButton then
+  begin
+    TRadioButton(AControl).ParentFont := False;
+    FluentApplyFont(TRadioButton(AControl).Font, ffrSecondary);
+    TRadioButton(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TCheckBox then
+  begin
+    TCheckBox(AControl).ParentFont := False;
+    FluentApplyFont(TCheckBox(AControl).Font, ffrSecondary);
+    TCheckBox(AControl).Font.Color := FluentCurrentPalette.Text;
+  end
+  else if AControl is TSpeedButton then
+  begin
+    TSpeedButton(AControl).ParentFont := False;
+    FluentApplyFont(TSpeedButton(AControl).Font, ffrSecondary);
+    TSpeedButton(AControl).Font.Color := FluentCurrentPalette.Text;
+  end;
+
+  if AControl is TWinControl then
+    for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
+      ApplyFluentSplitterTheme(TWinControl(AControl).Controls[ChildIndex]);
+end;
+
+procedure TfrmSplitter.CMThemeChanged(var Message: TLMessage);
+begin
+  inherited;
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentSplitterTheme(Self);
+  end;
+end;
+
 procedure TfrmSplitter.FormCreate(Sender: TObject);
 begin
   InitPropStorage(Self); // Initialize property storage
   MyModalResult:=mrCancel;
   gSpecialDirList.PopulateMenuWithSpecialDir(pmPathHelper,mp_PATHHELPER,nil);
   ParseLineToList(rsSplitPreDefinedSizes, cmbxSize.Items);
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentSplitterTheme(Self);
+  end;
 end;
 
 procedure TfrmSplitter.FormShow(Sender: TObject);

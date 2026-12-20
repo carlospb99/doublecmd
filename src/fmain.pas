@@ -1253,6 +1253,7 @@ begin
   pnlMain.Color := FluentColors.WindowBackground;
   pnlNotebooks.ParentColor := False;
   pnlNotebooks.Color := FluentColors.WindowBackground;
+  pnlMiddleToolbarHost.Color := FluentColors.WindowBackground;
   MainToolbar.ParentColor := False;
   MainToolbar.Color := FluentColors.WindowBackground;
   pnlCommand.ParentColor := False;

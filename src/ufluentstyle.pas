@@ -172,10 +172,7 @@ var
   OldPenWidth: Integer;
   MidY: Integer;
   MidX: Integer;
-  OldAntialiasingMode: TAntialiasingMode;
 begin
-  OldAntialiasingMode := ACanvas.AntialiasingMode;
-  ACanvas.AntialiasingMode := amOn;
   if (not Assigned(ACanvas)) or (ARect.Right <= ARect.Left) or
      (ARect.Bottom <= ARect.Top) then Exit;
   OldPenStyle := ACanvas.Pen.Style;
@@ -275,7 +272,6 @@ begin
   Result.SearchFieldRadius := FluentScaleY(16);
   Result.BaseFontSize := 10;
   Result.SecondaryFontSize := 9;
-  ACanvas.AntialiasingMode := OldAntialiasingMode;
 end;
 procedure FluentDrawRoundedSurface(ACanvas: TCanvas; const ARect: TRect;
   AFillColor, ABorderColor: TColor; ARadiusX, ARadiusY: Integer;
@@ -287,10 +283,7 @@ var
   OldPenColor: TColor;
   OldPenWidth: Integer;
   RadiusX, RadiusY: Integer;
-  OldAntialiasingMode: TAntialiasingMode;
 begin
-  OldAntialiasingMode := ACanvas.AntialiasingMode;
-  ACanvas.AntialiasingMode := amOn;
   if (ARect.Right <= ARect.Left) or (ARect.Bottom <= ARect.Top) then
     Exit;
 
@@ -323,7 +316,6 @@ begin
     ACanvas.Pen.Color := OldPenColor;
     ACanvas.Pen.Width := OldPenWidth;
   end;
-  ACanvas.AntialiasingMode := OldAntialiasingMode;
 end;
 procedure FluentDrawTopRoundedSurface(ACanvas: TCanvas; const ARect: TRect;
   AFillColor, ABorderColor: TColor; ARadiusX, ARadiusY: Integer;
@@ -335,10 +327,7 @@ var
   OldPenColor: TColor;
   OldPenWidth: Integer;
   RadiusX, RadiusY: Integer;
-  OldAntialiasingMode: TAntialiasingMode;
 begin
-  OldAntialiasingMode := ACanvas.AntialiasingMode;
-  ACanvas.AntialiasingMode := amOn;
   if (ARect.Right <= ARect.Left) or (ARect.Bottom <= ARect.Top) then
     Exit;
 
@@ -389,7 +378,6 @@ begin
     ACanvas.Pen.Color := OldPenColor;
     ACanvas.Pen.Width := OldPenWidth;
   end;
-  ACanvas.AntialiasingMode := OldAntialiasingMode;
 end;
 
 end.

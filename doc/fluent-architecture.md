@@ -503,3 +503,9 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
 - The master-key dialog applies Fluent surfaces and typography to password,
   key-derivation, and work-factor controls. Argon2 selection, parameters,
   password validation, and key-derivation tests remain unchanged.
+
+
+- The Windows file-unlock dialog applies Fluent surfaces and typography to its
+  handle grid, fixed header, and action buttons. Handle selection, unlock and
+  process-termination actions, and the existing column-sizing behavior remain
+  unchanged.

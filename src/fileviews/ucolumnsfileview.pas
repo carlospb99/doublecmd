@@ -1781,22 +1781,33 @@ var
       // visual row. Middle columns remain square so the row has no seams.
       if (ColCount = 1) then
       begin
-        Canvas.RoundRect(aRect.Left + FluentSizes.FileRowHorizontalMargin, aRect.Top + FluentSizes.FileRowVerticalMargin,
-                         aRect.Right - FluentSizes.FileRowHorizontalMargin, aRect.Bottom - FluentSizes.FileRowVerticalMargin,
-                         FluentSizes.FileRowRadiusX * 2, FluentSizes.FileRowRadiusY * 2);
+        FluentDrawRoundedSurface(Canvas,
+          Rect(aRect.Left + FluentSizes.FileRowHorizontalMargin,
+               aRect.Top + FluentSizes.FileRowVerticalMargin,
+               aRect.Right - FluentSizes.FileRowHorizontalMargin,
+               aRect.Bottom - FluentSizes.FileRowVerticalMargin),
+          BackgroundColor, BackgroundColor, FluentSizes.FileRowRadiusX,
+          FluentSizes.FileRowRadiusY, 0);
       end
       else if ACol = 0 then
       begin
-        Canvas.RoundRect(aRect.Left + FluentSizes.FileRowHorizontalMargin, aRect.Top + FluentSizes.FileRowVerticalMargin,
-                         aRect.Right, aRect.Bottom - FluentSizes.FileRowVerticalMargin, FluentSizes.FileRowRadiusX * 2, FluentSizes.FileRowRadiusY * 2);
+        FluentDrawRoundedSurface(Canvas,
+          Rect(aRect.Left + FluentSizes.FileRowHorizontalMargin,
+               aRect.Top + FluentSizes.FileRowVerticalMargin,
+               aRect.Right, aRect.Bottom - FluentSizes.FileRowVerticalMargin),
+          BackgroundColor, BackgroundColor, FluentSizes.FileRowRadiusX,
+          FluentSizes.FileRowRadiusY, 0);
         Canvas.FillRect(Rect(aRect.Left + FluentPx(12), aRect.Top + FluentSizes.FileRowVerticalMargin,
                              aRect.Right, aRect.Bottom - FluentSizes.FileRowVerticalMargin));
       end
       else if ACol = ColCount - 1 then
       begin
-        Canvas.RoundRect(aRect.Left, aRect.Top + FluentSizes.FileRowVerticalMargin,
-                         aRect.Right - FluentSizes.FileRowHorizontalMargin, aRect.Bottom - FluentSizes.FileRowVerticalMargin,
-                         FluentSizes.FileRowRadiusX * 2, FluentSizes.FileRowRadiusY * 2);
+        FluentDrawRoundedSurface(Canvas,
+          Rect(aRect.Left, aRect.Top + FluentSizes.FileRowVerticalMargin,
+               aRect.Right - FluentSizes.FileRowHorizontalMargin,
+               aRect.Bottom - FluentSizes.FileRowVerticalMargin),
+          BackgroundColor, BackgroundColor, FluentSizes.FileRowRadiusX,
+          FluentSizes.FileRowRadiusY, 0);
         Canvas.FillRect(Rect(aRect.Left, aRect.Top + FluentSizes.FileRowVerticalMargin,
                              aRect.Right - FluentPx(12), aRect.Bottom - FluentSizes.FileRowVerticalMargin));
       end

@@ -650,6 +650,9 @@ procedure TfrmOptions.CMThemeChanged(var Message: TLMessage);
 var
   Index: Integer;
 begin
+  if gFluentStyleEnabled then
+    ApplyFluentOptionsChrome(Self);
+
   for Index:= 0 to FOptionsEditorList.Count - 1 do
   begin
     if Assigned(FOptionsEditorList[Index].Instance) then

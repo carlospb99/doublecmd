@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, FileUtil, Forms, Controls, Graphics, Dialogs, StdCtrls,
-  Buttons, ComCtrls;
+  Buttons, ComCtrls, LMessages;
 
 type
 
@@ -22,6 +22,9 @@ type
     procedure FormCreate(Sender: TObject);
   private
     { private declarations }
+    procedure ApplyFluentHotlistTheme(AControl: TControl);
+  protected
+    procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
   public
     { public declarations }
   end;
@@ -38,8 +41,7 @@ uses
 
 { Tfrmhotdirexportimport }
 
-procedure Tfrmhotdirexportimport.FormCreate(Sender: TObject);
-  procedure ApplyFluentHotlistTheme(AControl: TControl);
+procedure Tfrmhotdirexportimport.ApplyFluentHotlistTheme(AControl: TControl);
   var
     ChildIndex: Integer;
   begin
@@ -67,8 +69,21 @@ procedure Tfrmhotdirexportimport.FormCreate(Sender: TObject);
       for ChildIndex := 0 to TWinControl(AControl).ControlCount - 1 do
         ApplyFluentHotlistTheme(TWinControl(AControl).Controls[ChildIndex]);
   end;
+
+procedure Tfrmhotdirexportimport.FormCreate(Sender: TObject);
 begin
   InitPropStorage(Self);
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentHotlistTheme(Self);
+  end;
+end;
+
+procedure Tfrmhotdirexportimport.CMThemeChanged(var Message: TLMessage);
+begin
+  inherited;
   if gFluentStyleEnabled then
   begin
     ParentColor := False;

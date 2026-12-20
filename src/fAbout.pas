@@ -60,6 +60,7 @@ type
     procedure frmAboutShow(Sender: TObject);
   private
     FMouseLeave, FMouseEnter: TColor;
+    procedure ApplyFluentAboutTheme(AControl: TControl);
   protected
     procedure UpdateStyle;
     procedure CMThemeChanged(var Message: TLMessage); message CM_THEMECHANGED;
@@ -158,11 +159,10 @@ begin
   ClipboardSetText(GetVersionInformation + LineEnding);
 end;
 
-procedure TfrmAbout.FormCreate(Sender: TObject);
-  procedure ApplyFluentAboutTheme(AControl: TControl);
-  var
-    J: Integer;
-  begin
+procedure TfrmAbout.ApplyFluentAboutTheme(AControl: TControl);
+var
+  J: Integer;
+begin
     if AControl is TPanel then
     begin
       TPanel(AControl).ParentColor:= False;
@@ -199,6 +199,7 @@ procedure TfrmAbout.FormCreate(Sender: TObject);
       for J:= 0 to TWinControl(AControl).ControlCount - 1 do
         ApplyFluentAboutTheme(TWinControl(AControl).Controls[J]);
   end;
+procedure TfrmAbout.FormCreate(Sender: TObject);
 begin
   UpdateStyle;
   lblTitle.Font.Color:= FMouseEnter;
@@ -248,6 +249,14 @@ end;
 procedure TfrmAbout.CMThemeChanged(var Message: TLMessage);
 begin
   UpdateStyle;
+  if gFluentStyleEnabled then
+  begin
+    ParentColor := False;
+    Color := FluentCurrentPalette.Background;
+    ApplyFluentAboutTheme(Self);
+    lblTitle.Font.Color := FluentCurrentPalette.Accent;
+    lblHomePageAddress.Font.Color := FluentCurrentPalette.Accent;
+  end;
 end;
 
 procedure TfrmAbout.AfterConstruction;

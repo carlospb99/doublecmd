@@ -651,3 +651,10 @@ este documento no pueden introducir medidas que contradigan el CSS aprobado.
   command list uses Fluent category, selection, secondary-hint, and accent
   colors while preserving command icons, sorting, filtering, hotkeys, keyboard
   navigation, and the classic rendering path.
+
+- The operations viewer now uses Fluent surfaces and typography for its
+  operation and queue rows, selection state, progress tracks, status glyphs,
+  separators, and expand indicators. Operation progress, pause/resume state,
+  queue interaction, drag-and-drop, and the classic themed-tree rendering path
+  remain intact.
+

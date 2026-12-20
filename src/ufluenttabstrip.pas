@@ -1,0 +1,232 @@
+{
+  Double Commander
+  -------------------------------------------------------------------------
+  Independent Fluent tab-strip presentation for TFileViewNotebook.
+}
+
+unit uFluentTabStrip;
+
+{$mode objfpc}{$H+}
+
+interface
+
+uses
+  Classes, SysUtils, Types, Graphics, Controls, uFluentTheme, uFluentStyle;
+
+type
+  TFluentTabStrip = class(TCustomControl)
+  private
+    FTabCaptions: TStringList;
+    FTabRects: array of TRect;
+    FActiveIndex: Integer;
+    FAddButtonRect: TRect;
+    FScrollLeftRect: TRect;
+    FScrollRightRect: TRect;
+    FFirstVisibleIndex: Integer;
+    procedure SetActiveIndex(AValue: Integer);
+    procedure CaptionsChanged(Sender: TObject);
+    function GetPalette: TFluentPalette;
+  protected
+    procedure Paint; override;
+  public
+    constructor Create(AOwner: TComponent); override;
+    destructor Destroy; override;
+    function IndexOfTabAt(const APoint: TPoint): Integer;
+    function IsAddButtonAt(const APoint: TPoint): Boolean;
+    property TabCaptions: TStringList read FTabCaptions;
+    property ActiveIndex: Integer read FActiveIndex write SetActiveIndex;
+  end;
+
+implementation
+
+uses
+  Math, LCLIntf
+  {$IF DEFINED(LCLWIN32) and DEFINED(DARKWIN)}, uDarkStyle {$ENDIF};
+
+constructor TFluentTabStrip.Create(AOwner: TComponent);
+begin
+  inherited Create(AOwner);
+  ControlStyle := ControlStyle + [csOpaque];
+  DoubleBuffered := True;
+  Height := FluentMetrics.TabHeight;
+  FActiveIndex := -1;
+  FFirstVisibleIndex := 0;
+  FTabCaptions := TStringList.Create;
+  FTabCaptions.OnChange := @CaptionsChanged;
+  Font.Name := 'Segoe UI';
+  Font.Size := 9;
+  Font.Style := [];
+end;
+
+destructor TFluentTabStrip.Destroy;
+begin
+  FreeAndNil(FTabCaptions);
+  inherited Destroy;
+end;
+
+function TFluentTabStrip.GetPalette: TFluentPalette;
+begin
+  {$IF DEFINED(LCLWIN32) and DEFINED(DARKWIN)}
+  if DarkStyle then Result := FluentPalette(ftmDark)
+  else Result := FluentPalette(ftmLight);
+  {$ELSE}
+  Result := FluentPalette(ftmLight);
+  {$ENDIF}
+end;
+
+procedure TFluentTabStrip.CaptionsChanged(Sender: TObject);
+begin
+  if FFirstVisibleIndex >= FTabCaptions.Count then
+    FFirstVisibleIndex := Max(0, FTabCaptions.Count - 1);
+  Invalidate;
+end;
+
+procedure TFluentTabStrip.SetActiveIndex(AValue: Integer);
+begin
+  if AValue < -1 then AValue := -1;
+  if AValue >= FTabCaptions.Count then AValue := FTabCaptions.Count - 1;
+  if FActiveIndex = AValue then Exit;
+  FActiveIndex := AValue;
+  if AValue >= 0 then FFirstVisibleIndex := AValue;
+  Invalidate;
+end;
+
+procedure TFluentTabStrip.Paint;
+var
+  Palette: TFluentPalette;
+  Metrics: TFluentMetrics;
+  I, X, AvailableRight, TabWidth, TextY, TextHeight, MaxTabWidth: Integer;
+  TabRect, TextRect: TRect;
+  Overflow: Boolean;
+begin
+  Palette := GetPalette;
+  Metrics := FluentMetrics;
+  Canvas.Brush.Style := bsSolid;
+  Canvas.Brush.Color := Palette.Panel;
+  Canvas.FillRect(ClientRect);
+  Canvas.Pen.Style := psSolid;
+  Canvas.Pen.Width := Metrics.BorderWidth;
+  Canvas.Pen.Color := Palette.Border;
+  Canvas.Line(0, ClientHeight - 1, ClientWidth, ClientHeight - 1);
+
+  SetLength(FTabRects, FTabCaptions.Count);
+  for I := 0 to High(FTabRects) do FTabRects[I] := Rect(0, 0, 0, 0);
+  FAddButtonRect := Rect(0, 0, 0, 0);
+  FScrollLeftRect := Rect(0, 0, 0, 0);
+  FScrollRightRect := Rect(0, 0, 0, 0);
+
+  Canvas.Font.Assign(Font);
+  TextHeight := Canvas.TextHeight('Ag');
+  TextY := (ClientHeight - TextHeight) div 2;
+  MaxTabWidth := FluentScaleX(240);
+  X := FluentScaleX(8);
+  AvailableRight := ClientWidth - FluentScaleX(8);
+
+  Overflow := False;
+  for I := FFirstVisibleIndex to FTabCaptions.Count - 1 do
+  begin
+    TabWidth := Min(Canvas.TextWidth(FTabCaptions[I]) +
+      Metrics.TabHorizontalPadding * 2, MaxTabWidth);
+    if X + TabWidth + Metrics.TabAddButtonGap +
+       Metrics.TabAddButtonWidth > AvailableRight then
+    begin
+      Overflow := True;
+      Break;
+    end;
+    Inc(X, TabWidth + FluentScaleX(2));
+  end;
+
+  X := FluentScaleX(8);
+  if Overflow then
+    AvailableRight := ClientWidth - FluentScaleX(8) -
+      Metrics.TabAddButtonWidth - Metrics.TabAddButtonGap * 2 - FluentScaleX(44)
+  else
+    AvailableRight := ClientWidth - FluentScaleX(8) -
+      Metrics.TabAddButtonWidth - Metrics.TabAddButtonGap;
+
+  for I := FFirstVisibleIndex to FTabCaptions.Count - 1 do
+  begin
+    TabWidth := Min(Canvas.TextWidth(FTabCaptions[I]) +
+      Metrics.TabHorizontalPadding * 2, MaxTabWidth);
+    if X + TabWidth > AvailableRight then Break;
+    TabRect := Rect(X, 0, X + TabWidth, ClientHeight);
+    FTabRects[I] := TabRect;
+
+    if I = FActiveIndex then
+    begin
+      FluentDrawTopRoundedSurface(Canvas, TabRect, Palette.Panel,
+        Palette.Border, Metrics.TabRadiusX, Metrics.TabRadiusY,
+        Metrics.BorderWidth);
+      Canvas.Pen.Color := Palette.Accent;
+      Canvas.Pen.Width := Metrics.TabAccentHeight;
+      Canvas.Line(TabRect.Left + Metrics.TabRadiusX, TabRect.Top + 1,
+        TabRect.Right - Metrics.TabRadiusX, TabRect.Top + 1);
+      Canvas.Font.Color := Palette.Text;
+    end
+    else
+    begin
+      FluentDrawTopRoundedSurface(Canvas, TabRect, Palette.Header,
+        Palette.Border, Metrics.TabRadiusX, Metrics.TabRadiusY,
+        Metrics.BorderWidth);
+      Canvas.Font.Color := Palette.SecondaryText;
+    end;
+
+    TextRect := Rect(TabRect.Left + Metrics.TabHorizontalPadding, TabRect.Top,
+      TabRect.Right - Metrics.TabTextRightPadding, TabRect.Bottom);
+    Canvas.TextRect(TextRect, TextRect.Left, TextY, FTabCaptions[I]);
+    Inc(X, TabWidth + FluentScaleX(2));
+  end;
+
+  if Overflow then
+  begin
+    FScrollLeftRect := Rect(AvailableRight + FluentScaleX(2), FluentScaleY(4),
+      AvailableRight + FluentScaleX(22), FluentScaleY(30));
+    FScrollRightRect := Rect(AvailableRight + FluentScaleX(22), FluentScaleY(4),
+      AvailableRight + FluentScaleX(42), FluentScaleY(30));
+    Canvas.Font.Color := Palette.SecondaryText;
+    Canvas.TextOut(FScrollLeftRect.Left + FluentScaleX(6),
+      FScrollLeftRect.Top + FluentScaleY(4), '<');
+    Canvas.TextOut(FScrollRightRect.Left + FluentScaleX(6),
+      FScrollRightRect.Top + FluentScaleY(4), '>');
+  end;
+
+  FAddButtonRect := Rect(ClientWidth - FluentScaleX(8) -
+    Metrics.TabAddButtonWidth, Metrics.TabAddButtonInset,
+    ClientWidth - FluentScaleX(8), Metrics.TabAddButtonInset +
+    Metrics.TabAddButtonHeight);
+  Canvas.Font.Color := Palette.SecondaryText;
+  Canvas.Font.Size := 14;
+  Canvas.TextOut(FAddButtonRect.Left +
+    (Metrics.TabAddButtonWidth - Canvas.TextWidth('+')) div 2,
+    FAddButtonRect.Top +
+    (Metrics.TabAddButtonHeight - Canvas.TextHeight('+')) div 2, '+');
+end;
+
+function TFluentTabStrip.IndexOfTabAt(const APoint: TPoint): Integer;
+var
+  I: Integer;
+begin
+  Result := -1;
+  for I := 0 to High(FTabRects) do
+    if (FTabRects[I].Right > FTabRects[I].Left) and
+       PtInRect(FTabRects[I], APoint) then
+      Exit(I);
+
+  if PtInRect(FScrollLeftRect, APoint) then
+  begin
+    if FFirstVisibleIndex > 0 then Dec(FFirstVisibleIndex);
+    Invalidate;
+  end
+  else if PtInRect(FScrollRightRect, APoint) then
+  begin
+    if FFirstVisibleIndex < FTabCaptions.Count - 1 then Inc(FFirstVisibleIndex);
+    Invalidate;
+  end;
+end;
+
+function TFluentTabStrip.IsAddButtonAt(const APoint: TPoint): Boolean;
+begin
+  Result := PtInRect(FAddButtonRect, APoint);
+end;
+
+end.

@@ -36,7 +36,8 @@ interface
 uses
   Classes, SysUtils, Controls, ComCtrls, LMessages,
   LCLType, Forms,
-  uFileView, uFilePanelSelect, DCXmlConfig, VTEmuCtl, VTEmuPty;
+  uFileView, uFilePanelSelect, DCXmlConfig, VTEmuCtl, VTEmuPty,
+  uFluentTabStrip;
 
 type
 
@@ -139,7 +140,7 @@ type
     FHintPos: TPoint;
     FLastMouseDownTime: TDateTime;
     FLastMouseDownPageIndex: Integer;
-    FAddTabRect: TRect;
+    FFluentTabStrip: TFluentTabStrip;
 
     function GetActivePage: TFileViewPage;
     function GetActiveView: TFileView;
@@ -148,6 +149,15 @@ type
 
     procedure TabShowHint(Sender: TObject; HintInfo: PHintInfo);
     procedure UpdateFluentTabHeight;
+    procedure FluentTabMouseDown(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure FluentTabMouseMove(Sender: TObject; Shift: TShiftState; X, Y: Integer);
+    procedure FluentTabMouseUp(Sender: TObject; Button: TMouseButton;
+      Shift: TShiftState; X, Y: Integer);
+    procedure FluentTabDragOver(Sender, Source: TObject; X, Y: Integer;
+      State: TDragState; var Accept: Boolean);
+    procedure FluentTabDragDrop(Sender, Source: TObject; X, Y: Integer);
+    function FluentTabPointToNotebook(const APoint: TPoint): TPoint;
 
   protected
     procedure DoChange; override;
@@ -186,6 +196,7 @@ type
     procedure RemovePage(Index: Integer); reintroduce;
     procedure RemovePage(var aPage: TFileViewPage);
     procedure DestroyAllPages;
+    procedure UpdateFluentTabStrip;
     procedure ActivatePrevTab;
     procedure ActivateNextTab;
     procedure ActivateTabByIndex(Index: Integer);
@@ -217,12 +228,13 @@ uses
   uGlobs,
   uThreadCoordinator,
   uColumnsFileView,
-  uFileSource
+  uFileSource,
+  uFluentStyle
   {$IF DEFINED(LCLGTK2)}
   , Glib2, Gtk2
   {$ELSEIF DEFINED(LCLWIN32)}
   , Win32Proc, Win32Themes, UxTheme, Graphics
-  , Themes, uFluentTheme, uFluentStyle {$IF DEFINED(DARKWIN)}, uDarkStyle {$ENDIF}
+  , Themes {$IF DEFINED(DARKWIN)}, uDarkStyle {$ENDIF}
   {$ENDIF}
   {$IF DEFINED(MSWINDOWS)}
   , Windows, Messages
@@ -388,6 +400,8 @@ begin
 {$ELSE}
     Caption := StringReplace(NewCaption, '&', '&&', [rfReplaceAll]);
 {$ENDIF}
+    if Assigned(Notebook) then
+      Notebook.UpdateFluentTabStrip;
   end;
 end;
 
@@ -475,7 +489,17 @@ begin
   FHintPageIndex := -1;
   FNotebookSide := NotebookSide;
   FStartDrag := False;
-  FAddTabRect := Classes.Rect(0, 0, 0, 0);
+  FLastMouseDownPageIndex := -1;
+  FFluentTabStrip := TFluentTabStrip.Create(ParentControl);
+  FFluentTabStrip.Parent := ParentControl;
+  FFluentTabStrip.Align := alTop;
+  FFluentTabStrip.OnMouseDown := @FluentTabMouseDown;
+  FFluentTabStrip.OnMouseMove := @FluentTabMouseMove;
+  FFluentTabStrip.OnMouseUp := @FluentTabMouseUp;
+  FFluentTabStrip.OnShowHint := @TabShowHint;
+  FFluentTabStrip.OnDragOver := @FluentTabDragOver;
+  FFluentTabStrip.OnDragDrop := @FluentTabDragDrop;
+  FFluentTabStrip.Visible := False;
 
   OnShowHint := @TabShowHint;
   UpdateFluentTabHeight;
@@ -531,7 +555,7 @@ function TFileViewNotebook.InsertPage(Index: Integer): TFileViewPage;
 begin
   Tabs.Insert(Index, '');
   Result := GetPage(Index);
-  ShowTabs:= ((PageCount > 1) or (tb_always_visible in gDirTabOptions)) and gDirectoryTabs;
+  UpdateFluentTabHeight;
 end;
 
 function TFileViewNotebook.NewEmptyPage: TFileViewPage;
@@ -604,7 +628,7 @@ begin
 
   Tabs.Delete(Index);
 
-  ShowTabs:= ((PageCount > 1) or (tb_always_visible in gDirTabOptions)) and gDirectoryTabs;
+  UpdateFluentTabHeight;
 
 {$IFNDEF LCLGTK2}
   // Force-activate current page.
@@ -645,132 +669,20 @@ end;
 {$IF DEFINED(LCLWIN32)}
 procedure TFileViewNotebook.PaintWindow(DC: HDC);
 var
-  ARect, ATextRect, ALastTabRect: TRect;
-  TabCanvas: TCanvas;
-  FluentColors: TFluentPalette;
-  FluentSizes: TFluentMetrics;
-  I, TextY, TabRadiusX, TabRadiusY, TabPadding, SavedDC: Integer;
-  TabRegion: HRGN;
-  AccentBrush: HBRUSH;
+  ARect: TRect;
 begin
   inherited PaintWindow(DC);
-  FAddTabRect := Classes.Rect(0, 0, 0, 0);
-
-  if gFluentStyleEnabled and ShowTabs then
-  begin
-    {$IF DEFINED(DARKWIN)}
-    if DarkStyle then
-      FluentColors := FluentPalette(ftmDark)
-    else
-      FluentColors := FluentPalette(ftmLight);
-    {$ELSE}
-    FluentColors := FluentPalette(ftmLight);
-    {$ENDIF}
-
-    FluentSizes := FluentMetrics;
-    TabCanvas := TCanvas.Create;
-    try
-      TabCanvas.Handle := DC;
-      TabRadiusX := FluentSizes.TabRadiusX;
-      TabRadiusY := FluentSizes.TabRadiusY;
-      TabPadding := FluentSizes.TabHorizontalPadding;
-      TabCanvas.Font.Name := 'Segoe UI';
-      TabCanvas.Font.Size := 9;
-      TabCanvas.Font.Style := [];
-
-      for I := 0 to PageCount - 1 do
-      begin
-        ARect := TabRect(I);
-        if (ARect.Right <= ARect.Left) or (ARect.Bottom <= ARect.Top) then
-          Continue;
-
-        if I = PageIndex then
-        begin
-          TabCanvas.Brush.Color := FluentColors.Panel;
-          TabCanvas.Font.Color := FluentColors.Text;
-        end
-        else
-        begin
-          TabCanvas.Brush.Color := FluentColors.Header;
-          TabCanvas.Font.Color := FluentColors.SecondaryText;
-        end;
-
-        TabCanvas.Pen.Color := FluentColors.Border;
-        TabCanvas.Pen.Style := psSolid;
-        TabCanvas.RoundRect(ARect.Left, ARect.Top, ARect.Right, ARect.Bottom,
-                            TabRadiusX * 2, TabRadiusY * 2);
-
-        { Square the lower corners while retaining the rounded upper corners. }
-        TabCanvas.Pen.Style := psClear;
-        TabCanvas.FillRect(Classes.Rect(ARect.Left, ARect.Top + TabRadiusY,
-                                        ARect.Right, ARect.Bottom));
-        TabCanvas.Pen.Style := psSolid;
-        TabCanvas.Pen.Color := FluentColors.Border;
-        TabCanvas.Line(ARect.Left, ARect.Top + TabRadiusY, ARect.Left, ARect.Bottom);
-        TabCanvas.Line(ARect.Right - 1, ARect.Top + TabRadiusY,
-                       ARect.Right - 1, ARect.Bottom);
-        TabCanvas.Line(ARect.Left, ARect.Bottom - 1, ARect.Right, ARect.Bottom - 1);
-
-        if I = PageIndex then
-        begin
-          { Clip the accent strip to the rounded tab outline. }
-          ATextRect := Classes.Rect(ARect.Left, ARect.Top,
-                                    ARect.Right, ARect.Top + FluentSizes.TabAccentHeight);
-          TabRegion := CreateRoundRectRgn(ARect.Left, ARect.Top,
-                                          ARect.Right, ARect.Bottom,
-                                          TabRadiusX * 2, TabRadiusX * 2);
-          AccentBrush := CreateSolidBrush(ColorToRGB(FluentColors.Accent));
-          SavedDC := SaveDC(DC);
-          try
-            SelectClipRgn(DC, TabRegion);
-            Windows.FillRect(DC, ATextRect, AccentBrush);
-          finally
-            RestoreDC(DC, SavedDC);
-            DeleteObject(AccentBrush);
-            DeleteObject(TabRegion);
-          end;
-        end;
-
-        ATextRect := Classes.Rect(ARect.Left + TabPadding, ARect.Top,
-                                  ARect.Right - FluentSizes.TabTextRightPadding, ARect.Bottom);
-        TextY := ARect.Top + (ARect.Bottom - ARect.Top - TabCanvas.TextHeight('Ag')) div 2;
-        TabCanvas.TextRect(ATextRect, ATextRect.Left, TextY, Page[I].Caption);
-      end;
-
-      if PageCount > 0 then
-      begin
-        ALastTabRect := TabRect(PageCount - 1);
-        if ALastTabRect.Right + FluentSizes.TabAddButtonWidth + FluentSizes.TabAddButtonGap * 2 < ClientWidth then
-        begin
-          FAddTabRect := Classes.Rect(ALastTabRect.Right + FluentSizes.TabAddButtonGap,
-                                      FluentSizes.TabAddButtonInset,
-                                      ALastTabRect.Right + FluentSizes.TabAddButtonGap + FluentSizes.TabAddButtonWidth,
-                                      FluentSizes.TabAddButtonInset + FluentSizes.TabAddButtonHeight);
-          TabCanvas.Font.Size := 14;
-          TabCanvas.Font.Color := FluentColors.SecondaryText;
-          TabCanvas.TextOut(FAddTabRect.Left +
-                            (FAddTabRect.Right - FAddTabRect.Left -
-                             TabCanvas.TextWidth('+')) div 2,
-                            FAddTabRect.Top +
-                            (FAddTabRect.Bottom - FAddTabRect.Top -
-                             TabCanvas.TextHeight('+')) div 2, '+');
-        end;
-      end;
-    finally
-      TabCanvas.Handle := 0;
-      TabCanvas.Free;
-    end;
-    Exit;
-  end;
 {$IF DEFINED(DARKWIN)}
   if g_darkModeEnabled then Exit;
 {$ENDIF}
-  if (Win32MajorVersion >= 10) and (PageIndex > -1) then
+  if ShowTabs and (Win32MajorVersion >= 10) and (PageIndex > -1) then
   begin
-    ARect:= TabRect(PageIndex);
-    IntersectClipRect(DC, ARect.Left, ARect.Top, ARect.Right, ARect.Top + ScaleY(3, 96));
+    ARect := TabRect(PageIndex);
+    IntersectClipRect(DC, ARect.Left, ARect.Top, ARect.Right,
+      ARect.Top + ScaleY(3, 96));
     InflateRect(ARect, ScaleX(8, 96), 0);
-    DrawThemeBackground(TWin32ThemeServices(ThemeServices).Theme[teToolBar], DC, TP_BUTTON, TS_CHECKED, ARect, nil);
+    DrawThemeBackground(TWin32ThemeServices(ThemeServices).Theme[teToolBar],
+      DC, TP_BUTTON, TS_CHECKED, ARect, nil);
   end;
 end;
 
@@ -829,9 +741,18 @@ begin
 end;
 
 function TFileViewNotebook.IndexOfPageAt(P: TPoint): Integer;
+var
+  StripPoint: TPoint;
 begin
-  Result:= inherited IndexOfPageAt(P);
-  if (Result >= PageCount) then Result:= -1;
+  if Assigned(FFluentTabStrip) and FFluentTabStrip.Visible then
+  begin
+    StripPoint := FFluentTabStrip.ScreenToClient(ClientToScreen(P));
+    Result := FFluentTabStrip.IndexOfTabAt(StripPoint);
+  end
+  else
+    Result := inherited IndexOfPageAt(P);
+  if Result >= PageCount then
+    Result := -1;
 end;
 
 // compared to handling hints in MouseMove(), DoShowHint() is compatible
@@ -867,78 +788,63 @@ begin
   HintInfo^.ReshowTimeout := 500;
 end;
 
-procedure TFileViewNotebook.MouseDown(Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
-var
-  ANewPage: TFileViewPage;
-{$IF DEFINED(LCLGTK2)}
-
-  ArrowWidth: Integer;
-  arrow_spacing: gint = 0;
-  scroll_arrow_hlength: gint = 16;
-{$ENDIF}
+function TFileViewNotebook.FluentTabPointToNotebook(const APoint: TPoint): TPoint;
 begin
-  inherited;
+  Result := ScreenToClient(FFluentTabStrip.ClientToScreen(APoint));
+end;
 
-{$IF DEFINED(LCLWIN32)}
-  if (Button = mbLeft) and gFluentStyleEnabled and
-     not IsRectEmpty(FAddTabRect) and PtInRect(FAddTabRect, Classes.Point(X, Y)) then
+procedure TFileViewNotebook.FluentTabMouseDown(Sender: TObject; Button: TMouseButton;
+  Shift: TShiftState; X, Y: Integer);
+var
+  NotebookPoint: TPoint;
+  ANewPage: TFileViewPage;
+begin
+  NotebookPoint := FluentTabPointToNotebook(Classes.Point(X, Y));
+  if (Button = mbLeft) and FFluentTabStrip.IsAddButtonAt(Classes.Point(X, Y)) then
   begin
     if Assigned(ActivePage) then
     begin
       ANewPage := NewPage(ActivePage);
-      if Assigned(ANewPage) then
-        ANewPage.MakeActive;
+      if Assigned(ANewPage) then ANewPage.MakeActive;
     end
     else
       NewEmptyPage;
     FStartDrag := False;
-    Invalidate;
-    Exit;
-  end;
-{$ENDIF}
-
-  if Button = mbLeft then
+  end
+  else if Button = mbLeft then
   begin
-    FDraggedPageIndex := IndexOfPageAt(Classes.Point(X, Y));
-    FStartDrag := (FDraggedPageIndex <> -1);
-  end;
-  // Emulate double click
-  if (Button = mbLeft) and Assigned(OnDblClick) then
+    FDraggedPageIndex := FFluentTabStrip.IndexOfTabAt(Classes.Point(X, Y));
+    FStartDrag := FDraggedPageIndex <> -1;
+    if FStartDrag then PageIndex := FDraggedPageIndex;
+    if Assigned(OnDblClick) then
     begin
-      if ((Now - FLastMouseDownTime) > ((1/86400)*(GetDoubleClickTime/1000))) then
-        begin
-          FLastMouseDownTime:= Now;
-          FLastMouseDownPageIndex:= FDraggedPageIndex;
-        end
-      else if (FDraggedPageIndex = FLastMouseDownPageIndex) then
-        begin
-          {$IF DEFINED(LCLGTK2)}
-          gtk_widget_style_get(PGtkWidget(Self.Handle),
-                               'arrow-spacing', @arrow_spacing,
-                               'scroll-arrow-hlength', @scroll_arrow_hlength,
-                               nil);
-          ArrowWidth:= arrow_spacing + scroll_arrow_hlength;
-          if (X > ArrowWidth) and (X < ClientWidth - ArrowWidth) then
-          {$ENDIF}
-
-          {$IFNDEF LCLCOCOA}
-          OnDblClick(Self);
-          FStartDrag:= False;
-          FLastMouseDownTime:= 0;
-          FLastMouseDownPageIndex:= -1;
-          {$ELSE}
-          FStartDrag:= False;
-          FLastMouseDownTime:= 0;
-          FTabDblClicked := true;
-          {$ENDIF}
-
-        end;
+      if ((Now - FLastMouseDownTime) > ((1 / 86400) * (GetDoubleClickTime / 1000))) then
+      begin
+        FLastMouseDownTime := Now;
+        FLastMouseDownPageIndex := FDraggedPageIndex;
+      end
+      else if (FDraggedPageIndex = FLastMouseDownPageIndex) and (FDraggedPageIndex <> -1) then
+      begin
+{$IFNDEF LCLCOCOA}
+        OnDblClick(Self);
+        FStartDrag := False;
+        FLastMouseDownTime := 0;
+        FLastMouseDownPageIndex := -1;
+{$ELSE}
+        FStartDrag := False;
+        FLastMouseDownTime := 0;
+        FTabDblClicked := True;
+{$ENDIF}
+      end;
     end;
+  end;
+  if Assigned(OnMouseDown) then
+    OnMouseDown(Self, Button, Shift, NotebookPoint.X, NotebookPoint.Y);
 end;
 
-procedure TFileViewNotebook.MouseMove(Shift: TShiftState; X, Y: Integer);
+procedure TFileViewNotebook.FluentTabMouseMove(Sender: TObject; Shift: TShiftState;
+  X, Y: Integer);
 begin
-  inherited;
   if FStartDrag then
   begin
     FStartDrag := False;
@@ -946,19 +852,71 @@ begin
   end;
 end;
 
-procedure TFileViewNotebook.MouseUp(Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+procedure TFileViewNotebook.FluentTabMouseUp(Sender: TObject; Button: TMouseButton;
+  Shift: TShiftState; X, Y: Integer);
+var
+  NotebookPoint: TPoint;
 begin
+  NotebookPoint := FluentTabPointToNotebook(Classes.Point(X, Y));
 {$IFDEF LCLCOCOA}
   if FTabDblClicked then
   begin
-    OnDblClick(Self);
-    FLastMouseDownPageIndex:= -1;
-    FTabDblClicked := false;
+    if Assigned(OnDblClick) then OnDblClick(Self);
+    FLastMouseDownPageIndex := -1;
+    FTabDblClicked := False;
   end;
 {$ENDIF}
+  FStartDrag := False;
+  if Assigned(OnMouseUp) then
+    OnMouseUp(Self, Button, Shift, NotebookPoint.X, NotebookPoint.Y);
+end;
 
-  inherited;
+procedure TFileViewNotebook.FluentTabDragOver(Sender, Source: TObject; X, Y: Integer;
+  State: TDragState; var Accept: Boolean);
+var
+  NotebookPoint: TPoint;
+begin
+  NotebookPoint := FluentTabPointToNotebook(Classes.Point(X, Y));
+  DragOver(Source, NotebookPoint.X, NotebookPoint.Y, State, Accept);
+  if Assigned(OnDragOver) then
+    OnDragOver(Self, Source, NotebookPoint.X, NotebookPoint.Y, State, Accept);
+end;
 
+procedure TFileViewNotebook.FluentTabDragDrop(Sender, Source: TObject; X, Y: Integer);
+var
+  NotebookPoint: TPoint;
+begin
+  NotebookPoint := FluentTabPointToNotebook(Classes.Point(X, Y));
+  DragDrop(Source, NotebookPoint.X, NotebookPoint.Y);
+  if Assigned(OnDragDrop) then
+    OnDragDrop(Self, Source, NotebookPoint.X, NotebookPoint.Y);
+end;
+
+procedure TFileViewNotebook.MouseDown(Button: TMouseButton; Shift: TShiftState;
+  X, Y: Integer);
+begin
+  inherited MouseDown(Button, Shift, X, Y);
+  if Button = mbLeft then
+  begin
+    FDraggedPageIndex := IndexOfPageAt(Classes.Point(X, Y));
+    FStartDrag := FDraggedPageIndex <> -1;
+  end;
+end;
+
+procedure TFileViewNotebook.MouseMove(Shift: TShiftState; X, Y: Integer);
+begin
+  inherited MouseMove(Shift, X, Y);
+  if FStartDrag then
+  begin
+    FStartDrag := False;
+    BeginDrag(False);
+  end;
+end;
+
+procedure TFileViewNotebook.MouseUp(Button: TMouseButton; Shift: TShiftState;
+  X, Y: Integer);
+begin
+  inherited MouseUp(Button, Shift, X, Y);
   FStartDrag := False;
 end;
 
@@ -1057,22 +1015,51 @@ end;
 
 procedure TFileViewNotebook.UpdateFluentTabHeight;
 var
-  ATabHeight: SmallInt;
+  ShouldShowTabs: Boolean;
+  FluentSizes: TFluentMetrics;
 begin
+  ShouldShowTabs := ((PageCount > 1) or (tb_always_visible in gDirTabOptions))
+    and gDirectoryTabs;
   if gFluentStyleEnabled then
-    ATabHeight := 34
+  begin
+    ShowTabs := False;
+    TabHeight := 0;
+    FFluentTabStrip.Visible := ShouldShowTabs;
+    FluentSizes := FluentMetrics;
+    FFluentTabStrip.Height := FluentSizes.TabHeight;
+  end
   else
-    ATabHeight := 0;
+  begin
+    FFluentTabStrip.Visible := False;
+    ShowTabs := ShouldShowTabs;
+    TabHeight := 0;
+  end;
+  UpdateFluentTabStrip;
+end;
 
-  if TabHeight <> ATabHeight then
-    TabHeight := ATabHeight;
+procedure TFileViewNotebook.UpdateFluentTabStrip;
+var
+  I: Integer;
+begin
+  if not Assigned(FFluentTabStrip) then Exit;
+  FFluentTabStrip.TabCaptions.BeginUpdate;
+  try
+    FFluentTabStrip.TabCaptions.Clear;
+    for I := 0 to PageCount - 1 do
+      FFluentTabStrip.TabCaptions.Add(Page[I].Caption);
+  finally
+    FFluentTabStrip.TabCaptions.EndUpdate;
+  end;
+  FFluentTabStrip.ActiveIndex := PageIndex;
 end;
 
 procedure TFileViewNotebook.DoChange;
 begin
   UpdateFluentTabHeight;
   inherited DoChange;
-  ActivePage.DoActivate;
+  UpdateFluentTabStrip;
+  if Assigned(ActivePage) then
+    ActivePage.DoActivate;
 {$IF DEFINED(LCLWIN32)}
   if (Win32MajorVersion >= 10)
   {$IF DEFINED(DARKWIN)} and (not g_darkModeEnabled){$ENDIF} then

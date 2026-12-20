@@ -78,3 +78,25 @@ aplicar su propio escalado.
   después controles visuales autónomos, luego composición y finalmente
   adaptadores funcionales. El modo clásico debe continuar usando el camino
   original sin cambios visuales.
+
+## Banda de pestañas independiente
+
+`TFluentTabStrip` es un control visual autónomo. Se aloja como hermano superior
+de `TFileViewNotebook`, no como dibujo superpuesto a su área nativa.
+
+- En modo Fluent, `TFileViewNotebook` conserva la propiedad de las páginas,
+  pero oculta las pestañas nativas. La banda independiente presenta los títulos
+  y el estado activo.
+- Los clics, doble clic, menú contextual, cierre con botón central, selección,
+  creación de pestañas y arrastre se delegan al notebook existente.
+- La banda no posee páginas ni vistas, no clona vistas y no altera la
+  persistencia de pestañas.
+- En modo clásico, la banda se oculta y se restaura la presentación nativa.
+- La navegación por desbordamiento aparece cuando el número o longitud de
+  pestañas excede el espacio disponible.
+- `TFileViewPage` continúa siendo el propietario funcional de cada vista.
+
+Esta primera integración requiere validación de compilación y de interacción
+en Lazarus/Windows antes de considerarse terminada. Deben probarse el
+drag-and-drop entre paneles, el menú contextual, el doble clic, el botón de
+pestaña nueva y el cambio Fluent/clásico.
